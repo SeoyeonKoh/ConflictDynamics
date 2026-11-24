@@ -40,6 +40,8 @@ from .stream import Stream
 from .tape import ReplayMismatch, Tape, full_tape, truncate_tape
 
 SCENARIOS = (
+    "handoff_base_en",
+    "release_quality_base_en",
     "r10_enterprise_weekly",
     "s0_baseline",
     "s1_dependency_failure",

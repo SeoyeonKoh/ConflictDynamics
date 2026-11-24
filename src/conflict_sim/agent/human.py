@@ -128,8 +128,14 @@ class Directory:
         return f"{self.clock(first, now)}~{end}"
 
     def tick_of(self, hm: str, now: int) -> int:
+        day_offset = 0
+        for prefix, offset in ((self.w.YESTERDAY, -1), (self.w.TOMORROW, 1)):
+            if hm.startswith(prefix):
+                day_offset = offset
+                hm = hm[len(prefix):]
+                break
         h, m = (int(x) for x in hm.split(":"))
-        return (now // self.day_span) * self.day_span + ((h * 60 + m) - 9 * 60) // 15
+        return (now // self.day_span + day_offset) * self.day_span + ((h * 60 + m) - 9 * 60) // 15
 
     def person_line(self, pid: str) -> str:
         s, w = self.spec[pid], self.w

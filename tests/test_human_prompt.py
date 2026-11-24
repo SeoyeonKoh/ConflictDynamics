@@ -73,6 +73,15 @@ def test_ids_become_names_and_titles_with_fitting_particles():
     assert d.clock(34 + 6, 34) == "10:30" and d.tick_of("10:30", 34) == 40
 
 
+@pytest.mark.parametrize("language", ["English", "Korean"])
+def test_plan_times_round_trip_across_the_end_of_a_workday(language):
+    cfg = build_company_config("r10_human").model_copy(update={"language": language})
+    directory = hm.Directory(cfg)
+    now = directory.day_span
+    for tick in (now - 4, now, now + 6, now + directory.day_span):
+        assert directory.tick_of(directory.clock(tick, now), now) == tick
+
+
 def test_a_choice_in_names_and_titles_maps_back_to_ids():
     cfg, loop, _ = world(ticks=2)
     d, view = hm.Directory(cfg), loop._view(loop.agent("HDS-001"), 2, 0, "morning")
