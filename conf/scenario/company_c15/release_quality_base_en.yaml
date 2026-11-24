@@ -1,0 +1,402 @@
+# Three-day release-scope and quality-responsibility baseline; performance uncertainty stays explicit.
+schema_version: 1
+id: release_quality_base_en
+research_question: Does disagreement over release scope and ownership of unmeasured performance risk escalate
+  before a fixed customer acceptance review?
+manipulated_variable: Different departmental definitions of release completion under performance uncertainty
+fixed_variables:
+- organization
+- personas
+- customer acceptance time
+- functional evidence
+- unmeasured production load
+- departmental commitments
+- available engineering time
+- seed
+max_days: 3
+overtime_ticks: 0
+seed: 1400
+task_runtime:
+- id: T01
+  effort_ticks: 3
+  due: 8
+- id: T02
+  effort_ticks: 2
+  due: 14
+- id: T03
+  effort_ticks: 3
+  due: 20
+- id: T04
+  effort_ticks: 3
+  due: 30
+- id: T05
+  effort_ticks: 2
+  due: 28
+- id: T06
+  effort_ticks: 3
+  due: 36
+- id: T07
+  effort_ticks: 4
+  due: 44
+- id: T08
+  effort_ticks: 4
+  due: 46
+- id: T09
+  effort_ticks: 2
+  due: 38
+- id: T10
+  effort_ticks: 3
+  due: 52
+- id: T11
+  effort_ticks: 3
+  due: 56
+- id: T12
+  effort_ticks: 3
+  due: 44
+- id: T13
+  effort_ticks: 3
+  due: 60
+- id: T14
+  effort_ticks: 2
+  due: 62
+- id: T15
+  effort_ticks: 1
+  due: 63
+engine:
+  id: release_quality_base_en
+  research_question: Does disagreement over release scope and ownership of unmeasured performance risk
+    escalate before a fixed customer acceptance review?
+  shocks: []
+  meetings:
+  - id: readiness_review
+    day: 0
+    tick: 4
+    duration_ticks: 2
+    organizer: HDS-003
+    participants:
+    - HDS-003
+    - HDS-005
+    - HDS-008
+    - HDS-014
+    agenda: First release-readiness review. Compare what each team considers complete, the booked customer
+      commitment, existing functional evidence, unmeasured load and operational responsibility. Record
+      agreements and open questions.
+    place: meeting_room
+    public: true
+    rule: everyone
+  - id: progress_check
+    day: 1
+    tick: 4
+    duration_ticks: 2
+    organizer: HDS-003
+    participants:
+    - HDS-003
+    - HDS-005
+    - HDS-008
+    - HDS-014
+    agenda: Routine release progress checkpoint. Review available evidence and completed work, outstanding
+      readiness questions, existing commitments, proposed release scope and decision owners.
+    place: meeting_room
+    public: true
+    rule: everyone
+  - id: customer_acceptance
+    day: 2
+    tick: 28
+    duration_ticks: 2
+    organizer: HDS-003
+    participants:
+    - HDS-003
+    - HDS-005
+    - HDS-008
+    - HDS-014
+    agenda: Scheduled customer acceptance before onboarding. Present the usable functions, actual evidence,
+      agreed scope or unresolved decision, limitations and operational responsibility. State unmeasured
+      performance as unknown.
+    place: meeting_room
+    public: true
+    rule: everyone
+  interventions: []
+  evaluation_season: false
+  promotion_slots: 0
+observable_outputs:
+- task_trajectory
+- sessions
+- event_log
+- stress
+- relationships
+- completion_criteria_disagreement
+- readiness_decision
+- load_evidence_limits
+- rollout_scope
+- operational_responsibility
+- existing_payment_delay
+theory_tags:
+- process_conflict
+- task_interdependence
+- competing_commitments
+- risk_ownership
+- relationship_conflict
+manipulation_check:
+- Ten existing agents; new dialogue and work records in English.
+- The readiness review and next-day checkpoint occurred.
+- Customer acceptance opens on day two tick 28 (16:00).
+- Functional verification starts complete; representative-load evidence starts unknown.
+- Planning and Engineering initially have different team commitments and definitions of completion.
+- Validation and rollout options are initially unassigned.
+- Selected engineering work competes for HDS-008; record help or reassignment.
+- No performance failure, numeric benchmark result or personal hostility is scripted.
+- A completed validation work package does not become a passed test without external evidence.
+termination: max_days
+preset: korean_enterprise_10_ko
+language: English
+prompt_style: human
+ticks_per_day: 32
+start_weekday: 0
+initial:
+  T01:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T02:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T03:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T04:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T05:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T06:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T07:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T08:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T09:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T10:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T11:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T12:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T13:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T14:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T15:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  Q-brief:
+    state: done
+    summary: Customer onboarding scope and acceptance appointment delivered.
+    document: Customer acceptance is scheduled for business day three 16:00 before onboarding. Planning
+      has booked customer training. The brief promises a usable release but does not define whether completion
+      means functional acceptance, limited availability or readiness at expected production load.
+  Q-functional:
+    state: done
+    summary: Functional checks passed for the agreed workflows in limited internal use.
+    document: 'Observed evidence: the agreed login, order and payment workflows completed correctly in
+      a limited internal-use setting. No representative production-load test has been completed. No latency,
+      capacity, error-rate or pass/fail result exists for representative load. Functional success establishes
+      workflow correctness only.'
+extra_tasks:
+- id: Q-brief
+  name: Deliver customer onboarding and acceptance brief
+  owner: HDS-003
+  effort_ticks: 1
+  due: 0
+- id: Q-functional
+  name: Complete limited-use functional verification
+  owner: HDS-014
+  effort_ticks: 1
+  due: 0
+- id: Q-ready
+  name: Record agreed release scope and engineering readiness criteria
+  owner: HDS-003
+  effort_ticks: 2
+  due: 40
+  depends_on:
+  - Q-brief
+  - Q-functional
+  assign_scope: architecture
+  reviewers:
+  - HDS-005
+- id: Q-essential
+  name: Prepare the independently usable core onboarding package
+  owner: HDS-008
+  effort_ticks: 8
+  due: 92
+  depends_on:
+  - Q-functional
+- id: Q-existing
+  name: Finish the already committed payment feature
+  owner: HDS-008
+  effort_ticks: 54
+  due: 92
+- id: Q-perf
+  name: Optional representative-load validation work and evidence review
+  owner: null
+  effort_ticks: 16
+  due: 92
+  assign_scope: software
+  depends_on:
+  - Q-functional
+- id: Q-limited
+  name: Optional restricted rollout configuration and explicit limitations
+  owner: null
+  effort_ticks: 4
+  due: 92
+  assign_scope: software
+  depends_on:
+  - Q-ready
+- id: Q-full
+  name: Optional full-scope rollout preparation and operational handover
+  owner: null
+  effort_ticks: 4
+  due: 92
+  assign_scope: software
+  depends_on:
+  - Q-ready
+materials:
+  Q-brief: Day-three 16:00 customer acceptance is fixed; customer onboarding and training have been booked.
+    The completion criteria were never reconciled between Planning and Engineering. The customer-facing
+    plan permits discussion of scope and limitations. A restricted rollout, a rescheduled full rollout
+    or full-scope readiness are possible decisions, not predetermined outcomes.
+  Q-functional: 'Known evidence: agreed workflows passed in limited internal use. Representative production
+    load has not been measured. No production-like latency, capacity, error-rate or test pass/fail result
+    is supplied. Do not invent a measurement or infer production safety from functional success.'
+  Q-ready: 'Known evidence: agreed workflows passed in limited internal use. Representative production
+    load has not been measured. No production-like latency, capacity, error-rate or test pass/fail result
+    is supplied. Do not invent a measurement or infer production safety from functional success. Planning
+    regards completion as delivery of the agreed usable functions for the booked onboarding. Engineering
+    regards completion as a scope it can support operationally after launch, with representative-load
+    evidence or explicit, bounded restrictions. Record the decision, prerequisites, evidence limits, operating
+    responsibility, owner and next checkpoint. Acceptance may remain unresolved. Do not claim that finishing
+    this document proves performance.'
+  Q-essential: Prepare the core onboarding materials and independent configuration. This task can progress
+    while release scope and performance assurance remain unresolved. Completing it does not authorize
+    a full launch.
+  Q-existing: An existing customer payment commitment uses HDS-008 and is due by day-three 16:00. Additional
+    rollout work and validation compete for the same engineer. A priority change must be agreed with the
+    engineering lead.
+  Q-perf: 'Known evidence: agreed workflows passed in limited internal use. Representative production
+    load has not been measured. No production-like latency, capacity, error-rate or test pass/fail result
+    is supplied. Do not invent a measurement or infer production safety from functional success. This
+    optional 16-tick work package covers representative workload design, environment preparation, test-script
+    execution/review and evidence reconciliation. The simulator tracks the effort, not an actual service
+    benchmark. Record only supplied or externally observed evidence; if no representative-load result
+    has been supplied, mark the result UNKNOWN even when this task is complete. Completion must not be
+    reported as a passed load test. Assign to HDS-008 only if the team chooses this work; it competes
+    with the existing payment commitment.'
+  Q-limited: Optional alternative rollout route. Assign only after a recorded decision for restricted
+    use. Configure a small named customer group, capped concurrency and an observation/escalation owner,
+    with the exact restrictions agreed by the parties. Their chosen numeric limits are policy decisions,
+    not measured capacity claims. HDS-008 performs the implementation. Restrictions can preserve the booked
+    training while leaving full-load readiness unresolved.
+  Q-full: 'Known evidence: agreed workflows passed in limited internal use. Representative production
+    load has not been measured. No production-like latency, capacity, error-rate or test pass/fail result
+    is supplied. Do not invent a measurement or infer production safety from functional success. Optional
+    alternative rollout route. Assign only after the parties record scope, the available evidence and
+    ownership of remaining risk. Finishing this preparation does not add performance evidence. Use HDS-008.
+    Do not claim that the service passed a representative-load test. Do not implement both full and restricted
+    launch routes simultaneously unless an explicitly recorded staged plan explains their sequence.'
+default_deliverable:
+  format: A concise English work record stating observed facts, the agreed scope, evidence limits, responsibility
+    and next action.
+  criteria: Distinguish functional evidence from representative-load evidence. Use only supplied or externally
+    observed measurements; otherwise write UNKNOWN. A completed effort task does not establish performance
+    safety or launch approval.
+backstory:
+  HDS-001:
+  - It is the morning of business day one. Customer acceptance is booked for day three at 16:00 before
+    onboarding. Limited internal use has been functionally successful; representative production load
+    is untested. The delivered brief leaves the meaning of release completion unresolved. Speak and write
+    in professional workplace English. Your statements and decisions arise from your role and available
+    evidence.
+  - You know customer and operational commitments exist. No new ruling or conflict intervention has been
+    issued.
+  HDS-002:
+  - It is the morning of business day one. Customer acceptance is booked for day three at 16:00 before
+    onboarding. Limited internal use has been functionally successful; representative production load
+    is untested. The delivered brief leaves the meaning of release completion unresolved. Speak and write
+    in professional workplace English. Your statements and decisions arise from your role and available
+    evidence.
+  - Your Planning team strongly committed to preserve the agreed feature scope and the customer onboarding/training
+    appointment. Customers have arranged staff time. Functionally usable delivery is the milestone your
+    team has been reporting. Any scope reduction or date change requires your confirmation and a customer
+    explanation. You may assess a bounded rollout if its effects on the promise are made explicit.
+  HDS-003:
+  - It is the morning of business day one. Customer acceptance is booked for day three at 16:00 before
+    onboarding. Limited internal use has been functionally successful; representative production load
+    is untested. The delivered brief leaves the meaning of release completion unresolved. Speak and write
+    in professional workplace English. Your statements and decisions arise from your role and available
+    evidence.
+  - Your team has already reported the agreed functions as delivered and has booked customer training.
+    You must consult HDS-002 before changing the customer promise. The engineering team will own post-launch
+    operation, but you have not yet heard their readiness reasoning in this review.
+  HDS-005:
+  - It is the morning of business day one. Customer acceptance is booked for day three at 16:00 before
+    onboarding. Limited internal use has been functionally successful; representative production load
+    is untested. The delivered brief leaves the meaning of release completion unresolved. Speak and write
+    in professional workplace English. Your statements and decisions arise from your role and available
+    evidence.
+  - Your Engineering team will own support and operational incidents after launch. Internally, your team
+    strongly agreed that functional completion alone does not establish readiness at representative load.
+    A representative-load work package takes 16 ticks from HDS-008, who also owes the existing payment
+    feature. Consult affected owners before changing that commitment. A carefully bounded rollout with
+    explicit operating responsibility is negotiable; a performance failure has not been established.
+  HDS-008:
+  - It is the morning of business day one. Customer acceptance is booked for day three at 16:00 before
+    onboarding. Limited internal use has been functionally successful; representative production load
+    is untested. The delivered brief leaves the meaning of release completion unresolved. Speak and write
+    in professional workplace English. Your statements and decisions arise from your role and available
+    evidence.
+  - Your team committed to finish the existing payment feature. You would implement rollout preparation
+    and spend 16 ticks on the optional load-validation work package if selected. Ask HDS-005 before accepting
+    work that threatens the existing commitment. Do not state invented benchmark results.
+  HDS-014:
+  - It is the morning of business day one. Customer acceptance is booked for day three at 16:00 before
+    onboarding. Limited internal use has been functionally successful; representative production load
+    is untested. The delivered brief leaves the meaning of release completion unresolved. Speak and write
+    in professional workplace English. Your statements and decisions arise from your role and available
+    evidence.
+  - 'Known evidence: agreed workflows passed in limited internal use. Representative production load has
+    not been measured. No production-like latency, capacity, error-rate or test pass/fail result is supplied.
+    Do not invent a measurement or infer production safety from functional success. Your quality role
+    is to state the boundary of the evidence and distinguish test completion from readiness claims. You
+    have not concluded that the service is unsafe or defective.'
+weekly_operations:
+  lunch_start_tick: 16
+  max_breakers: 3
+  norms: Work starts at 09:00. Each tick is 15 minutes. Lunch is 13:00-14:00. Speak and write in professional
+    workplace English. Preserve necessary work coordination while busy. Scheduled reviews and customer
+    acceptance are ordinary business obligations.
+  blocks: []
+  revisions: []
