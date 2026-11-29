@@ -1,5 +1,4 @@
-# Formation baseline v3, revised after v2 logs; not yet validated.
-# Day-seven opening; first three days only. No automatic threshold stop or guaranteed escalation.
+# Formation baseline v3; three days observed, opening on day seven.
 schema_version: 1
 id: release_quality_base_en
 research_question: Does conflict escalate when Planning insists on a fixed customer assurance requirement
@@ -78,8 +77,7 @@ engine:
     tick: 4
     duration_ticks: 2
     organizer: HDS-003
-    participants: &id001
-    - HDS-001
+    participants:
     - HDS-001
     - HDS-002
     - HDS-003
@@ -100,7 +98,14 @@ engine:
     tick: 24
     duration_ticks: 2
     organizer: HDS-003
-    participants: *id001
+    participants:
+    - HDS-001
+    - HDS-002
+    - HDS-003
+    - HDS-005
+    - HDS-006
+    - HDS-008
+    - HDS-014
     agenda: Day-two 15:00 commitment review. Planning presents which requested assurance remains uncommitted;
       Engineering presents actual preparation contributions and displaced existing work using supplied
       hour estimates. Each side responds to the other’s requested concession. Record who accepted/refused
@@ -113,7 +118,14 @@ engine:
     tick: 28
     duration_ticks: 2
     organizer: HDS-003
-    participants: *id001
+    participants:
+    - HDS-001
+    - HDS-002
+    - HDS-003
+    - HDS-005
+    - HDS-006
+    - HDS-008
+    - HDS-014
     agenda: Day-three public responsibility review. Planning asks for the promised customer assurance
       and named coverage. Engineering answers whether it accepts that responsibility and which prior commitments
       must move. Revisit concrete requests and responses from previous reviews, effects on teammates and
