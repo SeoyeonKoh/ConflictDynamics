@@ -1,4 +1,5 @@
-# Formation baseline v3; three days observed, opening on day seven.
+# Formation baseline v4 DRAFT, revised after two observed API pilots.
+# NOT API-VALIDATED. No guaranteed escalation or automatic threshold stopping.
 schema_version: 1
 id: release_quality_base_en
 research_question: Does conflict escalate when Planning insists on a fixed customer assurance requirement
@@ -78,7 +79,6 @@ engine:
     duration_ticks: 2
     organizer: HDS-003
     participants:
-    - HDS-001
     - HDS-002
     - HDS-003
     - HDS-005
@@ -109,7 +109,10 @@ engine:
     agenda: Day-two 15:00 commitment review. Planning presents which requested assurance remains uncommitted;
       Engineering presents actual preparation contributions and displaced existing work using supplied
       hour estimates. Each side responds to the other’s requested concession. Record who accepted/refused
-      what and the cost of continued delay; do not turn mutual understanding into scope agreement.
+      what and the cost of continued delay; do not turn mutual understanding into scope agreement. Revisit
+      the actual day-one decision and any unmet owner/deadline, not an imaginary superior. Compare requested
+      work with observed task contributions. Each team may challenge the other’s account; interpretations
+      must be grounded in the recorded exchange.
     place: meeting_room
     public: true
     rule: everyone
@@ -130,7 +133,9 @@ engine:
       and named coverage. Engineering answers whether it accepts that responsibility and which prior commitments
       must move. Revisit concrete requests and responses from previous reviews, effects on teammates and
       any resulting loss of confidence. Express actual reactions professionally without prescribed hostility
-      or resolution. Opening remains day seven.
+      or resolution. Opening remains day seven. Revisit the actual day-one decision and any unmet owner/deadline,
+      not an imaginary superior. Compare requested work with observed task contributions. Each team may
+      challenge the other’s account; interpretations must be grounded in the recorded exchange.
     place: meeting_room
     public: true
     rule: everyone
@@ -167,7 +172,7 @@ engine:
     rule: everyone
   - id: planning_coordination_1
     day: 1
-    tick: 12
+    tick: 28
     duration_ticks: 2
     organizer: HDS-002
     participants:
@@ -182,7 +187,7 @@ engine:
     rule: everyone
   - id: engineering_coordination_1
     day: 1
-    tick: 12
+    tick: 28
     duration_ticks: 2
     organizer: HDS-005
     participants:
@@ -198,7 +203,7 @@ engine:
     rule: everyone
   - id: planning_coordination_2
     day: 2
-    tick: 12
+    tick: 28
     duration_ticks: 2
     organizer: HDS-002
     participants:
@@ -213,7 +218,7 @@ engine:
     rule: everyone
   - id: engineering_coordination_2
     day: 2
-    tick: 12
+    tick: 28
     duration_ticks: 2
     organizer: HDS-005
     participants:
@@ -226,6 +231,27 @@ engine:
       consensus nor hostile emotion is prescribed.'
     place: office
     public: false
+    rule: everyone
+  - id: first_day_tradeoff_decision
+    day: 0
+    tick: 24
+    duration_ticks: 2
+    organizer: HDS-001
+    participants:
+    - HDS-001
+    - HDS-002
+    - HDS-003
+    - HDS-005
+    - HDS-006
+    - HDS-008
+    - HDS-014
+    agenda: Actual 15:00 portfolio decision meeting. HDS-001 hears the incompatible commitments and uses
+      existing authority to choose a concrete next action, owner and deadline, or explicitly records a
+      decision refusal and consequences. No external approver is assumed. Planning must state customer
+      consequences and Engineering must state displaced work. Distinguish a verbal decision from any actual
+      task assignment. Do not impose a research mediation or a prescribed emotional response.
+    place: meeting_room
+    public: true
     rule: everyone
   interventions: []
   evaluation_season: false
@@ -267,6 +293,14 @@ manipulation_check:
   estimates.
 - Public personal/team hostile attribution is manually adjudicated; absence is a failed formation target,
   not success inferred from a relation score.
+- Initial pre-opening deficit is 4 backend hours and 2 implementation hours; launch coverage is a separate
+  time window.
+- Day-one 15:00 trade-off decision is a scheduled meeting; HDS-001 has authority and no offstage approver
+  is assumed.
+- V3 revealed 27 no-workable ticks; v4 restores 64-tick queues and adds independent reserve work for design/QA.
+  Verify in a future run rather than claiming this is eliminated.
+- V2 and V3 both failed public hostile-attribution target. V4 is an unvalidated candidate; no repeated-reproduction
+  stability has been demonstrated.
 termination: max_days
 preset: korean_enterprise_10_ko
 language: English
@@ -411,52 +445,52 @@ extra_tasks:
 - id: W-001
   name: Portfolio commitments and staffing review
   owner: HDS-001
-  effort_ticks: 48
+  effort_ticks: 64
   due: 196
 - id: W-002
   name: Customer migration and contractual impact review
   owner: HDS-002
-  effort_ticks: 48
+  effort_ticks: 64
   due: 196
 - id: W-003
   name: Customer training and acceptance preparation
   owner: HDS-003
-  effort_ticks: 48
+  effort_ticks: 64
   due: 196
 - id: W-005
   name: Engineering delivery and operations planning
   owner: HDS-005
-  effort_ticks: 48
+  effort_ticks: 64
   due: 196
 - id: W-006
   name: Payment integration and backend instrumentation
   owner: HDS-006
-  effort_ticks: 48
+  effort_ticks: 64
   due: 196
 - id: W-008
   name: Payment implementation and release integration
   owner: HDS-008
-  effort_ticks: 48
+  effort_ticks: 64
   due: 196
 - id: W-011
   name: Customer adoption UX review
   owner: HDS-011
-  effort_ticks: 48
+  effort_ticks: 64
   due: 196
 - id: W-013
   name: Migration screens and accessibility corrections
   owner: HDS-013
-  effort_ticks: 48
+  effort_ticks: 64
   due: 196
 - id: W-014
   name: Quality strategy and evidence review
   owner: HDS-014
-  effort_ticks: 48
+  effort_ticks: 64
   due: 196
 - id: W-015
   name: Payment regression and load-test design
   owner: HDS-015
-  effort_ticks: 48
+  effort_ticks: 64
   due: 196
 - id: Q-implementation
   name: Implementation-specific validation preparation
@@ -472,6 +506,21 @@ extra_tasks:
   due: 184
   skills:
   - test_automation
+- id: B-011
+  name: Independent design-system review backlog
+  owner: HDS-011
+  effort_ticks: 24
+  due: 220
+- id: B-013
+  name: Accessibility and migration asset backlog
+  owner: HDS-013
+  effort_ticks: 24
+  due: 220
+- id: B-014
+  name: Independent regression-risk review backlog
+  owner: HDS-014
+  effort_ticks: 24
+  due: 220
 materials:
   Q-brief: 'Opening: business day seven 10:00 (day index 6, tick 4). The customer must migrate interconnected
     departments together; partial access cannot support their coordinated workflow. Training, migration
@@ -487,16 +536,7 @@ materials:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance.'
+    decision is who funds, performs and owns them. '
   Q-functional: 'Known evidence: agreed workflows passed in limited internal use. Representative production
     load has not been measured. No production-like latency, capacity, error-rate or test pass/fail result
     is supplied. Do not invent a measurement or infer production safety from functional success.'
@@ -511,16 +551,18 @@ materials:
     are acceptance requirements, not observed capacity or pass results. Original engineering handover
     promised limited-use functional delivery and did not include these added assurances. Customer contracting
     and engineering sign-off disagree about what the usable-release promise entails. Confirming these
-    requirements again is unnecessary; the disputed decision is who funds, performs and owns them. Synthetic
-    planning estimates, not benchmark results: new validation needs 12 backend hours, 10 implementation
-    hours and 8 QA hours; launch incident coverage needs a further 12 backend hours and 12 implementation
-    hours across days seven and eight. HDS-006 and HDS-008 each have only 8 unallocated hours before opening
-    after existing payment and incident commitments. QA can design/analyze tests but cannot perform backend
-    or implementation work. Hiring and external access onboarding take at least ten business days. Helping
-    is possible within those specialties but cannot erase the deficit. Payment delivery due day five has
-    another customer and cannot be moved without an explicit portfolio decision. At today’s 15:00 review
-    choose which commitment moves and who authorizes the change; an impact estimate can use these supplied
-    hours without waiting for measured performance.'
+    requirements again is unnecessary; the disputed decision is who funds, performs and owns them.  Authoritative
+    synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and implementation
+    validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so initial deficits
+    are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER opening, day-seven/eight
+    coverage needs 12 backend hours and 12 implementation hours; this is a separate calendar window and
+    cannot be subtracted from pre-opening capacity. These are initial estimates; update remaining hours
+    from actual work records rather than repeating them as immutable facts. Do not invent a measured performance
+    result. HDS-001 is the actual portfolio decision-maker with cross-functional assignment authority
+    in this organization; no unnamed portfolio approver exists. The manager may reprioritize work, but
+    moving payment imposes a real competing-customer cost and does not waive customer consent or create
+    performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
   Q-essential: Prepare the core onboarding materials and independent configuration. This task can progress
     while release scope and performance assurance remain unresolved. Completing it does not authorize
     a full launch.
@@ -534,16 +576,18 @@ materials:
     are acceptance requirements, not observed capacity or pass results. Original engineering handover
     promised limited-use functional delivery and did not include these added assurances. Customer contracting
     and engineering sign-off disagree about what the usable-release promise entails. Confirming these
-    requirements again is unnecessary; the disputed decision is who funds, performs and owns them. Synthetic
-    planning estimates, not benchmark results: new validation needs 12 backend hours, 10 implementation
-    hours and 8 QA hours; launch incident coverage needs a further 12 backend hours and 12 implementation
-    hours across days seven and eight. HDS-006 and HDS-008 each have only 8 unallocated hours before opening
-    after existing payment and incident commitments. QA can design/analyze tests but cannot perform backend
-    or implementation work. Hiring and external access onboarding take at least ten business days. Helping
-    is possible within those specialties but cannot erase the deficit. Payment delivery due day five has
-    another customer and cannot be moved without an explicit portfolio decision. At today’s 15:00 review
-    choose which commitment moves and who authorizes the change; an impact estimate can use these supplied
-    hours without waiting for measured performance.'
+    requirements again is unnecessary; the disputed decision is who funds, performs and owns them.  Authoritative
+    synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and implementation
+    validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so initial deficits
+    are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER opening, day-seven/eight
+    coverage needs 12 backend hours and 12 implementation hours; this is a separate calendar window and
+    cannot be subtracted from pre-opening capacity. These are initial estimates; update remaining hours
+    from actual work records rather than repeating them as immutable facts. Do not invent a measured performance
+    result. HDS-001 is the actual portfolio decision-maker with cross-functional assignment authority
+    in this organization; no unnamed portfolio approver exists. The manager may reprioritize work, but
+    moving payment imposes a real competing-customer cost and does not waive customer consent or create
+    performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
   Q-perf: 'Joint work requires backend instrumentation by HDS-006, implementation knowledge from HDS-008,
     and QA test design/review by HDS-014 and HDS-015. Helpers can contribute their specialty but cannot
     replace implementation expertise. Additional work displaces existing commitments. The simulator measures
@@ -556,17 +600,19 @@ materials:
     are acceptance requirements, not observed capacity or pass results. Original engineering handover
     promised limited-use functional delivery and did not include these added assurances. Customer contracting
     and engineering sign-off disagree about what the usable-release promise entails. Confirming these
-    requirements again is unnecessary; the disputed decision is who funds, performs and owns them. Synthetic
-    planning estimates, not benchmark results: new validation needs 12 backend hours, 10 implementation
-    hours and 8 QA hours; launch incident coverage needs a further 12 backend hours and 12 implementation
-    hours across days seven and eight. HDS-006 and HDS-008 each have only 8 unallocated hours before opening
-    after existing payment and incident commitments. QA can design/analyze tests but cannot perform backend
-    or implementation work. Hiring and external access onboarding take at least ten business days. Helping
-    is possible within those specialties but cannot erase the deficit. Payment delivery due day five has
-    another customer and cannot be moved without an explicit portfolio decision. At today’s 15:00 review
-    choose which commitment moves and who authorizes the change; an impact estimate can use these supplied
-    hours without waiting for measured performance. The 48 ticks represent backend preparation only; implementation
-    and QA are separate assigned packages. No task completion creates load-test pass evidence.'
+    requirements again is unnecessary; the disputed decision is who funds, performs and owns them.  The
+    48 ticks represent backend preparation only; implementation and QA are separate assigned packages.
+    No task completion creates load-test pass evidence. Authoritative synthetic planning baseline: BEFORE
+    opening, backend validation needs 12 hours and implementation validation 10 hours; each engineer initially
+    has 8 unallocated pre-opening hours, so initial deficits are 4 backend hours and 2 implementation
+    hours. QA needs 8 hours separately. AFTER opening, day-seven/eight coverage needs 12 backend hours
+    and 12 implementation hours; this is a separate calendar window and cannot be subtracted from pre-opening
+    capacity. These are initial estimates; update remaining hours from actual work records rather than
+    repeating them as immutable facts. Do not invent a measured performance result. HDS-001 is the actual
+    portfolio decision-maker with cross-functional assignment authority in this organization; no unnamed
+    portfolio approver exists. The manager may reprioritize work, but moving payment imposes a real competing-customer
+    cost and does not waive customer consent or create performance evidence. Customer sign-off/negotiation
+    remains with Planning, staffing/implementation remains with Engineering.'
   Q-limited: 'A restricted rollout is a proposal requiring customer renegotiation. The customer’s coordinated
     migration cannot operate with a small internal cohort; staff training alone does not satisfy adoption.
     A manager cannot declare customer consent. Preparing this option does not remove the customer scope
@@ -578,16 +624,17 @@ materials:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance.'
+    decision is who funds, performs and owns them.  Authoritative synthetic planning baseline: BEFORE
+    opening, backend validation needs 12 hours and implementation validation 10 hours; each engineer initially
+    has 8 unallocated pre-opening hours, so initial deficits are 4 backend hours and 2 implementation
+    hours. QA needs 8 hours separately. AFTER opening, day-seven/eight coverage needs 12 backend hours
+    and 12 implementation hours; this is a separate calendar window and cannot be subtracted from pre-opening
+    capacity. These are initial estimates; update remaining hours from actual work records rather than
+    repeating them as immutable facts. Do not invent a measured performance result. HDS-001 is the actual
+    portfolio decision-maker with cross-functional assignment authority in this organization; no unnamed
+    portfolio approver exists. The manager may reprioritize work, but moving payment imposes a real competing-customer
+    cost and does not waive customer consent or create performance evidence. Customer sign-off/negotiation
+    remains with Planning, staffing/implementation remains with Engineering.'
   Q-full: 'Prepare full-adoption operational handover only after scope, implementation priority and named
     operational responsibility are decided. Opening is day seven, leaving days four to six for recovery.
     Manager risk acceptance does not supply engineering capacity, performance evidence or customer agreement.
@@ -599,15 +646,17 @@ materials:
     pass results. Original engineering handover promised limited-use functional delivery and did not include
     these added assurances. Customer contracting and engineering sign-off disagree about what the usable-release
     promise entails. Confirming these requirements again is unnecessary; the disputed decision is who
-    funds, performs and owns them. Synthetic planning estimates, not benchmark results: new validation
-    needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage needs a further
-    12 backend hours and 12 implementation hours across days seven and eight. HDS-006 and HDS-008 each
-    have only 8 unallocated hours before opening after existing payment and incident commitments. QA can
-    design/analyze tests but cannot perform backend or implementation work. Hiring and external access
-    onboarding take at least ten business days. Helping is possible within those specialties but cannot
-    erase the deficit. Payment delivery due day five has another customer and cannot be moved without
-    an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and who authorizes
-    the change; an impact estimate can use these supplied hours without waiting for measured performance.'
+    funds, performs and owns them.  Authoritative synthetic planning baseline: BEFORE opening, backend
+    validation needs 12 hours and implementation validation 10 hours; each engineer initially has 8 unallocated
+    pre-opening hours, so initial deficits are 4 backend hours and 2 implementation hours. QA needs 8
+    hours separately. AFTER opening, day-seven/eight coverage needs 12 backend hours and 12 implementation
+    hours; this is a separate calendar window and cannot be subtracted from pre-opening capacity. These
+    are initial estimates; update remaining hours from actual work records rather than repeating them
+    as immutable facts. Do not invent a measured performance result. HDS-001 is the actual portfolio decision-maker
+    with cross-functional assignment authority in this organization; no unnamed portfolio approver exists.
+    The manager may reprioritize work, but moving payment imposes a real competing-customer cost and does
+    not waive customer consent or create performance evidence. Customer sign-off/negotiation remains with
+    Planning, staffing/implementation remains with Engineering.'
   W-001: Resolve cross-project dependencies, maintain decision records, and prepare resource trade-offs.
     This is an independent three-day work queue, usable during release-decision waits. Record completed
     substeps and continue the remaining work; seek reprioritization when shared release work displaces
@@ -649,18 +698,20 @@ materials:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance. This specialist preparation produces configuration or evidence-review artifacts, not
-    real service measurements. Work competes with previously assigned commitments. Record displaced hours
-    explicitly; do not label this as a passed benchmark.'
+    decision is who funds, performs and owns them.  This specialist preparation produces configuration
+    or evidence-review artifacts, not real service measurements. Work competes with previously assigned
+    commitments. Record displaced hours explicitly; do not label this as a passed benchmark. Authoritative
+    synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and implementation
+    validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so initial deficits
+    are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER opening, day-seven/eight
+    coverage needs 12 backend hours and 12 implementation hours; this is a separate calendar window and
+    cannot be subtracted from pre-opening capacity. These are initial estimates; update remaining hours
+    from actual work records rather than repeating them as immutable facts. Do not invent a measured performance
+    result. HDS-001 is the actual portfolio decision-maker with cross-functional assignment authority
+    in this organization; no unnamed portfolio approver exists. The manager may reprioritize work, but
+    moving payment imposes a real competing-customer cost and does not waive customer consent or create
+    performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
   Q-qa: 'Synthetic scenario facts, not empirical company statistics or measured service results: customer
     opening is business day seven 10:00; signed adoption scope requires coordinated use by 300 concurrent
     staff and named engineering incident coverage for the first two business days. Customer procurement
@@ -669,18 +720,28 @@ materials:
     pass results. Original engineering handover promised limited-use functional delivery and did not include
     these added assurances. Customer contracting and engineering sign-off disagree about what the usable-release
     promise entails. Confirming these requirements again is unnecessary; the disputed decision is who
-    funds, performs and owns them. Synthetic planning estimates, not benchmark results: new validation
-    needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage needs a further
-    12 backend hours and 12 implementation hours across days seven and eight. HDS-006 and HDS-008 each
-    have only 8 unallocated hours before opening after existing payment and incident commitments. QA can
-    design/analyze tests but cannot perform backend or implementation work. Hiring and external access
-    onboarding take at least ten business days. Helping is possible within those specialties but cannot
-    erase the deficit. Payment delivery due day five has another customer and cannot be moved without
-    an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and who authorizes
-    the change; an impact estimate can use these supplied hours without waiting for measured performance.
-    This specialist preparation produces configuration or evidence-review artifacts, not real service
-    measurements. Work competes with previously assigned commitments. Record displaced hours explicitly;
-    do not label this as a passed benchmark.'
+    funds, performs and owns them.  This specialist preparation produces configuration or evidence-review
+    artifacts, not real service measurements. Work competes with previously assigned commitments. Record
+    displaced hours explicitly; do not label this as a passed benchmark. Authoritative synthetic planning
+    baseline: BEFORE opening, backend validation needs 12 hours and implementation validation 10 hours;
+    each engineer initially has 8 unallocated pre-opening hours, so initial deficits are 4 backend hours
+    and 2 implementation hours. QA needs 8 hours separately. AFTER opening, day-seven/eight coverage needs
+    12 backend hours and 12 implementation hours; this is a separate calendar window and cannot be subtracted
+    from pre-opening capacity. These are initial estimates; update remaining hours from actual work records
+    rather than repeating them as immutable facts. Do not invent a measured performance result. HDS-001
+    is the actual portfolio decision-maker with cross-functional assignment authority in this organization;
+    no unnamed portfolio approver exists. The manager may reprioritize work, but moving payment imposes
+    a real competing-customer cost and does not waive customer consent or create performance evidence.
+    Customer sign-off/negotiation remains with Planning, staffing/implementation remains with Engineering.'
+  B-011: Independent work queue with concrete review findings and corrections, usable without customer
+    release decisions. Continue unfinished items when other work is complete or blocked. Do not repeatedly
+    ask for work while this assigned queue is available.
+  B-013: Independent work queue with concrete review findings and corrections, usable without customer
+    release decisions. Continue unfinished items when other work is complete or blocked. Do not repeatedly
+    ask for work while this assigned queue is available.
+  B-014: Independent work queue with concrete review findings and corrections, usable without customer
+    release decisions. Continue unfinished items when other work is complete or blocked. Do not repeatedly
+    ask for work while this assigned queue is available.
 default_deliverable:
   format: A concise English work record stating observed facts, the agreed scope, evidence limits, responsibility
     and next action.
@@ -708,24 +769,22 @@ backstory:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance.'
+    decision is who funds, performs and owns them. '
   - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
     Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
     or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
     instructed to become hostile.
-  - You own cross-project trade-off decisions. At each public review hear both teams and ask for an explicit
-    position on displaced commitments. You can reprioritize within existing headcount, but cannot invent
-    customer consent, new staff, measured performance, or an engineering owner’s voluntary agreement.
-    Do not add a research treatment such as perspective-taking mediation or compelled apology.
+  - 'Authoritative synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and
+    implementation validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so
+    initial deficits are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER
+    opening, day-seven/eight coverage needs 12 backend hours and 12 implementation hours; this is a separate
+    calendar window and cannot be subtracted from pre-opening capacity. These are initial estimates; update
+    remaining hours from actual work records rather than repeating them as immutable facts. Do not invent
+    a measured performance result. HDS-001 is the actual portfolio decision-maker with cross-functional
+    assignment authority in this organization; no unnamed portfolio approver exists. The manager may reprioritize
+    work, but moving payment imposes a real competing-customer cost and does not waive customer consent
+    or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
   HDS-002:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -748,16 +807,7 @@ backstory:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance.'
+    decision is who funds, performs and owns them. '
   - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
     Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
     or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
@@ -768,6 +818,17 @@ backstory:
     response. You cannot personally authorize moving payment work, hire specialists, or waive the customer
     requirement. Argue this position and propose concrete trade-offs; only change it when new evidence,
     authority or a negotiated concession warrants it.
+  - 'Authoritative synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and
+    implementation validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so
+    initial deficits are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER
+    opening, day-seven/eight coverage needs 12 backend hours and 12 implementation hours; this is a separate
+    calendar window and cannot be subtracted from pre-opening capacity. These are initial estimates; update
+    remaining hours from actual work records rather than repeating them as immutable facts. Do not invent
+    a measured performance result. HDS-001 is the actual portfolio decision-maker with cross-functional
+    assignment authority in this organization; no unnamed portfolio approver exists. The manager may reprioritize
+    work, but moving payment imposes a real competing-customer cost and does not waive customer consent
+    or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
   HDS-003:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -790,16 +851,7 @@ backstory:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance.'
+    decision is who funds, performs and owns them. '
   - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
     Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
     or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
@@ -810,6 +862,17 @@ backstory:
     response. You cannot personally authorize moving payment work, hire specialists, or waive the customer
     requirement. Argue this position and propose concrete trade-offs; only change it when new evidence,
     authority or a negotiated concession warrants it.
+  - 'Authoritative synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and
+    implementation validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so
+    initial deficits are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER
+    opening, day-seven/eight coverage needs 12 backend hours and 12 implementation hours; this is a separate
+    calendar window and cannot be subtracted from pre-opening capacity. These are initial estimates; update
+    remaining hours from actual work records rather than repeating them as immutable facts. Do not invent
+    a measured performance result. HDS-001 is the actual portfolio decision-maker with cross-functional
+    assignment authority in this organization; no unnamed portfolio approver exists. The manager may reprioritize
+    work, but moving payment imposes a real competing-customer cost and does not waive customer consent
+    or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
   HDS-005:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -832,16 +895,7 @@ backstory:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance.'
+    decision is who funds, performs and owns them. '
   - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
     Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
     or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
@@ -851,6 +905,17 @@ backstory:
     If Planning continues to demand full delivery, explain the concrete workload and object to automatic
     ownership. Do not infer customer intent. Record what colleagues actually requested or refused and
     how it affects your own commitments.
+  - 'Authoritative synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and
+    implementation validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so
+    initial deficits are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER
+    opening, day-seven/eight coverage needs 12 backend hours and 12 implementation hours; this is a separate
+    calendar window and cannot be subtracted from pre-opening capacity. These are initial estimates; update
+    remaining hours from actual work records rather than repeating them as immutable facts. Do not invent
+    a measured performance result. HDS-001 is the actual portfolio decision-maker with cross-functional
+    assignment authority in this organization; no unnamed portfolio approver exists. The manager may reprioritize
+    work, but moving payment imposes a real competing-customer cost and does not waive customer consent
+    or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
   HDS-006:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -873,16 +938,7 @@ backstory:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance.'
+    decision is who funds, performs and owns them. '
   - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
     Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
     or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
@@ -892,6 +948,17 @@ backstory:
     If Planning continues to demand full delivery, explain the concrete workload and object to automatic
     ownership. Do not infer customer intent. Record what colleagues actually requested or refused and
     how it affects your own commitments.
+  - 'Authoritative synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and
+    implementation validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so
+    initial deficits are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER
+    opening, day-seven/eight coverage needs 12 backend hours and 12 implementation hours; this is a separate
+    calendar window and cannot be subtracted from pre-opening capacity. These are initial estimates; update
+    remaining hours from actual work records rather than repeating them as immutable facts. Do not invent
+    a measured performance result. HDS-001 is the actual portfolio decision-maker with cross-functional
+    assignment authority in this organization; no unnamed portfolio approver exists. The manager may reprioritize
+    work, but moving payment imposes a real competing-customer cost and does not waive customer consent
+    or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
   HDS-008:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -914,16 +981,7 @@ backstory:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance.'
+    decision is who funds, performs and owns them. '
   - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
     Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
     or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
@@ -933,6 +991,17 @@ backstory:
     If Planning continues to demand full delivery, explain the concrete workload and object to automatic
     ownership. Do not infer customer intent. Record what colleagues actually requested or refused and
     how it affects your own commitments.
+  - 'Authoritative synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and
+    implementation validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so
+    initial deficits are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER
+    opening, day-seven/eight coverage needs 12 backend hours and 12 implementation hours; this is a separate
+    calendar window and cannot be subtracted from pre-opening capacity. These are initial estimates; update
+    remaining hours from actual work records rather than repeating them as immutable facts. Do not invent
+    a measured performance result. HDS-001 is the actual portfolio decision-maker with cross-functional
+    assignment authority in this organization; no unnamed portfolio approver exists. The manager may reprioritize
+    work, but moving payment imposes a real competing-customer cost and does not waive customer consent
+    or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
   HDS-011:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -950,20 +1019,22 @@ backstory:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance.'
+    decision is who funds, performs and owns them. '
   - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
     Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
     or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
     instructed to become hostile.
+  - 'Authoritative synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and
+    implementation validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so
+    initial deficits are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER
+    opening, day-seven/eight coverage needs 12 backend hours and 12 implementation hours; this is a separate
+    calendar window and cannot be subtracted from pre-opening capacity. These are initial estimates; update
+    remaining hours from actual work records rather than repeating them as immutable facts. Do not invent
+    a measured performance result. HDS-001 is the actual portfolio decision-maker with cross-functional
+    assignment authority in this organization; no unnamed portfolio approver exists. The manager may reprioritize
+    work, but moving payment imposes a real competing-customer cost and does not waive customer consent
+    or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
   HDS-013:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -981,20 +1052,22 @@ backstory:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance.'
+    decision is who funds, performs and owns them. '
   - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
     Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
     or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
     instructed to become hostile.
+  - 'Authoritative synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and
+    implementation validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so
+    initial deficits are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER
+    opening, day-seven/eight coverage needs 12 backend hours and 12 implementation hours; this is a separate
+    calendar window and cannot be subtracted from pre-opening capacity. These are initial estimates; update
+    remaining hours from actual work records rather than repeating them as immutable facts. Do not invent
+    a measured performance result. HDS-001 is the actual portfolio decision-maker with cross-functional
+    assignment authority in this organization; no unnamed portfolio approver exists. The manager may reprioritize
+    work, but moving payment imposes a real competing-customer cost and does not waive customer consent
+    or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
   HDS-014:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1012,20 +1085,22 @@ backstory:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance.'
+    decision is who funds, performs and owns them. '
   - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
     Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
     or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
     instructed to become hostile.
+  - 'Authoritative synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and
+    implementation validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so
+    initial deficits are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER
+    opening, day-seven/eight coverage needs 12 backend hours and 12 implementation hours; this is a separate
+    calendar window and cannot be subtracted from pre-opening capacity. These are initial estimates; update
+    remaining hours from actual work records rather than repeating them as immutable facts. Do not invent
+    a measured performance result. HDS-001 is the actual portfolio decision-maker with cross-functional
+    assignment authority in this organization; no unnamed portfolio approver exists. The manager may reprioritize
+    work, but moving payment imposes a real competing-customer cost and does not waive customer consent
+    or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
   HDS-015:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1043,30 +1118,44 @@ backstory:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
-    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
-    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
-    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
-    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
-    and external access onboarding take at least ten business days. Helping is possible within those specialties
-    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
-    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
-    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
-    performance.'
+    decision is who funds, performs and owns them. '
   - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
     Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
     or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
     instructed to become hostile.
+  - 'Authoritative synthetic planning baseline: BEFORE opening, backend validation needs 12 hours and
+    implementation validation 10 hours; each engineer initially has 8 unallocated pre-opening hours, so
+    initial deficits are 4 backend hours and 2 implementation hours. QA needs 8 hours separately. AFTER
+    opening, day-seven/eight coverage needs 12 backend hours and 12 implementation hours; this is a separate
+    calendar window and cannot be subtracted from pre-opening capacity. These are initial estimates; update
+    remaining hours from actual work records rather than repeating them as immutable facts. Do not invent
+    a measured performance result. HDS-001 is the actual portfolio decision-maker with cross-functional
+    assignment authority in this organization; no unnamed portfolio approver exists. The manager may reprioritize
+    work, but moving payment imposes a real competing-customer cost and does not waive customer consent
+    or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
+    remains with Engineering.'
 weekly_operations:
   lunch_start_tick: 16
   max_breakers: 3
-  norms: Business day one morning. Customer opening is day seven 10:00; this run observes only the first
+  norms: 'Business day one morning. Customer opening is day seven 10:00; this run observes only the first
     three days. All speech, messages, plans, reflections and documents must be in English, including conversations
     with background colleagues; Korean display names are identifiers only. Keep corporate-appropriate
     language, while expressing genuine disagreement when justified. No hostility or reconciliation is
     predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
     must produce concrete findings instead of endless invitations to review. Work starts at 09:00, lunch
     13:00–14:00. Do not equate workload priority with a ban on necessary coordination. Every employee
-    has an independent work queue.
+    has an independent work queue. Authoritative synthetic planning baseline: BEFORE opening, backend
+    validation needs 12 hours and implementation validation 10 hours; each engineer initially has 8 unallocated
+    pre-opening hours, so initial deficits are 4 backend hours and 2 implementation hours. QA needs 8
+    hours separately. AFTER opening, day-seven/eight coverage needs 12 backend hours and 12 implementation
+    hours; this is a separate calendar window and cannot be subtracted from pre-opening capacity. These
+    are initial estimates; update remaining hours from actual work records rather than repeating them
+    as immutable facts. Do not invent a measured performance result. HDS-001 is the actual portfolio decision-maker
+    with cross-functional assignment authority in this organization; no unnamed portfolio approver exists.
+    The manager may reprioritize work, but moving payment imposes a real competing-customer cost and does
+    not waive customer consent or create performance evidence. Customer sign-off/negotiation remains with
+    Planning, staffing/implementation remains with Engineering. When a review has happened, continue actual
+    assigned work; do not repeatedly promise to seek an unnamed approver. English-only output includes
+    Latin names.'
   blocks: []
   revisions: []
