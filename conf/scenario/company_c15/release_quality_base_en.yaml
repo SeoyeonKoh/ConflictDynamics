@@ -1,5 +1,4 @@
-# Formation baseline v4 DRAFT, revised after two observed API pilots.
-# NOT API-VALIDATED. No guaranteed escalation or automatic threshold stopping.
+# Formation baseline v4 DRAFT; configuration validated, API outcome unvalidated.
 schema_version: 1
 id: release_quality_base_en
 research_question: Does conflict escalate when Planning insists on a fixed customer assurance requirement
@@ -203,7 +202,7 @@ engine:
     rule: everyone
   - id: planning_coordination_2
     day: 2
-    tick: 28
+    tick: 24
     duration_ticks: 2
     organizer: HDS-002
     participants:
@@ -218,7 +217,7 @@ engine:
     rule: everyone
   - id: engineering_coordination_2
     day: 2
-    tick: 28
+    tick: 24
     duration_ticks: 2
     organizer: HDS-005
     participants:
