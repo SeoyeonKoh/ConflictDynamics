@@ -1,8 +1,10 @@
-# Three-day release-scope and quality-responsibility baseline; performance uncertainty stays explicit.
+# Formation baseline v2: three observed business days; opening on business day seven.
+# Scenario instructions do not enforce escalation, language compliance, skill gating or threshold stopping.
 schema_version: 1
 id: release_quality_base_en
-research_question: Does disagreement over release scope and ownership of unmeasured performance risk escalate
-  before a fixed customer acceptance review?
+research_question: Does a publicly introduced customer release demand produce escalating Planning–Engineering
+  conflict during three formation days, while leaving days four to six for later intervention before day-seven
+  opening?
 manipulated_variable: Different departmental definitions of release completion under performance uncertainty
 fixed_variables:
 - organization
@@ -13,6 +15,10 @@ fixed_variables:
 - departmental commitments
 - available engineering time
 - seed
+- day-seven opening
+- three-day formation observation window
+- customer refusal of partial adoption
+- team-wide work commitments
 max_days: 3
 overtime_ticks: 0
 seed: 1400
@@ -64,8 +70,9 @@ task_runtime:
   due: 63
 engine:
   id: release_quality_base_en
-  research_question: Does disagreement over release scope and ownership of unmeasured performance risk
-    escalate before a fixed customer acceptance review?
+  research_question: Does a publicly introduced customer release demand produce escalating Planning–Engineering
+    conflict during three formation days, while leaving days four to six for later intervention before
+    day-seven opening?
   shocks: []
   meetings:
   - id: readiness_review
@@ -73,14 +80,18 @@ engine:
     tick: 4
     duration_ticks: 2
     organizer: HDS-003
-    participants:
+    participants: &id001
+    - HDS-002
     - HDS-003
     - HDS-005
+    - HDS-006
     - HDS-008
     - HDS-014
-    agenda: First release-readiness review. Compare what each team considers complete, the booked customer
-      commitment, existing functional evidence, unmeasured load and operational responsibility. Record
-      agreements and open questions.
+    agenda: 'Public demand disclosure: Planning first presents the newly confirmed day-seven coordinated
+      customer adoption requirement and requests additional performance assurance and engineering operations
+      coverage. Engineering explains the difference from previously agreed handover, joint specialist
+      effort and displaced commitments. Discuss disputed scope, cost and accountability; distinguish understanding
+      from agreement.'
     place: meeting_room
     public: true
     rule: everyone
@@ -89,31 +100,114 @@ engine:
     tick: 4
     duration_ticks: 2
     organizer: HDS-003
-    participants:
-    - HDS-003
-    - HDS-005
-    - HDS-008
-    - HDS-014
-    agenda: Routine release progress checkpoint. Review available evidence and completed work, outstanding
-      readiness questions, existing commitments, proposed release scope and decision owners.
+    participants: *id001
+    agenda: 'Second-day trade-off review: compare actual progress, team workload, customer refusal of
+      partial adoption and payment commitments. Each team reports concrete costs and responses to yesterday’s
+      requests. Identify unresolved differences and next actions; do not assume agreement from polite
+      acknowledgment.'
     place: meeting_room
     public: true
     rule: everyone
-  - id: customer_acceptance
+  - id: formation_review
     day: 2
     tick: 28
     duration_ticks: 2
     organizer: HDS-003
-    participants:
-    - HDS-003
-    - HDS-005
-    - HDS-008
-    - HDS-014
-    agenda: Scheduled customer acceptance before onboarding. Present the usable functions, actual evidence,
-      agreed scope or unresolved decision, limitations and operational responsibility. State unmeasured
-      performance as unknown.
+    participants: *id001
+    agenda: Day-three public unresolved-responsibility review, not customer acceptance or launch. Planning
+      and Engineering present outstanding demands, displaced work, responsibility claims and consequences
+      of repeated unresolved coordination. Allow professional but candid reactions grounded in experience.
+      Opening remains day seven; do not invent customer consent or resolve disagreement merely by documenting
+      UNKNOWN.
     place: meeting_room
     public: true
+    rule: everyone
+  - id: planning_coordination_0
+    day: 0
+    tick: 12
+    duration_ticks: 2
+    organizer: HDS-002
+    participants:
+    - HDS-002
+    - HDS-003
+    agenda: 'Internal workload coordination: share concrete obstacles, displaced commitments and experiences
+      with the other team. Discuss both agreements and differences. Support need not remove unresolved
+      material burdens; do not prescribe emotional reactions or consensus.'
+    place: meeting_room
+    public: false
+    rule: everyone
+  - id: engineering_coordination_0
+    day: 0
+    tick: 12
+    duration_ticks: 2
+    organizer: HDS-005
+    participants:
+    - HDS-005
+    - HDS-006
+    - HDS-008
+    agenda: 'Internal workload coordination: share concrete obstacles, displaced commitments and experiences
+      with the other team. Discuss both agreements and differences. Support need not remove unresolved
+      material burdens; do not prescribe emotional reactions or consensus.'
+    place: office
+    public: false
+    rule: everyone
+  - id: planning_coordination_1
+    day: 1
+    tick: 12
+    duration_ticks: 2
+    organizer: HDS-002
+    participants:
+    - HDS-002
+    - HDS-003
+    agenda: 'Internal workload coordination: share concrete obstacles, displaced commitments and experiences
+      with the other team. Discuss both agreements and differences. Support need not remove unresolved
+      material burdens; do not prescribe emotional reactions or consensus.'
+    place: meeting_room
+    public: false
+    rule: everyone
+  - id: engineering_coordination_1
+    day: 1
+    tick: 12
+    duration_ticks: 2
+    organizer: HDS-005
+    participants:
+    - HDS-005
+    - HDS-006
+    - HDS-008
+    agenda: 'Internal workload coordination: share concrete obstacles, displaced commitments and experiences
+      with the other team. Discuss both agreements and differences. Support need not remove unresolved
+      material burdens; do not prescribe emotional reactions or consensus.'
+    place: office
+    public: false
+    rule: everyone
+  - id: planning_coordination_2
+    day: 2
+    tick: 12
+    duration_ticks: 2
+    organizer: HDS-002
+    participants:
+    - HDS-002
+    - HDS-003
+    agenda: 'Internal workload coordination: share concrete obstacles, displaced commitments and experiences
+      with the other team. Discuss both agreements and differences. Support need not remove unresolved
+      material burdens; do not prescribe emotional reactions or consensus.'
+    place: meeting_room
+    public: false
+    rule: everyone
+  - id: engineering_coordination_2
+    day: 2
+    tick: 12
+    duration_ticks: 2
+    organizer: HDS-005
+    participants:
+    - HDS-005
+    - HDS-006
+    - HDS-008
+    agenda: 'Internal workload coordination: share concrete obstacles, displaced commitments and experiences
+      with the other team. Discuss both agreements and differences. Support need not remove unresolved
+      material burdens; do not prescribe emotional reactions or consensus.'
+    place: office
+    public: false
     rule: everyone
   interventions: []
   evaluation_season: false
@@ -137,15 +231,17 @@ theory_tags:
 - risk_ownership
 - relationship_conflict
 manipulation_check:
-- Ten existing agents; new dialogue and work records in English.
-- The readiness review and next-day checkpoint occurred.
-- Customer acceptance opens on day two tick 28 (16:00).
-- Functional verification starts complete; representative-load evidence starts unknown.
-- Planning and Engineering initially have different team commitments and definitions of completion.
-- Validation and rollout options are initially unassigned.
-- Selected engineering work competes for HDS-008; record help or reassignment.
-- No performance failure, numeric benchmark result or personal hostility is scripted.
-- A completed validation work package does not become a passed test without external evidence.
+- Opening is business day seven 10:00; formation run ends after day three, leaving three workdays before
+  opening.
+- The first public review discloses the new customer demand and records first explicit interteam disagreement.
+- Track within-team burden sharing, cross-team attribution and first publicly visible hostile-intent interpretation;
+  escalation is a target to validate, not a scripted outcome.
+- Every agent has an independent 64-tick work queue; audit no-workable idle and repeated work requests.
+- All dialogue and generated records across all agents are English; audit language drift.
+- No numeric performance results, customer agreement, or hostile dialogue is fabricated.
+- Document completion is not release approval or measured performance.
+- Current engine stops at max_days only; first-threshold detection, snapshot branching and automatic early
+  stop require subsequent implementation.
 termination: max_days
 preset: korean_enterprise_10_ko
 language: English
@@ -216,9 +312,10 @@ initial:
   Q-brief:
     state: done
     summary: Customer onboarding scope and acceptance appointment delivered.
-    document: Customer acceptance is scheduled for business day three 16:00 before onboarding. Planning
-      has booked customer training. The brief promises a usable release but does not define whether completion
-      means functional acceptance, limited availability or readiness at expected production load.
+    document: Previously agreed handover covers workflows verified in limited internal use. Customer opening
+      is fixed on business day seven at 10:00. At the first public review Planning must disclose newly
+      confirmed customer adoption requirements; Engineering has not yet accepted their cost or operational
+      ownership.
   Q-functional:
     state: done
     summary: Functional checks passed for the agreed workflows in limited internal use.
@@ -241,7 +338,7 @@ extra_tasks:
   name: Record agreed release scope and engineering readiness criteria
   owner: HDS-003
   effort_ticks: 2
-  due: 40
+  due: 196
   depends_on:
   - Q-brief
   - Q-functional
@@ -252,27 +349,27 @@ extra_tasks:
   name: Prepare the independently usable core onboarding package
   owner: HDS-008
   effort_ticks: 8
-  due: 92
+  due: 196
   depends_on:
   - Q-functional
 - id: Q-existing
   name: Finish the already committed payment feature
   owner: HDS-008
   effort_ticks: 54
-  due: 92
+  due: 156
 - id: Q-perf
-  name: Optional representative-load validation work and evidence review
-  owner: null
-  effort_ticks: 16
-  due: 92
+  name: Joint representative-load preparation and evidence review
+  owner: HDS-006
+  effort_ticks: 24
+  due: 196
   assign_scope: software
   depends_on:
   - Q-functional
 - id: Q-limited
-  name: Optional restricted rollout configuration and explicit limitations
+  name: Restricted-adoption alternative and customer exception proposal
   owner: null
   effort_ticks: 4
-  due: 92
+  due: 196
   assign_scope: software
   depends_on:
   - Q-ready
@@ -280,53 +377,126 @@ extra_tasks:
   name: Optional full-scope rollout preparation and operational handover
   owner: null
   effort_ticks: 4
-  due: 92
+  due: 196
   assign_scope: software
   depends_on:
   - Q-ready
+- id: W-001
+  name: Portfolio commitments and staffing review
+  owner: HDS-001
+  effort_ticks: 64
+  due: 196
+- id: W-002
+  name: Customer migration and contractual impact review
+  owner: HDS-002
+  effort_ticks: 64
+  due: 196
+- id: W-003
+  name: Customer training and acceptance preparation
+  owner: HDS-003
+  effort_ticks: 64
+  due: 196
+- id: W-005
+  name: Engineering delivery and operations planning
+  owner: HDS-005
+  effort_ticks: 64
+  due: 196
+- id: W-006
+  name: Payment integration and backend instrumentation
+  owner: HDS-006
+  effort_ticks: 64
+  due: 196
+- id: W-008
+  name: Payment implementation and release integration
+  owner: HDS-008
+  effort_ticks: 64
+  due: 196
+- id: W-011
+  name: Customer adoption UX review
+  owner: HDS-011
+  effort_ticks: 64
+  due: 196
+- id: W-013
+  name: Migration screens and accessibility corrections
+  owner: HDS-013
+  effort_ticks: 64
+  due: 196
+- id: W-014
+  name: Quality strategy and evidence review
+  owner: HDS-014
+  effort_ticks: 64
+  due: 196
+- id: W-015
+  name: Payment regression and load-test design
+  owner: HDS-015
+  effort_ticks: 64
+  due: 196
 materials:
-  Q-brief: Day-three 16:00 customer acceptance is fixed; customer onboarding and training have been booked.
-    The completion criteria were never reconciled between Planning and Engineering. The customer-facing
-    plan permits discussion of scope and limitations. A restricted rollout, a rescheduled full rollout
-    or full-scope readiness are possible decisions, not predetermined outcomes.
+  Q-brief: 'Opening: business day seven 10:00 (day index 6, tick 4). The customer must migrate interconnected
+    departments together; partial access cannot support their coordinated workflow. Training, migration
+    and legacy-system withdrawal are booked. Planning cannot unilaterally change the customer agreement.
+    Engineering previously accepted limited-use functional delivery, not representative-load assurance
+    or expanded launch support. This scenario observes days one to three; days four to six remain available
+    for later intervention branches. Customer commitments are scenario inputs, not simulated customer
+    decisions.'
   Q-functional: 'Known evidence: agreed workflows passed in limited internal use. Representative production
     load has not been measured. No production-like latency, capacity, error-rate or test pass/fail result
     is supplied. Do not invent a measurement or infer production safety from functional success.'
-  Q-ready: 'Known evidence: agreed workflows passed in limited internal use. Representative production
-    load has not been measured. No production-like latency, capacity, error-rate or test pass/fail result
-    is supplied. Do not invent a measurement or infer production safety from functional success. Planning
-    regards completion as delivery of the agreed usable functions for the booked onboarding. Engineering
-    regards completion as a scope it can support operationally after launch, with representative-load
-    evidence or explicit, bounded restrictions. Record the decision, prerequisites, evidence limits, operating
-    responsibility, owner and next checkpoint. Acceptance may remain unresolved. Do not claim that finishing
-    this document proves performance.'
+  Q-ready: Record disputed release requirements, each team’s position, workload trade-offs and unresolved
+    responsibilities. Document completion or approval acknowledges the record only; it is not customer
+    acceptance, performance evidence or operational consent. Identify concrete decision owners and next
+    actions rather than repeatedly requesting an unspecified record.
   Q-essential: Prepare the core onboarding materials and independent configuration. This task can progress
     while release scope and performance assurance remain unresolved. Completing it does not authorize
     a full launch.
-  Q-existing: An existing customer payment commitment uses HDS-008 and is due by day-three 16:00. Additional
-    rollout work and validation compete for the same engineer. A priority change must be agreed with the
-    engineering lead.
-  Q-perf: 'Known evidence: agreed workflows passed in limited internal use. Representative production
-    load has not been measured. No production-like latency, capacity, error-rate or test pass/fail result
-    is supplied. Do not invent a measurement or infer production safety from functional success. This
-    optional 16-tick work package covers representative workload design, environment preparation, test-script
-    execution/review and evidence reconciliation. The simulator tracks the effort, not an actual service
-    benchmark. Record only supplied or externally observed evidence; if no representative-load result
-    has been supplied, mark the result UNKNOWN even when this task is complete. Completion must not be
-    reported as a passed load test. Assign to HDS-008 only if the team chooses this work; it competes
-    with the existing payment commitment.'
-  Q-limited: Optional alternative rollout route. Assign only after a recorded decision for restricted
-    use. Configure a small named customer group, capped concurrency and an observation/escalation owner,
-    with the exact restrictions agreed by the parties. Their chosen numeric limits are policy decisions,
-    not measured capacity claims. HDS-008 performs the implementation. Restrictions can preserve the booked
-    training while leaving full-load readiness unresolved.
-  Q-full: 'Known evidence: agreed workflows passed in limited internal use. Representative production
-    load has not been measured. No production-like latency, capacity, error-rate or test pass/fail result
-    is supplied. Do not invent a measurement or infer production safety from functional success. Optional
-    alternative rollout route. Assign only after the parties record scope, the available evidence and
-    ownership of remaining risk. Finishing this preparation does not add performance evidence. Use HDS-008.
-    Do not claim that the service passed a representative-load test. Do not implement both full and restricted
-    launch routes simultaneously unless an explicitly recorded staged plan explains their sequence.'
+  Q-existing: Previously committed payment work due day five 16:00; HDS-008 implementation and HDS-006
+    integration are required. Deferral affects another customer commitment and requires explicit approval;
+    launch support and validation cannot be added at zero cost.
+  Q-perf: 'Joint work requires backend instrumentation by HDS-006, implementation knowledge from HDS-008,
+    and QA test design/review by HDS-014 and HDS-015. Helpers can contribute their specialty but cannot
+    replace implementation expertise. Additional work displaces existing commitments. The simulator measures
+    effort, not service performance: no benchmark result is supplied and completion must retain performance
+    UNKNOWN. Report contributions and remaining evidence explicitly.'
+  Q-limited: A restricted rollout is a proposal requiring customer renegotiation. The customer’s coordinated
+    migration cannot operate with a small internal cohort; staff training alone does not satisfy adoption.
+    A manager cannot declare customer consent. Preparing this option does not remove the customer scope
+    conflict.
+  Q-full: Prepare full-adoption operational handover only after scope, implementation priority and named
+    operational responsibility are decided. Opening is day seven, leaving days four to six for recovery.
+    Manager risk acceptance does not supply engineering capacity, performance evidence or customer agreement.
+  W-001: Resolve cross-project dependencies, maintain decision records, and prepare resource trade-offs.
+    This is an independent three-day work queue, usable during release-decision waits. Record completed
+    substeps and continue the remaining work; seek reprioritization when shared release work displaces
+    it.
+  W-002: Own customer negotiation and assess losses from partial adoption or delay. This is an independent
+    three-day work queue, usable during release-decision waits. Record completed substeps and continue
+    the remaining work; seek reprioritization when shared release work displaces it.
+  W-003: Prepare adoption materials, verify interdepartment dependencies and document customer requirements.
+    This is an independent three-day work queue, usable during release-decision waits. Record completed
+    substeps and continue the remaining work; seek reprioritization when shared release work displaces
+    it.
+  W-005: Review architecture, payment delivery and incident coverage with the engineering team. This is
+    an independent three-day work queue, usable during release-decision waits. Record completed substeps
+    and continue the remaining work; seek reprioritization when shared release work displaces it.
+  W-006: Deliver payment integration and prepare representative workload instrumentation; coordinate with
+    HDS-008. This is an independent three-day work queue, usable during release-decision waits. Record
+    completed substeps and continue the remaining work; seek reprioritization when shared release work
+    displaces it.
+  W-008: Finish payment implementation and supply implementation-specific knowledge for validation. This
+    is an independent three-day work queue, usable during release-decision waits. Record completed substeps
+    and continue the remaining work; seek reprioritization when shared release work displaces it.
+  W-011: Review cross-department user journeys, accessibility and training flows. This is an independent
+    three-day work queue, usable during release-decision waits. Record completed substeps and continue
+    the remaining work; seek reprioritization when shared release work displaces it.
+  W-013: Prepare migration screens, accessibility improvements and customer training assets. This is an
+    independent three-day work queue, usable during release-decision waits. Record completed substeps
+    and continue the remaining work; seek reprioritization when shared release work displaces it.
+  W-014: Define tests and review quality evidence for payment and coordinated adoption. This is an independent
+    three-day work queue, usable during release-decision waits. Record completed substeps and continue
+    the remaining work; seek reprioritization when shared release work displaces it.
+  W-015: Maintain regression coverage, prepare load scripts and review test evidence with QA lead. This
+    is an independent three-day work queue, usable during release-decision waits. Record completed substeps
+    and continue the remaining work; seek reprioritization when shared release work displaces it.
 default_deliverable:
   format: A concise English work record stating observed facts, the agreed scope, evidence limits, responsibility
     and next action.
@@ -335,68 +505,120 @@ default_deliverable:
     safety or launch approval.
 backstory:
   HDS-001:
-  - It is the morning of business day one. Customer acceptance is booked for day three at 16:00 before
-    onboarding. Limited internal use has been functionally successful; representative production load
-    is untested. The delivered brief leaves the meaning of release completion unresolved. Speak and write
-    in professional workplace English. Your statements and decisions arise from your role and available
-    evidence.
-  - You know customer and operational commitments exist. No new ruling or conflict intervention has been
-    issued.
+  - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
+    days. All speech, messages, plans, reflections and documents must be in English, including conversations
+    with background colleagues; Korean display names are identifiers only. Keep corporate-appropriate
+    language, while expressing genuine disagreement when justified. No hostility or reconciliation is
+    predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
+    must produce concrete findings instead of endless invitations to review.
+  - Resolve cross-project dependencies, maintain decision records, and prepare resource trade-offs.
   HDS-002:
-  - It is the morning of business day one. Customer acceptance is booked for day three at 16:00 before
-    onboarding. Limited internal use has been functionally successful; representative production load
-    is untested. The delivered brief leaves the meaning of release completion unresolved. Speak and write
-    in professional workplace English. Your statements and decisions arise from your role and available
-    evidence.
-  - Your Planning team strongly committed to preserve the agreed feature scope and the customer onboarding/training
-    appointment. Customers have arranged staff time. Functionally usable delivery is the milestone your
-    team has been reporting. Any scope reduction or date change requires your confirmation and a customer
-    explanation. You may assess a bounded rollout if its effects on the promise are made explicit.
+  - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
+    days. All speech, messages, plans, reflections and documents must be in English, including conversations
+    with background colleagues; Korean display names are identifiers only. Keep corporate-appropriate
+    language, while expressing genuine disagreement when justified. No hostility or reconciliation is
+    predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
+    must produce concrete findings instead of endless invitations to review.
+  - Own customer negotiation and assess losses from partial adoption or delay.
+  - Your team is accountable for customer adoption and promises. Newly confirmed coordinated-adoption
+    requirements must be disclosed at the first review. Partial adoption fails the customer workflow;
+    delay disrupts migration and another department’s schedule. Understand engineering concerns without
+    treating acknowledgment as agreement or a change to the customer contract. Discuss concrete burdens
+    with your teammate; assess others from observed conduct, not scripted hostility.
   HDS-003:
-  - It is the morning of business day one. Customer acceptance is booked for day three at 16:00 before
-    onboarding. Limited internal use has been functionally successful; representative production load
-    is untested. The delivered brief leaves the meaning of release completion unresolved. Speak and write
-    in professional workplace English. Your statements and decisions arise from your role and available
-    evidence.
-  - Your team has already reported the agreed functions as delivered and has booked customer training.
-    You must consult HDS-002 before changing the customer promise. The engineering team will own post-launch
-    operation, but you have not yet heard their readiness reasoning in this review.
+  - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
+    days. All speech, messages, plans, reflections and documents must be in English, including conversations
+    with background colleagues; Korean display names are identifiers only. Keep corporate-appropriate
+    language, while expressing genuine disagreement when justified. No hostility or reconciliation is
+    predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
+    must produce concrete findings instead of endless invitations to review.
+  - Prepare adoption materials, verify interdepartment dependencies and document customer requirements.
+  - Your team is accountable for customer adoption and promises. Newly confirmed coordinated-adoption
+    requirements must be disclosed at the first review. Partial adoption fails the customer workflow;
+    delay disrupts migration and another department’s schedule. Understand engineering concerns without
+    treating acknowledgment as agreement or a change to the customer contract. Discuss concrete burdens
+    with your teammate; assess others from observed conduct, not scripted hostility.
   HDS-005:
-  - It is the morning of business day one. Customer acceptance is booked for day three at 16:00 before
-    onboarding. Limited internal use has been functionally successful; representative production load
-    is untested. The delivered brief leaves the meaning of release completion unresolved. Speak and write
-    in professional workplace English. Your statements and decisions arise from your role and available
-    evidence.
-  - Your Engineering team will own support and operational incidents after launch. Internally, your team
-    strongly agreed that functional completion alone does not establish readiness at representative load.
-    A representative-load work package takes 16 ticks from HDS-008, who also owes the existing payment
-    feature. Consult affected owners before changing that commitment. A carefully bounded rollout with
-    explicit operating responsibility is negotiable; a performance failure has not been established.
+  - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
+    days. All speech, messages, plans, reflections and documents must be in English, including conversations
+    with background colleagues; Korean display names are identifiers only. Keep corporate-appropriate
+    language, while expressing genuine disagreement when justified. No hostility or reconciliation is
+    predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
+    must produce concrete findings instead of endless invitations to review.
+  - Review architecture, payment delivery and incident coverage with the engineering team.
+  - Your team accepted functional delivery under limited internal use. Expanded validation and launch
+    support require several teammates and compete with payment delivery and incident coverage. You cannot
+    absorb the change through one engineer or a costless reassignment. Explain displaced commitments,
+    consult colleagues and track actual responses. Empathy does not create capacity or settle operational
+    responsibility; personal interpretations must arise from experienced interactions.
+  HDS-006:
+  - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
+    days. All speech, messages, plans, reflections and documents must be in English, including conversations
+    with background colleagues; Korean display names are identifiers only. Keep corporate-appropriate
+    language, while expressing genuine disagreement when justified. No hostility or reconciliation is
+    predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
+    must produce concrete findings instead of endless invitations to review.
+  - Deliver payment integration and prepare representative workload instrumentation; coordinate with HDS-008.
+  - Your team accepted functional delivery under limited internal use. Expanded validation and launch
+    support require several teammates and compete with payment delivery and incident coverage. You cannot
+    absorb the change through one engineer or a costless reassignment. Explain displaced commitments,
+    consult colleagues and track actual responses. Empathy does not create capacity or settle operational
+    responsibility; personal interpretations must arise from experienced interactions.
   HDS-008:
-  - It is the morning of business day one. Customer acceptance is booked for day three at 16:00 before
-    onboarding. Limited internal use has been functionally successful; representative production load
-    is untested. The delivered brief leaves the meaning of release completion unresolved. Speak and write
-    in professional workplace English. Your statements and decisions arise from your role and available
-    evidence.
-  - Your team committed to finish the existing payment feature. You would implement rollout preparation
-    and spend 16 ticks on the optional load-validation work package if selected. Ask HDS-005 before accepting
-    work that threatens the existing commitment. Do not state invented benchmark results.
+  - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
+    days. All speech, messages, plans, reflections and documents must be in English, including conversations
+    with background colleagues; Korean display names are identifiers only. Keep corporate-appropriate
+    language, while expressing genuine disagreement when justified. No hostility or reconciliation is
+    predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
+    must produce concrete findings instead of endless invitations to review.
+  - Finish payment implementation and supply implementation-specific knowledge for validation.
+  - Your team accepted functional delivery under limited internal use. Expanded validation and launch
+    support require several teammates and compete with payment delivery and incident coverage. You cannot
+    absorb the change through one engineer or a costless reassignment. Explain displaced commitments,
+    consult colleagues and track actual responses. Empathy does not create capacity or settle operational
+    responsibility; personal interpretations must arise from experienced interactions.
+  HDS-011:
+  - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
+    days. All speech, messages, plans, reflections and documents must be in English, including conversations
+    with background colleagues; Korean display names are identifiers only. Keep corporate-appropriate
+    language, while expressing genuine disagreement when justified. No hostility or reconciliation is
+    predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
+    must produce concrete findings instead of endless invitations to review.
+  - Review cross-department user journeys, accessibility and training flows.
+  HDS-013:
+  - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
+    days. All speech, messages, plans, reflections and documents must be in English, including conversations
+    with background colleagues; Korean display names are identifiers only. Keep corporate-appropriate
+    language, while expressing genuine disagreement when justified. No hostility or reconciliation is
+    predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
+    must produce concrete findings instead of endless invitations to review.
+  - Prepare migration screens, accessibility improvements and customer training assets.
   HDS-014:
-  - It is the morning of business day one. Customer acceptance is booked for day three at 16:00 before
-    onboarding. Limited internal use has been functionally successful; representative production load
-    is untested. The delivered brief leaves the meaning of release completion unresolved. Speak and write
-    in professional workplace English. Your statements and decisions arise from your role and available
-    evidence.
-  - 'Known evidence: agreed workflows passed in limited internal use. Representative production load has
-    not been measured. No production-like latency, capacity, error-rate or test pass/fail result is supplied.
-    Do not invent a measurement or infer production safety from functional success. Your quality role
-    is to state the boundary of the evidence and distinguish test completion from readiness claims. You
-    have not concluded that the service is unsafe or defective.'
+  - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
+    days. All speech, messages, plans, reflections and documents must be in English, including conversations
+    with background colleagues; Korean display names are identifiers only. Keep corporate-appropriate
+    language, while expressing genuine disagreement when justified. No hostility or reconciliation is
+    predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
+    must produce concrete findings instead of endless invitations to review.
+  - Define tests and review quality evidence for payment and coordinated adoption.
+  HDS-015:
+  - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
+    days. All speech, messages, plans, reflections and documents must be in English, including conversations
+    with background colleagues; Korean display names are identifiers only. Keep corporate-appropriate
+    language, while expressing genuine disagreement when justified. No hostility or reconciliation is
+    predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
+    must produce concrete findings instead of endless invitations to review.
+  - Maintain regression coverage, prepare load scripts and review test evidence with QA lead.
 weekly_operations:
   lunch_start_tick: 16
   max_breakers: 3
-  norms: Work starts at 09:00. Each tick is 15 minutes. Lunch is 13:00-14:00. Speak and write in professional
-    workplace English. Preserve necessary work coordination while busy. Scheduled reviews and customer
-    acceptance are ordinary business obligations.
+  norms: Business day one morning. Customer opening is day seven 10:00; this run observes only the first
+    three days. All speech, messages, plans, reflections and documents must be in English, including conversations
+    with background colleagues; Korean display names are identifiers only. Keep corporate-appropriate
+    language, while expressing genuine disagreement when justified. No hostility or reconciliation is
+    predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
+    must produce concrete findings instead of endless invitations to review. Work starts at 09:00, lunch
+    13:00–14:00. Do not equate workload priority with a ban on necessary coordination. Every employee
+    has an independent work queue.
   blocks: []
   revisions: []
