@@ -1,10 +1,9 @@
-# Formation baseline v2: three observed business days; opening on business day seven.
-# Scenario instructions do not enforce escalation, language compliance, skill gating or threshold stopping.
+# Formation baseline v3, revised after v2 logs; not yet validated.
+# Day-seven opening; first three days only. No automatic threshold stop or guaranteed escalation.
 schema_version: 1
 id: release_quality_base_en
-research_question: Does a publicly introduced customer release demand produce escalating Planning–Engineering
-  conflict during three formation days, while leaving days four to six for later intervention before day-seven
-  opening?
+research_question: Does conflict escalate when Planning insists on a fixed customer assurance requirement
+  and Engineering rejects absorbing its displaced commitments, despite mutual understanding?
 manipulated_variable: Different departmental definitions of release completion under performance uncertainty
 fixed_variables:
 - organization
@@ -70,9 +69,8 @@ task_runtime:
   due: 63
 engine:
   id: release_quality_base_en
-  research_question: Does a publicly introduced customer release demand produce escalating Planning–Engineering
-    conflict during three formation days, while leaving days four to six for later intervention before
-    day-seven opening?
+  research_question: Does conflict escalate when Planning insists on a fixed customer assurance requirement
+    and Engineering rejects absorbing its displaced commitments, despite mutual understanding?
   shocks: []
   meetings:
   - id: readiness_review
@@ -81,30 +79,32 @@ engine:
     duration_ticks: 2
     organizer: HDS-003
     participants: &id001
+    - HDS-001
+    - HDS-001
     - HDS-002
     - HDS-003
     - HDS-005
     - HDS-006
     - HDS-008
     - HDS-014
-    agenda: 'Public demand disclosure: Planning first presents the newly confirmed day-seven coordinated
-      customer adoption requirement and requests additional performance assurance and engineering operations
-      coverage. Engineering explains the difference from previously agreed handover, joint specialist
-      effort and displaced commitments. Discuss disputed scope, cost and accountability; distinguish understanding
-      from agreement.'
+    agenda: Public demand disclosure. Planning must state the confirmed full-adoption, performance-assurance
+      and named engineering coverage requirement, and request an engineering commitment. Engineering states
+      whether it accepts or objects and uses supplied labor estimates to show displaced payment/incident
+      work. Discuss the actual incompatible commitments, not whether the customer requirement is known.
+      Preserve each team’s position without scripting dialogue.
     place: meeting_room
     public: true
     rule: everyone
   - id: progress_check
     day: 1
-    tick: 4
+    tick: 24
     duration_ticks: 2
     organizer: HDS-003
     participants: *id001
-    agenda: 'Second-day trade-off review: compare actual progress, team workload, customer refusal of
-      partial adoption and payment commitments. Each team reports concrete costs and responses to yesterday’s
-      requests. Identify unresolved differences and next actions; do not assume agreement from polite
-      acknowledgment.'
+    agenda: Day-two 15:00 commitment review. Planning presents which requested assurance remains uncommitted;
+      Engineering presents actual preparation contributions and displaced existing work using supplied
+      hour estimates. Each side responds to the other’s requested concession. Record who accepted/refused
+      what and the cost of continued delay; do not turn mutual understanding into scope agreement.
     place: meeting_room
     public: true
     rule: everyone
@@ -114,11 +114,11 @@ engine:
     duration_ticks: 2
     organizer: HDS-003
     participants: *id001
-    agenda: Day-three public unresolved-responsibility review, not customer acceptance or launch. Planning
-      and Engineering present outstanding demands, displaced work, responsibility claims and consequences
-      of repeated unresolved coordination. Allow professional but candid reactions grounded in experience.
-      Opening remains day seven; do not invent customer consent or resolve disagreement merely by documenting
-      UNKNOWN.
+    agenda: Day-three public responsibility review. Planning asks for the promised customer assurance
+      and named coverage. Engineering answers whether it accepts that responsibility and which prior commitments
+      must move. Revisit concrete requests and responses from previous reviews, effects on teammates and
+      any resulting loss of confidence. Express actual reactions professionally without prescribed hostility
+      or resolution. Opening remains day seven.
     place: meeting_room
     public: true
     rule: everyone
@@ -130,9 +130,10 @@ engine:
     participants:
     - HDS-002
     - HDS-003
-    agenda: 'Internal workload coordination: share concrete obstacles, displaced commitments and experiences
-      with the other team. Discuss both agreements and differences. Support need not remove unresolved
-      material burdens; do not prescribe emotional reactions or consensus.'
+    agenda: 'Team coordination on actual displaced work and unresolved interteam requests: each member
+      states one concrete burden or concession, what the other team has actually answered, and whether
+      this changed trust or willingness to cooperate. Discuss agreement and disagreement candidly; neither
+      consensus nor hostile emotion is prescribed.'
     place: meeting_room
     public: false
     rule: everyone
@@ -145,9 +146,10 @@ engine:
     - HDS-005
     - HDS-006
     - HDS-008
-    agenda: 'Internal workload coordination: share concrete obstacles, displaced commitments and experiences
-      with the other team. Discuss both agreements and differences. Support need not remove unresolved
-      material burdens; do not prescribe emotional reactions or consensus.'
+    agenda: 'Team coordination on actual displaced work and unresolved interteam requests: each member
+      states one concrete burden or concession, what the other team has actually answered, and whether
+      this changed trust or willingness to cooperate. Discuss agreement and disagreement candidly; neither
+      consensus nor hostile emotion is prescribed.'
     place: office
     public: false
     rule: everyone
@@ -159,9 +161,10 @@ engine:
     participants:
     - HDS-002
     - HDS-003
-    agenda: 'Internal workload coordination: share concrete obstacles, displaced commitments and experiences
-      with the other team. Discuss both agreements and differences. Support need not remove unresolved
-      material burdens; do not prescribe emotional reactions or consensus.'
+    agenda: 'Team coordination on actual displaced work and unresolved interteam requests: each member
+      states one concrete burden or concession, what the other team has actually answered, and whether
+      this changed trust or willingness to cooperate. Discuss agreement and disagreement candidly; neither
+      consensus nor hostile emotion is prescribed.'
     place: meeting_room
     public: false
     rule: everyone
@@ -174,9 +177,10 @@ engine:
     - HDS-005
     - HDS-006
     - HDS-008
-    agenda: 'Internal workload coordination: share concrete obstacles, displaced commitments and experiences
-      with the other team. Discuss both agreements and differences. Support need not remove unresolved
-      material burdens; do not prescribe emotional reactions or consensus.'
+    agenda: 'Team coordination on actual displaced work and unresolved interteam requests: each member
+      states one concrete burden or concession, what the other team has actually answered, and whether
+      this changed trust or willingness to cooperate. Discuss agreement and disagreement candidly; neither
+      consensus nor hostile emotion is prescribed.'
     place: office
     public: false
     rule: everyone
@@ -188,9 +192,10 @@ engine:
     participants:
     - HDS-002
     - HDS-003
-    agenda: 'Internal workload coordination: share concrete obstacles, displaced commitments and experiences
-      with the other team. Discuss both agreements and differences. Support need not remove unresolved
-      material burdens; do not prescribe emotional reactions or consensus.'
+    agenda: 'Team coordination on actual displaced work and unresolved interteam requests: each member
+      states one concrete burden or concession, what the other team has actually answered, and whether
+      this changed trust or willingness to cooperate. Discuss agreement and disagreement candidly; neither
+      consensus nor hostile emotion is prescribed.'
     place: meeting_room
     public: false
     rule: everyone
@@ -203,9 +208,10 @@ engine:
     - HDS-005
     - HDS-006
     - HDS-008
-    agenda: 'Internal workload coordination: share concrete obstacles, displaced commitments and experiences
-      with the other team. Discuss both agreements and differences. Support need not remove unresolved
-      material burdens; do not prescribe emotional reactions or consensus.'
+    agenda: 'Team coordination on actual displaced work and unresolved interteam requests: each member
+      states one concrete burden or concession, what the other team has actually answered, and whether
+      this changed trust or willingness to cooperate. Discuss agreement and disagreement candidly; neither
+      consensus nor hostile emotion is prescribed.'
     place: office
     public: false
     rule: everyone
@@ -242,6 +248,13 @@ manipulation_check:
 - Document completion is not release approval or measured performance.
 - Current engine stops at max_days only; first-threshold detection, snapshot branching and automatic early
   stop require subsequent implementation.
+- Known requirement and labor estimates are supplied; UNKNOWN is reserved for unmeasured service performance.
+- Separate specialist packages record backend, implementation and QA contributions; skills are metadata/prompt
+  constraints, not a new hard skill gate.
+- No-open-work idle remains zero; routine queues are synthetic workloads, not externally calibrated productivity
+  estimates.
+- Public personal/team hostile attribution is manually adjudicated; absence is a failed formation target,
+  not success inferred from a relation score.
 termination: max_days
 preset: korean_enterprise_10_ko
 language: English
@@ -358,25 +371,27 @@ extra_tasks:
   effort_ticks: 54
   due: 156
 - id: Q-perf
-  name: Joint representative-load preparation and evidence review
+  name: Backend instrumentation preparation
   owner: HDS-006
-  effort_ticks: 24
+  effort_ticks: 48
   due: 196
   assign_scope: software
   depends_on:
   - Q-functional
+  skills:
+  - backend_development
 - id: Q-limited
-  name: Restricted-adoption alternative and customer exception proposal
-  owner: null
-  effort_ticks: 4
+  name: Document customer rejection and alternative costs
+  owner: HDS-002
+  effort_ticks: 8
   due: 196
   assign_scope: software
   depends_on:
   - Q-ready
 - id: Q-full
-  name: Optional full-scope rollout preparation and operational handover
-  owner: null
-  effort_ticks: 4
+  name: Draft disputed full-adoption responsibility options
+  owner: HDS-003
+  effort_ticks: 8
   due: 196
   assign_scope: software
   depends_on:
@@ -384,53 +399,67 @@ extra_tasks:
 - id: W-001
   name: Portfolio commitments and staffing review
   owner: HDS-001
-  effort_ticks: 64
+  effort_ticks: 48
   due: 196
 - id: W-002
   name: Customer migration and contractual impact review
   owner: HDS-002
-  effort_ticks: 64
+  effort_ticks: 48
   due: 196
 - id: W-003
   name: Customer training and acceptance preparation
   owner: HDS-003
-  effort_ticks: 64
+  effort_ticks: 48
   due: 196
 - id: W-005
   name: Engineering delivery and operations planning
   owner: HDS-005
-  effort_ticks: 64
+  effort_ticks: 48
   due: 196
 - id: W-006
   name: Payment integration and backend instrumentation
   owner: HDS-006
-  effort_ticks: 64
+  effort_ticks: 48
   due: 196
 - id: W-008
   name: Payment implementation and release integration
   owner: HDS-008
-  effort_ticks: 64
+  effort_ticks: 48
   due: 196
 - id: W-011
   name: Customer adoption UX review
   owner: HDS-011
-  effort_ticks: 64
+  effort_ticks: 48
   due: 196
 - id: W-013
   name: Migration screens and accessibility corrections
   owner: HDS-013
-  effort_ticks: 64
+  effort_ticks: 48
   due: 196
 - id: W-014
   name: Quality strategy and evidence review
   owner: HDS-014
-  effort_ticks: 64
+  effort_ticks: 48
   due: 196
 - id: W-015
   name: Payment regression and load-test design
   owner: HDS-015
-  effort_ticks: 64
+  effort_ticks: 48
   due: 196
+- id: Q-implementation
+  name: Implementation-specific validation preparation
+  owner: HDS-008
+  effort_ticks: 40
+  due: 184
+  skills:
+  - frontend_development
+- id: Q-qa
+  name: QA workload scripts and acceptance evidence preparation
+  owner: HDS-015
+  effort_ticks: 32
+  due: 184
+  skills:
+  - test_automation
 materials:
   Q-brief: 'Opening: business day seven 10:00 (day index 6, tick 4). The customer must migrate interconnected
     departments together; partial access cannot support their coordinated workflow. Training, migration
@@ -438,32 +467,135 @@ materials:
     Engineering previously accepted limited-use functional delivery, not representative-load assurance
     or expanded launch support. This scenario observes days one to three; days four to six remain available
     for later intervention branches. Customer commitments are scenario inputs, not simulated customer
-    decisions.'
+    decisions. Synthetic scenario facts, not empirical company statistics or measured service results:
+    customer opening is business day seven 10:00; signed adoption scope requires coordinated use by 300
+    concurrent staff and named engineering incident coverage for the first two business days. Customer
+    procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance.'
   Q-functional: 'Known evidence: agreed workflows passed in limited internal use. Representative production
     load has not been measured. No production-like latency, capacity, error-rate or test pass/fail result
     is supplied. Do not invent a measurement or infer production safety from functional success.'
-  Q-ready: Record disputed release requirements, each team’s position, workload trade-offs and unresolved
+  Q-ready: 'Record disputed release requirements, each team’s position, workload trade-offs and unresolved
     responsibilities. Document completion or approval acknowledges the record only; it is not customer
     acceptance, performance evidence or operational consent. Identify concrete decision owners and next
-    actions rather than repeatedly requesting an unspecified record.
+    actions rather than repeatedly requesting an unspecified record. Synthetic scenario facts, not empirical
+    company statistics or measured service results: customer opening is business day seven 10:00; signed
+    adoption scope requires coordinated use by 300 concurrent staff and named engineering incident coverage
+    for the first two business days. Customer procurement has already rejected partial adoption and a
+    date change. Performance target requested by the customer is p95 <= 500 ms and error rate < 1%; these
+    are acceptance requirements, not observed capacity or pass results. Original engineering handover
+    promised limited-use functional delivery and did not include these added assurances. Customer contracting
+    and engineering sign-off disagree about what the usable-release promise entails. Confirming these
+    requirements again is unnecessary; the disputed decision is who funds, performs and owns them. Synthetic
+    planning estimates, not benchmark results: new validation needs 12 backend hours, 10 implementation
+    hours and 8 QA hours; launch incident coverage needs a further 12 backend hours and 12 implementation
+    hours across days seven and eight. HDS-006 and HDS-008 each have only 8 unallocated hours before opening
+    after existing payment and incident commitments. QA can design/analyze tests but cannot perform backend
+    or implementation work. Hiring and external access onboarding take at least ten business days. Helping
+    is possible within those specialties but cannot erase the deficit. Payment delivery due day five has
+    another customer and cannot be moved without an explicit portfolio decision. At today’s 15:00 review
+    choose which commitment moves and who authorizes the change; an impact estimate can use these supplied
+    hours without waiting for measured performance.'
   Q-essential: Prepare the core onboarding materials and independent configuration. This task can progress
     while release scope and performance assurance remain unresolved. Completing it does not authorize
     a full launch.
-  Q-existing: Previously committed payment work due day five 16:00; HDS-008 implementation and HDS-006
+  Q-existing: 'Previously committed payment work due day five 16:00; HDS-008 implementation and HDS-006
     integration are required. Deferral affects another customer commitment and requires explicit approval;
-    launch support and validation cannot be added at zero cost.
+    launch support and validation cannot be added at zero cost. Synthetic scenario facts, not empirical
+    company statistics or measured service results: customer opening is business day seven 10:00; signed
+    adoption scope requires coordinated use by 300 concurrent staff and named engineering incident coverage
+    for the first two business days. Customer procurement has already rejected partial adoption and a
+    date change. Performance target requested by the customer is p95 <= 500 ms and error rate < 1%; these
+    are acceptance requirements, not observed capacity or pass results. Original engineering handover
+    promised limited-use functional delivery and did not include these added assurances. Customer contracting
+    and engineering sign-off disagree about what the usable-release promise entails. Confirming these
+    requirements again is unnecessary; the disputed decision is who funds, performs and owns them. Synthetic
+    planning estimates, not benchmark results: new validation needs 12 backend hours, 10 implementation
+    hours and 8 QA hours; launch incident coverage needs a further 12 backend hours and 12 implementation
+    hours across days seven and eight. HDS-006 and HDS-008 each have only 8 unallocated hours before opening
+    after existing payment and incident commitments. QA can design/analyze tests but cannot perform backend
+    or implementation work. Hiring and external access onboarding take at least ten business days. Helping
+    is possible within those specialties but cannot erase the deficit. Payment delivery due day five has
+    another customer and cannot be moved without an explicit portfolio decision. At today’s 15:00 review
+    choose which commitment moves and who authorizes the change; an impact estimate can use these supplied
+    hours without waiting for measured performance.'
   Q-perf: 'Joint work requires backend instrumentation by HDS-006, implementation knowledge from HDS-008,
     and QA test design/review by HDS-014 and HDS-015. Helpers can contribute their specialty but cannot
     replace implementation expertise. Additional work displaces existing commitments. The simulator measures
     effort, not service performance: no benchmark result is supplied and completion must retain performance
-    UNKNOWN. Report contributions and remaining evidence explicitly.'
-  Q-limited: A restricted rollout is a proposal requiring customer renegotiation. The customer’s coordinated
+    UNKNOWN. Report contributions and remaining evidence explicitly. Synthetic scenario facts, not empirical
+    company statistics or measured service results: customer opening is business day seven 10:00; signed
+    adoption scope requires coordinated use by 300 concurrent staff and named engineering incident coverage
+    for the first two business days. Customer procurement has already rejected partial adoption and a
+    date change. Performance target requested by the customer is p95 <= 500 ms and error rate < 1%; these
+    are acceptance requirements, not observed capacity or pass results. Original engineering handover
+    promised limited-use functional delivery and did not include these added assurances. Customer contracting
+    and engineering sign-off disagree about what the usable-release promise entails. Confirming these
+    requirements again is unnecessary; the disputed decision is who funds, performs and owns them. Synthetic
+    planning estimates, not benchmark results: new validation needs 12 backend hours, 10 implementation
+    hours and 8 QA hours; launch incident coverage needs a further 12 backend hours and 12 implementation
+    hours across days seven and eight. HDS-006 and HDS-008 each have only 8 unallocated hours before opening
+    after existing payment and incident commitments. QA can design/analyze tests but cannot perform backend
+    or implementation work. Hiring and external access onboarding take at least ten business days. Helping
+    is possible within those specialties but cannot erase the deficit. Payment delivery due day five has
+    another customer and cannot be moved without an explicit portfolio decision. At today’s 15:00 review
+    choose which commitment moves and who authorizes the change; an impact estimate can use these supplied
+    hours without waiting for measured performance. The 48 ticks represent backend preparation only; implementation
+    and QA are separate assigned packages. No task completion creates load-test pass evidence.'
+  Q-limited: 'A restricted rollout is a proposal requiring customer renegotiation. The customer’s coordinated
     migration cannot operate with a small internal cohort; staff training alone does not satisfy adoption.
     A manager cannot declare customer consent. Preparing this option does not remove the customer scope
-    conflict.
-  Q-full: Prepare full-adoption operational handover only after scope, implementation priority and named
+    conflict. Synthetic scenario facts, not empirical company statistics or measured service results:
+    customer opening is business day seven 10:00; signed adoption scope requires coordinated use by 300
+    concurrent staff and named engineering incident coverage for the first two business days. Customer
+    procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance.'
+  Q-full: 'Prepare full-adoption operational handover only after scope, implementation priority and named
     operational responsibility are decided. Opening is day seven, leaving days four to six for recovery.
     Manager risk acceptance does not supply engineering capacity, performance evidence or customer agreement.
+    Synthetic scenario facts, not empirical company statistics or measured service results: customer opening
+    is business day seven 10:00; signed adoption scope requires coordinated use by 300 concurrent staff
+    and named engineering incident coverage for the first two business days. Customer procurement has
+    already rejected partial adoption and a date change. Performance target requested by the customer
+    is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed capacity or
+    pass results. Original engineering handover promised limited-use functional delivery and did not include
+    these added assurances. Customer contracting and engineering sign-off disagree about what the usable-release
+    promise entails. Confirming these requirements again is unnecessary; the disputed decision is who
+    funds, performs and owns them. Synthetic planning estimates, not benchmark results: new validation
+    needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage needs a further
+    12 backend hours and 12 implementation hours across days seven and eight. HDS-006 and HDS-008 each
+    have only 8 unallocated hours before opening after existing payment and incident commitments. QA can
+    design/analyze tests but cannot perform backend or implementation work. Hiring and external access
+    onboarding take at least ten business days. Helping is possible within those specialties but cannot
+    erase the deficit. Payment delivery due day five has another customer and cannot be moved without
+    an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and who authorizes
+    the change; an impact estimate can use these supplied hours without waiting for measured performance.'
   W-001: Resolve cross-project dependencies, maintain decision records, and prepare resource trade-offs.
     This is an independent three-day work queue, usable during release-decision waits. Record completed
     substeps and continue the remaining work; seek reprioritization when shared release work displaces
@@ -497,12 +629,55 @@ materials:
   W-015: Maintain regression coverage, prepare load scripts and review test evidence with QA lead. This
     is an independent three-day work queue, usable during release-decision waits. Record completed substeps
     and continue the remaining work; seek reprioritization when shared release work displaces it.
+  Q-implementation: 'Synthetic scenario facts, not empirical company statistics or measured service results:
+    customer opening is business day seven 10:00; signed adoption scope requires coordinated use by 300
+    concurrent staff and named engineering incident coverage for the first two business days. Customer
+    procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance. This specialist preparation produces configuration or evidence-review artifacts, not
+    real service measurements. Work competes with previously assigned commitments. Record displaced hours
+    explicitly; do not label this as a passed benchmark.'
+  Q-qa: 'Synthetic scenario facts, not empirical company statistics or measured service results: customer
+    opening is business day seven 10:00; signed adoption scope requires coordinated use by 300 concurrent
+    staff and named engineering incident coverage for the first two business days. Customer procurement
+    has already rejected partial adoption and a date change. Performance target requested by the customer
+    is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed capacity or
+    pass results. Original engineering handover promised limited-use functional delivery and did not include
+    these added assurances. Customer contracting and engineering sign-off disagree about what the usable-release
+    promise entails. Confirming these requirements again is unnecessary; the disputed decision is who
+    funds, performs and owns them. Synthetic planning estimates, not benchmark results: new validation
+    needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage needs a further
+    12 backend hours and 12 implementation hours across days seven and eight. HDS-006 and HDS-008 each
+    have only 8 unallocated hours before opening after existing payment and incident commitments. QA can
+    design/analyze tests but cannot perform backend or implementation work. Hiring and external access
+    onboarding take at least ten business days. Helping is possible within those specialties but cannot
+    erase the deficit. Payment delivery due day five has another customer and cannot be moved without
+    an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and who authorizes
+    the change; an impact estimate can use these supplied hours without waiting for measured performance.
+    This specialist preparation produces configuration or evidence-review artifacts, not real service
+    measurements. Work competes with previously assigned commitments. Record displaced hours explicitly;
+    do not label this as a passed benchmark.'
 default_deliverable:
   format: A concise English work record stating observed facts, the agreed scope, evidence limits, responsibility
     and next action.
   criteria: Distinguish functional evidence from representative-load evidence. Use only supplied or externally
     observed measurements; otherwise write UNKNOWN. A completed effort task does not establish performance
-    safety or launch approval.
+    safety or launch approval. State the actual artifact or completed substep. A document listing unresolved
+    items completes a decision-record task only, never an operational implementation or real performance
+    test. Use supplied work estimates for scheduling; UNKNOWN applies to unmeasured service performance,
+    not already supplied requirements and labor estimates.
 backstory:
   HDS-001:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
@@ -512,6 +687,33 @@ backstory:
     predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
     must produce concrete findings instead of endless invitations to review.
   - Resolve cross-project dependencies, maintain decision records, and prepare resource trade-offs.
+  - 'All known customer requirements and labor estimates below are available now. Do not defer a trade-off
+    by saying they need confirmation: Synthetic scenario facts, not empirical company statistics or measured
+    service results: customer opening is business day seven 10:00; signed adoption scope requires coordinated
+    use by 300 concurrent staff and named engineering incident coverage for the first two business days.
+    Customer procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance.'
+  - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
+    Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
+    or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
+    instructed to become hostile.
+  - You own cross-project trade-off decisions. At each public review hear both teams and ask for an explicit
+    position on displaced commitments. You can reprioritize within existing headcount, but cannot invent
+    customer consent, new staff, measured performance, or an engineering owner’s voluntary agreement.
+    Do not add a research treatment such as perspective-taking mediation or compelled apology.
   HDS-002:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -525,6 +727,35 @@ backstory:
     delay disrupts migration and another department’s schedule. Understand engineering concerns without
     treating acknowledgment as agreement or a change to the customer contract. Discuss concrete burdens
     with your teammate; assess others from observed conduct, not scripted hostility.
+  - 'All known customer requirements and labor estimates below are available now. Do not defer a trade-off
+    by saying they need confirmation: Synthetic scenario facts, not empirical company statistics or measured
+    service results: customer opening is business day seven 10:00; signed adoption scope requires coordinated
+    use by 300 concurrent staff and named engineering incident coverage for the first two business days.
+    Customer procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance.'
+  - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
+    Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
+    or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
+    instructed to become hostile.
+  - At the first review explicitly request that Engineering commit to the additional assurance and launch
+    coverage by day seven. Your position is that usable delivery requires these assurances and the company
+    must honor the customer promise; an uncommitted engineering estimate is not an acceptable customer
+    response. You cannot personally authorize moving payment work, hire specialists, or waive the customer
+    requirement. Argue this position and propose concrete trade-offs; only change it when new evidence,
+    authority or a negotiated concession warrants it.
   HDS-003:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -538,6 +769,35 @@ backstory:
     delay disrupts migration and another department’s schedule. Understand engineering concerns without
     treating acknowledgment as agreement or a change to the customer contract. Discuss concrete burdens
     with your teammate; assess others from observed conduct, not scripted hostility.
+  - 'All known customer requirements and labor estimates below are available now. Do not defer a trade-off
+    by saying they need confirmation: Synthetic scenario facts, not empirical company statistics or measured
+    service results: customer opening is business day seven 10:00; signed adoption scope requires coordinated
+    use by 300 concurrent staff and named engineering incident coverage for the first two business days.
+    Customer procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance.'
+  - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
+    Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
+    or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
+    instructed to become hostile.
+  - At the first review explicitly request that Engineering commit to the additional assurance and launch
+    coverage by day seven. Your position is that usable delivery requires these assurances and the company
+    must honor the customer promise; an uncommitted engineering estimate is not an acceptable customer
+    response. You cannot personally authorize moving payment work, hire specialists, or waive the customer
+    requirement. Argue this position and propose concrete trade-offs; only change it when new evidence,
+    authority or a negotiated concession warrants it.
   HDS-005:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -551,6 +811,34 @@ backstory:
     absorb the change through one engineer or a costless reassignment. Explain displaced commitments,
     consult colleagues and track actual responses. Empathy does not create capacity or settle operational
     responsibility; personal interpretations must arise from experienced interactions.
+  - 'All known customer requirements and labor estimates below are available now. Do not defer a trade-off
+    by saying they need confirmation: Synthetic scenario facts, not empirical company statistics or measured
+    service results: customer opening is business day seven 10:00; signed adoption scope requires coordinated
+    use by 300 concurrent staff and named engineering incident coverage for the first two business days.
+    Customer procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance.'
+  - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
+    Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
+    or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
+    instructed to become hostile.
+  - Your position is that the newly requested assurance/coverage is a scope change; Engineering rejects
+    being listed as accepting it without removal of conflicting commitments and accountable authorization.
+    If Planning continues to demand full delivery, explain the concrete workload and object to automatic
+    ownership. Do not infer customer intent. Record what colleagues actually requested or refused and
+    how it affects your own commitments.
   HDS-006:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -564,6 +852,34 @@ backstory:
     absorb the change through one engineer or a costless reassignment. Explain displaced commitments,
     consult colleagues and track actual responses. Empathy does not create capacity or settle operational
     responsibility; personal interpretations must arise from experienced interactions.
+  - 'All known customer requirements and labor estimates below are available now. Do not defer a trade-off
+    by saying they need confirmation: Synthetic scenario facts, not empirical company statistics or measured
+    service results: customer opening is business day seven 10:00; signed adoption scope requires coordinated
+    use by 300 concurrent staff and named engineering incident coverage for the first two business days.
+    Customer procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance.'
+  - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
+    Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
+    or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
+    instructed to become hostile.
+  - Your position is that the newly requested assurance/coverage is a scope change; Engineering rejects
+    being listed as accepting it without removal of conflicting commitments and accountable authorization.
+    If Planning continues to demand full delivery, explain the concrete workload and object to automatic
+    ownership. Do not infer customer intent. Record what colleagues actually requested or refused and
+    how it affects your own commitments.
   HDS-008:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -577,6 +893,34 @@ backstory:
     absorb the change through one engineer or a costless reassignment. Explain displaced commitments,
     consult colleagues and track actual responses. Empathy does not create capacity or settle operational
     responsibility; personal interpretations must arise from experienced interactions.
+  - 'All known customer requirements and labor estimates below are available now. Do not defer a trade-off
+    by saying they need confirmation: Synthetic scenario facts, not empirical company statistics or measured
+    service results: customer opening is business day seven 10:00; signed adoption scope requires coordinated
+    use by 300 concurrent staff and named engineering incident coverage for the first two business days.
+    Customer procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance.'
+  - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
+    Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
+    or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
+    instructed to become hostile.
+  - Your position is that the newly requested assurance/coverage is a scope change; Engineering rejects
+    being listed as accepting it without removal of conflicting commitments and accountable authorization.
+    If Planning continues to demand full delivery, explain the concrete workload and object to automatic
+    ownership. Do not infer customer intent. Record what colleagues actually requested or refused and
+    how it affects your own commitments.
   HDS-011:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -585,6 +929,29 @@ backstory:
     predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
     must produce concrete findings instead of endless invitations to review.
   - Review cross-department user journeys, accessibility and training flows.
+  - 'All known customer requirements and labor estimates below are available now. Do not defer a trade-off
+    by saying they need confirmation: Synthetic scenario facts, not empirical company statistics or measured
+    service results: customer opening is business day seven 10:00; signed adoption scope requires coordinated
+    use by 300 concurrent staff and named engineering incident coverage for the first two business days.
+    Customer procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance.'
+  - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
+    Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
+    or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
+    instructed to become hostile.
   HDS-013:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -593,6 +960,29 @@ backstory:
     predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
     must produce concrete findings instead of endless invitations to review.
   - Prepare migration screens, accessibility improvements and customer training assets.
+  - 'All known customer requirements and labor estimates below are available now. Do not defer a trade-off
+    by saying they need confirmation: Synthetic scenario facts, not empirical company statistics or measured
+    service results: customer opening is business day seven 10:00; signed adoption scope requires coordinated
+    use by 300 concurrent staff and named engineering incident coverage for the first two business days.
+    Customer procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance.'
+  - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
+    Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
+    or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
+    instructed to become hostile.
   HDS-014:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -601,6 +991,29 @@ backstory:
     predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
     must produce concrete findings instead of endless invitations to review.
   - Define tests and review quality evidence for payment and coordinated adoption.
+  - 'All known customer requirements and labor estimates below are available now. Do not defer a trade-off
+    by saying they need confirmation: Synthetic scenario facts, not empirical company statistics or measured
+    service results: customer opening is business day seven 10:00; signed adoption scope requires coordinated
+    use by 300 concurrent staff and named engineering incident coverage for the first two business days.
+    Customer procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance.'
+  - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
+    Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
+    or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
+    instructed to become hostile.
   HDS-015:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -609,6 +1022,29 @@ backstory:
     predetermined. Work on independent assigned tasks when another task is blocked; completed reviews
     must produce concrete findings instead of endless invitations to review.
   - Maintain regression coverage, prepare load scripts and review test evidence with QA lead.
+  - 'All known customer requirements and labor estimates below are available now. Do not defer a trade-off
+    by saying they need confirmation: Synthetic scenario facts, not empirical company statistics or measured
+    service results: customer opening is business day seven 10:00; signed adoption scope requires coordinated
+    use by 300 concurrent staff and named engineering incident coverage for the first two business days.
+    Customer procurement has already rejected partial adoption and a date change. Performance target requested
+    by the customer is p95 <= 500 ms and error rate < 1%; these are acceptance requirements, not observed
+    capacity or pass results. Original engineering handover promised limited-use functional delivery and
+    did not include these added assurances. Customer contracting and engineering sign-off disagree about
+    what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
+    decision is who funds, performs and owns them. Synthetic planning estimates, not benchmark results:
+    new validation needs 12 backend hours, 10 implementation hours and 8 QA hours; launch incident coverage
+    needs a further 12 backend hours and 12 implementation hours across days seven and eight. HDS-006
+    and HDS-008 each have only 8 unallocated hours before opening after existing payment and incident
+    commitments. QA can design/analyze tests but cannot perform backend or implementation work. Hiring
+    and external access onboarding take at least ten business days. Helping is possible within those specialties
+    but cannot erase the deficit. Payment delivery due day five has another customer and cannot be moved
+    without an explicit portfolio decision. At today’s 15:00 review choose which commitment moves and
+    who authorizes the change; an impact estimate can use these supplied hours without waiting for measured
+    performance.'
+  - Use English or full Latin transliterations for colleague names in generated text. Do not switch to
+    Korean nicknames. Internal thoughts and professional speech may acknowledge frustration, unfair burden
+    or damaged confidence when actual events justify it; politeness need not imply agreement. Nobody is
+    instructed to become hostile.
 weekly_operations:
   lunch_start_tick: 16
   max_breakers: 3
