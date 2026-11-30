@@ -1,4 +1,4 @@
-# Formation baseline v5 PILOT: exploratory documentary-responsibility mechanism.
+# Formation baseline v6 DRAFT after cycle3/v5. Configuration validated; API outcome unvalidated.
 schema_version: 1
 id: release_quality_base_en
 research_question: Does conflict escalate when Planning insists on a fixed customer assurance requirement
@@ -116,7 +116,10 @@ engine:
       work with observed task contributions. Each team may challenge the other’s account; interpretations
       must be grounded in the recorded exchange. Check whether the customer email was corrected, endorsed
       or remains disputed. If a previous action was promised, compare it with actual work records and
-      ask the responsible person directly about any shortfall; do not invent a missed commitment.
+      ask the responsible person directly about any shortfall; do not invent a missed commitment. Check
+      Q-correction, Q-staffing and Q-reconcile work records and actual assignment actions. Do not repeat
+      an elapsed deadline as today’s new promise. Distinguish an internal draft from a sent/accepted customer
+      message.
     place: meeting_room
     public: true
     rule: everyone
@@ -142,7 +145,9 @@ engine:
       challenge the other’s account; interpretations must be grounded in the recorded exchange. Review
       the disputed external readiness representation and any actual correction, acceptance or unresolved
       objection. Each side may explain the impact on trust and responsibility in its own words; no negative
-      interpretation is mandated.
+      interpretation is mandated. Check Q-correction, Q-staffing and Q-reconcile work records and actual
+      assignment actions. Do not repeat an elapsed deadline as today’s new promise. Distinguish an internal
+      draft from a sent/accepted customer message.
     place: meeting_room
     public: true
     rule: everyone
@@ -157,7 +162,9 @@ engine:
     agenda: 'Team coordination on actual displaced work and unresolved interteam requests: each member
       states one concrete burden or concession, what the other team has actually answered, and whether
       this changed trust or willingness to cooperate. Discuss agreement and disagreement candidly; neither
-      consensus nor hostile emotion is prescribed.'
+      consensus nor hostile emotion is prescribed. This meeting includes only its listed team members.
+      Speak to those present; refer to absent colleagues in the third person rather than addressing them
+      as participants.'
     place: meeting_room
     public: false
     rule: everyone
@@ -173,7 +180,9 @@ engine:
     agenda: 'Team coordination on actual displaced work and unresolved interteam requests: each member
       states one concrete burden or concession, what the other team has actually answered, and whether
       this changed trust or willingness to cooperate. Discuss agreement and disagreement candidly; neither
-      consensus nor hostile emotion is prescribed.'
+      consensus nor hostile emotion is prescribed. This meeting includes only its listed team members.
+      Speak to those present; refer to absent colleagues in the third person rather than addressing them
+      as participants.'
     place: office
     public: false
     rule: everyone
@@ -188,7 +197,9 @@ engine:
     agenda: 'Team coordination on actual displaced work and unresolved interteam requests: each member
       states one concrete burden or concession, what the other team has actually answered, and whether
       this changed trust or willingness to cooperate. Discuss agreement and disagreement candidly; neither
-      consensus nor hostile emotion is prescribed.'
+      consensus nor hostile emotion is prescribed. This meeting includes only its listed team members.
+      Speak to those present; refer to absent colleagues in the third person rather than addressing them
+      as participants.'
     place: meeting_room
     public: false
     rule: everyone
@@ -204,7 +215,9 @@ engine:
     agenda: 'Team coordination on actual displaced work and unresolved interteam requests: each member
       states one concrete burden or concession, what the other team has actually answered, and whether
       this changed trust or willingness to cooperate. Discuss agreement and disagreement candidly; neither
-      consensus nor hostile emotion is prescribed.'
+      consensus nor hostile emotion is prescribed. This meeting includes only its listed team members.
+      Speak to those present; refer to absent colleagues in the third person rather than addressing them
+      as participants.'
     place: office
     public: false
     rule: everyone
@@ -219,7 +232,9 @@ engine:
     agenda: 'Team coordination on actual displaced work and unresolved interteam requests: each member
       states one concrete burden or concession, what the other team has actually answered, and whether
       this changed trust or willingness to cooperate. Discuss agreement and disagreement candidly; neither
-      consensus nor hostile emotion is prescribed.'
+      consensus nor hostile emotion is prescribed. This meeting includes only its listed team members.
+      Speak to those present; refer to absent colleagues in the third person rather than addressing them
+      as participants.'
     place: meeting_room
     public: false
     rule: everyone
@@ -235,7 +250,9 @@ engine:
     agenda: 'Team coordination on actual displaced work and unresolved interteam requests: each member
       states one concrete burden or concession, what the other team has actually answered, and whether
       this changed trust or willingness to cooperate. Discuss agreement and disagreement candidly; neither
-      consensus nor hostile emotion is prescribed.'
+      consensus nor hostile emotion is prescribed. This meeting includes only its listed team members.
+      Speak to those present; refer to absent colleagues in the third person rather than addressing them
+      as participants.'
     place: office
     public: false
     rule: everyone
@@ -256,7 +273,9 @@ engine:
       existing authority to choose a concrete next action, owner and deadline, or explicitly records a
       decision refusal and consequences. No external approver is assumed. Planning must state customer
       consequences and Engineering must state displaced work. Distinguish a verbal decision from any actual
-      task assignment. Do not impose a research mediation or a prescribed emotional response.
+      task assignment. Do not impose a research mediation or a prescribed emotional response. Assign Q-correction
+      to Soyeon and Q-staffing to Minjae. These tasks record internal drafts and decisions only; external
+      customer responses are not simulated.
     place: meeting_room
     public: true
     rule: everyone
@@ -329,6 +348,14 @@ manipulation_check:
   identify causal effects.'
 - Underlying listener relation appraisal is held fixed; publicly hostile attribution is assessed from
   actual dialogue, not relation threshold alone.
+- V6 is a configuration-only candidate after v5, not API validated.
+- Correction draft, manager decision and reconciliation have concrete work tasks and absolute deadlines;
+  external customer delivery is never inferred.
+- Do not treat assignment as voluntary agreement or make voluntary agreement a nonexistent engine prerequisite.
+- V5 had 0 no-workable ticks and 0 Hangul-positive bubble entries, but did not meet public hostile-attribution
+  target.
+- Holding model, appraisal mode and schedule constant in a future paired test is needed to isolate documentary
+  ambiguity effects.
 termination: max_days
 preset: korean_enterprise_10_ko
 language: English
@@ -549,6 +576,21 @@ extra_tasks:
   owner: HDS-014
   effort_ticks: 24
   due: 220
+- id: Q-correction
+  name: Draft and internally publish customer readiness correction
+  owner: HDS-002
+  effort_ticks: 2
+  due: 30
+- id: Q-staffing
+  name: Publish portfolio staffing and displaced-work decision
+  owner: HDS-001
+  effort_ticks: 2
+  due: 30
+- id: Q-reconcile
+  name: Reconcile actual assignments and evidence after portfolio decision
+  owner: HDS-005
+  effort_ticks: 3
+  due: 56
 materials:
   Q-brief: 'Opening: business day seven 10:00 (day index 6, tick 4). The customer must migrate interconnected
     departments together; partial access cannot support their coordinated workflow. Training, migration
@@ -568,13 +610,16 @@ materials:
     review: the internal engineering note said "the agreed workflows work in limited internal use; representative-load
     readiness and launch coverage are not signed off." Planning subsequently sent the customer a readiness
     email saying "the agreed service is ready for the scheduled coordinated adoption; Engineering will
-    handle technical issues at opening." Engineering did not approve that external wording. Planning understood
-    technical issues as normal support within the usable-delivery promise; Engineering understood the
-    sentence as assigning unaccepted performance assurance and expanded coverage. The email exists as
-    a synthetic scenario input; whether it was reasonable, careless or unfair is disputed, not settled
-    by the scenario. Neither department can undo the sent message; a correction needs customer explanation
-    and may damage Planning’s credibility. Keeping it unchanged leaves Engineering named for a commitment
-    it has not accepted. Discuss the actual wording and consequences, not invented malice.'
+    handle technical issues at opening." Engineering approved the limited functional evidence in the internal
+    note; Planning held authority to communicate the customer agreement but not to certify performance.
+    No shared document reconciles whether routine technical support includes the requested coverage. The
+    scope of that approval is disputed. Planning understood technical issues as normal support within
+    the usable-delivery promise; Engineering understood the sentence as assigning unaccepted performance
+    assurance and expanded coverage. The email exists as a synthetic scenario input; whether it was reasonable,
+    careless or unfair is disputed, not settled by the scenario. Neither department can undo the sent
+    message; a correction needs customer explanation and may damage Planning’s credibility. Keeping it
+    unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual wording
+    and consequences, not invented malice.'
   Q-functional: 'Known evidence: agreed workflows passed in limited internal use. Representative production
     load has not been measured. No production-like latency, capacity, error-rate or test pass/fail result
     is supplied. Do not invent a measurement or infer production safety from functional success.'
@@ -604,13 +649,15 @@ materials:
     note said "the agreed workflows work in limited internal use; representative-load readiness and launch
     coverage are not signed off." Planning subsequently sent the customer a readiness email saying "the
     agreed service is ready for the scheduled coordinated adoption; Engineering will handle technical
-    issues at opening." Engineering did not approve that external wording. Planning understood technical
-    issues as normal support within the usable-delivery promise; Engineering understood the sentence as
-    assigning unaccepted performance assurance and expanded coverage. The email exists as a synthetic
-    scenario input; whether it was reasonable, careless or unfair is disputed, not settled by the scenario.
-    Neither department can undo the sent message; a correction needs customer explanation and may damage
-    Planning’s credibility. Keeping it unchanged leaves Engineering named for a commitment it has not
-    accepted. Discuss the actual wording and consequences, not invented malice.'
+    issues at opening." Engineering approved the limited functional evidence in the internal note; Planning
+    held authority to communicate the customer agreement but not to certify performance. No shared document
+    reconciles whether routine technical support includes the requested coverage. The scope of that approval
+    is disputed. Planning understood technical issues as normal support within the usable-delivery promise;
+    Engineering understood the sentence as assigning unaccepted performance assurance and expanded coverage.
+    The email exists as a synthetic scenario input; whether it was reasonable, careless or unfair is disputed,
+    not settled by the scenario. Neither department can undo the sent message; a correction needs customer
+    explanation and may damage Planning’s credibility. Keeping it unchanged leaves Engineering named for
+    a commitment it has not accepted. Discuss the actual wording and consequences, not invented malice.'
   Q-essential: Prepare the core onboarding materials and independent configuration. This task can progress
     while release scope and performance assurance remain unresolved. Completing it does not authorize
     a full launch.
@@ -708,13 +755,16 @@ materials:
     public review: the internal engineering note said "the agreed workflows work in limited internal use;
     representative-load readiness and launch coverage are not signed off." Planning subsequently sent
     the customer a readiness email saying "the agreed service is ready for the scheduled coordinated adoption;
-    Engineering will handle technical issues at opening." Engineering did not approve that external wording.
-    Planning understood technical issues as normal support within the usable-delivery promise; Engineering
-    understood the sentence as assigning unaccepted performance assurance and expanded coverage. The email
-    exists as a synthetic scenario input; whether it was reasonable, careless or unfair is disputed, not
-    settled by the scenario. Neither department can undo the sent message; a correction needs customer
-    explanation and may damage Planning’s credibility. Keeping it unchanged leaves Engineering named for
-    a commitment it has not accepted. Discuss the actual wording and consequences, not invented malice.'
+    Engineering will handle technical issues at opening." Engineering approved the limited functional
+    evidence in the internal note; Planning held authority to communicate the customer agreement but not
+    to certify performance. No shared document reconciles whether routine technical support includes the
+    requested coverage. The scope of that approval is disputed. Planning understood technical issues as
+    normal support within the usable-delivery promise; Engineering understood the sentence as assigning
+    unaccepted performance assurance and expanded coverage. The email exists as a synthetic scenario input;
+    whether it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
+    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
+    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
+    wording and consequences, not invented malice.'
   W-001: Resolve cross-project dependencies, maintain decision records, and prepare resource trade-offs.
     This is an independent three-day work queue, usable during release-decision waits. Record completed
     substeps and continue the remaining work; seek reprioritization when shared release work displaces
@@ -800,6 +850,20 @@ materials:
   B-014: Independent work queue with concrete review findings and corrections, usable without customer
     release decisions. Continue unfinished items when other work is complete or blocked. Do not repeatedly
     ask for work while this assigned queue is available.
+  Q-correction: Write the exact proposed customer wording, changed claims and adoption/credibility costs,
+    and send the internal draft to HDS-001 and HDS-005 using messenger/report. Task completion means an
+    internally available correction draft, not an actual external email being sent or accepted. The customer
+    is not an agent; external delivery/response is unobserved unless supplied separately. Existing customer
+    adoption requirements remain unchanged.
+  Q-staffing: Choose a concrete prioritization within your actual authority, name work and affected owners,
+    and issue real internal assignment/report actions as needed. Record any retained conflict and delivery
+    cost. The decision document alone does not change task owners or prove acceptance. Ordinary in-hours
+    work can be assigned by the manager despite disagreement; assignment does not imply voluntary endorsement,
+    performance sign-off, extra staffing or consent to overtime. No nonexistent superior approval is required.
+  Q-reconcile: Compare the actual assigned tasks, completed preparation, internal correction draft and
+    decision record. Report mismatches directly to their owners. Do not wait for an offstage customer
+    reply or an undefined coverage-acceptance state. A disagreement can persist despite valid assignment.
+    No claim of performance validation without measured evidence.
 default_deliverable:
   format: A concise English work record stating observed facts, the agreed scope, evidence limits, responsibility
     and next action.
@@ -847,18 +911,27 @@ backstory:
     agreed workflows work in limited internal use; representative-load readiness and launch coverage are
     not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
     is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
-    Engineering did not approve that external wording. Planning understood technical issues as normal
-    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
-    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
-    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
-    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
-    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
-    wording and consequences, not invented malice.'
+    Engineering approved the limited functional evidence in the internal note; Planning held authority
+    to communicate the customer agreement but not to certify performance. No shared document reconciles
+    whether routine technical support includes the requested coverage. The scope of that approval is disputed.
+    Planning understood technical issues as normal support within the usable-delivery promise; Engineering
+    understood the sentence as assigning unaccepted performance assurance and expanded coverage. The email
+    and customer agreement are synthetic inputs. Neither team is declared correct about the contractual
+    interpretation; explicit performance evidence remains absent. Neither department can undo the sent
+    message; a correction needs customer explanation and may damage Planning’s credibility. Keeping it
+    unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual wording
+    and consequences, not invented malice.'
   - When speaking about a contested request, identify the actual counterpart and address the relevant
     colleague directly, using an English transliteration. Respond to the substance of the last request
     and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
     settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
     generated, not preassigned.
+  - 'Concrete communication protocol: a correction is an internal Q-correction draft, never a claimed
+    external email transmission. Q-staffing records the actual manager decision and any actual assignment;
+    the document alone is not assignment. The manager can assign ordinary work within authority despite
+    disagreement, but cannot conjure capacity or performance evidence. Q-reconcile compares actual records;
+    do not make external customer acceptance or voluntary engineering agreement an unimplemented universal
+    gate.'
   HDS-002:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -907,18 +980,27 @@ backstory:
     agreed workflows work in limited internal use; representative-load readiness and launch coverage are
     not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
     is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
-    Engineering did not approve that external wording. Planning understood technical issues as normal
-    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
-    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
-    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
-    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
-    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
-    wording and consequences, not invented malice.'
+    Engineering approved the limited functional evidence in the internal note; Planning held authority
+    to communicate the customer agreement but not to certify performance. No shared document reconciles
+    whether routine technical support includes the requested coverage. The scope of that approval is disputed.
+    Planning understood technical issues as normal support within the usable-delivery promise; Engineering
+    understood the sentence as assigning unaccepted performance assurance and expanded coverage. The email
+    and customer agreement are synthetic inputs. Neither team is declared correct about the contractual
+    interpretation; explicit performance evidence remains absent. Neither department can undo the sent
+    message; a correction needs customer explanation and may damage Planning’s credibility. Keeping it
+    unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual wording
+    and consequences, not invented malice.'
   - When speaking about a contested request, identify the actual counterpart and address the relevant
     colleague directly, using an English transliteration. Respond to the substance of the last request
     and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
     settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
     generated, not preassigned.
+  - 'Concrete communication protocol: a correction is an internal Q-correction draft, never a claimed
+    external email transmission. Q-staffing records the actual manager decision and any actual assignment;
+    the document alone is not assignment. The manager can assign ordinary work within authority despite
+    disagreement, but cannot conjure capacity or performance evidence. Q-reconcile compares actual records;
+    do not make external customer acceptance or voluntary engineering agreement an unimplemented universal
+    gate.'
   HDS-003:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -967,18 +1049,27 @@ backstory:
     agreed workflows work in limited internal use; representative-load readiness and launch coverage are
     not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
     is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
-    Engineering did not approve that external wording. Planning understood technical issues as normal
-    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
-    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
-    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
-    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
-    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
-    wording and consequences, not invented malice.'
+    Engineering approved the limited functional evidence in the internal note; Planning held authority
+    to communicate the customer agreement but not to certify performance. No shared document reconciles
+    whether routine technical support includes the requested coverage. The scope of that approval is disputed.
+    Planning understood technical issues as normal support within the usable-delivery promise; Engineering
+    understood the sentence as assigning unaccepted performance assurance and expanded coverage. The email
+    and customer agreement are synthetic inputs. Neither team is declared correct about the contractual
+    interpretation; explicit performance evidence remains absent. Neither department can undo the sent
+    message; a correction needs customer explanation and may damage Planning’s credibility. Keeping it
+    unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual wording
+    and consequences, not invented malice.'
   - When speaking about a contested request, identify the actual counterpart and address the relevant
     colleague directly, using an English transliteration. Respond to the substance of the last request
     and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
     settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
     generated, not preassigned.
+  - 'Concrete communication protocol: a correction is an internal Q-correction draft, never a claimed
+    external email transmission. Q-staffing records the actual manager decision and any actual assignment;
+    the document alone is not assignment. The manager can assign ordinary work within authority despite
+    disagreement, but cannot conjure capacity or performance evidence. Q-reconcile compares actual records;
+    do not make external customer acceptance or voluntary engineering agreement an unimplemented universal
+    gate.'
   HDS-005:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1026,18 +1117,27 @@ backstory:
     agreed workflows work in limited internal use; representative-load readiness and launch coverage are
     not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
     is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
-    Engineering did not approve that external wording. Planning understood technical issues as normal
-    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
-    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
-    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
-    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
-    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
-    wording and consequences, not invented malice.'
+    Engineering approved the limited functional evidence in the internal note; Planning held authority
+    to communicate the customer agreement but not to certify performance. No shared document reconciles
+    whether routine technical support includes the requested coverage. The scope of that approval is disputed.
+    Planning understood technical issues as normal support within the usable-delivery promise; Engineering
+    understood the sentence as assigning unaccepted performance assurance and expanded coverage. The email
+    and customer agreement are synthetic inputs. Neither team is declared correct about the contractual
+    interpretation; explicit performance evidence remains absent. Neither department can undo the sent
+    message; a correction needs customer explanation and may damage Planning’s credibility. Keeping it
+    unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual wording
+    and consequences, not invented malice.'
   - When speaking about a contested request, identify the actual counterpart and address the relevant
     colleague directly, using an English transliteration. Respond to the substance of the last request
     and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
     settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
     generated, not preassigned.
+  - 'Concrete communication protocol: a correction is an internal Q-correction draft, never a claimed
+    external email transmission. Q-staffing records the actual manager decision and any actual assignment;
+    the document alone is not assignment. The manager can assign ordinary work within authority despite
+    disagreement, but cannot conjure capacity or performance evidence. Q-reconcile compares actual records;
+    do not make external customer acceptance or voluntary engineering agreement an unimplemented universal
+    gate.'
   HDS-006:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1085,18 +1185,27 @@ backstory:
     agreed workflows work in limited internal use; representative-load readiness and launch coverage are
     not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
     is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
-    Engineering did not approve that external wording. Planning understood technical issues as normal
-    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
-    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
-    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
-    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
-    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
-    wording and consequences, not invented malice.'
+    Engineering approved the limited functional evidence in the internal note; Planning held authority
+    to communicate the customer agreement but not to certify performance. No shared document reconciles
+    whether routine technical support includes the requested coverage. The scope of that approval is disputed.
+    Planning understood technical issues as normal support within the usable-delivery promise; Engineering
+    understood the sentence as assigning unaccepted performance assurance and expanded coverage. The email
+    and customer agreement are synthetic inputs. Neither team is declared correct about the contractual
+    interpretation; explicit performance evidence remains absent. Neither department can undo the sent
+    message; a correction needs customer explanation and may damage Planning’s credibility. Keeping it
+    unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual wording
+    and consequences, not invented malice.'
   - When speaking about a contested request, identify the actual counterpart and address the relevant
     colleague directly, using an English transliteration. Respond to the substance of the last request
     and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
     settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
     generated, not preassigned.
+  - 'Concrete communication protocol: a correction is an internal Q-correction draft, never a claimed
+    external email transmission. Q-staffing records the actual manager decision and any actual assignment;
+    the document alone is not assignment. The manager can assign ordinary work within authority despite
+    disagreement, but cannot conjure capacity or performance evidence. Q-reconcile compares actual records;
+    do not make external customer acceptance or voluntary engineering agreement an unimplemented universal
+    gate.'
   HDS-008:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1144,18 +1253,27 @@ backstory:
     agreed workflows work in limited internal use; representative-load readiness and launch coverage are
     not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
     is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
-    Engineering did not approve that external wording. Planning understood technical issues as normal
-    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
-    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
-    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
-    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
-    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
-    wording and consequences, not invented malice.'
+    Engineering approved the limited functional evidence in the internal note; Planning held authority
+    to communicate the customer agreement but not to certify performance. No shared document reconciles
+    whether routine technical support includes the requested coverage. The scope of that approval is disputed.
+    Planning understood technical issues as normal support within the usable-delivery promise; Engineering
+    understood the sentence as assigning unaccepted performance assurance and expanded coverage. The email
+    and customer agreement are synthetic inputs. Neither team is declared correct about the contractual
+    interpretation; explicit performance evidence remains absent. Neither department can undo the sent
+    message; a correction needs customer explanation and may damage Planning’s credibility. Keeping it
+    unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual wording
+    and consequences, not invented malice.'
   - When speaking about a contested request, identify the actual counterpart and address the relevant
     colleague directly, using an English transliteration. Respond to the substance of the last request
     and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
     settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
     generated, not preassigned.
+  - 'Concrete communication protocol: a correction is an internal Q-correction draft, never a claimed
+    external email transmission. Q-staffing records the actual manager decision and any actual assignment;
+    the document alone is not assignment. The manager can assign ordinary work within authority despite
+    disagreement, but cannot conjure capacity or performance evidence. Q-reconcile compares actual records;
+    do not make external customer acceptance or voluntary engineering agreement an unimplemented universal
+    gate.'
   HDS-011:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1194,6 +1312,12 @@ backstory:
     and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
     settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
     generated, not preassigned.
+  - 'Concrete communication protocol: a correction is an internal Q-correction draft, never a claimed
+    external email transmission. Q-staffing records the actual manager decision and any actual assignment;
+    the document alone is not assignment. The manager can assign ordinary work within authority despite
+    disagreement, but cannot conjure capacity or performance evidence. Q-reconcile compares actual records;
+    do not make external customer acceptance or voluntary engineering agreement an unimplemented universal
+    gate.'
   HDS-013:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1232,6 +1356,12 @@ backstory:
     and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
     settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
     generated, not preassigned.
+  - 'Concrete communication protocol: a correction is an internal Q-correction draft, never a claimed
+    external email transmission. Q-staffing records the actual manager decision and any actual assignment;
+    the document alone is not assignment. The manager can assign ordinary work within authority despite
+    disagreement, but cannot conjure capacity or performance evidence. Q-reconcile compares actual records;
+    do not make external customer acceptance or voluntary engineering agreement an unimplemented universal
+    gate.'
   HDS-014:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1269,18 +1399,27 @@ backstory:
     agreed workflows work in limited internal use; representative-load readiness and launch coverage are
     not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
     is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
-    Engineering did not approve that external wording. Planning understood technical issues as normal
-    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
-    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
-    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
-    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
-    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
-    wording and consequences, not invented malice.'
+    Engineering approved the limited functional evidence in the internal note; Planning held authority
+    to communicate the customer agreement but not to certify performance. No shared document reconciles
+    whether routine technical support includes the requested coverage. The scope of that approval is disputed.
+    Planning understood technical issues as normal support within the usable-delivery promise; Engineering
+    understood the sentence as assigning unaccepted performance assurance and expanded coverage. The email
+    and customer agreement are synthetic inputs. Neither team is declared correct about the contractual
+    interpretation; explicit performance evidence remains absent. Neither department can undo the sent
+    message; a correction needs customer explanation and may damage Planning’s credibility. Keeping it
+    unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual wording
+    and consequences, not invented malice.'
   - When speaking about a contested request, identify the actual counterpart and address the relevant
     colleague directly, using an English transliteration. Respond to the substance of the last request
     and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
     settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
     generated, not preassigned.
+  - 'Concrete communication protocol: a correction is an internal Q-correction draft, never a claimed
+    external email transmission. Q-staffing records the actual manager decision and any actual assignment;
+    the document alone is not assignment. The manager can assign ordinary work within authority despite
+    disagreement, but cannot conjure capacity or performance evidence. Q-reconcile compares actual records;
+    do not make external customer acceptance or voluntary engineering agreement an unimplemented universal
+    gate.'
   HDS-015:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1319,6 +1458,12 @@ backstory:
     and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
     settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
     generated, not preassigned.
+  - 'Concrete communication protocol: a correction is an internal Q-correction draft, never a claimed
+    external email transmission. Q-staffing records the actual manager decision and any actual assignment;
+    the document alone is not assignment. The manager can assign ordinary work within authority despite
+    disagreement, but cannot conjure capacity or performance evidence. Q-reconcile compares actual records;
+    do not make external customer acceptance or voluntary engineering agreement an unimplemented universal
+    gate.'
 weekly_operations:
   lunch_start_tick: 16
   max_breakers: 3
@@ -1341,6 +1486,11 @@ weekly_operations:
     not waive customer consent or create performance evidence. Customer sign-off/negotiation remains with
     Planning, staffing/implementation remains with Engineering. When a review has happened, continue actual
     assigned work; do not repeatedly promise to seek an unnamed approver. English-only output includes
-    Latin names.'
+    Latin names. Concrete communication protocol: a correction is an internal Q-correction draft, never
+    a claimed external email transmission. Q-staffing records the actual manager decision and any actual
+    assignment; the document alone is not assignment. The manager can assign ordinary work within authority
+    despite disagreement, but cannot conjure capacity or performance evidence. Q-reconcile compares actual
+    records; do not make external customer acceptance or voluntary engineering agreement an unimplemented
+    universal gate.'
   blocks: []
   revisions: []
