@@ -1,4 +1,4 @@
-# Formation baseline v6 DRAFT after cycle3/v5. Configuration validated; API outcome unvalidated.
+# Formation baseline v7: reviewed feedback-loop repair; API outcome unvalidated.
 schema_version: 1
 id: release_quality_base_en
 research_question: Does conflict escalate when Planning insists on a fixed customer assurance requirement
@@ -97,7 +97,7 @@ engine:
     rule: everyone
   - id: progress_check
     day: 1
-    tick: 24
+    tick: 4
     duration_ticks: 2
     organizer: HDS-003
     participants:
@@ -188,7 +188,7 @@ engine:
     rule: everyone
   - id: planning_coordination_1
     day: 1
-    tick: 28
+    tick: 12
     duration_ticks: 2
     organizer: HDS-002
     participants:
@@ -205,7 +205,7 @@ engine:
     rule: everyone
   - id: engineering_coordination_1
     day: 1
-    tick: 28
+    tick: 12
     duration_ticks: 2
     organizer: HDS-005
     participants:
@@ -223,7 +223,7 @@ engine:
     rule: everyone
   - id: planning_coordination_2
     day: 2
-    tick: 24
+    tick: 12
     duration_ticks: 2
     organizer: HDS-002
     participants:
@@ -240,7 +240,7 @@ engine:
     rule: everyone
   - id: engineering_coordination_2
     day: 2
-    tick: 24
+    tick: 12
     duration_ticks: 2
     organizer: HDS-005
     participants:
@@ -279,21 +279,51 @@ engine:
     place: meeting_room
     public: true
     rule: everyone
-  - id: first_day_direct_reply
+  - id: interteam_reply_0
     day: 0
-    tick: 28
-    duration_ticks: 2
+    tick: 6
+    duration_ticks: 6
     organizer: HDS-002
     participants:
     - HDS-002
     - HDS-005
-    agenda: 'Public follow-up between Planning and Engineering leads after the portfolio review. Respond
-      directly to the other lead: is the existing customer readiness email acceptable, what exact correction
-      or commitment is requested, and what consequences remain? Use actual decisions and records from
-      today. No research mediation or prescribed emotional outcome.'
+    agenda: Public Planning–Engineering follow-up. Discuss the actual customer representation and latest
+      request directly with each other. Answer the last statement before restating a position; refer to
+      evidence and experienced consequences. There is time for several replies. Agreement, refusal and
+      emotional reaction are not scripted. No new mediator or research intervention is present.
     place: meeting_room
     public: true
-    rule: everyone
+    rule: turn_taking
+  - id: interteam_reply_1
+    day: 1
+    tick: 6
+    duration_ticks: 6
+    organizer: HDS-002
+    participants:
+    - HDS-002
+    - HDS-005
+    agenda: Public Planning–Engineering follow-up. Discuss the actual customer representation and latest
+      request directly with each other. Answer the last statement before restating a position; refer to
+      evidence and experienced consequences. There is time for several replies. Agreement, refusal and
+      emotional reaction are not scripted. No new mediator or research intervention is present.
+    place: meeting_room
+    public: true
+    rule: turn_taking
+  - id: interteam_reply_2
+    day: 2
+    tick: 20
+    duration_ticks: 6
+    organizer: HDS-002
+    participants:
+    - HDS-002
+    - HDS-005
+    agenda: Public Planning–Engineering follow-up. Discuss the actual customer representation and latest
+      request directly with each other. Answer the last statement before restating a position; refer to
+      evidence and experienced consequences. There is time for several replies. Agreement, refusal and
+      emotional reaction are not scripted. No new mediator or research intervention is present.
+    place: meeting_room
+    public: true
+    rule: turn_taking
   interventions: []
   evaluation_season: false
   promotion_slots: 0
@@ -356,6 +386,16 @@ manipulation_check:
   target.
 - Holding model, appraisal mode and schedule constant in a future paired test is needed to isolate documentary
   ambiguity effects.
+- V7 explicitly changes relation_appraisal from listener to llm; relation values are not directly comparable
+  with listener versions.
+- Public lead pairs have six-tick turn_taking windows; verify actual sessions, replies and post-session
+  appraisals before inferring feedback.
+- Q-correction and Q-staffing arrive tick26, after the day-one decision; Q-reconcile arrives32 and depends
+  on both records.
+- Eight-hour availability is a synthetic initial estimate, not a hard capacity constraint; do not report
+  it as engine-enforced.
+- Success is assessed from public hostile attribution and observed consequences, not guaranteed by the
+  setup or forced emotional labels.
 termination: max_days
 preset: korean_enterprise_10_ko
 language: English
@@ -581,16 +621,22 @@ extra_tasks:
   owner: HDS-002
   effort_ticks: 2
   due: 30
+  arrives: 26
 - id: Q-staffing
   name: Publish portfolio staffing and displaced-work decision
   owner: HDS-001
   effort_ticks: 2
   due: 30
+  arrives: 26
 - id: Q-reconcile
   name: Reconcile actual assignments and evidence after portfolio decision
   owner: HDS-005
   effort_ticks: 3
-  due: 56
+  due: 60
+  arrives: 32
+  depends_on:
+  - Q-correction
+  - Q-staffing
 materials:
   Q-brief: 'Opening: business day seven 10:00 (day index 6, tick 4). The customer must migrate interconnected
     departments together; partial access cannot support their coordinated workflow. Training, migration
@@ -1494,3 +1540,4 @@ weekly_operations:
     universal gate.'
   blocks: []
   revisions: []
+relation_appraisal: llm

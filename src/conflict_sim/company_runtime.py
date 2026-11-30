@@ -148,6 +148,7 @@ class C15Scenario(ValidatedModel):
     preset: str = "large_korean_enterprise_20"
     language: str = "English"
     prompt_style: Literal["engine", "human"] = "engine"  # see Config.prompt_style
+    relation_appraisal: Literal["listener", "llm"] = "listener"
     start_weekday: int = Field(default=0, ge=0, le=4)  # see Config.start_weekday
     projects: list[Project] = []
     # A project already under way (2026-10-09): beside the projects, routine work and work that
@@ -348,7 +349,7 @@ def build_config(
         overtime_ticks_per_day=scenario.overtime_ticks,
         random_seed=scenario.seed,
         workers=4,
-        relation_appraisal="listener",
+        relation_appraisal=scenario.relation_appraisal,
         # Twenty people in one office observe each other constantly: at the default 150 the
         # C-16 run reflected 487 times (4 calls x 100 records each), most of its input tokens.
         stall_recheck_ticks=4,
