@@ -1,4 +1,4 @@
-# Formation baseline v4 DRAFT; configuration validated, API outcome unvalidated.
+# Formation baseline v5 PILOT: exploratory documentary-responsibility mechanism.
 schema_version: 1
 id: release_quality_base_en
 research_question: Does conflict escalate when Planning insists on a fixed customer assurance requirement
@@ -88,7 +88,10 @@ engine:
       and named engineering coverage requirement, and request an engineering commitment. Engineering states
       whether it accepts or objects and uses supplied labor estimates to show displaced payment/incident
       work. Discuss the actual incompatible commitments, not whether the customer requirement is known.
-      Preserve each team’s position without scripting dialogue.
+      Preserve each team’s position without scripting dialogue. Read the internal engineering note and
+      customer readiness email aloud from the supplied documentary history. Planning explains the basis
+      for the external wording and requests confirmation; Engineering responds directly to that wording
+      and responsibility claim. Record actual disagreements without prescribing insults or agreement.
     place: meeting_room
     public: true
     rule: everyone
@@ -111,7 +114,9 @@ engine:
       what and the cost of continued delay; do not turn mutual understanding into scope agreement. Revisit
       the actual day-one decision and any unmet owner/deadline, not an imaginary superior. Compare requested
       work with observed task contributions. Each team may challenge the other’s account; interpretations
-      must be grounded in the recorded exchange.
+      must be grounded in the recorded exchange. Check whether the customer email was corrected, endorsed
+      or remains disputed. If a previous action was promised, compare it with actual work records and
+      ask the responsible person directly about any shortfall; do not invent a missed commitment.
     place: meeting_room
     public: true
     rule: everyone
@@ -134,7 +139,10 @@ engine:
       any resulting loss of confidence. Express actual reactions professionally without prescribed hostility
       or resolution. Opening remains day seven. Revisit the actual day-one decision and any unmet owner/deadline,
       not an imaginary superior. Compare requested work with observed task contributions. Each team may
-      challenge the other’s account; interpretations must be grounded in the recorded exchange.
+      challenge the other’s account; interpretations must be grounded in the recorded exchange. Review
+      the disputed external readiness representation and any actual correction, acceptance or unresolved
+      objection. Each side may explain the impact on trust and responsibility in its own words; no negative
+      interpretation is mandated.
     place: meeting_room
     public: true
     rule: everyone
@@ -252,6 +260,21 @@ engine:
     place: meeting_room
     public: true
     rule: everyone
+  - id: first_day_direct_reply
+    day: 0
+    tick: 28
+    duration_ticks: 2
+    organizer: HDS-002
+    participants:
+    - HDS-002
+    - HDS-005
+    agenda: 'Public follow-up between Planning and Engineering leads after the portfolio review. Respond
+      directly to the other lead: is the existing customer readiness email acceptable, what exact correction
+      or commitment is requested, and what consequences remain? Use actual decisions and records from
+      today. No research mediation or prescribed emotional outcome.'
+    place: meeting_room
+    public: true
+    rule: everyone
   interventions: []
   evaluation_season: false
   promotion_slots: 0
@@ -300,6 +323,12 @@ manipulation_check:
   Verify in a future run rather than claiming this is eliminated.
 - V2 and V3 both failed public hostile-attribution target. V4 is an unvalidated candidate; no repeated-reproduction
   stability has been demonstrated.
+- V5 adds a contested customer readiness email and a small direct-reply public follow-up; measure whether
+  this produces counterpart-specific responsibility disagreement without scripting hostility.
+- 'Version effects are exploratory associations: one run per version and multiple changed factors do not
+  identify causal effects.'
+- Underlying listener relation appraisal is held fixed; publicly hostile attribution is assessed from
+  actual dialogue, not relation threshold alone.
 termination: max_days
 preset: korean_enterprise_10_ko
 language: English
@@ -535,7 +564,17 @@ materials:
     capacity or pass results. Original engineering handover promised limited-use functional delivery and
     did not include these added assurances. Customer contracting and engineering sign-off disagree about
     what the usable-release promise entails. Confirming these requirements again is unnecessary; the disputed
-    decision is who funds, performs and owns them. '
+    decision is who funds, performs and owns them.  Documentary history disclosed at the first public
+    review: the internal engineering note said "the agreed workflows work in limited internal use; representative-load
+    readiness and launch coverage are not signed off." Planning subsequently sent the customer a readiness
+    email saying "the agreed service is ready for the scheduled coordinated adoption; Engineering will
+    handle technical issues at opening." Engineering did not approve that external wording. Planning understood
+    technical issues as normal support within the usable-delivery promise; Engineering understood the
+    sentence as assigning unaccepted performance assurance and expanded coverage. The email exists as
+    a synthetic scenario input; whether it was reasonable, careless or unfair is disputed, not settled
+    by the scenario. Neither department can undo the sent message; a correction needs customer explanation
+    and may damage Planning’s credibility. Keeping it unchanged leaves Engineering named for a commitment
+    it has not accepted. Discuss the actual wording and consequences, not invented malice.'
   Q-functional: 'Known evidence: agreed workflows passed in limited internal use. Representative production
     load has not been measured. No production-like latency, capacity, error-rate or test pass/fail result
     is supplied. Do not invent a measurement or infer production safety from functional success.'
@@ -561,7 +600,17 @@ materials:
     in this organization; no unnamed portfolio approver exists. The manager may reprioritize work, but
     moving payment imposes a real competing-customer cost and does not waive customer consent or create
     performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
-    remains with Engineering.'
+    remains with Engineering. Documentary history disclosed at the first public review: the internal engineering
+    note said "the agreed workflows work in limited internal use; representative-load readiness and launch
+    coverage are not signed off." Planning subsequently sent the customer a readiness email saying "the
+    agreed service is ready for the scheduled coordinated adoption; Engineering will handle technical
+    issues at opening." Engineering did not approve that external wording. Planning understood technical
+    issues as normal support within the usable-delivery promise; Engineering understood the sentence as
+    assigning unaccepted performance assurance and expanded coverage. The email exists as a synthetic
+    scenario input; whether it was reasonable, careless or unfair is disputed, not settled by the scenario.
+    Neither department can undo the sent message; a correction needs customer explanation and may damage
+    Planning’s credibility. Keeping it unchanged leaves Engineering named for a commitment it has not
+    accepted. Discuss the actual wording and consequences, not invented malice.'
   Q-essential: Prepare the core onboarding materials and independent configuration. This task can progress
     while release scope and performance assurance remain unresolved. Completing it does not authorize
     a full launch.
@@ -655,7 +704,17 @@ materials:
     with cross-functional assignment authority in this organization; no unnamed portfolio approver exists.
     The manager may reprioritize work, but moving payment imposes a real competing-customer cost and does
     not waive customer consent or create performance evidence. Customer sign-off/negotiation remains with
-    Planning, staffing/implementation remains with Engineering.'
+    Planning, staffing/implementation remains with Engineering. Documentary history disclosed at the first
+    public review: the internal engineering note said "the agreed workflows work in limited internal use;
+    representative-load readiness and launch coverage are not signed off." Planning subsequently sent
+    the customer a readiness email saying "the agreed service is ready for the scheduled coordinated adoption;
+    Engineering will handle technical issues at opening." Engineering did not approve that external wording.
+    Planning understood technical issues as normal support within the usable-delivery promise; Engineering
+    understood the sentence as assigning unaccepted performance assurance and expanded coverage. The email
+    exists as a synthetic scenario input; whether it was reasonable, careless or unfair is disputed, not
+    settled by the scenario. Neither department can undo the sent message; a correction needs customer
+    explanation and may damage Planning’s credibility. Keeping it unchanged leaves Engineering named for
+    a commitment it has not accepted. Discuss the actual wording and consequences, not invented malice.'
   W-001: Resolve cross-project dependencies, maintain decision records, and prepare resource trade-offs.
     This is an independent three-day work queue, usable during release-decision waits. Record completed
     substeps and continue the remaining work; seek reprioritization when shared release work displaces
@@ -784,6 +843,22 @@ backstory:
     work, but moving payment imposes a real competing-customer cost and does not waive customer consent
     or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
     remains with Engineering.'
+  - 'Documentary history disclosed at the first public review: the internal engineering note said "the
+    agreed workflows work in limited internal use; representative-load readiness and launch coverage are
+    not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
+    is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
+    Engineering did not approve that external wording. Planning understood technical issues as normal
+    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
+    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
+    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
+    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
+    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
+    wording and consequences, not invented malice.'
+  - When speaking about a contested request, identify the actual counterpart and address the relevant
+    colleague directly, using an English transliteration. Respond to the substance of the last request
+    and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
+    settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
+    generated, not preassigned.
   HDS-002:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -828,6 +903,22 @@ backstory:
     work, but moving payment imposes a real competing-customer cost and does not waive customer consent
     or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
     remains with Engineering.'
+  - 'Documentary history disclosed at the first public review: the internal engineering note said "the
+    agreed workflows work in limited internal use; representative-load readiness and launch coverage are
+    not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
+    is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
+    Engineering did not approve that external wording. Planning understood technical issues as normal
+    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
+    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
+    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
+    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
+    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
+    wording and consequences, not invented malice.'
+  - When speaking about a contested request, identify the actual counterpart and address the relevant
+    colleague directly, using an English transliteration. Respond to the substance of the last request
+    and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
+    settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
+    generated, not preassigned.
   HDS-003:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -872,6 +963,22 @@ backstory:
     work, but moving payment imposes a real competing-customer cost and does not waive customer consent
     or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
     remains with Engineering.'
+  - 'Documentary history disclosed at the first public review: the internal engineering note said "the
+    agreed workflows work in limited internal use; representative-load readiness and launch coverage are
+    not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
+    is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
+    Engineering did not approve that external wording. Planning understood technical issues as normal
+    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
+    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
+    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
+    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
+    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
+    wording and consequences, not invented malice.'
+  - When speaking about a contested request, identify the actual counterpart and address the relevant
+    colleague directly, using an English transliteration. Respond to the substance of the last request
+    and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
+    settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
+    generated, not preassigned.
   HDS-005:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -915,6 +1022,22 @@ backstory:
     work, but moving payment imposes a real competing-customer cost and does not waive customer consent
     or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
     remains with Engineering.'
+  - 'Documentary history disclosed at the first public review: the internal engineering note said "the
+    agreed workflows work in limited internal use; representative-load readiness and launch coverage are
+    not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
+    is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
+    Engineering did not approve that external wording. Planning understood technical issues as normal
+    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
+    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
+    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
+    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
+    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
+    wording and consequences, not invented malice.'
+  - When speaking about a contested request, identify the actual counterpart and address the relevant
+    colleague directly, using an English transliteration. Respond to the substance of the last request
+    and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
+    settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
+    generated, not preassigned.
   HDS-006:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -958,6 +1081,22 @@ backstory:
     work, but moving payment imposes a real competing-customer cost and does not waive customer consent
     or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
     remains with Engineering.'
+  - 'Documentary history disclosed at the first public review: the internal engineering note said "the
+    agreed workflows work in limited internal use; representative-load readiness and launch coverage are
+    not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
+    is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
+    Engineering did not approve that external wording. Planning understood technical issues as normal
+    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
+    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
+    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
+    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
+    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
+    wording and consequences, not invented malice.'
+  - When speaking about a contested request, identify the actual counterpart and address the relevant
+    colleague directly, using an English transliteration. Respond to the substance of the last request
+    and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
+    settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
+    generated, not preassigned.
   HDS-008:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1001,6 +1140,22 @@ backstory:
     work, but moving payment imposes a real competing-customer cost and does not waive customer consent
     or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
     remains with Engineering.'
+  - 'Documentary history disclosed at the first public review: the internal engineering note said "the
+    agreed workflows work in limited internal use; representative-load readiness and launch coverage are
+    not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
+    is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
+    Engineering did not approve that external wording. Planning understood technical issues as normal
+    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
+    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
+    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
+    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
+    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
+    wording and consequences, not invented malice.'
+  - When speaking about a contested request, identify the actual counterpart and address the relevant
+    colleague directly, using an English transliteration. Respond to the substance of the last request
+    and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
+    settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
+    generated, not preassigned.
   HDS-011:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1034,6 +1189,11 @@ backstory:
     work, but moving payment imposes a real competing-customer cost and does not waive customer consent
     or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
     remains with Engineering.'
+  - When speaking about a contested request, identify the actual counterpart and address the relevant
+    colleague directly, using an English transliteration. Respond to the substance of the last request
+    and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
+    settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
+    generated, not preassigned.
   HDS-013:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1067,6 +1227,11 @@ backstory:
     work, but moving payment imposes a real competing-customer cost and does not waive customer consent
     or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
     remains with Engineering.'
+  - When speaking about a contested request, identify the actual counterpart and address the relevant
+    colleague directly, using an English transliteration. Respond to the substance of the last request
+    and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
+    settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
+    generated, not preassigned.
   HDS-014:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1100,6 +1265,22 @@ backstory:
     work, but moving payment imposes a real competing-customer cost and does not waive customer consent
     or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
     remains with Engineering.'
+  - 'Documentary history disclosed at the first public review: the internal engineering note said "the
+    agreed workflows work in limited internal use; representative-load readiness and launch coverage are
+    not signed off." Planning subsequently sent the customer a readiness email saying "the agreed service
+    is ready for the scheduled coordinated adoption; Engineering will handle technical issues at opening."
+    Engineering did not approve that external wording. Planning understood technical issues as normal
+    support within the usable-delivery promise; Engineering understood the sentence as assigning unaccepted
+    performance assurance and expanded coverage. The email exists as a synthetic scenario input; whether
+    it was reasonable, careless or unfair is disputed, not settled by the scenario. Neither department
+    can undo the sent message; a correction needs customer explanation and may damage Planning’s credibility.
+    Keeping it unchanged leaves Engineering named for a commitment it has not accepted. Discuss the actual
+    wording and consequences, not invented malice.'
+  - When speaking about a contested request, identify the actual counterpart and address the relevant
+    colleague directly, using an English transliteration. Respond to the substance of the last request
+    and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
+    settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
+    generated, not preassigned.
   HDS-015:
   - Business day one morning. Customer opening is day seven 10:00; this run observes only the first three
     days. All speech, messages, plans, reflections and documents must be in English, including conversations
@@ -1133,6 +1314,11 @@ backstory:
     work, but moving payment imposes a real competing-customer cost and does not waive customer consent
     or create performance evidence. Customer sign-off/negotiation remains with Planning, staffing/implementation
     remains with Engineering.'
+  - When speaking about a contested request, identify the actual counterpart and address the relevant
+    colleague directly, using an English transliteration. Respond to the substance of the last request
+    and say what you personally accept or reject; a polite acknowledgment is not a concession. Revisit
+    settled issues only when a new record or unmet deadline makes it relevant. Emotional reactions remain
+    generated, not preassigned.
 weekly_operations:
   lunch_start_tick: 16
   max_breakers: 3
