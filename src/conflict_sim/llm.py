@@ -790,6 +790,8 @@ class OpenAIBackend:
         usage = response.usage
         log_call(
             "completion",
+            service_tier=(getattr(response, "service_tier", None)
+                          or options.get("service_tier", "default")),
             call_count=1,
             model=response.model,
             input_tokens=usage.prompt_tokens if usage else None,

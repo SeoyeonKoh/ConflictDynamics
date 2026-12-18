@@ -93,3 +93,14 @@ checkpoint 단위 exact sign-flip, 주요 3검정 Holm 보정. 독립 상태 5�
 
 CRAFT는 온라인 토론의 미래 공격 예측 모델이다. 자동 trigger나 관계 회복 정답이 아니다.
 인간 정답 라벨이 없으므로 false-positive/false-negative를 확정할 수 없으며 후보 대조만 한다.
+
+## 2026-12-19 02시 재개: 사용자 승인한 혼합 모드
+
+- 목표 시각을 08:30 KST로 변경. 조건 수·모델·관찰 기간·토큰 상한은 유지한다.
+- 시작 상태 생성과 첫 비교 세트는 Standard. 이후에는 Standard 실측 시간과 남은 시간으로
+  다음 세트에 Flex를 쓸 여유가 있는지 판단하고, 부족하면 Standard를 사용한다.
+- 동일 세트 네 조건의 tier는 동일. Flex capacity 부족 시 Standard fallback 허용.
+- 시작 상태 최대 4개 병렬 생성, 첫 비교 세트 검증 후 최대 2세트 병렬 진행.
+  세트당 최대 4개 run, run당 worker 2개, 공통 API gate 최대 12요청을 유지한다.
+- 호출 audit의 실제 service_tier로 비용을 계산한다. 처리 정책을 조건의 효과로 해석하지 않는다.
+- API 대기 때문에 목표 시각은 보장하지 않는다. 완료 예상이 늦어져도 조건을 축소하지 않는다.
