@@ -133,7 +133,7 @@ class Loop:
         first = [copy_context().run(jobs[0])] if warm and len(jobs) > 1 else []
         return first + [
             future.result()
-            for future in [self.pool.submit(copy_context().run, job) for job in jobs[len(first):]]
+            for future in [self.pool.submit(copy_context().run, job) for job in jobs[len(first) :]]
         ]
 
     def agent(self, name: str) -> Agent:
@@ -360,7 +360,7 @@ class Loop:
             ],
         }
 
-    def checkpoint(self) -> dict:
+    def checkpoint(self, *, include_live: bool = False) -> dict:
         """Everything needed to continue from the next tick; taken at a day end, so no session is
         live. Memory records and vectors are already in `memory.sqlite`."""
         return {
@@ -372,8 +372,31 @@ class Loop:
                 sid: [u.model_dump() for u in t.utterances] for sid, t in self.threads.items()
             },
             "sessions": self.sessions,
-            "live": {},
-            "busy": {},
+            "live": {
+                sid: {
+                    "kind": s.kind,
+                    "participants": [[p.agent.name, p.last_seen] for p in s.participants],
+                    "instructions": {
+                        "decide": s.instructions.decide,
+                        "speak": s.instructions.speak,
+                    },
+                    "rule": s.rule,
+                    "turns_per_tick": s.turns_per_tick,
+                    "max_utterances": s.max_utterances,
+                    "decisions": s.decisions,
+                    "ticks": s.ticks,
+                    "finished": s.finished,
+                    "keep_open": s.keep_open,
+                    "public_override": s.public_override,
+                    "turn_cursor": s.turn_cursor,
+                    "seed_count": s.seed_count,
+                }
+                for sid, s in self.live.items()
+            }
+            if include_live
+            else {},
+            "busy": dict(self.busy) if include_live else {},
+            "meeting_notes": dict(self.meeting_notes),
             "inbox": {n: [m.model_dump() for m in ms] for n, ms in self.inbox.items()},
             "outbox": {n: [m.model_dump() for m in ms] for n, ms in self.outbox.items()},
             "outstanding": [[a, b, t] for (a, b), t in self.outstanding.items()],
@@ -403,6 +426,26 @@ class Loop:
         self.rejected = {n: Rejected.model_validate(r) for n, r in data["rejected"].items()}
         self.scheduled_end = dict(data.get("scheduled_end", {}))
         self.requests = dict(data.get("requests", {}))
+        self.meeting_notes = dict(data.get("meeting_notes", {}))
+        self.live = {}
+        self.busy = dict(data.get("busy", {}))
+        from .conversation import Instructions
+
+        for sid, saved in data.get("live", {}).items():
+            row = dict(saved)
+            participants = [Participant(self.agent(n), seen) for n, seen in row.pop("participants")]
+            seed_count = row.pop("seed_count")
+            row["instructions"] = Instructions(**row["instructions"])
+            session = Session(
+                id=sid,
+                participants=participants,
+                thread=self.threads[sid],
+                rng=self.rng,
+                pool=self.pool,
+                **row,
+            )
+            session.seed_count = seed_count
+            self.live[sid] = session
 
     def close(self) -> None:
         """Stop the judgement threads; in-flight jobs are abandoned, queued ones cancelled."""
