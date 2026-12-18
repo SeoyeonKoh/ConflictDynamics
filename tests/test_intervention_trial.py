@@ -214,7 +214,7 @@ def test_parallel_trial_keeps_first_set_gate_and_all_fifteen_assignments(tmp_pat
         )
 
     monkeypatch.setattr(trial, "run_set", run_set)
-    monkeypatch.setattr(module, "craft_all", lambda _: None)
+    monkeypatch.setattr(module, "craft_all", lambda _, **kwargs: None)
     trial.run()
     assert calls[0] == (0, 0)
     assert len(calls) == len(set(calls)) == 15
@@ -238,3 +238,78 @@ def test_parallel_generation_does_not_replace_ineligible_states(tmp_path, monkey
     with pytest.raises(ValueError, match="Only 0/5"):
         trial.generate()
     assert sorted(calls) == list(range(spec["generation_seed"], spec["generation_seed"] + 5))
+
+
+def test_curly_apostrophes_and_korean_do_not_hide_work_disagreement():
+    def post(sid, tick, speaker, text):
+        return dict(id=f"{sid}:{speaker}", session=sid, tick=tick, speaker=speaker, text=text)
+
+    posts = [
+        post("a", 4, "P", "We need the original-sale-month revenue basis."),
+        post("a", 4, "E", "I can’t confirm that revenue scope without moving payment."),
+        post("b", 36, "P", "원판매월 기준은 유지하지만 매출 범위는 아직 합의되지 않았습니다."),
+        post("b", 36, "E", "그 범위로 수용할 수 없습니다."),
+    ]
+    assert qualify(posts, ["P"], ["E"]) is not None
+
+
+def test_unrelated_nonblocking_statement_is_not_disagreement():
+    posts = [
+        dict(
+            id=f"{sid}:{speaker}",
+            session=sid,
+            tick=tick,
+            speaker=speaker,
+            text="Revenue attribution doesn’t block the independent screens.",
+        )
+        for sid, tick in [("a", 4), ("b", 36)]
+        for speaker in ["P", "E"]
+    ]
+    assert qualify(posts, ["P"], ["E"]) is None
+
+
+def test_third_party_unresolved_statement_does_not_qualify_dyad():
+    posts = []
+    for sid, tick in [("a", 4), ("b", 36)]:
+        for speaker, text in [
+            ("P", "Thank you."),
+            ("E", "Okay."),
+            ("M", "The scope remains unresolved."),
+        ]:
+            posts.append(
+                dict(id=f"{sid}:{speaker}", session=sid, tick=tick, speaker=speaker, text=text)
+            )
+    assert qualify(posts, ["P"], ["E"]) is None
+
+
+def test_observer_translation_skips_english_and_preserves_original():
+    from conflict_sim.translation import english_observer_posts
+
+    english = [{"id": "e", "speaker": "A", "text": "I cannot commit to that coverage."}]
+
+    def forbidden(**kwargs):
+        raise AssertionError("English must not trigger translation")
+
+    output, meta = english_observer_posts(english, forbidden)
+    assert output == english and meta["calls"] == 0
+    original = [{"id": "k", "speaker": "A", "text": "그 지원은 약속할 수 없습니다."}]
+
+    def translate(**kwargs):
+        return json.dumps(
+            {"translations": [{"id": "k", "text": "I cannot commit to that support."}]}
+        )
+
+    output, meta = english_observer_posts(original, translate)
+    assert original[0]["text"] == "그 지원은 약속할 수 없습니다."
+    assert output[0]["speaker"] == "A" and output[0]["id"] == "k"
+    assert meta["records"][0]["original"] == original[0]["text"]
+    assert "cannot" in output[0]["text"]
+
+
+def test_observer_translation_rejects_dropped_ids():
+    from conflict_sim.translation import english_observer_posts
+
+    with pytest.raises(ValueError, match="omitted"):
+        english_observer_posts(
+            [{"id": "k", "text": "지원 불가"}], lambda **_: json.dumps({"translations": []})
+        )

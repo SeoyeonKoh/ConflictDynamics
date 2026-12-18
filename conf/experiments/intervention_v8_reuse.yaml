@@ -1,0 +1,34 @@
+scenario: release_quality_base_en
+backend: openai
+states: 5
+max_state_attempts: 5
+repeats: 3
+days: 3
+generation_seed: 191200
+repeat_seed: 191300
+manager: HDS-001
+planning_agents:
+- HDS-002
+- HDS-003
+engineering_agents:
+- HDS-005
+- HDS-008
+workers: 2
+parallel_runs: 4
+parallel_sets: 2
+parallel_generation: 4
+processing_policy: deadline_adaptive_hybrid
+max_in_flight: 12
+technical_retries: 1
+token_cap_each: 9000000
+aggregate_token_cap: 540000000
+deadline_kst: '2026-12-19T08:30:00+09:00'
+postprocess_allowance_seconds: 1800
+source_runs:
+- runs/release-quality-v8-five/release_quality_base_en/replicate-1
+- runs/release-quality-v8-five/release_quality_base_en/replicate-2
+- runs/release-quality-v8-five/release_quality_base_en/replicate-3
+- runs/release-quality-v8-five/release_quality_base_en/replicate-4
+- runs/release-quality-v8-five/release_quality_base_en/replicate-5
+acceptance_task: Q-reconcile
+payment_task: Q-existing

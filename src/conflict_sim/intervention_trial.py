@@ -61,15 +61,25 @@ OPENINGS = {
     "arrangements within my authority.",
 }
 ISSUES = {
-    "acceptance": r"accept|handoff|hand.over|sign.off",
-    "basis": r"refund|attribution|revenue|reaggregat",
-    "responsibility": r"responsib|ownership|owner|scope|authority",
-    "priority": r"priorit|payment|deadline|capacity|commitment",
+    "acceptance": r"accept|handoff|hand.over|sign.off|인수|수용|승인",
+    "basis": r"refund|attribution|revenue|reaggregat|환불|귀속|매출|원판매월|원매월",
+    "responsibility": r"responsib|ownership|owner|scope|authority|책임|담당|범위|결정권",
+    "priority": r"priorit|payment|deadline|capacity|commitment|우선순위|결제|일정|약속|여력",
 }
 DISAGREE = re.compile(
-    r"\b(cannot|can't|won't|disagree|not agreed|unresolved|not accepted|not feasible|"
-    r"not confirmed|not approved|not ready|still need|still missing|without|"
-    r"not comfortable|push back|does not|doesn't|blocked|pending|not yet)\b",
+    r"\b(?:cannot|can't|won't|can not)\s+(?:\w+\s+){0,3}"
+    r"(?:accept|commit|confirm|promise|cover|staff|own|take|sign|call|treat|offer)\b"
+    r"|\b(?:do not|does not|don't|doesn't|hasn't|haven't|not)\s+"
+    r"(?:accept|accepted|agreed|committed|confirmed|staffed|feasible|resolved|ready|validated)\b"
+    r"|\b(?:have not|has not)\s+(?:validated|committed|accepted|confirmed)\b"
+    r"|\bnot(?: to)? (?:the )?(?:named (?:coverage|support)|two[- ]day|"
+    r"300[- ](?:staff|person|user))"
+    r"|\bnot (?:committing|taking on|accepting)\b"
+    r"|\b(?:unresolved|disagree|still disputed|still missing|"
+    r"remain unassigned|remains unassigned)\b"
+    r"|미합의|미확정|미해결|합의되지|합의 안|확정되지|수용되지"
+    r"|아직.{0,18}(?:합의|수용|확인|확정).{0,12}(?:않|못)"
+    r"|(?:수용|확정|합의).{0,12}(?:못|않|곤란)",
     re.I,
 )
 HOSTILE = re.compile(
@@ -254,6 +264,10 @@ def public_posts(loop, names=None):
     return sorted(result, key=lambda r: (r["tick"], r["id"]))
 
 
+def normalized_text(text):
+    return text.replace("’", "'").replace("‘", "'").replace("\u2011", "-")
+
+
 def qualify(posts, planning, engineering):
     """Two distinct work contacts, same explicit unresolved issue, both sides present.
 
@@ -272,7 +286,9 @@ def qualify(posts, planning, engineering):
             evidence = [
                 r
                 for r in contact
-                if re.search(pattern, r["text"], re.I) and DISAGREE.search(r["text"])
+                if r["speaker"] in set(planning + engineering)
+                and re.search(pattern, normalized_text(r["text"]), re.I)
+                and DISAGREE.search(normalized_text(r["text"]))
             ]
             if not evidence:
                 continue
@@ -285,6 +301,7 @@ def qualify(posts, planning, engineering):
                         "first_disagreement": old,
                         "next_contact_unresolved": new,
                         "coding": "rule_based_candidate_not_human_validated",
+                        "detector_version": "multilingual-explicit-stance-v2",
                     }
             first.setdefault(issue, (sid, evidence[0]))
     return None
@@ -555,7 +572,9 @@ def csv_write(path, data):
         )
 
 
-def measure(loop, initial, checkpoint_tick, parties):
+def measure(
+    loop, initial, checkpoint_tick, parties, acceptance_task="H-accept", payment_task="H-existing"
+):
     tasks = list(loop.env.org.tasks.values())
     a, b = parties
 
@@ -568,11 +587,13 @@ def measure(loop, initial, checkpoint_tick, parties):
     ba = relation(final, b, a) - relation(initial, b, a)
     posts = public_posts(loop, parties)
     negative = [r for r in posts if r["tick"] >= checkpoint_tick and HOSTILE.search(r["text"])]
-    acceptance = loop.env.org.tasks.get("H-accept")
-    payment = loop.env.org.tasks.get("H-existing")
+    acceptance = loop.env.org.tasks.get(acceptance_task)
+    payment = loop.env.org.tasks.get(payment_task)
     done = acceptance.done_tick if acceptance else None
     unresolved = done is None or done < checkpoint_tick
     return {
+        "issue_record_task": acceptance_task,
+        "payment_task": payment_task,
         "relation_ab_change": ab,
         "relation_ba_change": ba,
         "relation_mean_change": (ab + ba) / 2,
@@ -618,6 +639,28 @@ def analyze(root, planned=60):
         record["technical_failure"] = manifest["status"] != "completed"
         data.append(record)
     csv_write(root / "run_results.csv", data)
+    atomic(
+        root / "app_results_index.json",
+        [
+            {
+                "run": str(p.parent),
+                "existing_app_outputs": [
+                    str(p.parent / name)
+                    for name in (
+                        "summary.json",
+                        "frames.jsonl",
+                        "inspect.jsonl",
+                        "events.jsonl",
+                        "craft.json",
+                        "public_posts.json",
+                        "treatment.json",
+                    )
+                    if (p.parent / name).exists()
+                ],
+            }
+            for p in sorted((root / "branches").glob("*/*/*/manifest.json"))
+        ],
+    )
     metrics = [
         "relation_mean_change",
         "relation_ab_change",
@@ -861,7 +904,7 @@ def analyze(root, planned=60):
     return data
 
 
-def craft_all(root):
+def craft_all(root, translator=None):
     """Reuse local Cornell weights, CPU; no paid calls and no agent feedback."""
     os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
     os.environ.setdefault("MPLCONFIGDIR", "/tmp/cd-matplotlib")
@@ -887,6 +930,24 @@ def craft_all(root):
         if not source.exists() or (directory / "craft.json").exists():
             continue
         posts = load(source, [])
+        from .translation import english_observer_posts
+
+        try:
+            saved_translation = load(directory / "observer_translation.json")
+            if saved_translation and saved_translation.get("source_sha256") == digest(posts):
+                posts = saved_translation["posts"]
+            else:
+                source_hash = digest(posts)
+                posts, transformation = english_observer_posts(posts, translator)
+                atomic(
+                    directory / "observer_translation.json",
+                    {"source_sha256": source_hash, "posts": posts, **transformation},
+                )
+        except Exception as exc:
+            atomic(
+                directory / "craft_error.json", {"error": str(exc), "stage": "language_preparation"}
+            )
+            continue
         if not posts:
             atomic(directory / "craft.json", {"status": "no_public_dialogue", "sessions": {}})
             continue
@@ -951,7 +1012,11 @@ class Trial:
         self.times = load(root / "set_times.json", [])
         self.deadline = datetime.fromisoformat(config["deadline_kst"]).astimezone(KST)
         self.warnings = []
-        self.cfg = build_company_config(config["scenario"], backend=config["backend"])
+        self.cfg = (
+            Config.model_validate(load(Path(config["source_runs"][0]) / "resolved_config.json"))
+            if config.get("source_runs")
+            else build_company_config(config["scenario"], backend=config["backend"])
+        )
         self.cfg = Config.model_validate(
             self.cfg.model_dump()
             | {
@@ -964,6 +1029,30 @@ class Trial:
         )
         self.planning = config["planning_agents"]
         self.engineering = config["engineering_agents"]
+
+    def translate_public(self, **kwargs):
+        from .llm import make_backend
+
+        if os.getenv("ALLOW_PAID_API_EXPERIMENTS") != "1":
+            raise PermissionError("Observer translation also requires the paid API approval guard")
+        if not hasattr(self, "translation_backend"):
+            folder = self.root / "observer_translation_usage"
+            folder.mkdir(exist_ok=True)
+            cfg = self.cfg.model_copy(
+                update={
+                    "max_tokens_decide": 4096,
+                    "max_tokens_speak": 4096,
+                    "flex": False,
+                    "flex_fallback": True,
+                }
+            )
+            raw = make_backend(
+                cfg, Path.cwd() / ".env", audit_path=folder / "llm_audit.jsonl", rate_gate=self.gate
+            )
+            self.translation_backend = self.budget.wrap(raw, cfg, folder)
+        return self.translation_backend.complete(
+            **kwargs, model=self.cfg.model_decide, temperature=0
+        )
 
     def progress(self, stage, **extra):
         with self.progress_lock:
@@ -1082,6 +1171,41 @@ class Trial:
             self.stop.wait(min(30, 5 * 2**attempt))
 
     def generate(self):
+        if self.spec.get("source_runs"):
+            from .historical_checkpoint import recover
+
+            states = []
+            source_configs = []
+            for index, value in enumerate(self.spec["source_runs"]):
+                source = Path(value)
+                cfg = load(source / "resolved_config.json")
+                source_configs.append({k: v for k, v in cfg.items() if k != "random_seed"})
+                if source_configs[-1] != source_configs[0]:
+                    raise ValueError("Historical baseline versions/configs differ; do not pool")
+                folder = self.root / "states" / f"state-{index + 1}"
+                cp = recover(source, folder, self.planning, self.engineering)
+                states.append((folder, cp))
+                self.progress("recovering_historical_checkpoints", recovered_states=len(states))
+            if len(states) != self.spec["states"]:
+                raise ValueError("Historical checkpoint count differs from frozen design")
+            atomic(
+                self.root / "checkpoint_manifest.json",
+                [
+                    {
+                        "path": str(folder),
+                        "source_run": cp["source_run"],
+                        "seed": cp["generation_seed"],
+                        "tick": cp["state"]["tick"],
+                        "sha256": digest(cp["state"]),
+                        "evidence": cp["evidence"],
+                        "parties": cp["parties"],
+                        "recovery_api_calls": 0,
+                    }
+                    for folder, cp in states
+                ],
+            )
+            return states
+
         def generate_one(index):
             folder = self.root / "states" / f"state-{index + 1}"
             seed = self.spec["generation_seed"] + index
@@ -1229,7 +1353,12 @@ class Trial:
                 atomic(folder / "public_posts.json", public_posts(loop))
                 if loop.tick_now == loop.last_tick:
                     result = measure(
-                        loop, initial, checkpoint["state"]["tick"], checkpoint["parties"]
+                        loop,
+                        initial,
+                        checkpoint["state"]["tick"],
+                        checkpoint["parties"],
+                        self.spec.get("acceptance_task", "H-accept"),
+                        self.spec.get("payment_task", "H-existing"),
                     )
                     result["seconds_this_attempt"] = time.monotonic() - started_arm
                     atomic(folder / "outcomes.json", result)
@@ -1323,7 +1452,7 @@ class Trial:
             for future in futures:
                 future.result()
         self.progress("craft_scoring")
-        craft_all(self.root)
+        craft_all(self.root, translator=self.translate_public)
         self.progress("analysis_completed")
         analyze(self.root)
 
@@ -1402,7 +1531,7 @@ def main():
             # Analyze available data even after generation or treatment failure.
             try:
                 if (root / "branches").exists():
-                    craft_all(root)
+                    craft_all(root, translator=trial.translate_public)
             except Exception as scoring_error:
                 atomic(root / "CRAFT_ERROR.json", {"error": str(scoring_error)})
             analyze(root, spec["states"] * spec["repeats"] * 4)
