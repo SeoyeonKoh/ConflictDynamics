@@ -11,12 +11,15 @@ repeat_seed: 191300
 manager: HDS-001
 planning_agents: [HDS-002, HDS-003]
 engineering_agents: [HDS-005, HDS-008]
-workers: 4
-parallel_runs: 3
+workers: 2
+parallel_runs: 4
+parallel_sets: 2
+parallel_generation: 4
+processing_policy: deadline_adaptive_hybrid
 max_in_flight: 12
 technical_retries: 1
 token_cap_each: 9000000
 # 5 generation attempts + 60 branches; no unlimited replacement runs.
 aggregate_token_cap: 585000000
-deadline_kst: '2026-12-19T09:00:00+09:00'
+deadline_kst: '2026-12-19T08:30:00+09:00'
 postprocess_allowance_seconds: 1800

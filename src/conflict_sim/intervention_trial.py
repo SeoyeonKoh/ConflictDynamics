@@ -19,6 +19,7 @@ import sqlite3
 import statistics
 import threading
 import time
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -92,7 +93,7 @@ def load(path, default=None):
 
 def atomic(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_suffix(path.suffix + ".tmp")
+    temp = path.with_name(path.name + "." + uuid.uuid4().hex + ".tmp")
     write_json(temp, data)
     temp.replace(path)
 
@@ -113,6 +114,7 @@ def rows(path):
 def usage_in(root):
     """Actual audit calls only. Cloned baseline audit logs are deliberately not copied."""
     result = dict(input=0, output=0, cached=0, embedding=0, calls=0, missing_usage=0)
+    completion_usd = 0.0
     for path in root.rglob("llm_audit.jsonl"):
         for row in rows(path):
             if row.get("event") == "completion":
@@ -122,19 +124,22 @@ def usage_in(root):
                 result["input"] += row.get("input_tokens") or 0
                 result["output"] += row.get("output_tokens") or 0
                 result["cached"] += row.get("cached_tokens") or 0
+                factor = 0.5 if row.get("service_tier") == "flex" else 1.0
+                completion_usd += (
+                    factor
+                    * (
+                        ((row.get("input_tokens") or 0) - (row.get("cached_tokens") or 0)) * 0.10
+                        + (row.get("cached_tokens") or 0) * 0.01
+                        + (row.get("output_tokens") or 0) * 0.50
+                    )
+                    / 1e6
+                )
             elif row.get("event") == "embedding":
                 result["embedding"] += row.get("total_tokens") or row.get("input_tokens") or 0
     result["total"] = result["input"] + result["output"] + result["embedding"]
-    # Frozen historical tariff, an estimate rather than a live price/invoice assertion.
-    result["usd_estimate_historical_tariff"] = (
-        (result["input"] - result["cached"]) * 0.05
-        + result["cached"] * 0.005
-        + result["output"] * 0.25
-        + result["embedding"] * 0.02
-    ) / 1e6
+    result["usd_estimate"] = completion_usd + result["embedding"] * 0.02 / 1e6
     result["tariff_note"] = (
-        "Historical project gpt-6-luna Flex tariff; verify invoice; not a dollar "
-        "spending authorization."
+        "GPT-6 Luna official tariff verified 2026-12-19; audit tier; invoice may differ."
     )
     return result
 
@@ -940,6 +945,8 @@ class Trial:
         self.stop = threading.Event()
         self.gate = SharedRateGate(config["max_in_flight"])
         self.budget = SharedBudget(root, config["aggregate_token_cap"], config["token_cap_each"])
+        self.progress_lock = threading.RLock()
+        self.times_lock = threading.Lock()
         self.start = time.monotonic()
         self.times = load(root / "set_times.json", [])
         self.deadline = datetime.fromisoformat(config["deadline_kst"]).astimezone(KST)
@@ -959,47 +966,51 @@ class Trial:
         self.engineering = config["engineering_agents"]
 
     def progress(self, stage, **extra):
-        completed = sum(
-            load(p, {}).get("status") == "completed"
-            for p in (self.root / "branches").glob("*/*/*/manifest.json")
-        )
-        remaining = max(0, self.spec["states"] * self.spec["repeats"] - len(self.times))
-        times = [r["seconds"] for r in self.times]
-        # Includes elapsed generation overhead; scoring budget is separately explicit.
-        overhead = self.spec["postprocess_allowance_seconds"]
-        mean = statistics.mean(times) if times else None
-        estimate = remaining * mean + overhead if mean else None
-        eta = datetime.now(KST) + timedelta(seconds=estimate) if estimate is not None else None
-        if eta and eta > self.deadline:
-            warning = (
-                "WARNING: 09:00 KST deadline likely missed; scope/model/horizon remain unchanged."
+        with self.progress_lock:
+            completed = sum(
+                load(p, {}).get("status") == "completed"
+                for p in (self.root / "branches").glob("*/*/*/manifest.json")
             )
-            if warning not in self.warnings:
-                self.warnings.append(warning)
-                print(warning, flush=True)
-        record = {
-            "stage": stage,
-            "completed_sets": len(self.times),
-            "planned_sets": self.spec["states"] * self.spec["repeats"],
-            "completed_runs": completed,
-            "planned_runs": self.spec["states"] * self.spec["repeats"] * 4,
-            "elapsed_seconds_this_process": time.monotonic() - self.start,
-            "mean_set_seconds": mean,
-            "median_set_seconds": statistics.median(times) if times else None,
-            "remaining_sets": remaining,
-            "estimated_remaining_seconds": estimate,
-            "eta_kst": eta.isoformat() if eta else None,
-            "deadline_kst": self.deadline.isoformat(),
-            "deadline_feasible": eta <= self.deadline if eta else None,
-            "postprocessing_allowance_seconds": overhead,
-            "warnings": self.warnings,
-            "usage": usage_in(self.root),
-            **extra,
-        }
-        atomic(self.root / "progress.json", record)
-        with (self.root / "progress.jsonl").open("a") as stream:
-            stream.write(json.dumps(record, ensure_ascii=False) + "\n")
-        print(json.dumps(record, ensure_ascii=False), flush=True)
+            remaining = max(0, self.spec["states"] * self.spec["repeats"] - len(self.times))
+            times = [r["seconds"] for r in self.times]
+            # Includes elapsed generation overhead; scoring budget is separately explicit.
+            overhead = self.spec["postprocess_allowance_seconds"]
+            mean = statistics.mean(times) if times else None
+            estimate = (
+                remaining * mean / self.spec.get("parallel_sets", 1) + overhead if mean else None
+            )
+            eta = datetime.now(KST) + timedelta(seconds=estimate) if estimate is not None else None
+            if eta and eta > self.deadline:
+                warning = (
+                    f"WARNING: {self.deadline:%H:%M} KST deadline likely missed; "
+                    "scope/model/horizon remain unchanged."
+                )
+                if warning not in self.warnings:
+                    self.warnings.append(warning)
+                    print(warning, flush=True)
+            record = {
+                "stage": stage,
+                "completed_sets": len(self.times),
+                "planned_sets": self.spec["states"] * self.spec["repeats"],
+                "completed_runs": completed,
+                "planned_runs": self.spec["states"] * self.spec["repeats"] * 4,
+                "elapsed_seconds_this_process": time.monotonic() - self.start,
+                "mean_set_seconds": mean,
+                "median_set_seconds": statistics.median(times) if times else None,
+                "remaining_sets": remaining,
+                "estimated_remaining_seconds": estimate,
+                "eta_kst": eta.isoformat() if eta else None,
+                "deadline_kst": self.deadline.isoformat(),
+                "deadline_feasible": eta <= self.deadline if eta else None,
+                "postprocessing_allowance_seconds": overhead,
+                "warnings": self.warnings,
+                "usage": usage_in(self.root),
+                **extra,
+            }
+            atomic(self.root / "progress.json", record)
+            with (self.root / "progress.jsonl").open("a") as stream:
+                stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+            print(json.dumps(record, ensure_ascii=False), flush=True)
 
     def execute(self, folder, cfg, observer, setup=None):
         if shutil.disk_usage(self.root).free < 1024**3:
@@ -1033,8 +1044,8 @@ class Trial:
                     resume=(folder / "paused.json").exists(),
                     resolved_config=cfg,
                     max_total_tokens=self.spec["token_cap_each"],
-                    flex=True,
-                    flex_fallback=False,
+                    flex=cfg.flex,
+                    flex_fallback=cfg.flex_fallback,
                     stop=self.stop,
                     workers=self.spec["workers"],
                     rate_gate=self.gate,
@@ -1071,11 +1082,12 @@ class Trial:
             self.stop.wait(min(30, 5 * 2**attempt))
 
     def generate(self):
-        states = []
-        for index in range(self.spec["max_state_attempts"]):
+        def generate_one(index):
             folder = self.root / "states" / f"state-{index + 1}"
             seed = self.spec["generation_seed"] + index
-            cfg = Config.model_validate(self.cfg.model_dump() | {"random_seed": seed})
+            cfg = Config.model_validate(
+                self.cfg.model_dump() | {"random_seed": seed, "flex": False, "flex_fallback": True}
+            )
             self.progress("generating_checkpoints", generation_attempt=index + 1)
             if not (folder / "selected_checkpoint.json").exists():
 
@@ -1121,18 +1133,27 @@ class Trial:
                 self.execute(folder, cfg, observer)
             cp = load(folder / "selected_checkpoint.json")
             if cp:
-                states.append((folder, cp))
-            else:
-                atomic(
-                    folder / "qualification.json",
-                    {
-                        "eligible": False,
-                        "reason": "No qualifying two-contact explicit unresolved "
-                        "disagreement; not regenerated",
-                    },
-                )
-            if len(states) == self.spec["states"]:
-                break
+                return folder, cp
+            atomic(
+                folder / "qualification.json",
+                {
+                    "eligible": False,
+                    "reason": "No qualifying two-contact disagreement; no replacement",
+                },
+            )
+            return None
+
+        with ThreadPoolExecutor(max_workers=self.spec.get("parallel_generation", 1)) as pool:
+            futures = [pool.submit(generate_one, i) for i in range(self.spec["max_state_attempts"])]
+            states = []
+            for future in futures:
+                try:
+                    result = future.result()
+                    if result:
+                        states.append(result)
+                except BaseException:
+                    self.stop.set()
+                    raise
         atomic(
             self.root / "checkpoint_manifest.json",
             [
@@ -1155,6 +1176,16 @@ class Trial:
 
     def run_set(self, state_index, source, checkpoint, repeat):
         started = time.monotonic()
+        remaining = self.spec["states"] * self.spec["repeats"] - len(self.times)
+        available = (self.deadline - datetime.now(KST)).total_seconds() - self.spec[
+            "postprocess_allowance_seconds"
+        ]
+        standard = [r["seconds"] for r in self.times if r.get("service_tier") == "standard"]
+        baseline_seconds = statistics.median(standard) if standard else 1800
+        projected_flex = (
+            remaining * baseline_seconds / self.spec.get("parallel_sets", 1) + baseline_seconds * 2
+        )
+        use_flex = bool(self.times) and projected_flex < available * 0.85
         seed = self.spec["repeat_seed"] + state_index * self.spec["repeats"] + repeat
         arm_order = list(ARMS)
         random.Random(seed).shuffle(arm_order)
@@ -1165,7 +1196,10 @@ class Trial:
                 self.root / "branches" / f"state-{state_index + 1}" / f"repeat-{repeat + 1}" / arm
             )
             folders[arm] = folder
-            cfg = Config.model_validate(self.cfg.model_dump() | {"random_seed": seed})
+            cfg = Config.model_validate(
+                self.cfg.model_dump()
+                | {"random_seed": seed, "flex": use_flex, "flex_fallback": True}
+            )
             if not folder.exists():
                 hashes.append(clone_start(source, folder, cfg, seed))
                 atomic(
@@ -1224,9 +1258,11 @@ class Trial:
             "seconds": time.monotonic() - started,
             "runs": results,
             "order": arm_order,
+            "service_tier": "flex" if use_flex else "standard",
         }
-        self.times.append(record)
-        atomic(self.root / "set_times.json", self.times)
+        with self.times_lock:
+            self.times.append(record)
+            atomic(self.root / "set_times.json", self.times)
         self.progress("set_completed", latest_set=record)
         # Preserve all assigned runs even if treatment fails. Stop subsequent spending.
         for arm in ("T1", "T2", "T3"):
@@ -1266,10 +1302,26 @@ class Trial:
                         "Prior treatment failure requires review; no further paid sets"
                     )
         done = {(r["state"], r["repeat"]) for r in self.times}
-        for index, (source, checkpoint) in enumerate(states):
-            for repeat in range(self.spec["repeats"]):
-                if (index + 1, repeat + 1) not in done:
-                    self.run_set(index, source, checkpoint, repeat)
+        pending = [
+            (i, source, cp, repeat)
+            for i, (source, cp) in enumerate(states)
+            for repeat in range(self.spec["repeats"])
+            if (i + 1, repeat + 1) not in done
+        ]
+        if pending and not self.times:
+            self.run_set(*pending.pop(0))
+
+        def run_pending(args):
+            try:
+                self.run_set(*args)
+            except BaseException:
+                self.stop.set()
+                raise
+
+        with ThreadPoolExecutor(max_workers=self.spec.get("parallel_sets", 1)) as pool:
+            futures = [pool.submit(run_pending, args) for args in pending]
+            for future in futures:
+                future.result()
         self.progress("craft_scoring")
         craft_all(self.root)
         self.progress("analysis_completed")

@@ -194,3 +194,47 @@ def test_cluster_analysis_five_blocks_and_fifteen_pairs(tmp_path):
     assert result["pairs"] == 15 and result["checkpoints"] == 5
     assert result["beneficial_runs"] == 15
     assert result["holm_adjusted_p_primary"] >= 0.0625
+
+
+def test_parallel_trial_keeps_first_set_gate_and_all_fifteen_assignments(tmp_path, monkeypatch):
+    import yaml
+
+    import conflict_sim.intervention_trial as module
+
+    spec = yaml.safe_load((module.Path("conf/experiments/intervention_trial.yaml")).read_text())
+    spec["backend"] = "demo"
+    trial = module.Trial(spec, tmp_path)
+    monkeypatch.setattr(trial, "generate", lambda: [(tmp_path, {"state": {}})] * 5)
+    calls = []
+
+    def run_set(index, source, checkpoint, repeat):
+        calls.append((index, repeat))
+        trial.times.append(
+            {"state": index + 1, "repeat": repeat + 1, "seconds": 0.001, "service_tier": "standard"}
+        )
+
+    monkeypatch.setattr(trial, "run_set", run_set)
+    monkeypatch.setattr(module, "craft_all", lambda _: None)
+    trial.run()
+    assert calls[0] == (0, 0)
+    assert len(calls) == len(set(calls)) == 15
+    assert len(module.load(tmp_path / "execution_manifest.json")) == 60
+
+
+def test_parallel_generation_does_not_replace_ineligible_states(tmp_path, monkeypatch):
+    import yaml
+
+    import conflict_sim.intervention_trial as module
+
+    spec = yaml.safe_load(module.Path("conf/experiments/intervention_trial.yaml").read_text())
+    spec["backend"] = "demo"
+    trial = module.Trial(spec, tmp_path)
+    calls = []
+
+    def execute(folder, cfg, observer):
+        calls.append(cfg.random_seed)
+
+    monkeypatch.setattr(trial, "execute", execute)
+    with pytest.raises(ValueError, match="Only 0/5"):
+        trial.generate()
+    assert sorted(calls) == list(range(spec["generation_seed"], spec["generation_seed"] + 5))
