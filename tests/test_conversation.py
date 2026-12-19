@@ -490,3 +490,21 @@ def test_technical_empty_speech_is_still_fatal_without_opt_in():
     s = session([Missing("A")], rule="facilitated", turns_per_tick=1, keep_open=True)
     with pytest.raises(LLMError, match="empty content"):
         s.step(1)
+
+
+def test_provider_refusal_is_recorded_without_generating_replacement_speech():
+    from types import SimpleNamespace
+
+    from conflict_sim.llm import LLMError
+
+    class Refused(ScriptedAgent):
+        config = SimpleNamespace(trial_allow_provider_refusal_gaps=True)
+
+        def speak(self, *args, **kwargs):
+            raise LLMError('LLM request failed: BadRequestError, HTTP 400 {"code": "pc_blocked"}')
+
+    s = session([Refused("A")], rule="facilitated", turns_per_tick=1, keep_open=True)
+    events = s.step(1)
+    assert events[0]["reason"] == "provider_refused_speech"
+    assert events[0]["missing_observation"] and events[0]["not_voluntary_silence"]
+    assert len(s.thread.utterances) == 2
