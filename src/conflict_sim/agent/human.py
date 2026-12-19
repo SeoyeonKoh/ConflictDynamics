@@ -722,6 +722,8 @@ def plan_schema(d: Directory, agent, view, marks: list[str]) -> type[BaseModel]:
     titles = _choosable(d, view)
     people = [n for pid, n in d.name.items() if pid != agent.name]
     kinds = [k for k in d.w.KIND if k not in ("evaluate", "chat")]
+    if agent.config.trial_safe_plans and agent.spec.reports_to is None:
+        kinds = [k for k in kinds if k != "report"]
     places = [d.place(p) for p in view.places]
     T, P, W = (_enum(x, d.w.NONE) for x in (titles, people, places))
     block = create_model(

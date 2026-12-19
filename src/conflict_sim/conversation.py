@@ -185,6 +185,7 @@ class Session:
     keep_open: bool = False  # scheduled meetings last for their configured duration
     public_override: bool | None = None
     turn_cursor: int = 0
+    facilitation_stages: list[str] = field(default_factory=list)
     seed_count: int = field(init=False)
 
     def __post_init__(self):
@@ -239,6 +240,8 @@ class Session:
 
     @traced(None)
     def _round(self, tick: int) -> bool:
+        if self.rule == "facilitated":
+            return self._facilitated_turn(tick)
         if self.rule == "everyone":
             return self._take_turn(tick)
         thread = self.thread
@@ -320,6 +323,40 @@ class Session:
             return False
         self._say(participant, self.thread.utterances[-1].id, event, tick)
         return True
+
+    def _facilitated_turn(self, tick: int) -> bool:
+        """An invited floor, not a spontaneous-chat probability draw; declining is allowed."""
+        index = self.turn_cursor
+        self.turn_cursor += 1
+        participant = self.participants[index % len(self.participants)]
+        stage = min(index // len(self.participants), len(self.facilitation_stages) - 1)
+        invitation = (self.facilitation_stages[stage] if self.facilitation_stages else
+                      "State your position and constraints, or explicitly decline.")
+        extra = ("\nYou have an explicit speaking invitation in this facilitated session. "
+                 "This is not a test of whether a new post spontaneously catches your attention. "
+                 "You may decline; do not invent agreement, wrongdoing, or feelings. "
+                 "Current round: "
+                 + invitation)
+        original = self.instructions
+        self.instructions = Instructions(
+            decide=original.decide + extra, speak=original.speak + extra)
+        event = {"tick": tick, "session": self.id, "agent": participant.agent.name,
+                 "posted": False, "facilitated_invitation": True, "stage": stage}
+        self.decisions.append(event)
+        try:
+            if participant.agent.availability == 0:
+                event["reason"] = "unavailable"
+                return False
+            decision = participant.agent.decide(self.thread, self.instructions.decide,
+                seen=participant.last_seen, tick=tick)
+            event.update(decision.model_dump())
+            if decision.urge == 0:
+                event["reason"] = "declined_invitation"
+                return False
+            self._say(participant, self.thread.utterances[-1].id, event, tick)
+            return True
+        finally:
+            self.instructions = original
 
     def _chance(self, agent, decision: Decision) -> float:
         """The chance a judgement becomes speech. Spoken to by the one other person in a two-person

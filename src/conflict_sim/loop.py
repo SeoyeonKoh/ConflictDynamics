@@ -390,6 +390,7 @@ class Loop:
                     "public_override": s.public_override,
                     "turn_cursor": s.turn_cursor,
                     "seed_count": s.seed_count,
+                    "facilitation_stages": list(s.facilitation_stages),
                 }
                 for sid, s in self.live.items()
             }

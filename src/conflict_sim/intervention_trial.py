@@ -207,9 +207,37 @@ class SharedBudget:
                         },
                     )
                 # On ambiguous API errors keep the reservation: do not hide possible charges.
+                reservation_keys = [key]
                 started = time.monotonic()
                 try:
-                    result = getattr(raw, method)(*args, **kwargs)
+                    for empty_attempt in range(2):
+                        try:
+                            result = getattr(raw, method)(*args, **kwargs)
+                            break
+                        except LLMError as exc:
+                            if empty_attempt or "empty content" not in str(exc):
+                                raise
+                            with budget.lock:
+                                spent = budget.previous + sum(b._spent() for b in budget.backends)
+                                local = budget.prior_by_run[id(raw)] + raw._spent()
+                                held = sum(budget.reservations.values())
+                                if (
+                                    spent + held + bound > budget.cap
+                                    or local + held + bound > budget.run_cap
+                                ):
+                                    raise LLMError(
+                                        "Empty-reply retry would exceed reserved token ceiling"
+                                    )
+                                budget.counter += 1
+                                budget.reservations[budget.counter] = bound
+                                reservation_keys.append(budget.counter)
+                                atomic(
+                                    budget.root / "budget_reservations.json",
+                                    {
+                                        "in_flight": budget.reservations,
+                                        "aggregate_token_cap": budget.cap,
+                                    },
+                                )
                 finally:
                     with budget.lock:
                         with (directory / "request_times.jsonl").open("a") as stream:
@@ -224,7 +252,8 @@ class SharedBudget:
                                 + "\n"
                             )
                 with budget.lock:
-                    budget.reservations.pop(key)
+                    for reserved_key in reservation_keys:
+                        budget.reservations.pop(reserved_key)
                     atomic(
                         budget.root / "budget_reservations.json",
                         {"in_flight": budget.reservations, "aggregate_token_cap": budget.cap},
@@ -415,7 +444,28 @@ def treatment_setup(arm, checkpoint_tick, manager, parties, directory, demo=Fals
                 if sid not in loop.live:
                     raise ValueError("Treatment session could not be delivered")
                 session = loop.live[sid]
-                session.turns_per_tick = 6  # 12 possible turns, four/person; same all treatments.
+                session.turns_per_tick = 6  # 12 invited turns, four/person, equal all treatments.
+                session.rule = "facilitated"
+                session.facilitation_stages = {
+                    "T1": [
+                        "Each party explains their own position and concrete constraints.",
+                        "Each party restates the other position and invites correction.",
+                        "Separate observed facts from interpretations of intentions.",
+                        "Propose party-led next steps or state what remains unresolved.",
+                    ],
+                    "T2": [
+                        "Identify evidenced actions and their work/relationship effects.",
+                        "Consider your own contribution; do not invent fault or compel apology.",
+                        "Propose a specific repair or changed conduct, or explain refusal.",
+                        "State agreed or disputed follow-up collaboration steps.",
+                    ],
+                    "T3": [
+                        "Hear both positions and actual capacity constraints.",
+                        "Check existing authority, task records, and feasible alternatives.",
+                        "Manager states a concrete ruling, or a justified status-quo decision.",
+                        "Confirm what is decided, what is not, and required state changes.",
+                    ],
+                }[arm]
                 session.instructions = Instructions(
                     decide=session.instructions.decide + "\nSession procedure: " + PROTOCOLS[arm],
                     speak=session.instructions.speak + "\nSession procedure: " + PROTOCOLS[arm],
@@ -427,6 +477,13 @@ def treatment_setup(arm, checkpoint_tick, manager, parties, directory, demo=Fals
                 saved["structure_after_session"] = structural(loop)
                 said = [u.model_dump() for u in loop.threads[saved["session"]].utterances[1:]]
                 saved["utterances"] = said
+                saved["invitation_evidence"] = [
+                    e["payload"]
+                    for e in rows(directory / "events.jsonl")
+                    if e.get("session") == saved["session"]
+                    and e.get("kind") == "decision"
+                    and e.get("payload", {}).get("facilitated_invitation")
+                ]
                 saved["structure_changed_by_any_actor"] = saved["structure_before"] != structural(
                     loop
                 )
@@ -468,11 +525,14 @@ def managerial_decision(loop, manager, transcript, tick, demo=False):
         decision = json.loads(
             loop.llm.complete(
                 system="You are the named workplace manager. "
-                "Return JSON with rationale (string), assignments ([{task,target}]), "
+                "Return JSON with ruling (retain, change, or defer), rationale (string), "
+                "assignments ([{task,target}]), "
                 "deadlines ([{task,due}]). "
                 "Only use allowed task IDs and existing staff. You may choose no "
                 "change if evidence "
-                "does not support one. Do not fabricate completed work or approvals. "
+                "does not support one. Retain means explicitly decide to keep existing priorities "
+                "and decline unsupported new commitments; it is not a postponement. "
+                "Defer means no ruling is made yet. Do not fabricate work or approvals. "
                 "Keep decisions "
                 "within authority; do not change workload estimates or invent staff.",
                 prompt=json.dumps(
@@ -533,6 +593,7 @@ def managerial_decision(loop, manager, transcript, tick, demo=False):
     for agent in loop.agents:
         agent.observe(note, tick=tick, importance=8, subjects=[manager], valence=0, arousal=0)
     return {
+        "ruling": decision.get("ruling", "defer"),
         "proposed": decision,
         "applied": applied,
         "rejected": rejected,
@@ -544,12 +605,32 @@ def fidelity(arm, record, parties):
     posts = record.get("utterances", [])
     texts = " ".join(u["text"] for u in posts)
     participation = all(any(u["speaker"] == p for u in posts) for p in parties)
+    invitations = record.get("invitation_evidence", [])
+
+    def stage_spoken(stage):
+        return all(
+            any(
+                e.get("agent") == p and e.get("stage") == stage and e.get("posted")
+                for e in invitations
+            )
+            for p in parties
+        )
+
     if arm == "T1":
-        procedure = bool(PERSPECTIVE.search(texts)) and participation
+        procedure = (
+            stage_spoken(1) if invitations else bool(PERSPECTIVE.search(texts)) and participation
+        )
     elif arm == "T2":
-        procedure = bool(REPAIR.search(texts)) and participation
+        procedure = (
+            (stage_spoken(0) and stage_spoken(2))
+            if invitations
+            else bool(REPAIR.search(texts)) and participation
+        )
     else:
-        procedure = bool(record.get("decision", {}).get("applied")) and participation
+        decision = record.get("decision", {})
+        procedure = participation and (
+            bool(decision.get("applied")) or decision.get("ruling") == "retain"
+        )
     return {
         "success": procedure and not record.get("forbidden_changes", False),
         "party_participation": participation,
@@ -1024,6 +1105,7 @@ class Trial:
                 "flex_fallback": False,
                 "max_total_tokens": config["token_cap_each"],
                 "workers": config["workers"],
+                "trial_safe_plans": bool(config.get("trial_safe_plans", False)),
                 "max_days": config["days"],
             }
         )

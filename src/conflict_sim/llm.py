@@ -762,6 +762,16 @@ class OpenAIBackend:
             # Provider error bodies can echo credentials; report only type and status.
             status = getattr(exc, "status_code", None)
             detail = f", HTTP {status}" if status is not None else ""
+            safe = {}
+            for key in ("code", "param"):
+                value = getattr(exc, key, None)
+                if (isinstance(value, str)
+                    and re.fullmatch(r"[A-Za-z0-9_.\[\]-]{1,80}", value)
+                    and "sk-" not in value):
+                    safe[key] = value
+            log_call("transport_error", status_code=status, failure_type=type(exc).__name__,
+                     provider_fields=safe, call_count=0)
+            detail += " " + json.dumps(safe) if safe else ""
             raise LLMError(f"LLM request failed: {type(exc).__name__}{detail}") from None
         counters = self.usage["decide" if json_mode else "speak"]
         with self.lock:
