@@ -10,6 +10,7 @@ interface Stats { n: number; mean: number | null; std: number | null; min: numbe
 type IdleKind = 'no_workable' | 'waiting_approval' | 'other_idle';
 interface Summary {
   run: string; scenario: string | null; status: string; tick: number; day: number; day_span: number;
+  log: { tick: number; day: number; agent: string; name: string; action: string; text: string }[];
   agents: { id: string; name: string }[];
   tasks: {
     total: number; done: number; started: number; done_before_start: number; completion_pct: number;
@@ -94,6 +95,20 @@ function tasksCard(s: Summary) {
     h('h3', {}, t('smByStatus')), stack(parts), legend(parts.filter(p => p.n)),
     h('h3', {}, t('smDeadline')), stack(deadline), legend(deadline),
     notes ? h('p', { class: 'sm-note' }, notes) : null);
+}
+
+function logCard(s: Summary) {
+  const entries = s.log ?? [];
+  const item = (e: Summary['log'][number]) => h('li', {},
+    h('div', { class: 'sm-log-meta' }, h('b', {}, `${t('smDay', { n: e.day + 1 })} · ${clock(e.tick, s.day_span)} · ${e.name}`),
+      h('small', {}, e.action ?? '')),
+    h('p', {}, e.text));
+  const list = (items: Summary['log']) => h('ol', { class: 'sm-log-list' }, ...items.map(item));
+  const first = entries.slice(0, 8), rest = entries.slice(8);
+  return card('smLog',
+    h('p', { class: 'sm-note' }, t('smLogHint', { n: entries.length })),
+    entries.length ? list(first) : h('p', { class: 'sm-note' }, t('smEmpty')),
+    rest.length ? h('details', { class: 'sm-log-more' }, h('summary', {}, t('smLogMore', { n: rest.length })), list(rest)) : null);
 }
 
 function idleCard(s: Summary, names: Map<string, string>) {
@@ -270,7 +285,7 @@ function render() {
   const names = new Map(data.agents.map(a => [a.id, a.name]));
   // Two independent columns, so a long card on one side does not stretch its neighbour.
   root.replaceChildren(h('div', { class: 'sm-page' }, head, h('div', { class: 'sm-grid' },
-    h('div', { class: 'sm-col' }, tasksCard(data), stressCard(data, names)),
+    h('div', { class: 'sm-col' }, tasksCard(data), logCard(data), stressCard(data, names)),
     h('div', { class: 'sm-col' }, idleCard(data, names), relationsCard(data, names)))));
 }
 
