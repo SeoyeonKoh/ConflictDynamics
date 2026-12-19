@@ -392,6 +392,7 @@ class Config(ValidatedModel):
     seed_file: NonEmptyText | None = None
     agents: list[AgentSpec]
     backend: Literal["demo", "openai", "claude"] = "demo"
+    trial_allow_speech_gaps: bool = False  # record unavailable speech; never invent words
     trial_safe_plans: bool = False  # opt-in validation of impossible top-manager reports
     live: bool = False
     stream_port: int = Field(default=8765, ge=0, le=65535)
