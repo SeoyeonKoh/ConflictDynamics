@@ -362,7 +362,11 @@ def clone_start(source, target, cfg, repeat_seed):
     truncate_run(target, keep_below_tick=state["tick"])
     for name in ("frames.jsonl", "inspect.jsonl"):
         if (source / name).exists():
-            shutil.copy2(source / name, target / name)
+            # The completed baseline may extend beyond the selected fork point.
+            kept = [line for line in (source / name).read_text().splitlines()
+                    if isinstance(json.loads(line).get("tick"), int)
+                    and json.loads(line)["tick"] < state["tick"]]
+            (target / name).write_text("".join(line + "\n" for line in kept))
     atomic(target / "resolved_config.json", cfg.model_dump())
     atomic(
         target / "manifest.json",

@@ -99,6 +99,7 @@ class ExtraTask(ValidatedModel):
     assign_scope: str | None = None
     reviewers: list[str] = []
     named_review_only: bool = False
+    revision_effort_ticks: int = Field(default=1, ge=1)
     skills: list[str] = []
     arrives: int | None = None
 
@@ -151,6 +152,7 @@ class C15Scenario(ValidatedModel):
     preset: str = "large_korean_enterprise_20"
     language: str = "English"
     prompt_style: Literal["engine", "human"] = "engine"  # see Config.prompt_style
+    task_receipts_enabled: bool = False
     conversation_recall_days: int = Field(default=1, ge=1, le=7)
     conversation_recall_chars: int = Field(default=70, ge=70, le=500)
     relation_appraisal: Literal["listener", "llm"] = "listener"
@@ -280,6 +282,7 @@ def build_config(
             authority_scope=t.assign_scope,
             reviewers=t.reviewers,
             named_review_only=t.named_review_only,
+            revision_effort_ticks=t.revision_effort_ticks,
             skills=t.skills,
             arrives=t.arrives,
         )  # fmt: skip
@@ -374,6 +377,7 @@ def build_config(
         scenario=scenario.engine,
         language=scenario.language,
         prompt_style=scenario.prompt_style,
+        task_receipts_enabled=scenario.task_receipts_enabled,
         conversation_recall_days=scenario.conversation_recall_days,
         conversation_recall_chars=scenario.conversation_recall_chars,
         start_weekday=scenario.start_weekday,

@@ -297,7 +297,7 @@ class Org:
     def reject(self, task: Task, actor: str | None = None, note: str | None = None, tick=None):
         task.rejections.append({"by": actor, "tick": tick, "note": note})
         task.lifecycle = "in_progress"
-        task.worked = max(task.spec.effort_ticks - 1, 0)
+        task.worked = task.spec.effort_ticks - task.spec.revision_effort_ticks
         self._changes.append((task.id, "revision"))
 
     def record(self, task: Task) -> dict:

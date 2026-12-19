@@ -191,6 +191,7 @@ class TaskSpec(ValidatedModel):
     contributors: list[NonEmptyText] = []
     reviewers: list[NonEmptyText] = []
     named_review_only: bool = False  # peer content review; manager escalation still applies
+    revision_effort_ticks: int = Field(default=1, ge=1)
     handoff_to: list[NonEmptyText] = []
     authority_scope: NonEmptyText | None = None
     # A deliverable: the document finishing the task produces (its form) and what review checks.
@@ -434,6 +435,7 @@ class Config(ValidatedModel):
     # "engine": JSON views and engine field names (the default). "human": what the person knows,
     # told in Korean with names and task titles (agent/human.py, docs/agent-context-research.md).
     prompt_style: Literal["engine", "human"] = "engine"
+    task_receipts_enabled: bool = False
     conversation_recall_days: int = Field(default=1, ge=1, le=7)
     conversation_recall_chars: int = Field(default=70, ge=70, le=500)
 
