@@ -673,6 +673,11 @@ def measure(
     done = acceptance.done_tick if acceptance else None
     unresolved = done is None or done < checkpoint_tick
     return {
+        "missing_speech_count": sum(
+            1
+            for e in rows(loop.writer.run_dir / "events.jsonl")
+            if e.get("payload", {}).get("reason") == "technical_empty_speech"
+        ),
         "issue_record_task": acceptance_task,
         "payment_task": payment_task,
         "relation_ab_change": ab,
@@ -1106,6 +1111,7 @@ class Trial:
                 "max_total_tokens": config["token_cap_each"],
                 "workers": config["workers"],
                 "trial_safe_plans": bool(config.get("trial_safe_plans", False)),
+                "trial_allow_speech_gaps": bool(config.get("trial_allow_speech_gaps", False)),
                 "max_days": config["days"],
             }
         )

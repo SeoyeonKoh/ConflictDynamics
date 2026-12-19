@@ -14,6 +14,7 @@ from typing import Any
 
 from .agent import Agent
 from .agent import human as hm
+from .llm import LLMError
 from .models import Decision, Outcome, Received, SessionKind, Thread, Utterance
 from .usage_audit import traced
 
@@ -321,8 +322,7 @@ class Session:
         if participant.agent.availability == 0:
             event["reason"] = "unavailable"
             return False
-        self._say(participant, self.thread.utterances[-1].id, event, tick)
-        return True
+        return self._say(participant, self.thread.utterances[-1].id, event, tick)
 
     def _facilitated_turn(self, tick: int) -> bool:
         """An invited floor, not a spontaneous-chat probability draw; declining is allowed."""
@@ -353,8 +353,7 @@ class Session:
             if decision.urge == 0:
                 event["reason"] = "declined_invitation"
                 return False
-            self._say(participant, self.thread.utterances[-1].id, event, tick)
-            return True
+            return self._say(participant, self.thread.utterances[-1].id, event, tick)
         finally:
             self.instructions = original
 
@@ -373,24 +372,30 @@ class Session:
             event["reason"] = "probability_gate"
             return False
         target = decision.reply_to if decision.reply_to is not None else thread.utterances[0].id
-        self._say(participant, target, event, tick)
-        return True
+        return self._say(participant, target, event, tick)
 
     @traced(None)
-    def _say(self, participant: Participant, target: str, event: dict, tick: int) -> None:
+    def _say(self, participant: Participant, target: str, event: dict, tick: int) -> bool:
         agent, thread = participant.agent, self.thread
         # A namespace based on the root prevents collisions across different conversations.
         utterance_id = f"{thread.utterances[0].id}:sim:{len(thread.utterances)}"
         while any(u.id == utterance_id for u in thread.utterances):
             utterance_id += ":next"
         self._update(f"Tick {tick} · {agent.name} is writing a reply")
+        try:
+            text = agent.speak(thread, target, self.instructions.speak, seen=participant.last_seen)
+        except LLMError as exc:
+            allow = getattr(getattr(agent, "config", None), "trial_allow_speech_gaps", False)
+            if not allow or "empty content" not in str(exc):
+                raise
+            event.update(posted=False, reason="technical_empty_speech", missing_observation=True)
+            participant.last_seen = len(thread.utterances)
+            return False
         thread.add(
             Utterance(
                 id=utterance_id,
                 speaker=agent.name,
-                text=agent.speak(
-                    thread, target, self.instructions.speak, seen=participant.last_seen
-                ),
+                text=text,
                 reply_to=target,
                 timestamp=tick,
             )
@@ -398,6 +403,7 @@ class Session:
         participant.last_seen = len(thread.utterances)
         event.update(posted=True, reason="posted", utterance_id=utterance_id)
         self._update(f"Tick {tick} · {agent.name} posted a reply")
+        return True
 
     def outcomes(self) -> dict[str, Outcome]:
         """Session facts per participant, rule-based (plan §1-7): every generated post aimed at
