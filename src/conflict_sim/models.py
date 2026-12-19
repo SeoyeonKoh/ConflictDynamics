@@ -190,11 +190,14 @@ class TaskSpec(ValidatedModel):
     skills: list[NonEmptyText] = []
     contributors: list[NonEmptyText] = []
     reviewers: list[NonEmptyText] = []
+    named_review_only: bool = False  # peer content review; manager escalation still applies
     handoff_to: list[NonEmptyText] = []
     authority_scope: NonEmptyText | None = None
     # A deliverable: the document finishing the task produces (its form) and what review checks.
     deliverable: NonEmptyText | None = None
     criteria: NonEmptyText | None = None
+    required_document_facts: list[str] = []
+    forbidden_document_patterns: list[str] = []
     # What the office has on the task to work from: facts, figures, constraints (scenario text).
     materials: NonEmptyText | None = None
     group: NonEmptyText | None = None  # the department project it belongs to, if any
@@ -612,6 +615,8 @@ class TaskView(ValidatedModel):
     summary: str | None = None  # the owner's account of the work, once it reached review or done
     deliverable: str | None = None  # the form of the document this task produces, if any
     criteria: str | None = None  # what review checks the document against
+    required_document_facts: list[str] = []
+    forbidden_document_patterns: list[str] = []
     materials: str | None = None  # the facts the office has on it, while it is open
     document: str | None = None  # the document itself, once written
     inputs: list[dict] = []  # prerequisites' documents or summaries, for those working on it

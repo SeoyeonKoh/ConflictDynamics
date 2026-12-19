@@ -220,7 +220,7 @@ class Org:
         close = {lead} | {name for name, ticks in task.worked_by.items() if ticks > share}
         holders = {n for n in self.agents if self.can(n, "approve", task.spec.authority_scope)}
         signers = holders - close
-        if not holders:  # a scope nobody holds (a department project): its named reviewers sign
+        if task.spec.named_review_only or not holders:  # opt-in peer content review
             signers = {name for name in task.spec.reviewers if name not in close}
         manager = self.manager.get(lead) if lead else None
         while manager is not None and manager in close:
