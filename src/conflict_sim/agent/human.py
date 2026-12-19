@@ -290,6 +290,24 @@ def system(d: Directory, pid: str, head: str) -> str:
     return "\n\n".join([shared_prefix(d), head, persona_card(d, pid)])
 
 
+def task_receipts(d: Directory, agent) -> list[str]:
+    if not agent.config.task_receipts_enabled or not agent._task_receipts:
+        return []
+    rows = sorted(agent._task_receipts.values(), key=lambda r: r["tick"])[-10:]
+    out = ["Latest workflow notifications you actually received (supersede older recollections; "
+           "available document does not mean operational agreement):"]
+    for row in rows:
+        status = f"{d.task(row['task'])}: {row['lifecycle']}"
+        if row.get("approved_by"):
+            status += f"; approved by {d.who(row['approved_by'])}"
+        if row.get("summary"):
+            status += "; " + _clip(d.humanize(row["summary"]), 400)
+        if row.get("rejections"):
+            status += "; actual returns: " + str(row["rejections"])
+        out.append(status)
+    return out
+
+
 def _feelings(d: Directory, agent, others) -> list[str]:
     w, out = d.w, []
     for pid, row in agent._relations(others).items():
@@ -333,6 +351,7 @@ def situation(d: Directory, agent, view, tick: int, memories: list[str]) -> str:
             for p, f in view.present.items()))  # fmt: skip
     else:
         L.append(w.S_ALONE)
+    L += task_receipts(d, agent)
     L += _strain(d, agent)
     if agent.state.mood <= -0.3:
         L.append(w.S_MOOD)
@@ -823,6 +842,7 @@ def thread_text(d: Directory, agent, thread: Thread, seen: int, kind: str, place
         L += _finished_today(d, agent, agent._view, at)
         L += [fill(w.C_REVIEW, who=d.who(t.owner), task=d.task(t.id)) for t in agent._view.tasks
               if t.lifecycle == "review" and t.can_approve and t.owner in people]  # fmt: skip
+    L += task_receipts(d, agent)
     L += _strain(d, agent)
     if feel := _feelings(d, agent, people):
         L.append(w.C_FEELINGS + "\n".join(feel))

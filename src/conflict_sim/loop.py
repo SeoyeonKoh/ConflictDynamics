@@ -568,8 +568,33 @@ class Loop:
             )
         return None
 
+    def _task_receipt(self, task_id: str, tick: int) -> None:
+        if not self.cfg.task_receipts_enabled:
+            return
+        task = self.env.org.tasks[task_id]
+        recipients = set(task.workers) | set(task.spec.reviewers)
+        if task.owner in self.env.org.manager:
+            recipients.add(self.env.org.manager[task.owner])
+        recipients |= {
+            later.owner for later in self.env.org.tasks.values()
+            if task_id in later.spec.depends_on and self.env.org.arrived(later)
+        }
+        receipt = {
+            "task": task.id, "owner": task.owner, "tick": tick,
+            "lifecycle": task.lifecycle, "approved_by": task.approved_by,
+            "summary": task.summary, "review_round": task.review_round,
+            "rejections": list(task.rejections),
+            "meaning": "Document available/review status only; not staffing, performance proof or customer acceptance.",
+        }
+        for name in sorted(n for n in recipients if n in self.env.org.agents):
+            self.agent(name).receive_task_receipt(receipt)
+        self._log(tick, "task", actor=task.id,
+                  payload={"change": "workflow_receipt", "recipients": sorted(n for n in recipients if n in self.env.org.agents), **receipt})
+
     def _notice(self, task_id: str, change: str, tick: int) -> None:
         """A finished task's team lets those working on the tasks after it know."""
+        if change in ("approved", "revision"):
+            self._task_receipt(task_id, tick)
         if change not in ("done", "approved"):
             return
         for task in self.env.org.tasks.values():
@@ -933,6 +958,7 @@ class Loop:
                 task.document = document
                 payload["document"] = document
             self._log(tick, "task", actor=task.id, target=writer, payload=payload)
+            self._task_receipt(task.id, tick)
 
     def _open_scheduled_meeting(self, meeting, tick: int) -> None:
         if self.cfg.weekly_operations:

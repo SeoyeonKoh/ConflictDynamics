@@ -91,7 +91,18 @@ def test_clones_are_identical_and_do_not_copy_paid_usage(tmp_path):
     cp = loop.checkpoint(include_live=True)
     atomic(source / "selected_checkpoint.json", {"scenario": "handoff_base_en", "state": cp})
     (source / "llm_audit.jsonl").write_text('{"event":"completion","total_tokens":10}\n')
+    for name in ("frames.jsonl", "inspect.jsonl"):
+        (source / name).write_text(
+            json.dumps({"tick": cp["tick"] - 1, "type": "frame"}) + "\n" +
+            json.dumps({"tick": cp["tick"] + 2, "type": "frame"}) + "\n" +
+            json.dumps({"type": "status", "state": "completed"}) + "\n"
+        )
     hashes = [clone_start(source, tmp_path / arm, loop.cfg, 4242) for arm in ARMS]
+    for arm in ARMS:
+        for name in ("frames.jsonl", "inspect.jsonl"):
+            copied = [json.loads(line) for line in (tmp_path / arm / name).read_text().splitlines()]
+            assert copied == [{"tick": cp["tick"] - 1, "type": "frame"}]
+
     assert len(set(hashes)) == 1
     assert all(not (tmp_path / arm / "llm_audit.jsonl").exists() for arm in ARMS)
     assert all(

@@ -244,6 +244,7 @@ class Agent:
     _recent: list[dict] = field(default_factory=list, init=False)  # what I did, and if refused
     # What I know about whether each of my tasks can be worked on: a form, not prose, kept from
     # the briefing, prerequisite notices, refusals and my own work (see `brief`).
+    _task_receipts: dict[str, dict] = field(default_factory=dict, init=False)
     _notes: dict[str, dict] = field(default_factory=dict, init=False)
     _left: int | None = field(default=None, init=False)  # the day I went home early
     _ate: tuple[int, int] | None = field(default=None, init=False)  # (day, tick) I last ate
@@ -608,6 +609,16 @@ class Agent:
 
     def _current_block(self, tick: int) -> PlanItem | None:
         return next((i for i in self.plan if i.until > tick), None)
+
+    def receive_task_receipt(self, receipt: dict) -> None:
+        """An actual workflow notification, delivered only to involved staff by the loop."""
+        row = dict(receipt)
+        self._task_receipts[row["task"]] = row
+        self.observe(
+            "Workflow receipt: " + json.dumps(row, ensure_ascii=False),
+            tick=row["tick"], importance=5, valence=0, arousal=0,
+            subjects=[row["owner"]] if row.get("owner") else [],
+        )
 
     def perceive(self, view: View, tick: int) -> list[MemoryRecord]:
         """Record what is in front of me — faces and messages — at the fixed observation cost.
@@ -1391,6 +1402,7 @@ class Agent:
             "asked": self._asked,
             "recent": self._recent,
             "notes": self._notes,
+            "task_receipts": self._task_receipts,
         }
 
     def restore(
@@ -1401,6 +1413,7 @@ class Agent:
         self._asked = list(data.get("asked", []))
         self._recent = list(data.get("recent", []))
         self._notes = dict(data.get("notes", {}))
+        self._task_receipts = dict(data.get("task_receipts", {}))
         self.memory.restore(data["memory"], records, vectors)
 
 

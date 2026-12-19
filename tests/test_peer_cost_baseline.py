@@ -83,3 +83,46 @@ def test_other_scenarios_keep_existing_review_and_customer_rules():
         a = next(t for t in old.environment.org.tasks if t.id == ident)
         b = next(t for t in new.environment.org.tasks if t.id == ident)
         assert a == b
+
+
+def test_v12_real_return_cost_and_observed_receipts_survive_restore():
+    import random
+    from conflict_sim.agent import human as hm
+    from conflict_sim.llm import DemoBackend
+    from conflict_sim.loop import Loop
+    cfg = build_company_config("release_quality_v12_reciprocal_decisions_en")
+    backend = DemoBackend()
+    agents = [Agent(spec, cfg, backend) for spec in cfg.agents]
+    env = Environment(cfg.environment, cfg.agents)
+    loop = Loop(cfg, agents, env, backend, random.Random(1), None)
+    try:
+        task = env.org.tasks["X-eng"]
+        env.advance(40)
+        task.lifecycle = "review"
+        task.worked = task.spec.effort_ticks
+        task.worked_by["HDS-005"] = 6
+        task.summary = "Actual proposal available; load performance remains unmeasured."
+        loop._task_receipt(task.id, 40)
+        assert "X-eng" in loop.agent("HDS-002")._task_receipts
+        assert "X-eng" in loop.agent("HDS-003")._task_receipts
+        assert "X-eng" not in loop.agent("HDS-013")._task_receipts
+        assert "X-eng" in loop.agent("HDS-001")._task_receipts
+        env.org.reject(task, "HDS-002", "Specify an adoption-compatible support option.", 41)
+        loop._notice(task.id, "revision", 41)
+        assert task.remaining == 4
+        target = loop.agent("HDS-005")
+        assert target._task_receipts[task.id]["lifecycle"] == "in_progress"
+        assert target._task_receipts[task.id]["rejections"][0]["by"] == "HDS-002"
+        restored = Agent(target.spec, cfg, backend)
+        restored.restore(target.snapshot(), target.memory.records, target.memory.vectors)
+        assert restored._task_receipts == target._task_receipts
+        text = "\n".join(hm.task_receipts(hm.Directory(cfg), restored))
+        assert "in_progress" in text and "adoption-compatible" in text
+        for tick in range(42, 46):
+            env.org.work(task, tick, actor="HDS-005")
+        assert task.lifecycle == "review" and task.worked_by["HDS-005"] == 10
+        env.org.approve(task, 46, "HDS-002", "Option accepted within remit.")
+        loop._notice(task.id, "approved", 46)
+        assert loop.agent("HDS-003")._task_receipts[task.id]["lifecycle"] == "done"
+    finally:
+        loop.close()
