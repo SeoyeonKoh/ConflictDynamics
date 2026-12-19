@@ -673,6 +673,13 @@ def measure(
     done = acceptance.done_tick if acceptance else None
     unresolved = done is None or done < checkpoint_tick
     return {
+        "provider_refused_speech_count": sum(
+            1
+            for e in rows(loop.writer.run_dir / "events.jsonl")
+            if e.get("payload", {}).get("reason") == "provider_refused_speech"
+        ),
+        "data_quality_note": "Provider refusals and empty speech are missing observations; "
+        "not voluntary silence",
         "missing_speech_count": sum(
             1
             for e in rows(loop.writer.run_dir / "events.jsonl")
@@ -1112,6 +1119,9 @@ class Trial:
                 "workers": config["workers"],
                 "trial_safe_plans": bool(config.get("trial_safe_plans", False)),
                 "trial_allow_speech_gaps": bool(config.get("trial_allow_speech_gaps", False)),
+                "trial_allow_provider_refusal_gaps": bool(
+                    config.get("trial_allow_provider_refusal_gaps", False)
+                ),
                 "max_days": config["days"],
             }
         )

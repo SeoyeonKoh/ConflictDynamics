@@ -385,10 +385,15 @@ class Session:
         try:
             text = agent.speak(thread, target, self.instructions.speak, seen=participant.last_seen)
         except LLMError as exc:
-            allow = getattr(getattr(agent, "config", None), "trial_allow_speech_gaps", False)
-            if not allow or "empty content" not in str(exc):
+            cfg = getattr(agent, "config", None)
+            empty = getattr(cfg, "trial_allow_speech_gaps", False) and "empty content" in str(exc)
+            refused = (getattr(cfg, "trial_allow_provider_refusal_gaps", False)
+                       and '"code": "pc_blocked"' in str(exc))
+            if not (empty or refused):
                 raise
-            event.update(posted=False, reason="technical_empty_speech", missing_observation=True)
+            event.update(posted=False, reason=("provider_refused_speech" if refused else
+                         "technical_empty_speech"), missing_observation=True,
+                         not_voluntary_silence=True)
             participant.last_seen = len(thread.utterances)
             return False
         thread.add(

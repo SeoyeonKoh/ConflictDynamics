@@ -392,6 +392,7 @@ class Config(ValidatedModel):
     seed_file: NonEmptyText | None = None
     agents: list[AgentSpec]
     backend: Literal["demo", "openai", "claude"] = "demo"
+    trial_allow_provider_refusal_gaps: bool = False  # preserve refusal as missing observation
     trial_allow_speech_gaps: bool = False  # record unavailable speech; never invent words
     trial_safe_plans: bool = False  # opt-in validation of impossible top-manager reports
     live: bool = False
