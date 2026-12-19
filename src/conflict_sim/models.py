@@ -431,6 +431,8 @@ class Config(ValidatedModel):
     # "engine": JSON views and engine field names (the default). "human": what the person knows,
     # told in Korean with names and task titles (agent/human.py, docs/agent-context-research.md).
     prompt_style: Literal["engine", "human"] = "engine"
+    conversation_recall_days: int = Field(default=1, ge=1, le=7)
+    conversation_recall_chars: int = Field(default=70, ge=70, le=500)
 
     # Company world (plan §1-1, §1-7, §2-6). None environment means a wiki run.
     environment: EnvironmentConfig | None = None

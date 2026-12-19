@@ -386,3 +386,31 @@ def test_every_call_opens_with_one_shared_prefix_across_agents_ticks_and_kinds(s
         heads.setdefault(head, set()).add(pid)
     assert any(len(people) > 1 for people in heads.values())
     assert len(heads) > 1  # several kinds of call under one tier 1
+
+
+def test_cross_day_recall_retains_observed_cost_and_excludes_future_and_other_people():
+    _, loop, _ = world(ticks=1)
+    cfg = loop.cfg.model_copy(update={"conversation_recall_days": 3, "conversation_recall_chars": 300})
+    d = hm.Directory(cfg)
+    agent = loop.agent("HDS-008")
+    detail = "Measured workload still displaces the committed delivery. " * 3
+    agent.observe("HDS-006 said: " + detail, tick=5, session_id="talk:5:HDS-006")
+    agent.observe("I said: I will check the task evidence.", tick=6, session_id="talk:5:HDS-006")
+    agent.observe("HDS-006 said: Not confirmed.", tick=7, session_id="talk:5:HDS-006")
+    agent.observe("HDS-013 said: unrelated", tick=8, session_id="talk:8:HDS-013")
+    agent.observe("HDS-006 said: FUTURE", tick=3 * d.day_span, session_id="talk:future")
+    rows = hm.talked(d, agent, 2 * d.day_span, ["HDS-006"])
+    assert len(rows) == 1 and detail.strip() in rows[0]
+    assert "Not confirmed" in rows[0]
+    assert "unrelated" not in rows[0] and "FUTURE" not in rows[0]
+    assert hm.talked(d, agent, 3 * d.day_span, ["HDS-006"], skip="talk:future") == []
+
+
+def test_v10_changes_recall_without_changing_constraints_or_tasks():
+    old = build_company_config("release_quality_v9_draft_en")
+    new = build_company_config("release_quality_v10_recall_en")
+    assert old.conversation_recall_days == 1
+    assert new.conversation_recall_days == 3 and new.conversation_recall_chars == 300
+    assert old.environment == new.environment
+    assert old.scenario.meetings == new.scenario.meetings
+    assert old.max_days == new.max_days == 3

@@ -77,6 +77,8 @@ class Directory:
     def __init__(self, config: Config):
         self.meetings = config.scenario.meetings
         self.operations = config.weekly_operations
+        self.recall_days = config.conversation_recall_days
+        self.recall_chars = config.conversation_recall_chars
         self.language = config.language
         self.w = words(config.language)
         self.weekday = config.start_weekday
@@ -559,14 +561,15 @@ _SAID = re.compile(r"(?s)(?:I said(?: to (\S+))?|(\S+) said|(\S+) wrote to me): 
 
 def talked(d: Directory, agent, tick: int, people=(), skip: str | None = None,
            most: int = 4) -> list[str]:  # fmt: skip
-    """Today's conversations as one remembers them: with whom, and the last words said — what
+    """Recent personally observed conversations (one day by default): with whom, and the last words said — what
     was settled is in them. Without this the same plan was agreed again and again (r10_human-v2:
     two colleagues agreed six times to go over the screens together). With `people`, only the
     conversations with any of them; `skip` is the one going on now."""
     me, day, w = agent.name, tick // d.day_span, d.w
     sessions: dict[str, list[tuple[int, str, str | None, str]]] = {}
     for r in agent.memory.records:
-        if not r.session_id or r.session_id == skip or r.created_tick // d.day_span != day:
+        within_window = day - d.recall_days < r.created_tick // d.day_span <= day
+        if not r.session_id or r.session_id == skip or not within_window or r.created_tick > tick:
             continue
         if m := _SAID.fullmatch(r.description):
             to, said_by, wrote, text = m.groups()
@@ -578,8 +581,9 @@ def talked(d: Directory, agent, tick: int, people=(), skip: str | None = None,
         others = list(dict.fromkeys(x for _, s, to, _ in lines for x in (s, to) if x and x != me))
         if not others or (people and not set(others) & set(people)):
             continue
-        said = " → ".join(f'{w.ME if s == me else d.who(s)} "{_clip(d.humanize(t), 70)}"'
-                          for _, s, _, t in lines[-2:])  # fmt: skip
+        recalled = lines[-2:] if d.recall_days == 1 else lines[:1] + lines[max(1, len(lines) - 2):]
+        said = " → ".join(f'{w.ME if s == me else d.who(s)} "{_clip(d.humanize(t), d.recall_chars)}"'
+                          for _, s, _, t in recalled)  # fmt: skip
         if all(s == me for _, s, _, _ in lines):
             # Nobody answered: not an open thread to pursue (r10_human-v5: a lunch-menu question
             # left unanswered was raised again at 15:15 and 16:30, and re-planned as a first task).

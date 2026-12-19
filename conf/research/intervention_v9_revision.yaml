@@ -104,5 +104,8 @@ implementation_remaining:
 - authorized actual owner/priority/due mutation and non-noop validation for T3
 - speaker-address enforcement in generated dialogue and semantic fidelity review
 execution:
+  service_tier: flex
+  standard_fallback: false
+  observer_paid_calls_service_tier: flex
   paid_api_run_started: false
   run_old_completed_trials_again: false

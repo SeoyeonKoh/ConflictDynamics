@@ -1140,8 +1140,8 @@ class Trial:
                 update={
                     "max_tokens_decide": 4096,
                     "max_tokens_speak": 4096,
-                    "flex": False,
-                    "flex_fallback": True,
+                    "flex": True,
+                    "flex_fallback": False,
                 }
             )
             raw = make_backend(
@@ -1308,7 +1308,7 @@ class Trial:
             folder = self.root / "states" / f"state-{index + 1}"
             seed = self.spec["generation_seed"] + index
             cfg = Config.model_validate(
-                self.cfg.model_dump() | {"random_seed": seed, "flex": False, "flex_fallback": True}
+                self.cfg.model_dump() | {"random_seed": seed, "flex": True, "flex_fallback": False}
             )
             self.progress("generating_checkpoints", generation_attempt=index + 1)
             if not (folder / "selected_checkpoint.json").exists():
@@ -1398,16 +1398,8 @@ class Trial:
 
     def run_set(self, state_index, source, checkpoint, repeat):
         started = time.monotonic()
-        remaining = self.spec["states"] * self.spec["repeats"] - len(self.times)
-        available = (self.deadline - datetime.now(KST)).total_seconds() - self.spec[
-            "postprocess_allowance_seconds"
-        ]
-        standard = [r["seconds"] for r in self.times if r.get("service_tier") == "standard"]
-        baseline_seconds = statistics.median(standard) if standard else 1800
-        projected_flex = (
-            remaining * baseline_seconds / self.spec.get("parallel_sets", 1) + baseline_seconds * 2
-        )
-        use_flex = bool(self.times) and projected_flex < available * 0.85
+        # Cost policy: deadlines must never silently upgrade paid requests.
+        use_flex = True
         seed = self.spec["repeat_seed"] + state_index * self.spec["repeats"] + repeat
         arm_order = list(ARMS)
         random.Random(seed).shuffle(arm_order)
@@ -1420,7 +1412,7 @@ class Trial:
             folders[arm] = folder
             cfg = Config.model_validate(
                 self.cfg.model_dump()
-                | {"random_seed": seed, "flex": use_flex, "flex_fallback": True}
+                | {"random_seed": seed, "flex": use_flex, "flex_fallback": False}
             )
             if not folder.exists():
                 hashes.append(clone_start(source, folder, cfg, seed))
