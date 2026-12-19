@@ -426,6 +426,8 @@ class Environment:
                 if not task.done and role in ("owner", "contributor", "helper", "reviewer")
                 else []
             ),
+            required_document_facts=list(task.spec.required_document_facts),
+            forbidden_document_patterns=list(task.spec.forbidden_document_patterns),
             rejections=list(task.rejections),
             project=task.spec.group,
             cross=task.spec.cross,

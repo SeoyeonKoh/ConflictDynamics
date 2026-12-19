@@ -98,6 +98,7 @@ class ExtraTask(ValidatedModel):
     depends_on: list[str] = []
     assign_scope: str | None = None
     reviewers: list[str] = []
+    named_review_only: bool = False
     skills: list[str] = []
     arrives: int | None = None
 
@@ -105,6 +106,8 @@ class ExtraTask(ValidatedModel):
 class Deliverable(ValidatedModel):
     format: str
     criteria: str
+    required_facts: list[str] = []
+    forbidden_patterns: list[str] = []
 
 
 class Measure(ValidatedModel):
@@ -276,6 +279,7 @@ def build_config(
             depends_on=t.depends_on,
             authority_scope=t.assign_scope,
             reviewers=t.reviewers,
+            named_review_only=t.named_review_only,
             skills=t.skills,
             arrives=t.arrives,
         )  # fmt: skip
@@ -287,6 +291,16 @@ def build_config(
         t.model_copy(update={"materials": scenario.materials[t.id]})
         if t.id in scenario.materials
         else t
+        for t in tasks
+    ]
+    # Apply task-specific document rules to extra tasks as well as preset tasks.
+    tasks = [
+        t.model_copy(update={
+            "deliverable": scenario.deliverables[t.id].format,
+            "criteria": scenario.deliverables[t.id].criteria,
+            "required_document_facts": scenario.deliverables[t.id].required_facts,
+            "forbidden_document_patterns": scenario.deliverables[t.id].forbidden_patterns,
+        }) if t.id in scenario.deliverables else t
         for t in tasks
     ]
     if (default := scenario.default_deliverable) is not None:

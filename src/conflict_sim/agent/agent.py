@@ -1088,7 +1088,20 @@ class Agent:
         if task.deliverable is None:
             reply = self._ask(SUMMARY_INSTRUCTIONS, payload, TaskSummary, "task summary")
             return reply.summary, None
-        reply = self._ask(DELIVERABLE_INSTRUCTIONS, payload, TaskDeliverable, "deliverable")
+        def check_facts(reply):
+            missing = [fact for fact in task.required_document_facts if fact not in reply.document]
+            if missing:
+                raise ValueError(f"Copy these authoritative requirements verbatim: {missing}")
+            text = reply.document + "\n" + reply.summary
+            if any(re.search(pattern, text, re.I) for pattern in task.forbidden_document_patterns):
+                raise ValueError(
+                    "Document contradicts authoritative requirements; use finished_task materials "
+                    "and required_document_facts, not alternate target numbers"
+                )
+
+        reply = self._ask(
+            DELIVERABLE_INSTRUCTIONS, payload, TaskDeliverable, "deliverable", check=check_facts
+        )
         return reply.summary, reply.document
 
     def _spare(self, item: PlanItem) -> None:
