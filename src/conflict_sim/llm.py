@@ -813,6 +813,13 @@ class OpenAIBackend:
             schema_chars=len(json.dumps(options.get("response_format", {}))),
             **completion_metadata(system, prompt),
             finish_reason=response.choices[0].finish_reason if response.choices else None,
+            response_content_chars=(len(response.choices[0].message.content or "")
+                                    if response.choices else None),
+            response_nonwhitespace_chars=(len((response.choices[0].message.content or "").strip())
+                                           if response.choices else None),
+            response_refusal=bool(response.choices[0].message.refusal) if response.choices else None,
+            response_tool_calls=(bool(getattr(response.choices[0].message, "tool_calls", None))
+                                 if response.choices else None),
         )
         if response.usage is None:
             raise LLMError("LLM returned no usage; cannot enforce the run token budget")
