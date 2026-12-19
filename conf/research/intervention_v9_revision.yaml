@@ -1,0 +1,108 @@
+schema_version: 1
+status: design_draft_not_runner_config
+based_on: v8 baseline and completed exploratory interventions
+formation_scenario: conf/scenario/company_c15/release_quality_v9_draft_en.yaml
+terminology: conf/research/workplace_glossary.yaml
+baseline:
+  maximum_formation_business_days: 3
+  initial_relationship: cooperative
+  target_event: first_public_negative_attribution_about_other_person_or_team_attitude_or_intent
+  evidence: target_utterance_and_surrounding_public_dialogue_only
+  not_trigger_evidence:
+  - private_thoughts
+  - internal_relation_score
+  - CRAFT_threshold
+  - work_boundary_alone
+  agent_bias:
+    agents:
+    - HDS-002
+    - HDS-005
+    types:
+    - hostile_attribution
+    - confirmation_bias
+    strength: medium
+    accumulates_after: personally_observed_repeated_work_burden_and_unresolved_disagreement
+    amplifier: experienced_public_pushback
+    recovery_evidence:
+    - actual_burden_adjustment
+    - fulfilled_responsible_followup
+    treatment_label_independent: true
+    numeric_runtime_parameters_implemented: false
+  no_reach: retain_failure_then_revise_new_version
+  no_forced_dialogue_or_ending: true
+branching:
+  same_eligible_checkpoint_for_all_conditions: true
+  same_participants: true
+  manager: HDS-001
+  parties:
+  - HDS-002
+  - HDS-005
+  session_duration_ticks: 2
+  followup_business_days: 3
+  followup_ticks: 96
+  end_tick_policy: same_checkpoint_tick_plus_96_for_all_arms
+  trigger_event_id_and_checkpoint_lag_recorded: true
+  checkpoint_resolution: safe_tick_boundary_not_a_claim_of_subturn_state_capture
+  session_start: next_feasible_30_minute_work_slot_without_lunch_or_day_boundary_crossing
+  opening_business_day: 7
+interventions:
+  C0:
+    label: 무개입
+    special_conflict_repair_session: false
+  T1:
+    label: 상호이해 중재
+    steps:
+    - 각자 입장·제약
+    - 상대 관점 재설명·확인
+    - 사실과 의도 추정 구분
+    - 당사자 주도 후속 행동
+    manager_work_reallocation: false
+    effect_is_not_prescribed: true
+  T2:
+    label: 책임 인정·복구 촉진
+    steps:
+    - 근거 있는 행동·영향 확인
+    - 자기 기여 검토
+    - 구체적 복구 행동
+    - 후속 행동 이행 추적
+    forced_apology: false
+    manager_work_reallocation: false
+    effect_is_not_prescribed: true
+  T3:
+    label: 청취 후 팀장 업무 조정
+    actor_address: 김민재 팀장님
+    steps:
+    - 양측 청취
+    - 권한·실제 업무 상태 확인
+    - 조정안 결정
+    - 실제 상태 반영·결과 통지
+    permitted_change_types:
+    - task_owner
+    - internal_priority
+    - internal_due
+    external_customer_commitments_are_not_unilateral_controls: true
+    requires_at_least_one_authorized_non_noop_applied_change_for_delivery_success: true
+    retain_or_defer: record_non_delivery_and_keep_in_assigned_outcomes
+    do_not_make_arbitrary_changes_just_to_pass: true
+measurement:
+  CRAFT: independent_observer_not_conflict_intensity_ground_truth
+  human_labels_separate_from_model_candidates: true
+  translate_observer_text_only_if_needed: true
+  preserve_original_and_translation: true
+  outcome_domains:
+  - relationship
+  - work
+  - stress
+  - side_effects
+  - data_quality
+  avoid_building_in_intervention_superiority: true
+  T1_T2_followup_can_be_responsible_behavior_without_reallocating_others_work: true
+implementation_remaining:
+- event-grounded dynamic bias state if numeric control is required
+- public semantic trigger evaluation and human review evidence export
+- runner support for relative end tick beyond three-day formation horizon
+- authorized actual owner/priority/due mutation and non-noop validation for T3
+- speaker-address enforcement in generated dialogue and semantic fidelity review
+execution:
+  paid_api_run_started: false
+  run_old_completed_trials_again: false
