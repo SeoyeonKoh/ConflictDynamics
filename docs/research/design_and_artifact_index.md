@@ -4,6 +4,7 @@
 |---|---|
 |현재 목표·판정·정보 범위·API 실패·분기 정책|[실험 운영 정책](experiment_operating_policy.md)|
 |버전별 실제 결과와 제한|[v9–v12 현황](baseline_v9_v12_status_20261220.md)|
+|v11 대비 v12 최종 비교·실제 수정시간·판정 근거|[최종 검토](v12_final_review_20261220.md)|
 |동일 체크포인트의 네 조건 비교 실행기|[intervention_trial.py](../../src/conflict_sim/intervention_trial.py), [설계](intervention_trial_runner.md)|
 |영문 출시 책임 베이스라인의 기존 계열(v8 포함)|[release_quality_base_en.yaml](../../conf/scenario/company_c15/release_quality_base_en.yaml), 과거 동결 커밋 dc80ccc|
 |협조적 초기 관계·조건부 편향 안내|[v9 YAML](../../conf/scenario/company_c15/release_quality_v9_draft_en.yaml), [변경 이유](v9_revision_changes.md)|
