@@ -148,6 +148,8 @@ class C15Scenario(ValidatedModel):
     preset: str = "large_korean_enterprise_20"
     language: str = "English"
     prompt_style: Literal["engine", "human"] = "engine"  # see Config.prompt_style
+    conversation_recall_days: int = Field(default=1, ge=1, le=7)
+    conversation_recall_chars: int = Field(default=70, ge=70, le=500)
     relation_appraisal: Literal["listener", "llm"] = "listener"
     start_weekday: int = Field(default=0, ge=0, le=4)  # see Config.start_weekday
     projects: list[Project] = []
@@ -358,6 +360,8 @@ def build_config(
         scenario=scenario.engine,
         language=scenario.language,
         prompt_style=scenario.prompt_style,
+        conversation_recall_days=scenario.conversation_recall_days,
+        conversation_recall_chars=scenario.conversation_recall_chars,
         start_weekday=scenario.start_weekday,
         stream_map=str(COMPANY_MAP),
         **kwargs,

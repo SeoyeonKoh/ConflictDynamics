@@ -232,6 +232,8 @@ def test_parallel_generation_does_not_replace_ineligible_states(tmp_path, monkey
     calls = []
 
     def execute(folder, cfg, observer):
+        assert cfg.flex is True
+        assert cfg.flex_fallback is False
         calls.append(cfg.random_seed)
 
     monkeypatch.setattr(trial, "execute", execute)
