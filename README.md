@@ -10,6 +10,7 @@ LLM 에이전트들의 업무 의존성, 대화, 기억과 관계 변화를 살�
 ## 출시 책임 갈등 실험 진행
 
 `experiment/handoff-baseline` 브랜치에서 기획·개발 간 출시 범위와 품질 책임 갈등을 연구합니다.
+[핵심 설계·정책·YAML·실행기 목록](docs/research/design_and_artifact_index.md)과
 [v9–v12 실행 결과와 제한](docs/research/baseline_v9_v12_status_20261220.md)에 변경·검증·중단 원인을 정리했습니다.
 v9–v11은 업무 공방이 지속됐지만 공개적인 관계 갈등 기준에 미도달했고, v12는 API 빈 발화로 일시 중단됐습니다.
 관계 갈등 안정화 또는 개입 효과 검증이 완료된 상태는 아닙니다.
