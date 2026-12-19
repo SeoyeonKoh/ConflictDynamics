@@ -431,3 +431,21 @@ def test_spoken_to_alone_one_answers_as_much_as_one_wants_to():
     group.rng = Draw(7)
     group.step(1)
     assert len(group.thread.utterances) == 2 and group.finished == "silence"
+
+
+def test_facilitated_floor_can_respond_without_new_posts_and_without_random_gate():
+    agents = [ScriptedAgent('A', urge=.01), ScriptedAgent('B', urge=.01)]
+    s = session(agents, rule='facilitated', seen=2, turns_per_tick=4,
+                keep_open=True, facilitation_stages=['Explain constraints', 'Restate perspective'])
+    events=s.step(1)
+    assert len([e for e in events if e['posted']]) == 4
+    assert [e['agent'] for e in events] == ['A','B','A','B']
+    assert all(e['facilitated_invitation'] for e in events)
+
+
+def test_facilitated_floor_respects_declining_invitation():
+    s = session([ScriptedAgent('A', urge=0),ScriptedAgent('B', urge=0)],
+                rule='facilitated',seen=2,turns_per_tick=2,keep_open=True)
+    events=s.step(1)
+    assert all(e['reason']=='declined_invitation' for e in events)
+    assert len(s.thread.utterances)==2
