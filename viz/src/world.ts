@@ -1,4 +1,5 @@
 import type { Line, SessionInfo } from './conversations';
+import { dayClock, DAY_SPAN, hm, shortClock } from './time';
 import type { EngineEvent, Event, Frame, Hello, Inspect, PlanItem, Resource, ServerMessage, Status, Task } from './messages';
 
 /** A plan block with the tick it starts at (the end of the block before it). */
@@ -25,6 +26,16 @@ export class World {
   /** A replay's engine log, loaded once; hello leaves it alone. */
   engineEvents: EngineEvent[] = [];
   error: string | null = null;
+  /** Ticks from one morning to the next. Set by the journal: hello leaves overtime out of it. */
+  span = DAY_SPAN;
+
+  private get days() { return Math.max(this.hello?.config.max_days ?? 1, (this.frame?.day ?? 0) + 1); }
+  /** "1일차 16:00", the moment on screen. */
+  when(tick: number) { return dayClock(tick, this.span); }
+  /** "16:00": the day is known from beside it. */
+  clock(tick: number) { return hm(tick % this.span); }
+  /** "16:00", with its day only in a run of several: lists, records and deadlines. */
+  at(tick: number) { return shortClock(tick, this.span, this.days); }
 
   /** A person as people know them: the display name, the id when there is none (old journals,
    * or a name not loaded yet). Ids stay in hover titles, never in the main text. */
@@ -87,8 +98,7 @@ export class World {
 
   /** A new plan (made at arrival, or re-made) keeps today's finished blocks and replaces the rest. */
   private notePlan(agent: string, plan: PlanItem[], tick: number) {
-    const span = this.hello?.config.ticks_per_day ?? 32;
-    const day = Math.floor(tick / span) * span;
+    const day = Math.floor(tick / this.span) * this.span;
     const kept = (this.plans.get(agent) ?? []).filter(b => b.start >= day && b.until <= tick);
     let start = kept.at(-1)?.until ?? Math.min(tick, plan[0]?.until ?? tick);
     const blocks: Block[] = [...kept];

@@ -1,6 +1,6 @@
 // The conversation tab: every talk, meeting and message as one thread, read start to end, with
 // the thought behind each line behind a toggle (spec 5.5, mockup conversation.html).
-import { t } from './i18n';
+import { place, t } from './i18n';
 import type { EngineEvent } from './messages';
 import type { World } from './world';
 
@@ -87,12 +87,7 @@ export class ConversationTab {
     }
     const current = list.find(c => c.id === this.selected) ?? list[0];
     this.selected = current.id;
-    const span = w.hello?.config.ticks_per_day ?? 34;
-    const clock = (tick: number) => {
-      const m = 9 * 60 + 15 * (tick % span);
-      return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-    };
-    const when = (tick: number) => t('dayClock', { day: Math.floor(tick / span) + 1, clock: clock(tick) });
+    const clock = (tick: number) => w.clock(tick), when = (tick: number) => w.when(tick);
     const name = (id: string) => w.people.get(id)?.name ?? id;
 
     const items = el('div', 'conv-list');
@@ -102,7 +97,7 @@ export class ConversationTab {
       top.append(el('span', `k k-${c.kind}`, t(c.kind)), el('span', 'when', when(c.first)));
       const who = c.participants.map(name);
       b.append(top, el('b', '', who.slice(0, 4).join(' · ') + (who.length > 4 ? ` +${who.length - 4}` : '')),
-        el('small', '', [c.place, t('lines', { n: c.lines.length })].filter(Boolean).join(' · ')));
+        el('small', '', [c.place && place(c.place), t('lines', { n: c.lines.length })].filter(Boolean).join(' · ')));
       b.onclick = () => { this.selected = c.id; this.render(); };
       items.append(b);
     }
@@ -112,11 +107,22 @@ export class ConversationTab {
     const box = el('input');
     box.type = 'checkbox';
     box.checked = this.allOpen;
-    box.onchange = () => { this.allOpen = box.checked; this.openThoughts.clear(); this.render(); };
+    box.onchange = () => { // in place, not a repaint: the tick being drawn would be cut off
+      this.allOpen = box.checked;
+      this.openThoughts.clear();
+      thread.querySelectorAll('details').forEach(d => { d.open = box.checked; });
+    };
     all.append(box, ` ${t('thoughtsAll')}`);
-    head.append(el('h3', '', `${t(current.kind)}${current.place ? ` · ${current.place}` : ''}`), all);
+    head.append(el('h3', '', `${t(current.kind)}${current.place ? ` · ${place(current.place)}` : ''}`), all);
     const thread = el('div', 'conv-thread');
-    thread.append(head, el('p', 'muted', `${when(current.first)} – ${clock(current.last)} · ${current.participants.map(name).join(', ')}`));
+    const faces = el('div', 'avatars');
+    faces.setAttribute('aria-hidden', 'true'); // the line below names everyone
+    for (const id of current.participants) {
+      const face = el('span', 'avatar', name(id).slice(0, 1));
+      face.title = name(id);
+      faces.append(face);
+    }
+    thread.append(head, faces, el('p', 'muted', `${when(current.first)} – ${clock(current.last)} · ${current.participants.map(name).join(', ')}`));
     current.lines.forEach((line, i) => {
       const key = `${current.id}#${i}`;
       const row = el('div', 'conv-line');

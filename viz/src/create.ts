@@ -3,7 +3,9 @@
 // `create.html?draft=<id>` opens that draft; without it the start screen lists drafts to continue.
 import { t, translate, type Key } from './i18n';
 import { applyTheme, getLang } from './prefs';
-import { api, ApiError, dialog, h, ICONS, langSwitch, navPill, segmented } from './ui';
+import { closeToast, confetti, openToast, revealText, shake, skeleton, successCheck, swapIcon, swapText } from './motion';
+import { duration, hm, OVERTIME, shortClock } from './time';
+import { api, ApiError, dialog, h, ICONS, langSwitch, navPill, paidTag, searchBox, segmented } from './ui';
 
 applyTheme();
 translate();
@@ -41,7 +43,7 @@ interface ScenarioPart {
   task_runtime?: { id: string; effort_ticks: number; due: number }[]; projects?: Project[]; extra_tasks?: Extra[];
   engine?: { meetings?: Meeting[]; shocks?: Shock[] };
   weekly_operations?: { lunch_start_tick?: number; blocks?: Block[] } | null;
-  unassigned?: string[]; ticks_per_day?: number | null; max_days?: number;
+  unassigned?: string[]; ticks_per_day?: number | null; overtime_ticks?: number; max_days?: number;
   research_question?: string; manipulated_variable?: string; fixed_variables?: string[]; manipulation_check?: string[];
 }
 interface Version {
@@ -67,10 +69,6 @@ const EACH_LIMIT = 200_000, ALL_LIMIT = 1_000_000; // the server's attachment li
 const list = <T>(x: unknown): T[] => (Array.isArray(x) ? (x as T[]) : []);
 const bytes = (text: string) => new Blob([text]).size;
 const when = (iso: string) => (iso ? new Date(iso).toLocaleString(getLang(), { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '');
-const hhmm = (tick: number) => {
-  const minutes = 9 * 60 + 15 * tick;
-  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
-};
 const short = (value: unknown, limit = 80) => {
   const text = value === undefined ? '—' : typeof value === 'string' ? value : JSON.stringify(value);
   return text.length > limit ? `${text.slice(0, limit)}…` : text;
@@ -103,10 +101,11 @@ function topNav(withList: boolean): HTMLElement {
 
 function toast(children: (Node | string)[], kind = '') {
   document.querySelector('.cg-toast')?.remove();
-  const el = h('div', { class: `cg-toast ${kind}`, role: 'status' }, ...children);
+  const el = h('div', { class: `cg-toast ${kind}`, role: 'status' }, kind === 'ok' ? successCheck() : null, ...children);
   document.body.append(el);
-  setTimeout(() => el.classList.add('out'), 8000);
-  setTimeout(() => el.remove(), 8600);
+  openToast(el);
+  if (kind === 'bad') setTimeout(() => shake(el), 380); // after it has arrived
+  setTimeout(() => closeToast(el, () => el.remove()), 8000);
 }
 
 /** A check line that reports a failure: a generation that failed or a check that did not pass. */
@@ -120,8 +119,40 @@ const factorName = (f: string | null | undefined) => (f ? (FACTORS[f] ? t(FACTOR
 // Department dots: a calm set that reads on both themes.
 const DEPT_COLORS = ['#41a1cf', '#e2604f', '#3f7f5a', '#c08a2b', '#8a6fc7', '#d07aa6', '#4f8f9f', '#8d8f8a'];
 
+async function newScratch() {
+  try {
+    const d = await api<Draft>('/api/drafts', { method: 'POST', body: { mode: 'scratch' } });
+    location.href = `/create.html?draft=${d.id}`;
+  } catch (error) { toast([errorText(error)], 'bad'); }
+}
+
+/** The + beside the work screen's nav: start another draft without going back to the list. */
+function gooeyPlus(): HTMLElement {
+  const blobs = h('span', { class: 'goo-blobs', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
+  const plus = h('button', { type: 'button', class: 'goo-plus', title: t('newDraft'), 'aria-label': t('newDraft'), 'aria-expanded': 'false' });
+  plus.innerHTML = ICONS.plus;
+  const item = (label: Key, run: () => Promise<void>) => {
+    const b = h('button', { type: 'button', class: 'goo-item' }, t(label));
+    b.onclick = () => { open(false); void run(); };
+    return b;
+  };
+  const goo = h('div', { class: 'goo' }, blobs, plus, item('newScratch', newScratch), item('fromScenario', pickSource));
+  // The blur melts the blobs together; the steep alpha ramp gives them a hard edge again.
+  goo.insertAdjacentHTML('beforeend', '<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="goo"><feGaussianBlur stdDeviation="7"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"/></filter></svg>');
+  const open = (on: boolean) => {
+    goo.classList.toggle('open', on);
+    plus.setAttribute('aria-expanded', String(on));
+  };
+  plus.onclick = () => open(!goo.classList.contains('open'));
+  document.addEventListener('click', e => { if (!goo.contains(e.target as Node)) open(false); });
+  goo.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); plus.focus(); } });
+  return goo;
+}
+
 // ---- start screen ----
 async function start() {
+  const loading = skeleton(t('loading'), 5);
+  root.replaceChildren(h('div', { class: 'cg-start' }, topNav(false), loading));
   const [drafts, settings] = await Promise.all([
     api<Listed[]>('/api/drafts').catch(() => null),
     api<Settings>('/api/settings').catch(() => null),
@@ -132,12 +163,7 @@ async function start() {
     b.onclick = onClick;
     return b;
   };
-  const scratch = choice('✦', 'fromScratch', 'fromScratchDesc', async () => {
-    try {
-      const d = await api<Draft>('/api/drafts', { method: 'POST', body: { mode: 'scratch' } });
-      location.href = `/create.html?draft=${d.id}`;
-    } catch (error) { toast([errorText(error)], 'bad'); }
-  });
+  const scratch = choice('✦', 'fromScratch', 'fromScratchDesc', () => void newScratch());
   const variant = choice('⎘', 'fromScenario', 'fromScenarioDesc', () => void pickSource());
   const rows = drafts === null ? [h('p', { class: 'hint warn' }, t('serverDown'))]
     : drafts.length === 0 ? [h('p', { class: 'hint' }, t('noDrafts'))]
@@ -151,7 +177,8 @@ async function start() {
       h('p', { class: 'cg-lede' }, t('createFlow'))),
     h('section', { class: 'cg-card' }, h('div', { class: 'label' }, t('newDraft')), h('div', { class: 'cg-news' }, scratch, variant),
       providerNote(settings)),
-    h('section', { class: 'cg-card' }, h('div', { class: 'label' }, t('continueDraft')), h('div', { class: 'cg-drafts' }, ...rows))));
+    h('section', { class: 'cg-card' }, h('div', { class: 'label' }, t('continueDraft')), h('div', { class: 'cg-drafts loaded' }, ...rows))));
+  revealText(root.querySelector('h1')!);
 }
 
 /** One line saying why sending is off, or null when it is on. */
@@ -181,11 +208,10 @@ async function pickSource() {
     return b;
   });
   scl.append(...cards);
-  const search = h('input', { class: 'search', placeholder: t('searchScenario') }) as HTMLInputElement;
-  search.oninput = () => {
-    const q = search.value.trim().toLowerCase();
+  const search = searchBox(t('searchScenario'), value => {
+    const q = value.trim().toLowerCase();
     cards.forEach((c, i) => { c.hidden = !catalog[i].name.toLowerCase().includes(q); });
-  };
+  });
   const back = h('button', { type: 'button' }, t('back'));
   const ok = h('button', { type: 'button', class: 'primary-btn' }, t('startVariant'));
   const note = h('p', { class: 'hint' }, t('variantNote'));
@@ -202,6 +228,7 @@ async function pickSource() {
       ok.disabled = false;
       note.className = 'hint warn';
       note.textContent = errorText(error);
+      shake(note);
     }
   };
   ok.onclick = () => void go();
@@ -213,6 +240,7 @@ const TABS: [Tab, Key][] = [['org', 'tabOrg'], ['people', 'tabPeople'], ['work',
   ['experiment', 'tabExperiment'], ['yaml', 'tabYaml']];
 
 async function work(id: string) {
+  root.replaceChildren(h('div', { class: 'cg-start' }, topNav(true), skeleton(t('loading'), 2, 'cards')));
   let draft: Draft;
   try {
     draft = await api<Draft>(`/api/drafts/${encodeURIComponent(id)}`);
@@ -232,14 +260,14 @@ async function work(id: string) {
   const mode = h('span', { class: 'cg-mode' });
   const bar = h('header', { class: 'cg-bar' }, navPill([{ href: '/', icon: ICONS.home, label: t('menu') },
     { href: '/create.html', icon: ICONS.list, label: t('draftList') }]),
-  h('div', { class: 'cg-title' }, title, mode), langSwitch(() => location.reload()));
+  gooeyPlus(), h('div', { class: 'cg-title' }, title, mode), langSwitch(() => location.reload()));
 
   const log = h('div', { class: 'cg-log', 'aria-live': 'polite' });
   const chips = h('div', { class: 'cg-chips' });
   const input = h('textarea', { rows: '3', placeholder: t('askPlaceholder') }) as HTMLTextAreaElement;
   const picker = h('input', { type: 'file', accept: '.md,text/markdown', multiple: '', hidden: '' }) as HTMLInputElement;
   const attach = h('button', { type: 'button', class: 'cg-attach', title: t('attachHint') }, `📎 ${t('attachMd')}`);
-  const send = h('button', { type: 'button', class: 'primary-btn cg-send' }, t('send'));
+  const send = h('button', { type: 'button', class: 'primary-btn cg-send' }, h('span', { class: 'swap' }, t('send')), settings?.provider === 'openai' ? paidTag() : null);
   const reason = h('div', { class: 'cg-reason' });
   // Sending is a paid call: say so by the Send button (model and per-message cap from the server).
   const cost = settings?.provider === 'openai' && settings.model_decide && settings.generation_token_cap
@@ -256,7 +284,7 @@ async function work(id: string) {
   const body = h('div', { class: 'cg-pbody' });
   const status = h('div', { class: 'cg-status' });
   const savedLine = h('div', { class: 'cg-saved' });
-  const save = h('button', { type: 'button', class: 'primary-btn cg-savebtn' }, t('saveDraft'));
+  const save = h('button', { type: 'button', class: 'primary-btn cg-savebtn' }, h('span', { class: 'swap' }, t('saveDraft')));
   const saveWhy = h('span', { class: 'cg-why' });
   const preview = h('section', { class: 'cg-panel cg-preview' }, h('div', { class: 'cg-phead' }, versions, tabs), body,
     h('div', { class: 'cg-pfoot' }, status, h('div', { class: 'cg-saverow' }, savedLine, h('span', { class: 'spacer' }), saveWhy, save)));
@@ -282,7 +310,7 @@ async function work(id: string) {
     if (pending) {
       lines.push(h('div', { class: 'cg-msg user' }, h('div', { class: 'cg-bubble' }, pending.text,
         ...pending.files.map(name => h('span', { class: 'cg-filetag' }, `📄 ${name}`)))));
-      lines.push(h('div', { class: 'cg-msg ai' }, h('div', { class: 'cg-bubble cg-busy' }, t('generating'), h('span', { class: 'cg-dots' }))));
+      lines.push(h('div', { class: 'cg-msg ai' }, h('div', { class: 'cg-bubble cg-busy organic' }, h('span', { class: 'shimmer' }, t('generating')), h('span', { class: 'cg-dots' }))));
     }
     log.replaceChildren(...lines);
     log.scrollTop = log.scrollHeight;
@@ -299,6 +327,7 @@ async function work(id: string) {
     input.disabled = busy;
     attach.disabled = busy;
     send.disabled = busy || saving || blocked !== null;
+    swapText(send.firstElementChild as HTMLElement, t(busy ? 'sending' : 'send'));
     reason.replaceChildren(...(blocked ? [`${t(blocked)} `, h('a', { href: '/#settings' }, t('openSettings'))] : []));
     reason.hidden = !blocked;
   };
@@ -343,6 +372,7 @@ async function work(id: string) {
         try { show(await api<Draft>(`/api/drafts/${draft.id}`)); } catch { /* keep what is on screen */ }
       }
       toast([errorText(error)], 'bad');
+      shake(input);
     } finally {
       busy = false;
       pending = null;
@@ -454,11 +484,9 @@ async function work(id: string) {
     }))];
   }
 
-  const span = (ticks: number) => t('effort', { n: ticks, min: ticks * 15 });
   const dueAt = (v: Version, tick: number) => {
-    const s = v.scenario, perDay = s.ticks_per_day || 34, days = s.max_days || 1;
-    const day = Math.min(Math.floor(tick / perDay), days - 1);
-    return days > 1 ? t('dayAt', { day: day + 1, clock: hhmm(tick - day * perDay) }) : hhmm(tick);
+    const s = v.scenario;
+    return shortClock(tick, (s.ticks_per_day || 32) + (s.overtime_ticks ?? OVERTIME), s.max_days || 1);
   };
   const meta = (...parts: (string | Node | null | false)[]) =>
     h('div', { class: 'cg-meta' }, ...parts.filter((p): p is string | Node => !!p).flatMap((p, i) => (i ? [' · ', p] : [p])));
@@ -472,7 +500,7 @@ async function work(id: string) {
       const r = runtime.get(task.id);
       return h('li', { class: 'cg-item' }, h('div', { class: 'cg-item-head' }, h('span', { class: 'cg-id' }, task.id), h('b', {}, task.name),
         unowned.has(task.id) ? h('span', { class: 'st pause' }, t('unowned')) : null),
-      meta(unowned.has(task.id) ? false : t('ownerIs', { name: name(task.owner) }), r ? span(r.effort_ticks) : false,
+      meta(unowned.has(task.id) ? false : t('ownerIs', { name: name(task.owner) }), r ? duration(r.effort_ticks) : false,
         r ? t('dueAt', { at: dueAt(v, r.due) }) : false,
         list(task.reviewers).length ? t('signOff', { names: names(task.reviewers) }) : t('noSignOff'),
         task.authority_scope ? h('span', { class: 'cg-tag' }, task.authority_scope) : null,
@@ -483,7 +511,7 @@ async function work(id: string) {
       meta(dept(p.department).name, t('leadSigns', { name: name(p.lead) }), t('dueAt', { at: dueAt(v, p.due) }),
         list(p.start_after).length ? t('startsAfter', { ids: list<string>(p.start_after).join(', ') }) : false),
       h('ol', { class: 'cg-steps' }, ...list<Step>(p.steps).map(st => h('li', {}, h('span', {}, st.name),
-        meta(span(st.effort_ticks), st.department ? t('crossPoint', { dept: dept(st.department).name }) : false,
+        meta(duration(st.effort_ticks), st.department ? t('crossPoint', { dept: dept(st.department).name }) : false,
           list(st.after).length ? t('after', { ids: list<string>(st.after).join(', ') }) : false))))));
     const extras = list<Extra>(s.extra_tasks);
     const arriving = extras.filter(x => x.arrives !== null && x.arrives !== undefined).sort((a, b) => (a.arrives ?? 0) - (b.arrives ?? 0));
@@ -491,7 +519,7 @@ async function work(id: string) {
     const extraRow = (x: Extra, arrives: boolean) => h('li', { class: 'cg-item' },
       h('div', { class: 'cg-item-head' }, arrives ? h('span', { class: 'cg-time' }, dueAt(v, x.arrives ?? 0)) : null, h('b', {}, x.name), h('span', { class: 'cg-id' }, x.id)),
       meta(arrives ? (x.assign_scope ? t('assignedBy', { scope: x.assign_scope }) : false) : t('ownerIs', { name: name(x.owner) }),
-        span(x.effort_ticks), t('dueAt', { at: dueAt(v, x.due) }),
+        duration(x.effort_ticks), t('dueAt', { at: dueAt(v, x.due) }),
         list(x.reviewers).length ? t('signOff', { names: names(x.reviewers) }) : false));
     return [
       section(t('coreTasks', { n: core.length }), core.length ? h('ul', { class: 'cg-items' }, ...core) : h('div', { class: 'cg-empty' }, t('none'))),
@@ -525,7 +553,7 @@ async function work(id: string) {
     for (const r of rows) {
       if (multi && r.day !== day) { day = r.day; out.push(h('h3', { class: 'cg-day' }, t('dayN', { n: day + 1 }))); }
       out.push(h('div', { class: `cg-slot ${r.kind}` },
-        h('div', { class: 'cg-time' }, r.ticks ? `${hhmm(r.tick)}–${hhmm(r.tick + r.ticks)}` : hhmm(r.tick)),
+        h('div', { class: 'cg-time' }, r.ticks ? `${hm(r.tick)}–${hm(r.tick + r.ticks)}` : hm(r.tick)),
         h('div', { class: 'cg-slot-body' }, h('span', { class: `cg-kind ${r.kind}` }, r.label), r.text ? h('span', { class: 'cg-slot-text' }, r.text) : null,
           r.who ? h('small', {}, r.who) : null)));
     }
@@ -560,10 +588,16 @@ async function work(id: string) {
     const files = draft.files[role];
     if (!files) return [h('div', { class: 'cg-empty' }, t('yamlAfterPass'))];
     return [h('p', { class: 'hint cg-inline' }, t('yamlNote')), ...Object.entries(files).map(([path, text]) => {
-      const copy = h('button', { type: 'button' }, t('copy'));
+      const icon = h('span', { class: 'nav-ico', 'aria-hidden': 'true' }), label = h('span', { class: 'swap' }, t('copy'));
+      swapIcon(icon, 'copy', ICONS.copy);
+      const copy = h('button', { type: 'button', class: 'cg-copy' }, icon, label);
       copy.onclick = async () => {
-        try { await navigator.clipboard.writeText(text); copy.textContent = t('copied'); } catch { copy.textContent = t('copyFailed'); }
-        setTimeout(() => { copy.textContent = t('copy'); }, 1600);
+        try {
+          await navigator.clipboard.writeText(text);
+          swapIcon(icon, 'check', ICONS.check);
+          swapText(label, t('copied'));
+        } catch { swapText(label, t('copyFailed')); shake(copy); }
+        setTimeout(() => { swapIcon(icon, 'copy', ICONS.copy); swapText(label, t('copy')); }, 1600);
       };
       return h('div', { class: 'cg-file' }, h('div', { class: 'cg-file-head' }, h('code', {}, path), copy), h('pre', {}, text));
     })];
@@ -595,6 +629,7 @@ async function work(id: string) {
     savedLine.replaceChildren(...(draft.saved.length ? [h('span', {}, t('savedAs')), ...draft.saved.map(liveLink)] : []));
     const why = saveBlock();
     save.disabled = why !== null || busy || saving;
+    swapText(save.firstElementChild as HTMLElement, t(saving ? 'saving' : 'saveDraft'));
     save.title = why ? t(why) : '';
     saveWhy.textContent = why ? t(why) : '';
   };
@@ -642,13 +677,14 @@ async function work(id: string) {
     const accept = draft.outside.length ? await confirmOutside() : false;
     if ((draft.outside.length && !accept) || busy || saving) return;
     saving = true;
-    save.disabled = true;
+    drawFoot();
     drawCompose();
     try {
       const next = await api<Draft>(`/api/drafts/${draft.id}/save`, { method: 'POST', body: { accept_outside: accept } });
       show(next);
       const names = next.saved;
       toast([t('savedToast', { names: names.join(', ') }), ' ', ...(names.length ? [liveLink(names[names.length - 1])] : [])], 'ok');
+      confetti(save);
     } catch (error) {
       toast([errorText(error)], 'bad');
     } finally {

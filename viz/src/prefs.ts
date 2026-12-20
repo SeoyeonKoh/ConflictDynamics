@@ -26,6 +26,16 @@ export function setTheme(theme: Theme) {
   applyTheme();
 }
 
+/** Runs the viewer marked with a heart in the replay list, by run path. */
+export const getLiked = (): Set<string> => {
+  try { return new Set(JSON.parse(read('cd.liked') ?? '[]') as string[]); } catch { return new Set(); }
+};
+export const setLiked = (runs: Set<string>) => write('cd.liked', JSON.stringify([...runs]));
+
+/** What a million tokens cost, in USD, as the viewer typed it: turns estimates into money. */
+export const getPrice = () => Number(read('cd.price')) || null;
+export const setPrice = (usd: number | null) => write('cd.price', usd ? String(usd) : '');
+
 const dark = matchMedia('(prefers-color-scheme: dark)');
 export function applyTheme() {
   const theme = getTheme();

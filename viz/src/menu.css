@@ -95,11 +95,10 @@ dialog.panel > p { margin: 0 0 10px; overflow-wrap: anywhere; }
 
 /* ---- replay picker ---- */
 .tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
-.tools .search { flex: 1; min-width: 180px; width: auto; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .list { max-height: 52vh; overflow: auto; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--paper); }
 .list table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.list th { position: sticky; top: 0; z-index: 1; background: var(--paper); text-align: left; font: 600 12px/1.2 var(--sans); color: var(--ash);
+.list th { white-space: nowrap; position: sticky; top: 0; z-index: 1; background: var(--paper); text-align: left; font: 600 12px/1.2 var(--sans); color: var(--ash);
   padding: 9px 12px; box-shadow: inset 0 -1px 0 var(--line-strong); }
 .list td { padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; color: var(--charcoal); }
 .list tr:last-child td { border-bottom: 0; }
@@ -108,15 +107,35 @@ dialog.panel > p { margin: 0 0 10px; overflow-wrap: anywhere; }
 .list tbody tr:hover td { background: var(--hover); }
 .list tr.sel td, .list tbody tr.sel:hover td { background: var(--signal-tint); }
 .list tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--signal-fill); }
+.list .like-cell { width: 1%; padding-right: 0; }
 .list .num { text-align: right; width: auto; color: inherit; font-variant-numeric: tabular-nums; }
 .st.ok { background: var(--good-tint); color: var(--good); } .st.pause { background: var(--warn-tint); color: var(--warn); }
 .st.run { background: var(--signal-tint); color: var(--signal-ink); } .st.bad { background: var(--bad-tint); color: var(--bad); }
-@media (max-width: 640px) { .hide-narrow { display: none; } }
+dialog.panel.wide.runs { width: min(1120px, calc(100% - 32px)); }
+.list th button { height: auto; padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+.list th button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.list th button::after { content: ''; display: inline-block; width: 1em; text-align: center; }
+.list th[aria-sort=ascending], .list th[aria-sort=descending] { color: var(--ink); }
+.list th[aria-sort=ascending] button::after { content: '↑'; } .list th[aria-sort=descending] button::after { content: '↓'; }
+.list tr.exp, .list tbody tr.exp:hover { cursor: default; }
+.list tr.exp th { position: static; padding: 14px 12px 6px; color: var(--graphite); font-size: 12px; box-shadow: none; border-bottom: 1px solid var(--line-strong); }
+.list tr.exp small { margin-left: 8px; font-weight: 500; color: var(--ash); }
+.list .rep { margin-left: 8px; font-weight: 500; color: var(--signal-ink); }
+.list tbody tr:focus-visible { outline-offset: -2px; }
+.compare th { white-space: nowrap; } .compare thead th { vertical-align: top; } .compare thead b { display: block; font-size: 13px; color: var(--ink); }
+.compare thead small { display: block; margin: 3px 0; font-weight: 400; } .compare thead a { color: var(--signal-ink); text-decoration: none; }
+.compare tbody tr { cursor: default; } .compare tbody th { position: static; box-shadow: none; border-bottom: 1px solid var(--line); }
+.compare .diff { font-weight: 600; color: var(--ink); }
+@media (max-width: 900px) { .hide-mid { display: none; } }
+@media (max-width: 640px) {
+  .hide-narrow { display: none; } .list td, .list th { padding: 9px 8px; }
+  .d-foot { flex-wrap: wrap; } .d-foot .spacer { display: none; } .d-foot .note, .d-foot .cost { flex: 1 0 100%; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; } .chips button { flex: none; }
+}
 
 /* ---- live setup ---- */
 .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
 @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
-.grid .search { margin-bottom: 8px; }
 .scl { max-height: 50vh; overflow: auto; display: grid; gap: 6px; padding: 3px; margin: -3px; align-content: start; }
 .sc small { display: block; color: var(--ash); font-size: 12px; font-weight: 400; line-height: 1.45; margin-top: 3px; white-space: normal; }
 .sc em { display: block; font-style: normal; font-size: 11px; font-weight: 400; color: var(--ash); margin-top: 4px; }
@@ -124,8 +143,9 @@ dialog.panel > p { margin: 0 0 10px; overflow-wrap: anywhere; }
 .stepper { display: flex; align-items: center; gap: 6px; }
 .stepper button { width: var(--ctl); padding: 0; font-size: 16px; }
 .stepper output { min-width: 56px; text-align: center; font: 700 16px var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
-.est { margin-top: 14px; border-radius: var(--r-md); padding: 12px 14px; background: var(--well); font-size: 12px; color: var(--charcoal); overflow-wrap: anywhere; }
-.prov-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.d-foot .cost { flex: 1; }
+.d-foot button { flex: none; }
+.prov-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; margin-bottom: 14px; padding: 10px 14px; border-radius: var(--r-md); background: var(--well); color: var(--graphite); }
 .prov-line a { color: var(--signal-ink); font-size: 12px; font-weight: 500; text-decoration: none; }
 .prov-line a:hover { text-decoration: underline; }
 .running { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
