@@ -23,10 +23,12 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
+from typing import Literal
 from zoneinfo import ZoneInfo
 
 import numpy as np
 import yaml
+from pydantic import BaseModel, Field
 
 from .company_runtime import build_company_config
 from .conversation import Instructions
@@ -34,6 +36,24 @@ from .experiment import RunStopped, run_scenario
 from .llm import LLMError, SharedRateGate
 from .models import Action, Config, MeetingSpec
 from .storage import truncate_run, write_json
+
+
+class DeadlineChoice(BaseModel):
+    task: str
+    due: int
+
+
+class AssignmentChoice(BaseModel):
+    task: str
+    target: str
+
+
+class ManagerAdjustment(BaseModel):
+    ruling: Literal["retain", "change", "defer"]
+    rationale: str
+    assignments: list[AssignmentChoice] = Field(default_factory=list)
+    deadlines: list[DeadlineChoice] = Field(default_factory=list)
+
 
 ARMS = ("C0", "T1", "T2", "T3")
 KST = ZoneInfo("Asia/Seoul")
@@ -351,11 +371,11 @@ def clone_start(source, target, cfg, repeat_seed):
     target.mkdir(parents=True)
     cp = load(source / "selected_checkpoint.json")
     state = json.loads(json.dumps(cp["state"]))
-    rng = random.Random(repeat_seed)
-    # Only the simulation scheduling RNG differs by repeat; same within four arms.
+    # None preserves the exact observed RNG; explicit repeated trials may choose a common seed.
     from .loop import _rng_state
 
-    state["rng"] = _rng_state(rng)
+    if repeat_seed is not None:
+        state["rng"] = _rng_state(random.Random(repeat_seed))
     atomic(target / "checkpoints" / "day-999999.json", state)
     backup_memory(source / "memory.sqlite", target / "memory.sqlite")
     shutil.copy2(source / "events.jsonl", target / "events.jsonl")
@@ -363,9 +383,12 @@ def clone_start(source, target, cfg, repeat_seed):
     for name in ("frames.jsonl", "inspect.jsonl"):
         if (source / name).exists():
             # The completed baseline may extend beyond the selected fork point.
-            kept = [line for line in (source / name).read_text().splitlines()
-                    if isinstance(json.loads(line).get("tick"), int)
-                    and json.loads(line)["tick"] < state["tick"]]
+            kept = [
+                line
+                for line in (source / name).read_text().splitlines()
+                if isinstance(json.loads(line).get("tick"), int)
+                and json.loads(line)["tick"] < state["tick"]
+            ]
             (target / name).write_text("".join(line + "\n" for line in kept))
     atomic(target / "resolved_config.json", cfg.model_dump())
     atomic(
@@ -419,7 +442,7 @@ def treatment_setup(arm, checkpoint_tick, manager, parties, directory, demo=Fals
             if arm == "C0":
                 return
             if tick == checkpoint_tick and not delivered:
-                if tick % loop.day_span + 2 >= loop.cfg.ticks_per_day:
+                if tick % loop.day_span + 2 > loop.cfg.ticks_per_day:
                     raise ValueError(
                         "Insufficient continuous work time for equal 30-minute intervention"
                     )
@@ -538,7 +561,19 @@ def managerial_decision(loop, manager, transcript, tick, demo=False):
                 "and decline unsupported new commitments; it is not a postponement. "
                 "Defer means no ruling is made yet. Do not fabricate work or approvals. "
                 "Keep decisions "
-                "within authority; do not change workload estimates or invent staff.",
+                "within authority; do not change workload estimates or invent staff. "
+                + (
+                    "Deadline changes may only target internal W-, B-, or X- queues. "
+                    "Never move the fixed opening, customer commitments "
+                    "or external payment due date. "
+                    "A retained or deferred ruling is non-delivery of active adjustment, "
+                    "not a failure "
+                    "to be hidden. Keep assignments empty: this pilot tests "
+                    "internal deadline/priority "
+                    "adjustment, not owner reassignment. "
+                    if loop.cfg.trial_strict_work_adjustment
+                    else ""
+                ),
                 prompt=json.dumps(
                     {
                         "manager": manager,
@@ -547,18 +582,43 @@ def managerial_decision(loop, manager, transcript, tick, demo=False):
                         "tasks": loop.env.org.board(),
                         "staff": list(loop.by_name),
                         "current_tick": tick,
+                        **(
+                            {
+                                "current_task_state": {
+                                    t.id: {
+                                        "owner": t.owner,
+                                        "due": t.due,
+                                        "remaining": t.remaining,
+                                        "lifecycle": t.lifecycle,
+                                        "skills": t.spec.skills,
+                                    }
+                                    for t in loop.env.org.tasks.values()
+                                    if t.id in permitted
+                                },
+                                "protected_external_tasks": ["Q-existing"],
+                                "fixed_opening": "business day 7 at 10:00",
+                            }
+                            if loop.cfg.trial_strict_work_adjustment
+                            else {}
+                        ),
                     },
                     ensure_ascii=False,
                 ),
                 model=loop.cfg.model_decide,
                 temperature=loop.cfg.temperature,
                 json_mode=True,
+                **({"schema": ManagerAdjustment} if loop.cfg.trial_strict_work_adjustment else {}),
             )
         )
+        if loop.cfg.trial_strict_work_adjustment:
+            decision = ManagerAdjustment.model_validate(decision).model_dump()
     applied, rejected = [], []
     for row in decision.get("assignments", []):
         if row.get("task") not in permitted or row.get("target") not in loop.by_name:
             rejected.append(row)
+            continue
+        if loop.cfg.trial_strict_work_adjustment:
+            rejected.append(row | {"reason": "owner_reassignment_not_enabled_in_strict_pilot"})
             continue
         action = Action(
             kind="assign",
@@ -584,6 +644,13 @@ def managerial_decision(loop, manager, transcript, tick, demo=False):
             continue
         task = loop.env.org.tasks[row["task"]]
         old = task.due
+        if loop.cfg.trial_strict_work_adjustment and (
+            not task.id.startswith(("W-", "B-", "X-"))
+            or row["due"] == old
+            or isinstance(row["due"], bool)
+        ):
+            rejected.append(row | {"reason": "external_deadline_or_no_op"})
+            continue
         task.due = row["due"]
         loop._log(
             tick,
@@ -593,11 +660,22 @@ def managerial_decision(loop, manager, transcript, tick, demo=False):
             payload={"kind": "trial_manager_deadline", "before": old, "after": task.due},
         )
         applied.append(row | {"kind": "deadline", "before": old})
-    note = "Manager decision: " + json.dumps(decision, ensure_ascii=False)
+    announced = (
+        {
+            "ruling": decision.get("ruling"),
+            "rationale": decision.get("rationale"),
+            "actually_applied": applied,
+            "not_applied": rejected,
+        }
+        if loop.cfg.trial_strict_work_adjustment
+        else decision
+    )
+    note = "Manager decision: " + json.dumps(announced, ensure_ascii=False)
     for agent in loop.agents:
         agent.observe(note, tick=tick, importance=8, subjects=[manager], valence=0, arousal=0)
     return {
         "ruling": decision.get("ruling", "defer"),
+        "strict_actual_adjustment": loop.cfg.trial_strict_work_adjustment,
         "proposed": decision,
         "applied": applied,
         "rejected": rejected,
@@ -633,7 +711,8 @@ def fidelity(arm, record, parties):
     else:
         decision = record.get("decision", {})
         procedure = participation and (
-            bool(decision.get("applied")) or decision.get("ruling") == "retain"
+            bool(decision.get("applied"))
+            or (not decision.get("strict_actual_adjustment") and decision.get("ruling") == "retain")
         )
     return {
         "success": procedure and not record.get("forbidden_changes", False),

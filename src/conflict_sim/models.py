@@ -421,6 +421,8 @@ class Config(ValidatedModel):
     backend: Literal["demo", "openai", "claude"] = "demo"
     trial_allow_provider_refusal_gaps: bool = False  # preserve refusal as missing observation
     trial_allow_speech_gaps: bool = False  # record unavailable speech; never invent words
+    end_tick_exclusive: int | None = Field(default=None, ge=1)
+    trial_strict_work_adjustment: bool = False
     trial_safe_plans: bool = False  # opt-in validation of impossible top-manager reports
     live: bool = False
     stream_port: int = Field(default=8765, ge=0, le=65535)

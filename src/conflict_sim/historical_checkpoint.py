@@ -146,3 +146,70 @@ def recover(source: Path, target: Path, planning, engineering):
             loop.pool.shutdown(wait=True, cancel_futures=True)
         writer.close()
         tape.close()
+
+
+def recover_at_tick(source: Path, target: Path, boundary_tick: int, expected_state: dict) -> dict:
+    """Recover runtime context absent from older snapshots, with zero possible live calls.
+
+    Replays only the observed prefix. Verifies original events, memory and every existing
+    checkpoint field before adding the newly serialized per-agent runtime context.
+    """
+    from .intervention_trial import atomic, digest, load
+
+    if target.exists():
+        raise FileExistsError("Preserve any previous recovery; choose a fresh target")
+    if not full_tape(source / "tape.sqlite") or expected_state["tick"] != boundary_tick:
+        raise ValueError("A full original tape and matching observed boundary are required")
+    cfg = Config.model_validate(load(source / "resolved_config.json"))
+    if not 0 < boundary_tick <= cfg.max_days * (cfg.ticks_per_day + cfg.overtime_ticks_per_day):
+        raise ValueError("Recovery boundary outside the observed run")
+    target.mkdir(parents=True)
+    shutil.copy2(source / "tape.sqlite", target / "tape.sqlite")
+    tape = Tape(OfflineOnly(), target / "tape.sqlite", replay_until=boundary_tick + 1)
+    writer = RunWriter(target)
+    agents = [Agent(s, cfg, tape) for s in cfg.agents]
+    apply_initial_relationships(agents)
+    loop = Loop(
+        cfg,
+        agents,
+        Environment(cfg.environment, cfg.agents),
+        tape,
+        random.Random(cfg.random_seed),
+        writer,
+    )
+    loop.before_tick = lambda: setattr(tape, "tick", loop.tick_now)
+    try:
+        loop.run_until(boundary_tick - 1)
+        loop.tick_now -= 1
+        state = loop.checkpoint(include_live=True)
+        loop.tick_now += 1
+
+        def existing_fields(row):
+            result = json.loads(json.dumps(row))
+            for agent in result["agents"].values():
+                agent.pop("runtime_context", None)
+            return result
+
+        if digest(existing_fields(state)) != digest(existing_fields(expected_state)):
+            raise ValueError("Recovered state differs from the original observed checkpoint")
+        cp = verify_recovery(
+            source,
+            target,
+            {
+                "scenario": cfg.scenario.id,
+                "state": state,
+                "boundary_tick": boundary_tick,
+                "recovery": "strict_offline_prefix_with_runtime_context",
+                "recovery_api_calls": 0,
+                "original_state_sha256": digest(expected_state),
+                "enriched_state_sha256": digest(state),
+            },
+        )
+        atomic(target / "selected_checkpoint.json", cp)
+        return cp
+    finally:
+        loop.close()
+        if loop.pool:
+            loop.pool.shutdown(wait=True, cancel_futures=True)
+        writer.close()
+        tape.close()

@@ -621,15 +621,23 @@ class Agent:
         row = json.loads(json.dumps(receipt))
         previous = self._task_receipts.get(row["task"])
         self._task_receipts[row["task"]] = row
-        changed = previous is None or any(previous.get(k) != row.get(k) for k in (
-            "lifecycle", "review_round", "summary", "approved_by")) or (
-            len(previous.get("rejections", [])) != len(row.get("rejections", [])))
+        changed = (
+            previous is None
+            or any(
+                previous.get(k) != row.get(k)
+                for k in ("lifecycle", "review_round", "summary", "approved_by")
+            )
+            or (len(previous.get("rejections", [])) != len(row.get("rejections", [])))
+        )
         # Per-work updates stay available as facts; record milestone memories without spam.
         if changed:
             subjects = {row.get("owner"), *(r.get("by") for r in row.get("rejections", []))}
             self.observe(
                 "Workflow receipt: " + json.dumps(row, ensure_ascii=False),
-                tick=row["tick"], importance=5, valence=0, arousal=0,
+                tick=row["tick"],
+                importance=5,
+                valence=0,
+                arousal=0,
                 subjects=sorted(p for p in subjects if p),
             )
 
@@ -1112,7 +1120,9 @@ class Agent:
             "performance evidence or customer acceptance. Defer if information is insufficient. "
             "No approval or rejection is required. Distinguish factual evidence from your own "
             "interpretation of conduct. Speak professional English using full names and roles.",
-            payload, TaskReviewDecision, "scheduled peer review",
+            payload,
+            TaskReviewDecision,
+            "scheduled peer review",
         )
 
     @traced("task_summary")
@@ -1126,6 +1136,7 @@ class Agent:
         if task.deliverable is None:
             reply = self._ask(SUMMARY_INSTRUCTIONS, payload, TaskSummary, "task summary")
             return reply.summary, None
+
         def check_facts(reply):
             missing = [fact for fact in task.required_document_facts if fact not in reply.document]
             if missing:
@@ -1197,13 +1208,24 @@ class Agent:
             error = workflow.speech_error(self, text)
             if error is None:
                 return text
-            log_call("workflow_fact_validation", validation_attempt=attempt + 1,
-                     failure_hash=text_metric(error)["sha256"],
-                     rejected_speech_sha256=text_metric(text)["sha256"], call_count=0)
+            log_call(
+                "workflow_fact_validation",
+                validation_attempt=attempt + 1,
+                failure_hash=text_metric(error)["sha256"],
+                rejected_speech_sha256=text_metric(text)["sha256"],
+                call_count=0,
+            )
         raise ValueError(f"Workflow fact validation failed for {self.name}: {error}")
 
-    def _speak_once(self, thread: Thread, target: str | None, instructions: str, *,
-                    seen: int, fact_error: str | None = None) -> str:
+    def _speak_once(
+        self,
+        thread: Thread,
+        target: str | None,
+        instructions: str,
+        *,
+        seen: int,
+        fact_error: str | None = None,
+    ) -> str:
         payload = self._thread_payload(thread, seen) | {"memories": self._recalled}
         target_id = target if target is not None else thread.utterances[0].id
         payload["target"] = thread.get(target_id).model_dump()
@@ -1289,11 +1311,13 @@ class Agent:
 
         instructions = APPRAISE_INSTRUCTIONS
         if self.config.task_cost_evidence_enabled:
-            instructions += ("\nUse observed_workflow_evidence to contextualize statements about actual "
-                             "returns and work already performed. No allocation change does not mean "
-                             "no revision effort. Distinguish a justified correction from unfair treatment; "
-                             "cost alone does not establish bad intent. Your appraisal may be neutral, "
-                             "positive or negative; no direction is required.")
+            instructions += (
+                "\nUse observed_workflow_evidence to contextualize statements about actual "
+                "returns and work already performed. No allocation change does not mean "
+                "no revision effort. Distinguish a justified correction from unfair treatment; "
+                "cost alone does not establish bad intent. Your appraisal may be neutral, "
+                "positive or negative; no direction is required."
+            )
         reply = self._ask(instructions, payload, Appraisals, "appraisal", everyone_once)
         for a in reply.appraisals:
             self.memory.append(
@@ -1455,7 +1479,30 @@ class Agent:
             "recent": self._recent,
             "notes": self._notes,
             "task_receipts": self._task_receipts,
-            **({"cognitive_context": workflow.bias_context(self)} if self.name in self.config.cognitive_bias else {}),
+            "runtime_context": {
+                "recalled": list(self._recalled),
+                "spent": [i.model_dump() for i in self._spent],
+                "held": [m.model_dump() for m in self._held],
+                "replied_at": self._replied_at,
+                "offers": sorted(self._offers),
+                "stalled": [[task, tick, count] for (task, tick), count in self._stalled.items()],
+                "left": self._left,
+                "ate": self._ate,
+                "on_break": self._on_break,
+                "planned": list(self._planned),
+                "planned_tick": self._planned_tick,
+                "afternoon_day": self._afternoon_day,
+                "basis": self._basis,
+                "day_start": self._day_start,
+                "morning": dict(self._morning),
+                "place": self._place,
+                "view": self._view.model_dump() if self._view else None,
+            },
+            **(
+                {"cognitive_context": workflow.bias_context(self)}
+                if self.name in self.config.cognitive_bias
+                else {}
+            ),
         }
 
     def restore(
@@ -1467,6 +1514,28 @@ class Agent:
         self._recent = list(data.get("recent", []))
         self._notes = dict(data.get("notes", {}))
         self._task_receipts = dict(data.get("task_receipts", {}))
+        if runtime := data.get("runtime_context"):
+            self._recalled = list(runtime["recalled"])
+            self._spent = _plan_items.validate_python(runtime["spent"])
+            self._held = [Message.model_validate(m) for m in runtime["held"]]
+            self._replied_at = runtime["replied_at"]
+            self._offers = set(runtime["offers"])
+            self._stalled = {(task, tick): count for task, tick, count in runtime["stalled"]}
+            self._left = runtime["left"]
+            self._ate = tuple(runtime["ate"]) if runtime["ate"] is not None else None
+            self._on_break = runtime["on_break"]
+            self._planned = list(runtime["planned"])
+            self._planned_tick = runtime["planned_tick"]
+            self._afternoon_day = runtime["afternoon_day"]
+            self._basis = (
+                {k: tuple(v) for k, v in runtime["basis"].items()}
+                if runtime["basis"] is not None
+                else None
+            )
+            self._day_start = runtime["day_start"]
+            self._morning = dict(runtime["morning"])
+            self._place = runtime["place"]
+            self._view = View.model_validate(runtime["view"]) if runtime["view"] else None
         self.memory.restore(data["memory"], records, vectors)
 
 
