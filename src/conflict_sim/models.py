@@ -387,7 +387,7 @@ class MemoryConfig(ValidatedModel):
 
 class WorkflowSpeechRule(ValidatedModel):
     task: NonEmptyText
-    condition: Literal["receipt", "document", "revision_work"]
+    condition: Literal["receipt", "review_decision", "document", "revision_work"]
     pattern: NonEmptyText
 
 

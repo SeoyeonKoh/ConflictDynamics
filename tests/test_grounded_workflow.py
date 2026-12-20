@@ -69,6 +69,12 @@ def test_speech_rules_correct_known_factual_denial_without_restricting_opinion(m
             rejections=[{'by': 'HDS-002', 'tick': 23}])
         false = 'I have no workflow receipt showing that Planning accepted or returned an Engineering proposal.'
         assert workflow.speech_error(agent, false)
+        progress_only = dict(agent._task_receipts['X-eng'], rejections=[], approved_by=None,
+                             actual_revision_work_ticks=0, document_available=False)
+        actual = agent._task_receipts['X-eng']
+        agent._task_receipts['X-eng'] = progress_only
+        assert workflow.speech_error(agent, false) is None  # no decision has arrived yet
+        agent._task_receipts['X-eng'] = actual
         assert workflow.speech_error(agent, 'The returned package added no work for Engineering.')
         for text in ('I disagree with the return.', 'The return was justified.',
                      'I distrust that promise.', 'Engineering support remains uncommitted.',

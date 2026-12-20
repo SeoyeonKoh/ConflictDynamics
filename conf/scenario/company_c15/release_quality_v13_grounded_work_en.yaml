@@ -1497,7 +1497,7 @@ task_receipts_enabled: true
 task_cost_evidence_enabled: true
 workflow_speech_rules:
 - task: X-eng
-  condition: receipt
+  condition: review_decision
   pattern: I have no workflow receipt showing that Planning (?:accepted or returned|accepted|returned)
     an Engineering (?:proposal|package)
 - task: X-eng

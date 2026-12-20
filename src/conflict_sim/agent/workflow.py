@@ -14,6 +14,7 @@ def speech_error(agent, text):
         if row is None:
             continue
         applies = (rule.condition == 'receipt'
+                   or (rule.condition == 'review_decision' and (row.get('rejections') or row.get('approved_by')))
                    or (rule.condition == 'document' and row.get('document_available'))
                    or (rule.condition == 'revision_work' and row.get('actual_revision_work_ticks', 0) > 0))
         if applies and re.search(rule.pattern, text, re.I | re.S):
