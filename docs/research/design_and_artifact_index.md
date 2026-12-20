@@ -10,6 +10,7 @@
 |협조적 초기 관계·조건부 편향 안내|[v9 YAML](../../conf/scenario/company_c15/release_quality_v9_draft_en.yaml), [변경 이유](v9_revision_changes.md)|
 |관찰 대화의3일 기억|[v10 YAML](../../conf/scenario/company_c15/release_quality_v10_recall_en.yaml), [근거](v10_cross_day_recall.md)|
 |실제 상호 검토와 추가 작업|[v11 YAML](../../conf/scenario/company_c15/release_quality_v11_peer_cost_en.yaml), [근거](v11_peer_cost_changes.md)|
+|실제 반려 비용의 기억·관계 평가 연결 및 사실 검증|[v13 YAML](../../conf/scenario/company_c15/release_quality_v13_grounded_work_en.yaml), [설계](v13_grounded_workflow.md), [workflow.py](../../src/conflict_sim/agent/workflow.py), [검증](../../tests/test_grounded_workflow.py)|
 |수신 상태·상대 제안의 실행 가능성 결정|[v12 YAML](../../conf/scenario/company_c15/release_quality_v12_reciprocal_decisions_en.yaml), [근거](v12_reciprocal_decisions.md)|
 |당사자의 기억·상태·대화 맥락|[agent.py](../../src/conflict_sim/agent/agent.py), [human.py](../../src/conflict_sim/agent/human.py)|
 |실제 반려 비용·승인·의존성|[org.py](../../src/conflict_sim/environment/org.py)|
