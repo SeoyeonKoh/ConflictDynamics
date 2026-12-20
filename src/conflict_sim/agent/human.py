@@ -22,7 +22,7 @@ from typing import Literal
 from pydantic import BaseModel, create_model
 
 from ..models import LUNCH_TICKS, WORK_PLACES, Action, Config, Decision, PlanItem, Thread
-from . import human_en, human_ko
+from . import human_en, human_ko, workflow
 
 _SPOKEN = {"talk", "message", "gossip", "report", "evaluate", "ask_help", "approve", "reject"}
 FACES = ("neutral", "pleased", "amused", "surprised", "tired", "anxious", "annoyed", "angry")
@@ -293,7 +293,8 @@ def system(d: Directory, pid: str, head: str) -> str:
 def task_receipts(d: Directory, agent) -> list[str]:
     if not agent.config.task_receipts_enabled or not agent._task_receipts:
         return []
-    rows = sorted(agent._task_receipts.values(), key=lambda r: r["tick"])[-10:]
+    rows = (workflow.evidence(agent) if agent.config.task_cost_evidence_enabled
+            else sorted(agent._task_receipts.values(), key=lambda r: r["tick"])[-10:])
     out = ["Latest workflow notifications you actually received (supersede older recollections; "
            "available document does not mean operational agreement):"]
     for row in rows:
@@ -303,7 +304,11 @@ def task_receipts(d: Directory, agent) -> list[str]:
         if row.get("summary"):
             status += "; " + _clip(d.humanize(row["summary"]), 400)
         if row.get("rejections"):
-            status += "; actual returns: " + str(row["rejections"])
+            status += "; actual returns: " + d.humanize(str(row["rejections"]))
+        if "actual_work_ticks" in row:
+            status += (f"; actual work={row['actual_work_ticks']} ticks; "
+                       f"of which actual revision={row['actual_revision_work_ticks']} ticks "
+                       "(15 minutes each). This is real time already spent, separate from staffing changes.")
         out.append(status)
     return out
 

@@ -23,6 +23,7 @@ from .models import (
     TaskStart,
     ValidatedModel,
     WeeklyOperations,
+    WorkflowSpeechRule,
 )
 from .usage_audit import traced
 
@@ -100,6 +101,7 @@ class ExtraTask(ValidatedModel):
     reviewers: list[str] = []
     named_review_only: bool = False
     revision_effort_ticks: int = Field(default=1, ge=1)
+    track_revision_cost: bool = False
     skills: list[str] = []
     arrives: int | None = None
 
@@ -153,6 +155,8 @@ class C15Scenario(ValidatedModel):
     language: str = "English"
     prompt_style: Literal["engine", "human"] = "engine"  # see Config.prompt_style
     task_receipts_enabled: bool = False
+    task_cost_evidence_enabled: bool = False
+    workflow_speech_rules: list[WorkflowSpeechRule] = []
     conversation_recall_days: int = Field(default=1, ge=1, le=7)
     conversation_recall_chars: int = Field(default=70, ge=70, le=500)
     relation_appraisal: Literal["listener", "llm"] = "listener"
@@ -283,6 +287,7 @@ def build_config(
             reviewers=t.reviewers,
             named_review_only=t.named_review_only,
             revision_effort_ticks=t.revision_effort_ticks,
+            track_revision_cost=t.track_revision_cost,
             skills=t.skills,
             arrives=t.arrives,
         )  # fmt: skip
@@ -378,6 +383,8 @@ def build_config(
         language=scenario.language,
         prompt_style=scenario.prompt_style,
         task_receipts_enabled=scenario.task_receipts_enabled,
+        task_cost_evidence_enabled=scenario.task_cost_evidence_enabled,
+        workflow_speech_rules=scenario.workflow_speech_rules,
         conversation_recall_days=scenario.conversation_recall_days,
         conversation_recall_chars=scenario.conversation_recall_chars,
         start_weekday=scenario.start_weekday,
