@@ -31,6 +31,7 @@ from ..models import (
     PlanItem,
     Received,
     TaskDeliverable,
+    TaskReviewDecision,
     TaskSummary,
     TaskView,
     Thread,
@@ -326,6 +327,8 @@ class Agent:
         payload["private_memory"] = self.memory.reflections(k)
         if self.config.task_cost_evidence_enabled:
             payload["observed_workflow_evidence"] = workflow.evidence(self)
+        if bias := workflow.bias_context(self):
+            payload["cognitive_context"] = bias
         return payload
 
     def _thread_payload(self, thread: Thread, seen: int) -> dict:
@@ -1098,6 +1101,20 @@ class Agent:
             self._spare(item)
         return action
 
+    @traced("scheduled_peer_review")
+    def review_task(self, task: TaskView, tick: int) -> TaskReviewDecision:
+        payload = self._base_payload() | {"review_task": task.model_dump(), "tick": tick}
+        return self._ask(
+            "Review the actual supplied proposal within your existing role. Return decision "
+            "(approve, reject or defer) and reason. Use its criteria, document and observed "
+            "workflow evidence. A rejection must identify a concrete defect or unsupported "
+            "obligation and the requested correction; approval must not fabricate staffing, "
+            "performance evidence or customer acceptance. Defer if information is insufficient. "
+            "No approval or rejection is required. Distinguish factual evidence from your own "
+            "interpretation of conduct. Speak professional English using full names and roles.",
+            payload, TaskReviewDecision, "scheduled peer review",
+        )
+
     @traced("task_summary")
     def summarize(self, task: TaskView, tick: int) -> tuple[str, str | None]:
         """My account of a task that just reached review or done, and for a deliverable task the
@@ -1438,6 +1455,7 @@ class Agent:
             "recent": self._recent,
             "notes": self._notes,
             "task_receipts": self._task_receipts,
+            **({"cognitive_context": workflow.bias_context(self)} if self.name in self.config.cognitive_bias else {}),
         }
 
     def restore(

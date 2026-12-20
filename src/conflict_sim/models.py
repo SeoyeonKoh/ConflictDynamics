@@ -274,9 +274,10 @@ class CalendarBlock(ValidatedModel):
     tick: Tick
     duration_ticks: int = Field(ge=1)
     participants: list[NonEmptyText] = Field(min_length=1)
-    kind: Literal["preparation", "external_meeting", "transition", "briefing"]
+    kind: Literal["preparation", "external_meeting", "transition", "briefing", "task_review"]
     text: NonEmptyText
     task: NonEmptyText | None = None
+    release_when_unavailable: bool = False
 
 
 class PriorityRevision(ValidatedModel):
@@ -385,6 +386,21 @@ class MemoryConfig(ValidatedModel):
     observation_importance: Importance = 3
 
 
+class CognitiveBiasSpec(ValidatedModel):
+    initial_activation: Probability = 0.0
+    hostile_attribution: Probability = 0.6
+    confirmation: Probability = 0.6
+    self_protection: Probability = 0.5
+    minimum_returns: int = Field(default=1, ge=1)
+    minimum_actual_revision_ticks: int = Field(default=2, ge=1)
+    fulfillment_multiplier: Probability = 0.5
+
+
+class TaskReviewDecision(ValidatedModel):
+    decision: Literal["approve", "reject", "defer"]
+    reason: NonEmptyText
+
+
 class WorkflowSpeechRule(ValidatedModel):
     task: NonEmptyText
     condition: Literal["receipt", "review_decision", "document", "revision_work"]
@@ -444,6 +460,8 @@ class Config(ValidatedModel):
     prompt_style: Literal["engine", "human"] = "engine"
     task_receipts_enabled: bool = False
     task_cost_evidence_enabled: bool = False
+    workflow_receipt_catchup: bool = False
+    cognitive_bias: dict[str, CognitiveBiasSpec] = {}
     workflow_speech_rules: list[WorkflowSpeechRule] = []
     conversation_recall_days: int = Field(default=1, ge=1, le=7)
     conversation_recall_chars: int = Field(default=70, ge=70, le=500)

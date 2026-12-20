@@ -292,7 +292,8 @@ def system(d: Directory, pid: str, head: str) -> str:
 
 def task_receipts(d: Directory, agent) -> list[str]:
     if not agent.config.task_receipts_enabled or not agent._task_receipts:
-        return []
+        bias = workflow.bias_context(agent)
+        return ["Your conditional interpretation tendencies: " + str(bias)] if bias else []
     rows = (workflow.evidence(agent) if agent.config.task_cost_evidence_enabled
             else sorted(agent._task_receipts.values(), key=lambda r: r["tick"])[-10:])
     out = ["Latest workflow notifications you actually received (supersede older recollections; "
@@ -301,6 +302,8 @@ def task_receipts(d: Directory, agent) -> list[str]:
         status = f"{d.task(row['task'])}: {row['lifecycle']}"
         if row.get("approved_by"):
             status += f"; approved by {d.who(row['approved_by'])}"
+        if row.get("approval_note"):
+            status += "; approval reason: " + d.humanize(row["approval_note"])
         if row.get("summary"):
             status += "; " + _clip(d.humanize(row["summary"]), 400)
         if row.get("rejections"):
@@ -310,6 +313,8 @@ def task_receipts(d: Directory, agent) -> list[str]:
                        f"of which actual revision={row['actual_revision_work_ticks']} ticks "
                        "(15 minutes each). This is real time already spent, separate from staffing changes.")
         out.append(status)
+    if bias := workflow.bias_context(agent):
+        out.append("Your conditional interpretation tendencies (not evidence about others): " + str(bias))
     return out
 
 
