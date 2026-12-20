@@ -16,6 +16,10 @@ v9–v12는 3일 실행을 완료했지만 공개적인 관계 갈등 기준에 
 v12는 API 빈 발화 진단·재개 후 실제 반려 2건과 수정 작업 3시간 15분을 기록했습니다.
 [v13 후속 검토](docs/research/v13_final_review_20261220.md)에서는 상태·실제 비용을 기억과 관계 평가에 연결했고,
 3일 실행에서 반려 1건과 실제 수정 15분을 확인했습니다. 공개 관계 갈등 기준은 여전히 미통과했습니다.
+[v14 검토](docs/research/v14_final_review_20261220.md)에서는 양쪽 제안이 1일차 틱13에 검토에 진입했으나,
+모두 승인돼 반려 부담·비용 기반 편향 강화가 생기지 않았고 공개 관계 갈등 기준도 미통과했습니다.
+[동일 체크포인트 분기 실행기](docs/research/checkpoint_pilot_protocol.md)는 준비·오프라인 검증했으나 개입 유료 실행은 하지 않았습니다.
+[기여 자료 지도](docs/research/contribution_map.md)와 [GitHub 표시 진단](docs/research/github_contribution_visibility.md)도 정리했습니다.
 관계 갈등 안정화 또는 개입 효과 검증이 완료된 상태는 아닙니다.
 
 ## 주요 구성

@@ -2,6 +2,9 @@
 
 |내용|자료|
 |---|---|
+|1일차 교환·조건부 편향과 실제 결과|[v14 설계](v14_early_exchange_and_bias.md), [최종 검토](v14_final_review_20261220.md)|
+|공개 의미 gate 이후 같은 실제 상태에서 분기|[프로토콜](checkpoint_pilot_protocol.md), [실행기](../../scripts/run_checkpoint_interventions.py)|
+|설계·구현 기여 근거와 계정 표시|[기여 지도](contribution_map.md), [GitHub 진단](github_contribution_visibility.md)|
 |현재 목표·판정·정보 범위·API 실패·분기 정책|[실험 운영 정책](experiment_operating_policy.md)|
 |버전별 실제 결과와 제한|[v9–v12 현황](baseline_v9_v12_status_20261220.md)|
 |v12 대비 v13 최종 비교·관계 평가 연결·남은 한계|[v13 최종 검토](v13_final_review_20261220.md)|
