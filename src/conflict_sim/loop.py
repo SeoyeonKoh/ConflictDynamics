@@ -5,6 +5,7 @@ creates or ends sessions, and the only writer of events and memory rows — it s
 `TickWriter` once per tick and keeps nothing but the conversations themselves.
 """
 
+import json
 import random
 from collections import Counter
 from collections.abc import Callable
@@ -522,6 +523,10 @@ class Loop:
             self._notice(task_id, change, tick)
             if change in ("review", "done"):
                 self._to_summarize.append(task_id)
+        if (self.cfg.task_cost_evidence_enabled and action.kind == "work"
+                and action.task in self.env.org.tasks
+                and self.env.org.tasks[action.task].spec.track_revision_cost):
+            self._task_receipt(action.task, tick)
         if action.kind == "evaluate":
             self._log(
                 tick,
@@ -583,9 +588,19 @@ class Loop:
             "task": task.id, "owner": task.owner, "tick": tick,
             "lifecycle": task.lifecycle, "approved_by": task.approved_by,
             "summary": task.summary, "review_round": task.review_round,
-            "rejections": list(task.rejections),
+            "rejections": json.loads(json.dumps(task.rejections)),
             "meaning": "Document available/review status only; not staffing, performance proof or customer acceptance.",
         }
+        if self.cfg.task_cost_evidence_enabled and task.spec.track_revision_cost:
+            receipt.update(
+                document_available=task.document is not None,
+                actual_work_ticks=sum(task.worked_by.values()),
+                actual_revision_work_ticks=sum(row.get("actual_revision_work_ticks", 0) for row in task.rejections),
+                minutes_per_tick=15,
+                record_source="accepted engine work ticks, not proposals or allocation changes",
+                meaning="Revision consumes real work time even without staffing/ownership changes. "
+                        "A justified return may be legitimate; cost alone does not imply blame or bad intent.",
+            )
         for name in sorted(n for n in recipients if n in self.env.org.agents):
             self.agent(name).receive_task_receipt(receipt)
         self._log(tick, "task", actor=task.id,

@@ -192,6 +192,7 @@ class TaskSpec(ValidatedModel):
     reviewers: list[NonEmptyText] = []
     named_review_only: bool = False  # peer content review; manager escalation still applies
     revision_effort_ticks: int = Field(default=1, ge=1)
+    track_revision_cost: bool = False
     handoff_to: list[NonEmptyText] = []
     authority_scope: NonEmptyText | None = None
     # A deliverable: the document finishing the task produces (its form) and what review checks.
@@ -384,6 +385,12 @@ class MemoryConfig(ValidatedModel):
     observation_importance: Importance = 3
 
 
+class WorkflowSpeechRule(ValidatedModel):
+    task: NonEmptyText
+    condition: Literal["receipt", "document", "revision_work"]
+    pattern: NonEmptyText
+
+
 class Config(ValidatedModel):
     """The whole resolved run. Hydra composes it; Pydantic validates it."""
 
@@ -436,6 +443,8 @@ class Config(ValidatedModel):
     # told in Korean with names and task titles (agent/human.py, docs/agent-context-research.md).
     prompt_style: Literal["engine", "human"] = "engine"
     task_receipts_enabled: bool = False
+    task_cost_evidence_enabled: bool = False
+    workflow_speech_rules: list[WorkflowSpeechRule] = []
     conversation_recall_days: int = Field(default=1, ge=1, le=7)
     conversation_recall_chars: int = Field(default=70, ge=70, le=500)
 

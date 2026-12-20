@@ -38,6 +38,7 @@ from ..models import (
 )
 from ..usage_audit import audit_context, log_call, text_metric, traced
 from . import human as hm
+from . import workflow
 from .memory import MemoryStore, RecordType
 from .state import AgentState
 
@@ -323,6 +324,8 @@ class Agent:
             payload["persona"] = self.persona
         # "none" still records reflections but never feeds them back into a prompt.
         payload["private_memory"] = self.memory.reflections(k)
+        if self.config.task_cost_evidence_enabled:
+            payload["observed_workflow_evidence"] = workflow.evidence(self)
         return payload
 
     def _thread_payload(self, thread: Thread, seen: int) -> dict:
@@ -612,13 +615,20 @@ class Agent:
 
     def receive_task_receipt(self, receipt: dict) -> None:
         """An actual workflow notification, delivered only to involved staff by the loop."""
-        row = dict(receipt)
+        row = json.loads(json.dumps(receipt))
+        previous = self._task_receipts.get(row["task"])
         self._task_receipts[row["task"]] = row
-        self.observe(
-            "Workflow receipt: " + json.dumps(row, ensure_ascii=False),
-            tick=row["tick"], importance=5, valence=0, arousal=0,
-            subjects=[row["owner"]] if row.get("owner") else [],
-        )
+        changed = previous is None or any(previous.get(k) != row.get(k) for k in (
+            "lifecycle", "review_round", "summary", "approved_by")) or (
+            len(previous.get("rejections", [])) != len(row.get("rejections", [])))
+        # Per-work updates stay available as facts; record milestone memories without spam.
+        if changed:
+            subjects = {row.get("owner"), *(r.get("by") for r in row.get("rejections", []))}
+            self.observe(
+                "Workflow receipt: " + json.dumps(row, ensure_ascii=False),
+                tick=row["tick"], importance=5, valence=0, arousal=0,
+                subjects=sorted(p for p in subjects if p),
+            )
 
     def perceive(self, view: View, tick: int) -> list[MemoryRecord]:
         """Record what is in front of me — faces and messages — at the fixed observation cost.
@@ -1163,14 +1173,32 @@ class Agent:
 
     @traced("speech")
     def speak(self, thread: Thread, target: str | None, instructions: str, *, seen: int) -> str:
+        error = None
+        for attempt in range(2):
+            with audit_context(validation_retry=attempt > 0):
+                text = self._speak_once(thread, target, instructions, seen=seen, fact_error=error)
+            error = workflow.speech_error(self, text)
+            if error is None:
+                return text
+            log_call("workflow_fact_validation", validation_attempt=attempt + 1,
+                     failure_hash=text_metric(error)["sha256"],
+                     rejected_speech_sha256=text_metric(text)["sha256"], call_count=0)
+        raise ValueError(f"Workflow fact validation failed for {self.name}: {error}")
+
+    def _speak_once(self, thread: Thread, target: str | None, instructions: str, *,
+                    seen: int, fact_error: str | None = None) -> str:
         payload = self._thread_payload(thread, seen) | {"memories": self._recalled}
         target_id = target if target is not None else thread.utterances[0].id
         payload["target"] = thread.get(target_id).model_dump()
+        if fact_error:
+            payload["previous_workflow_error"] = fact_error
         if self._human:
             prompt, _ = hm.thread_text(
                 self._dir, self, thread, seen, _session_kind(thread), self._place,
                 self._recalled, target=target_id,
             )  # fmt: skip
+            if fact_error:
+                prompt += "\nFactual validation of previous attempt: " + fact_error
             token = ENGINE_PAYLOAD.set(payload)
             try:
                 system = hm.conversation_system(self._dir, self.name, instructions)
@@ -1242,7 +1270,14 @@ class Agent:
             if named != people:
                 raise ValueError(f"appraise each of {people} exactly once, got {named}")
 
-        reply = self._ask(APPRAISE_INSTRUCTIONS, payload, Appraisals, "appraisal", everyone_once)
+        instructions = APPRAISE_INSTRUCTIONS
+        if self.config.task_cost_evidence_enabled:
+            instructions += ("\nUse observed_workflow_evidence to contextualize statements about actual "
+                             "returns and work already performed. No allocation change does not mean "
+                             "no revision effort. Distinguish a justified correction from unfair treatment; "
+                             "cost alone does not establish bad intent. Your appraisal may be neutral, "
+                             "positive or negative; no direction is required.")
+        reply = self._ask(instructions, payload, Appraisals, "appraisal", everyone_once)
         for a in reply.appraisals:
             self.memory.append(
                 description=f"After {outcome.session_id}, about {a.person}: {a.reason}",
