@@ -145,7 +145,11 @@ class Loop:
 
     @property
     def last_tick(self) -> int:
-        return self.cfg.max_days * self.day_span - 1
+        return (
+            self.cfg.end_tick_exclusive
+            if self.cfg.end_tick_exclusive is not None
+            else self.cfg.max_days * self.day_span
+        ) - 1
 
     @property
     def day_span(self) -> int:
@@ -400,7 +404,11 @@ class Loop:
             else {},
             "busy": dict(self.busy) if include_live else {},
             "meeting_notes": dict(self.meeting_notes),
-            **({"calendar_reviewed": dict(self.calendar_reviewed)} if self.calendar_reviewed else {}),
+            **(
+                {"calendar_reviewed": dict(self.calendar_reviewed)}
+                if self.calendar_reviewed
+                else {}
+            ),
             "inbox": {n: [m.model_dump() for m in ms] for n, ms in self.inbox.items()},
             "outbox": {n: [m.model_dump() for m in ms] for n, ms in self.outbox.items()},
             "outstanding": [[a, b, t] for (a, b), t in self.outstanding.items()],
@@ -526,9 +534,12 @@ class Loop:
             self._notice(task_id, change, tick)
             if change in ("review", "done"):
                 self._to_summarize.append(task_id)
-        if (self.cfg.task_cost_evidence_enabled and action.kind == "work"
-                and action.task in self.env.org.tasks
-                and self.env.org.tasks[action.task].spec.track_revision_cost):
+        if (
+            self.cfg.task_cost_evidence_enabled
+            and action.kind == "work"
+            and action.task in self.env.org.tasks
+            and self.env.org.tasks[action.task].spec.track_revision_cost
+        ):
             self._task_receipt(action.task, tick)
         if action.kind == "evaluate":
             self._log(
@@ -584,15 +595,23 @@ class Loop:
         if task.owner in self.env.org.manager:
             recipients.add(self.env.org.manager[task.owner])
         recipients |= {
-            later.owner for later in self.env.org.tasks.values()
+            later.owner
+            for later in self.env.org.tasks.values()
             if task_id in later.spec.depends_on and self.env.org.arrived(later)
         }
         receipt = {
-            "task": task.id, "owner": task.owner, "tick": tick,
-            "lifecycle": task.lifecycle, "approved_by": task.approved_by,
-            "summary": task.summary, "review_round": task.review_round,
+            "task": task.id,
+            "owner": task.owner,
+            "tick": tick,
+            "lifecycle": task.lifecycle,
+            "approved_by": task.approved_by,
+            "summary": task.summary,
+            "review_round": task.review_round,
             "rejections": json.loads(json.dumps(task.rejections)),
-            "meaning": "Document available/review status only; not staffing, performance proof or customer acceptance.",
+            "meaning": (
+                "Document available/review status only; "
+                "not staffing, performance proof or customer acceptance."
+            ),
         }
         if self.cfg.cognitive_bias and task.approval_note:
             receipt["approval_note"] = task.approval_note
@@ -600,16 +619,27 @@ class Loop:
             receipt.update(
                 document_available=task.document is not None,
                 actual_work_ticks=sum(task.worked_by.values()),
-                actual_revision_work_ticks=sum(row.get("actual_revision_work_ticks", 0) for row in task.rejections),
+                actual_revision_work_ticks=sum(
+                    row.get("actual_revision_work_ticks", 0) for row in task.rejections
+                ),
                 minutes_per_tick=15,
                 record_source="accepted engine work ticks, not proposals or allocation changes",
                 meaning="Revision consumes real work time even without staffing/ownership changes. "
-                        "A justified return may be legitimate; cost alone does not imply blame or bad intent.",
+                "A justified return may be legitimate; "
+                "cost alone does not imply blame or bad intent.",
             )
         for name in sorted(n for n in recipients if n in self.env.org.agents):
             self.agent(name).receive_task_receipt(receipt)
-        self._log(tick, "task", actor=task.id,
-                  payload={"change": "workflow_receipt", "recipients": sorted(n for n in recipients if n in self.env.org.agents), **receipt})
+        self._log(
+            tick,
+            "task",
+            actor=task.id,
+            payload={
+                "change": "workflow_receipt",
+                "recipients": sorted(n for n in recipients if n in self.env.org.agents),
+                **receipt,
+            },
+        )
 
     def _notice(self, task_id: str, change: str, tick: int) -> None:
         """A finished task's team lets those working on the tasks after it know."""
@@ -730,15 +760,30 @@ class Loop:
                 task = self.env.org.tasks[block.task]
                 if block.kind == "task_review":
                     key = f"{day}:{block.id}:{task.id}"
-                    ready = (task.lifecycle == "review" and block.participants[0] in self.env.org.signers(task)
-                             and self.calendar_reviewed.get(key) != task.review_round)
+                    ready = (
+                        task.lifecycle == "review"
+                        and block.participants[0] in self.env.org.signers(task)
+                        and self.calendar_reviewed.get(key) != task.review_round
+                    )
                 else:
-                    ready = (self.env.org.arrived(task) and not task.done and task.lifecycle != "review"
-                             and not self.env.org.unfinished_prerequisites(task, tick))
+                    ready = (
+                        self.env.org.arrived(task)
+                        and not task.done
+                        and task.lifecycle != "review"
+                        and not self.env.org.unfinished_prerequisites(task, tick)
+                    )
                 if not ready:
-                    self._log(tick, "task", actor=task.id, payload={
-                        "change": "calendar_slot_released", "block": block.id,
-                        "reason": "not_ready_or_already_reviewed", "participants": block.participants})
+                    self._log(
+                        tick,
+                        "task",
+                        actor=task.id,
+                        payload={
+                            "change": "calendar_slot_released",
+                            "block": block.id,
+                            "reason": "not_ready_or_already_reviewed",
+                            "participants": block.participants,
+                        },
+                    )
                     continue
             eligible.append(block)
         blocks = eligible
@@ -769,28 +814,65 @@ class Loop:
                     if b.release_when_unavailable or b.kind == "task_review":
                         location = self.env.office.location.get(name)
                         if location not in ("office", "desk", "focus_room"):
-                            self._apply(self.agent(name), Action(
-                                kind="move", place="office", expression="neutral", reflection=b.text,
-                                importance=3, valence=0, arousal=0), tick, day)
+                            self._apply(
+                                self.agent(name),
+                                Action(
+                                    kind="move",
+                                    place="office",
+                                    expression="neutral",
+                                    reflection=b.text,
+                                    importance=3,
+                                    valence=0,
+                                    arousal=0,
+                                ),
+                                tick,
+                                day,
+                            )
                             continue  # moving consumes this tick; do the review/work next tick
                     if b.kind == "task_review":
                         key = f"{day}:{b.id}:{task.id}"
-                        decision = self.agent(name).review_task(self.env.task_view(name, task.id), tick)
+                        decision = self.agent(name).review_task(
+                            self.env.task_view(name, task.id), tick
+                        )
                         self.calendar_reviewed[key] = task.review_round
-                        self._log(tick, "task", actor=task.id, target=name, payload={
-                            "change": "scheduled_review_decision", "block": b.id,
-                            "review_round": task.review_round, **decision.model_dump()})
+                        self._log(
+                            tick,
+                            "task",
+                            actor=task.id,
+                            target=name,
+                            payload={
+                                "change": "scheduled_review_decision",
+                                "block": b.id,
+                                "review_round": task.review_round,
+                                **decision.model_dump(),
+                            },
+                        )
                         if decision.decision != "defer":
-                            self._apply(self.agent(name), Action(
-                                kind=decision.decision, task=task.id, text=decision.reason,
-                                expression="neutral", reflection="Scheduled peer proposal review",
-                                importance=5, valence=0, arousal=0), tick, day)
+                            self._apply(
+                                self.agent(name),
+                                Action(
+                                    kind=decision.decision,
+                                    task=task.id,
+                                    text=decision.reason,
+                                    expression="neutral",
+                                    reflection="Scheduled peer proposal review",
+                                    importance=5,
+                                    valence=0,
+                                    arousal=0,
+                                ),
+                                tick,
+                                day,
+                            )
                         continue
                     if not task.done and task.lifecycle != "review":
                         action = Action(
                             kind="work",
                             task=b.task,
-                            place=(self.env.office.location.get(name) if b.release_when_unavailable else "office"),
+                            place=(
+                                self.env.office.location.get(name)
+                                if b.release_when_unavailable
+                                else "office"
+                            ),
                             expression="neutral",
                             reflection=b.text,
                             importance=3,
