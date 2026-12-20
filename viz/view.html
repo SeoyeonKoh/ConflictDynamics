@@ -8,8 +8,10 @@
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&display=swap">
   <link rel="stylesheet" href="/src/style.css">
   <link rel="stylesheet" href="/src/motion.css">
+  <link rel="stylesheet" href="/src/approval.css">
 </head>
 <body>
   <main>
@@ -28,14 +30,16 @@
         <div class="board-head">
         <button id="side-toggle" class="icon" data-i18n-title="hidePanel"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
         <div class="tabs" role="tablist">
-          <button data-tab="tasks" class="on" data-i18n="tasks">Tasks</button>
+          <button data-tab="approvals" class="on" data-i18n="approvals">Approvals</button>
+          <button data-tab="tasks" data-i18n="tasks">Tasks</button>
           <button data-tab="relations" data-i18n="relations">Relations</button>
           <button data-tab="timeline" data-i18n="events">Events</button>
           <button data-tab="conversations" data-i18n="conversations">Talk</button>
           <button data-tab="plans" data-i18n="plans">Plans</button>
         </div>
         </div>
-        <div id="tasks" class="tab"></div>
+        <div id="approvals" class="tab"></div>
+        <div id="tasks" class="tab" hidden></div>
         <div id="relations" class="tab" hidden></div>
         <ul id="timeline" class="tab" hidden></ul>
         <div id="conversations" class="tab" hidden></div>
@@ -50,6 +54,15 @@
     </div>
     <div id="hint" class="glass chip"><span class="talk" data-i18n="hintTalk">● talk</span><span class="note" data-i18n="hintNote">┄ ✉ message</span><span data-i18n="hintNav">scroll to zoom · drag to pan · double-click to fit</span></div>
   </main>
+  <footer id="day" class="glass">
+    <div class="day-top"><button id="back" class="icon" data-i18n-title="prevTick" title="previous tick" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg></button><button id="fwd" class="icon" data-i18n-title="nextTick" title="next tick" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></button><button id="live" data-i18n-title="toNewest" title="back to the newest tick" hidden data-i18n="liveBadge">● Live</button><span id="day-key"></span></div>
+    <div id="day-line">
+      <div id="ruler"></div>
+      <div id="now" hidden></div>
+      <input id="scrub" type="range" min="0" value="0" data-i18n-title="scrubTime" hidden>
+      <output id="day-tip" hidden></output>
+    </div>
+  </footer>
   <div id="caption" class="glass" hidden><b></b><span></span></div>
   <div id="panes" class="seg glass"><button type="button" data-i18n="paneMap">Map</button><button type="button" data-i18n="panePanel">Panel</button></div>
   <div id="replaying" class="glass chip" hidden><span class="shimmer"></span></div>
@@ -67,12 +80,6 @@
       <span class="divider"></span>
       <span id="clock" data-i18n="waiting">waiting for first tick</span>
       <span id="state" class="badge"><span class="swap">connecting</span></span>
-    </div>
-    <div id="transport" class="glass pill">
-      <button id="back" class="icon" data-i18n-title="prevTick" title="previous tick" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg></button>
-      <input id="scrub" type="range" min="0" value="0" hidden>
-      <button id="fwd" class="icon" data-i18n-title="nextTick" title="next tick" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></button>
-      <button id="live" data-i18n-title="toNewest" title="back to the newest tick" hidden data-i18n="liveBadge">● Live</button>
     </div>
     <div class="glass pill controls">
       <span id="error"></span>

@@ -13,23 +13,6 @@
 .reveal-word { display: inline-block; animation: reveal-word .6s var(--out) both; }
 @keyframes reveal-word { from { opacity: 0; transform: translateY(.4em); filter: blur(8px); } }
 
-/* 3D tilt */
-.choice.tilt:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-2px); }
-.choice.tilt .icon { transition: transform .2s var(--out); }
-.choice.tilt:hover .icon { transform: translate(calc(var(--ry, 0deg) / 1deg * .5px), calc(var(--rx, 0deg) / 1deg * -.4px)); }
-
-/* Card stack: the newest runs, fanned out on hover */
-.card-stack { position: relative; width: 2.2em; height: 1.7em; flex: none; font-size: clamp(12px, 1.7vmin, 19px); }
-.card-stack i { position: absolute; inset: 0 .5em; border-radius: .3em; background: var(--paper); border: 1px solid var(--line-strong);
-  box-shadow: var(--card-shadow); transform-origin: 50% 120%; transition: transform .35s var(--spring); }
-.card-stack i::before { content: ''; position: absolute; left: .22em; right: .22em; top: .28em; height: .2em; border-radius: 1em; background: var(--fog); }
-.card-stack i.ok::before { background: var(--good); } .card-stack i.run::before { background: var(--signal); }
-.card-stack i.pause::before { background: var(--amber); } .card-stack i.bad::before { background: var(--bad); }
-.card-stack i:nth-last-child(2) { transform: translate(.16em, -.1em) rotate(6deg); } .card-stack i:nth-last-child(3) { transform: translate(-.16em, -.1em) rotate(-6deg); }
-:is(.choice:hover, .choice:focus-visible) .card-stack i:last-child { transform: translateX(.55em) rotate(14deg); }
-:is(.choice:hover, .choice:focus-visible) .card-stack i:nth-last-child(2) { transform: translateY(-.15em); }
-:is(.choice:hover, .choice:focus-visible) .card-stack i:nth-last-child(3) { transform: translateX(-.55em) rotate(-14deg); }
-
 /* Avatar group: the one under the pointer rises, its neighbours half way */
 .avatars { display: flex; padding: 8px 0 2px 6px; }
 .avatar { width: 28px; height: 28px; margin-left: -6px; border-radius: 50%; display: grid; place-items: center; position: relative;
@@ -107,13 +90,6 @@
 @keyframes spark { from { box-shadow: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; opacity: 1; }
   to { box-shadow: 0 -18px 0 -1px, 16px -9px 0 -1px, 16px 9px 0 -1px, 0 18px 0 -1px, -16px 9px 0 -1px, -16px -9px 0 -1px; opacity: 0; } }
 
-/* Learn more: the chevron grows a stem */
-.more { display: inline-flex; width: 16px; height: 12px; }
-.more svg { width: 16px !important; height: 12px !important; overflow: visible; transition: transform .25s var(--out); }
-.more .stem { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .25s var(--out); }
-:is(button, a):is(:hover, :focus-visible) > .more svg { transform: translateX(3px); }
-:is(button, a):is(:hover, :focus-visible) > .more .stem { stroke-dashoffset: 0; }
-
 /* Checkbox */
 input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; margin: 0; border-radius: 5px; cursor: pointer;
   display: inline-grid; place-items: center; background: var(--paper); border: 1.5px solid var(--fog); transition: background .15s, border-color .15s, scale .2s var(--spring); }
@@ -160,5 +136,4 @@ input[type=checkbox]:checked::after { clip-path: inset(-2px); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-delay: 0s !important; transition-delay: 0s !important; }
-  .choice.tilt:hover { transform: none; }
 }

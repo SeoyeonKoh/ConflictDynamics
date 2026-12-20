@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { drawRuler, rulerKey } from './approvals';
 import { connect } from './connection';
 import { t, translate } from './i18n';
 import { applyTheme, getSideHidden, getSideWidth, setSideHidden, setSideWidth } from './prefs';
@@ -34,12 +35,13 @@ scene.insets = () => {
   // toward where it will end up.
   const css = getComputedStyle(document.documentElement);
   const gap = parseFloat(css.getPropertyValue('--gap')) || 16;
+  const foot = innerHeight - $('day').getBoundingClientRect().top; // the day ruler along the bottom
   const present = document.body.classList.contains('present');
   if (present || narrow.matches) { // the panel is away, or a sheet along the bottom
-    return { top: bar.bottom + 8, right: 16, bottom: !present && !sideHidden() && !phone.matches ? innerHeight * 0.44 + gap * 2 : 60, left: 16 };
+    return { top: bar.bottom + 8, right: 16, bottom: !present && !sideHidden() && !phone.matches ? foot + innerHeight * 0.4 + gap * 2 : foot + (present ? 190 : 12), left: 16 };
   }
   const width = parseFloat(css.getPropertyValue(sideHidden() ? '--side-rail' : '--side-w')) || 360;
-  return { top: bar.bottom + 8, right: side ? width + gap + 8 : 16, bottom: 56, left: 16 };
+  return { top: bar.bottom + 8, right: side ? width + gap + 8 : 16, bottom: foot + 44, left: 16 };
 };
 const narrow = matchMedia('(max-width: 1100px)'), phone = matchMedia('(max-width: 640px)'); // as in style.css
 const sideHidden = () => document.body.classList.contains('side-hidden');
@@ -63,6 +65,7 @@ new ResizeObserver(() => {
   document.documentElement.style.setProperty('--bar-b', `${scene.top}px`);
   if (scene.fitted && scene.cameras?.main) scene.fit();
 }).observe($('bar'));
+$('day-key').append(rulerKey());
 // The presentation view: the map, every name, and the line being said as a caption.
 function present(on: boolean) {
   document.body.classList.toggle('present', on);
@@ -128,8 +131,39 @@ if (params.has('graph')) hud.openGraph();
 if (params.get('task')) hud.showTask(params.get('task')!);
 // `&tab=conversations` (or tasks, relations, timeline) opens that side tab.
 if (params.get('tab')) document.querySelector<HTMLButtonElement>(`.tabs button[data-tab="${params.get('tab')}"]`)?.click();
+let journal: Replay | null = null;
+/** How far the ruler reaches: a finished run's last tick, or a live run's last expected one. */
+const reach = (j: Replay) => (run === null ? Math.max(j.last, world.span * (world.hello?.config.max_days ?? 1) - 1) : j.last);
+function ruler() {
+  if (!journal || journal.last < 0) return;
+  const total = reach(journal);
+  drawRuler($('ruler'), journal.ledger, world.span, total);
+  scrub.style.width = `${(journal.last / Math.max(1, total)) * 100}%`; // only what is recorded can be picked
+  now();
+}
+/** The marker at the tick on screen, its clock flagged in highlighter. */
+function now() {
+  if (!journal || journal.last < 0) return;
+  const at = Number(scrub.value) / Math.max(1, reach(journal)), mark = $('now');
+  mark.hidden = false;
+  mark.style.left = `${at * 100}%`;
+  mark.dataset.side = at > 0.85 ? 'left' : 'right';
+  mark.dataset.t = world.frame ? world.at(world.frame.tick) : '';
+  scene.waiting = new Set([...world.tasks.values()].filter(x => x.lifecycle === 'review' && x.owner).map(x => x.owner!));
+  scrub.setAttribute('aria-valuetext', world.frame ? world.when(world.frame.tick) : '');
+}
+scrub.onpointermove = e => {
+  if (!journal) return;
+  const box = $('day-line').getBoundingClientRect(), tip = $('day-tip');
+  const index = Math.round(((e.clientX - box.left) / box.width) * Math.max(1, reach(journal)));
+  tip.textContent = journal.ledger.describe(index, world.span);
+  tip.hidden = !tip.textContent;
+  tip.style.left = `${Math.max(90, Math.min(box.width - 90, e.clientX - box.left))}px`;
+};
+scrub.onpointerleave = () => { $('day-tip').hidden = true; };
 const shown = (tick: number) => {
   scrub.value = String(tick);
+  now();
   hud.changed();
 };
 
@@ -167,8 +201,14 @@ if (missing) {
   // Nothing to connect to: the notice is the page.
 } else if (run === null) {
   // Live: every message is journaled; World follows the newest tick until the viewer looks back.
-  const timeline = new Replay(world, shown);
+  const timeline = journal = new Replay(world, shown);
   let following = true;
+  let drawing = false; // a burst of messages (the history on connecting) is one redraw
+  const redraw = () => {
+    if (drawing) return;
+    drawing = true;
+    requestAnimationFrame(() => { drawing = false; ruler(); });
+  };
   const follow = (on: boolean) => {
     following = on;
     $('live').classList.toggle('on', on);
@@ -183,6 +223,7 @@ if (missing) {
     if (following) timeline.followed();
     scrub.max = String(Math.max(0, timeline.last));
     if (following) scrub.value = scrub.max;
+    redraw();
     hud.changed();
   }, link => hud.link(link));
   // Engine controls stay with the engine; while looking back, inspect reads recorded replies.
@@ -232,7 +273,10 @@ async function play(run: string, replay: Replay) {
     replay.handle({ type: 'control', cmd: 'pause' }); // pausing repaints the slider: read it first
     replay.seek(index);
   };
+  journal = replay;
   scrub.max = String(replay.last);
+  ruler();
+  if (!replay.ledger.any && !params.get('tab')) hud.openTab('tasks'); // nobody signs anything here
   scrub.oninput = () => seek(Number(scrub.value));
   $('back').onclick = () => seek(replay.tick - 1);
   $('fwd').onclick = () => seek(replay.tick + 1);

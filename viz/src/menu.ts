@@ -1,11 +1,15 @@
 // The menu page: live run, replay, scenario creation and settings.
 // Mockups: docs/superpowers/specs/2026-11-03-viz-main-menu/*.html
 import { t, translate, type Key } from './i18n';
-import { burst, popNumber, revealText, shake, skeleton, successCheck, swapText, tilt } from './motion';
+import { drawRuler, rulerKey } from './approvals';
+import type { ServerMessage } from './messages';
+import { burst, popNumber, shake, skeleton, successCheck, swapText } from './motion';
 import { applyTheme, getLang, getLiked, getPrice, getTheme, setLang, setLiked, setPrice, setTheme, type Lang, type Theme } from './prefs';
+import { Replay } from './replay';
 import { runName, runParts, runPath, type Summary } from './runs';
-import { DAY_SPAN, hm } from './time';
+import { DAY_SPAN, duration, hm } from './time';
 import { api, dialog, h, ICONS as UI_ICONS, paidTag, searchBox, segmented } from './ui';
+import { World } from './world';
 
 // Old links (`/?replay=…`, `/?ws=…`) open the viewer as they used to.
 const params = new URLSearchParams(location.search);
@@ -68,34 +72,17 @@ export function capInput(initial: number | null, hint?: HTMLElement) {
 }
 
 // ---- home ----
-const SPRITES = [0, 3, 5, 8, 11, 14];
-
 // Line icons in the viewer's style (24 grid, round 2px strokes); `fill` ones are solid shapes.
 const ICONS = {
   play: '<path fill="currentColor" stroke="none" d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/>',
-  replay: '<path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><path d="M3.5 4v4.5H8"/><path d="M12 8v4.2l2.8 1.8"/>',
   create: '<path d="M12 5v14M5 12h14"/>',
   settings: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   intro: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5.3M12 7.7v.01"/>',
 };
-function icon(name: keyof typeof ICONS, cls = ''): HTMLElement {
-  const box = h('span', { class: cls, 'aria-hidden': 'true' });
+function icon(name: keyof typeof ICONS): HTMLElement {
+  const box = h('span', { class: 'ico', 'aria-hidden': 'true' });
   box.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
   return box;
-}
-
-async function sprite(n: number): Promise<HTMLElement> {
-  const el = h('div', { class: 'sprite' });
-  try {
-    const atlas = await (await fetch(`/assets/characters-v5/agent-${n}.atlas.json`)).json();
-    const f = atlas.frames['idle-0'].frame, size = atlas.meta.size;
-    const k = Math.max(1, Math.floor(Math.min(innerHeight * 0.2, 170) / f.h)); // whole pixels stay crisp
-    Object.assign(el.style, {
-      width: `${f.w * k}px`, height: `${f.h * k}px`, backgroundImage: `url(/assets/characters-v5/${atlas.meta.image})`,
-      backgroundSize: `${size.w * k}px ${size.h * k}px`, backgroundPosition: `${-f.x * k}px ${-f.y * k}px`,
-    });
-  } catch { /* no art: an empty slot */ }
-  return el;
 }
 
 /** "1일차 16:00" for a running run's row; nothing before its first tick. */
@@ -108,63 +95,113 @@ const money = (tokens: number | null) => {
   return price && tokens ? ` · ${t('money', { usd: ((tokens / 1e6) * price).toFixed(2) })}` : '';
 };
 
-let revealed = false; // the title rises once a visit, not after every settings change
+const goTo = (r: RunRow) => { location.href = r.live ? `/view.html?live=${r.live.id}` : `/view.html?replay=${runPath(r.run)}`; };
+const RECENT = 6;
 
 async function home() {
   const root = document.getElementById('menu-root')!;
-  const crowd = h('div', { class: 'crowd' });
-  const scene = h('div', { class: 'scene' }, h('div', { class: 'floor' }), crowd,
-    h('div', { class: 'menu-bubble', style: 'left:18%;bottom:30%;animation-delay:-1s' }, '출시 계획 끝났나요?'),
-    h('div', { class: 'menu-bubble', style: 'right:20%;bottom:33%;animation-delay:-3.5s' }, '검토 올렸어요'));
-  const liveMeta = h('div', { class: 'meta' });
-  const replayMeta = h('div', { class: 'meta' });
-  // One word per button and a short count at its end; the long story lives in the dialogs.
-  const card = (cls: string, glyph: keyof typeof ICONS, title: Key, meta: HTMLElement, hint: Key) =>
-    h('button', { class: `choice ${cls}`, type: 'button', title: t(hint) }, icon(glyph, 'icon'),
-      h('h2', {}, t(title)), meta);
-  const stack = h('span', { class: 'card-stack', 'aria-hidden': 'true' });
-  stack.hidden = true;
-  const live = card('live', 'play', 'live', liveMeta, 'liveDesc');
-  const replay = card('replay', 'replay', 'replay', replayMeta, 'replayDesc');
-  replay.insertBefore(stack, replayMeta);
-  const createMeta = h('div', { class: 'meta' });
-  const create = card('create', 'create', 'create', createMeta, 'createDesc');
-  const settings = h('button', { type: 'button' }, icon('settings'), t('settings'));
-  const intro = h('button', { type: 'button', title: t('introDesc') }, icon('intro'), t('intro'), h('span', { class: 'more', 'aria-hidden': 'true' }));
-  intro.lastElementChild!.innerHTML = '<svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="stem" pathLength="1" d="M11 6H2"/><path d="m7 2 4 4-4 4"/></svg>';
-  root.replaceChildren(scene, h('div', { class: 'menu' },
-    h('header', { class: 'menu-head' }, h('div', { class: 'kicker' }, t('kicker')), h('h1', {}, t('title'))),
-    h('div', { class: 'menu-body' }, h('div', { class: 'choices' }, live, replay, create),
-      h('div', { class: 'minor' }, intro, settings))));
-  [live, replay, create].forEach(tilt);
-  if (!revealed) revealText(root.querySelector('h1')!);
-  revealed = true;
-  crowd.append(...(await Promise.all(SPRITES.map(sprite))));
-
   let running: LiveRun[] = [];
-  live.onclick = () => (running.length === 1 ? (location.href = `/view.html?live=${running[0].id}`) : openLiveSetup(running));
-  replay.onclick = () => openReplayPicker();
-  create.onclick = () => { location.href = '/create.html'; };
-  settings.onclick = () => openSettings();
-  intro.onclick = () => { location.href = '/intro/index.html'; }; // vite dev only serves it by file name
+  const button = (cls: string, name: keyof typeof ICONS | null, label: Key, hint: Key, onclick: () => void) => {
+    const b = h('button', { type: 'button', class: cls, title: t(hint) }, name && icon(name), h('span', {}, t(label)));
+    b.onclick = onclick;
+    return b;
+  };
+  const live = button('primary-btn big', 'play', 'live', 'liveDesc', () => void openLiveSetup(running));
+  const create = button('big', 'create', 'create', 'createDesc', () => { location.href = '/create.html'; });
+  const ready = h('dl', { class: 'ready', 'aria-label': t('homeReady') });
+  const last = h('section', { class: 'last' }), recent = h('section', { class: 'recent' });
+  last.hidden = true;
+  root.replaceChildren(h('div', { class: 'home' },
+    h('header', { class: 'top' }, h('div', { class: 'mark' }, h('span', { class: 'seal', 'aria-hidden': 'true' }, 'CD'), t('title')),
+      h('nav', {}, button('plain', 'intro', 'intro', 'introDesc', () => { location.href = '/intro/index.html'; }), // vite dev only serves it by file name
+        button('plain', 'settings', 'settings', 'settings', () => void openSettings()))),
+    h('div', { class: 'start' }, h('div', {}, h('h1', {}, t('homeAsk')), h('p', { class: 'lede' }, t('homeLede')), h('div', { class: 'acts' }, live, create)), ready),
+    last, recent));
+
+  const check = (label: Key, value: string, ok: boolean) => [h('dt', {}, t(label)), h('dd', { class: ok ? 'ok' : 'no' }, value)];
   api<{ id: string }[]>('/api/drafts')
-    .then(drafts => { popNumber(createMeta, drafts.length ? t('draftsN', { n: drafts.length }) : ''); })
+    .then(drafts => { if (drafts.length) create.append(h('small', {}, t('draftsN', { n: drafts.length }))); })
     .catch(() => { /* an older server: no count */ });
+  let runs: RunRow[], s: Settings;
   try {
-    running = await api<LiveRun[]>('/api/live');
-    const { runs } = await api<{ runs: RunRow[] }>('/api/runs');
-    if (running.length) {
-      const r = running[0];
-      liveMeta.replaceChildren(h('span', { class: 'dot' }), t('runningN', { n: running.length }));
-      liveMeta.title = `${r.scenario ?? ''} ${liveClock(r)}`;
-    }
-    popNumber(replayMeta, runs.length ? t('runsN', { n: runs.length }) : '');
-    stack.append(...runs.slice(0, 3).reverse().map(r => h('i', { class: stateLabel(r)[1] })));
-    stack.hidden = !runs.length;
-    if (runs.length) replayMeta.title = t('lastOn', { date: new Date(runs[0].modified / 1e6).toLocaleDateString(getLang()) });
+    const all = await Promise.all([api<LiveRun[]>('/api/live'), api<{ runs: RunRow[] }>('/api/runs'), api<Settings>('/api/settings')]);
+    [running, { runs }, s] = all;
   } catch {
-    replayMeta.textContent = 'conflict-server?';
+    ready.append(...check('homeServer', t('homeServerOff'), false));
+    recent.append(h('p', { class: 'none' }, t('homeServerHelp')));
+    live.disabled = create.disabled = true;
+    return;
   }
+  if (s.paid) live.append(paidTag());
+  const cap = s.provider === 'claude' ? s.claude_max_total_tokens : s.max_total_tokens;
+  ready.append(...check('homeServer', t('homeServerOn'), true),
+    ...(s.provider === 'openai' ? check('homeAi', s.openai_key ? s.model_decide : `OpenAI, ${t('homeKeyNo')}`, s.openai_key)
+      : s.provider === 'claude' ? check('homeAi', s.claude_login === false ? `Claude, ${t('homeLoginNo')}` : s.claude_model_decide, s.claude_login !== false)
+        : check('homeAi', 'Demo', true)),
+    ...(s.provider === 'demo' ? [] : check('homeCap', cap === null ? t('unlimited')
+      : getLang() === 'ko' ? `${Math.round(cap / 1e4).toLocaleString()}만` : `${(cap / 1e6).toFixed(1)}M`, cap !== null)));
+
+  if (!runs.length) {
+    recent.append(h('p', { class: 'none' }, t('homeNoRuns')));
+    return;
+  }
+  const shown = runs.slice(0, RECENT);
+  const sums = new Map(shown.map(r => [r.run, api<Summary>(`/api/runs/${runPath(r.run)}/summary`).catch(() => null)]));
+  const all = h('button', { type: 'button', class: 'plain' }, t('homeAll', { n: runs.length }));
+  all.onclick = () => void openReplayPicker();
+  recent.append(h('div', { class: 'recent-head' }, h('h2', {}, t('homeRuns')), all),
+    h('table', {}, h('thead', {}, h('tr', {}, ...(['colRun', 'colState', 'colDone', 'colWait', 'colDate'] as const).map(k =>
+      h('th', { scope: 'col', class: `c-${k}`, title: k === 'colWait' ? t('colWaitHint') : '' }, t(k))))),
+    h('tbody', {}, ...shown.map(r => recentRow(r, sums.get(r.run)!)))));
+  void lastRun(last, runs.find(r => r.live) ?? runs[0], sums);
+}
+
+/** One recent run: its name opens it; done and waiting fill in when its summary arrives. */
+function recentRow(r: RunRow, sum: Promise<Summary | null>): HTMLElement {
+  const [label, cls] = stateLabel(r);
+  const bar = (kind: string) => {
+    const fill = h('i'), text = h('span', {}, '…');
+    return { el: h('td', { class: `c-${kind}` }, h('span', { class: 'gauge' }, fill), text), set: (pct: number, words: string) => { fill.style.width = `${pct}%`; text.textContent = words; } };
+  };
+  const done = bar('colDone'), wait = bar('colWait');
+  void sum.then(s => {
+    done.set(s?.tasks.completion_pct ?? 0, s ? `${s.tasks.done}/${s.tasks.total}` : '–');
+    wait.set(s?.idle.pct_of_work.waiting_approval ?? 0, s ? `${s.idle.pct_of_work.waiting_approval.toFixed(0)}%` : '–');
+  });
+  const name = h('button', { type: 'button', class: 'run-name' }, runName(r.run), h('small', {}, runParts(r.run).experiment));
+  const row = h('tr', { title: r.run }, h('td', { class: 'c-colRun' }, name), h('td', { class: 'c-colState' }, h('span', { class: `st ${cls}` }, label)),
+    done.el, wait.el, h('td', { class: 'c-colDate' }, shortDate(r)));
+  row.onclick = () => goTo(r); // the name is the button; the row is its larger target
+  return row;
+}
+
+/** The run on top: its day as a ruler, and in two sentences how it went. */
+async function lastRun(box: HTMLElement, r: RunRow, sums: Map<string, Promise<Summary | null>>) {
+  const ruler = h('div', { class: 'ruler' }), story = h('p', { class: 'story' });
+  const open = h('button', { type: 'button', class: 'on-mat' }, t(r.live ? 'homeWatch' : 'homeOpen'));
+  open.onclick = () => goTo(r);
+  const summary = h('a', { class: 'on-mat-link', href: `/summary.html?run=${encodeURIComponent(r.run)}${r.live ? `&live=${encodeURIComponent(r.live.id)}` : ''}` }, t('homeSummary'));
+  box.replaceChildren(h('div', { class: 'last-head' }, h('div', {}, h('span', { class: 'last-kind' }, t(r.live ? 'homeNow' : 'homeLast')),
+    h('h2', { title: r.run }, runName(r.run))), h('div', { class: 'last-acts' }, summary, open)), story, h('div', { class: 'strip' }, rulerKey(), ruler));
+  const world = new World(), journal = new Replay(world, () => {});
+  try {
+    const response = await fetch(`/runs/${runPath(r.run)}/frames.jsonl`);
+    if (!response.ok) throw new Error(String(response.status));
+    const lines = (await response.text()).split('\n');
+    if (r.live) lines.pop(); // the line being written
+    lines.filter(Boolean).map(line => JSON.parse(line) as ServerMessage)
+      .filter((m, i) => m.type !== 'hello' || i === 0) // a resumed run says hello again
+      .forEach(m => journal.record(m));
+  } catch {
+    return; // nothing recorded to draw: the list below still has the run
+  }
+  const { ledger } = journal, s = await (sums.get(r.run) ?? api<Summary>(`/api/runs/${runPath(r.run)}/summary`).catch(() => null));
+  if (journal.last < 1) return;
+  const wait = ledger.longest;
+  story.textContent = [s && t('homeDone', { done: s.tasks.done, total: s.tasks.total }),
+    !ledger.any ? null : wait ? t('homeLongest', { task: ledger.titles.get(wait.task) ?? wait.task, d: duration(wait.ticks) }) : t('homeNoWait')].filter(Boolean).join(' ');
+  box.hidden = false;
+  drawRuler(ruler, ledger, world.span, r.live ? Math.max(journal.last, world.span * r.days - 1) : journal.last);
 }
 
 // ---- settings ----
@@ -397,11 +434,11 @@ export async function openReplayPicker() {
       h('td', { class: 'num hide-narrow' }, `${(r.tokens / 1e6).toFixed(2)}M`),
       h('td', { class: 'num hide-narrow' }, shortDate(r)));
     tr.onclick = () => pick(r);
-    tr.ondblclick = () => go(r);
+    tr.ondblclick = () => goTo(r);
     tr.onkeydown = e => {
       if (e.target !== tr || (e.key !== 'Enter' && e.key !== ' ')) return;
       e.preventDefault();
-      if (e.key === 'Enter' && picked === r) go(r); else pick(r);
+      if (e.key === 'Enter' && picked === r) goTo(r); else pick(r);
     };
     return [r.run, { tr, box, from, done, wait }] as const;
   }));
@@ -463,8 +500,7 @@ export async function openReplayPicker() {
     rows.get(r.run)!.tr.classList.add('sel');
     foot();
   };
-  const go = (r: RunRow) => { location.href = r.live ? `/view.html?live=${r.live.id}` : `/view.html?replay=${runPath(r.run)}`; };
-  open.onclick = () => picked && go(picked);
+  open.onclick = () => picked && goTo(picked);
   compare.onclick = () => openCompare(marked, sums);
   summary.onclick = () => {
     if (picked) location.href = `/summary.html?run=${encodeURIComponent(picked.run)}${picked.live ? `&live=${encodeURIComponent(picked.live.id)}` : ''}`;

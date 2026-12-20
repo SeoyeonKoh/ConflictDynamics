@@ -1,4 +1,5 @@
 import { closeToast, confetti, openToast, shake, skeleton, swapIcon, swapText } from './motion';
+import { ApprovalTab } from './approvals';
 import { attachThoughts, ConversationTab } from './conversations';
 import { PlanTab } from './plans';
 import { InterviewPanel } from './interview';
@@ -80,6 +81,7 @@ export class Hud {
   private dirty = false;
   private inspected = -1;
   private tasks: TaskViews;
+  private approvals: ApprovalTab;
   private conversations: ConversationTab;
   private interview: InterviewPanel;
   private plans: PlanTab;
@@ -96,6 +98,7 @@ export class Hud {
     private choose: (agent: string | null) => void,
   ) {
     this.tasks = new TaskViews(world, () => this.changed());
+    this.approvals = new ApprovalTab(world, task => this.tasks.record(task), id => this.showTask(id));
     this.conversations = new ConversationTab(world, $('conversations'));
     this.plans = new PlanTab(world, $('plans'), agent => choose(agent));
     this.interview = new InterviewPanel(() => this.runPath, agent => this.describe(agent), () => this.changed());
@@ -129,9 +132,13 @@ export class Hud {
     this.changed();
   }
 
+  openTab(name: string) {
+    document.querySelector<HTMLButtonElement>(`.tabs button[data-tab="${name}"]`)?.click();
+  }
+
   showTask(id: string) {
     this.tasks.show(id);
-    this.changed();
+    this.openTab('tasks');
   }
 
   link(link: Link) {
@@ -206,6 +213,7 @@ export class Hud {
       $('error').textContent = error;
       if (error) shake($('error'));
     }
+    if (!$('approvals').hidden) this.approvals.render($('approvals'));
     if (!$('tasks').hidden) this.tasks.renderBoard($('tasks'));
     this.tasks.renderGraph($('graph'));
     this.renderRelations();

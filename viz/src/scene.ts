@@ -98,6 +98,8 @@ export class OfficeScene extends Phaser.Scene {
   selected: string | null = null;
   /** Every name shows whatever the zoom (the presentation view). */
   allNames = false;
+  /** People with something waiting for approval: a dashed ring beside their name. */
+  waiting = new Set<string>();
   /** The bar's bottom edge in CSS pixels: speech bubbles stay below it. */
   top = 64;
   /** The line being said now, for the caption; null when a tick has none. */
@@ -518,7 +520,7 @@ export class OfficeScene extends Phaser.Scene {
       bubble.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
       lift.set(row, (lift.get(row) ?? 0) + bubble.offsetHeight + 4);
     }
-    const close = css >= NAMES_FROM_ZOOM || this.allNames || (this.actors.size <= NAMES_FOR && css >= 0.65);
+    const close = css >= NAMES_FROM_ZOOM || this.allNames || (this.actors.size <= NAMES_FOR && css >= 0.55);
     for (const [id, { sprite, shade, face, name, bubble, action }] of this.actors) {
       sprite.setDepth(sprite.y);
       shade.setPosition(sprite.x, sprite.y - 1).setAlpha(sprite.alpha);
@@ -537,6 +539,7 @@ export class OfficeScene extends Phaser.Scene {
       name.setPosition(sprite.x, sprite.y + 2).setVisible(named).place(cam);
       name.el.style.zIndex = String(Math.round(sprite.y));
       name.el.classList.toggle('speaking', bubble.classList.contains('speaking'));
+      name.el.classList.toggle('wait', this.waiting.has(id));
       if (id === this.selected) {
         this.links.lineStyle(2.5 * px, 0x282834, 0.9).strokeEllipse(sprite.x, sprite.y, 28, 9);
       }

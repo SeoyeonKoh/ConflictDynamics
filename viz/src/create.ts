@@ -173,7 +173,7 @@ async function start() {
         d.saved.length ? h('span', { class: 'st ok' }, t('savedTag')) : h('span', { class: 'st pause' }, t('draftTag'))));
   root.replaceChildren(h('div', { class: 'cg-start' },
     topNav(false),
-    h('header', {}, h('div', { class: 'kicker' }, t('createKicker')), h('h1', {}, t('create')),
+    h('header', {}, h('h1', {}, t('create')),
       h('p', { class: 'cg-lede' }, t('createFlow'))),
     h('section', { class: 'cg-card' }, h('div', { class: 'label' }, t('newDraft')), h('div', { class: 'cg-news' }, scratch, variant),
       providerNote(settings)),

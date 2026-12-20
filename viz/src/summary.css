@@ -1,13 +1,10 @@
 /* A run's summary page (summary.html): style.css tokens and glass, cards in a two-column grid. */
-body.summary-page { overflow-x: hidden; overflow-y: auto; min-height: 100%; background: var(--linen); }
-body.summary-page::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(1200px 600px at 50% 0%, var(--parchment) 0%, transparent 70%),
-    linear-gradient(180deg, var(--linen) 0%, var(--mist) 100%); }
+body.summary-page { overflow-x: hidden; overflow-y: auto; min-height: 100%; background: var(--parchment); }
 .summary-page a { color: var(--signal-ink); text-decoration: none; }
 .summary-page a:hover { text-decoration: underline; }
 
 .sm-page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 22px 0 64px; }
-.sm-head h1 { font: 800 clamp(28px, 5vw, 42px)/1.1 var(--sans); color: var(--ink); margin: 18px 0 4px; letter-spacing: -.04em; }
+.sm-head h1 { font: 700 clamp(28px, 4vw, 38px)/1.2 var(--serif); color: var(--ink); margin: 18px 0 4px; letter-spacing: -.04em; }
 .sm-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .sm-nav .spacer { flex: 1; }
 /* Export · copy: buttons in the nav's capsule, the global button chrome taken off. */
@@ -32,8 +29,8 @@ body.summary-page::before { content: ''; position: fixed; inset: 0; z-index: -1;
 .sm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; align-items: start; }
 .sm-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 @media (max-width: 860px) { .sm-grid { grid-template-columns: minmax(0, 1fr); } }
-.sm-card { background: var(--glass-bg); border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow);
-  backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter); border-radius: var(--r-xl); padding: 18px 20px; min-width: 0; }
+/* Paper on paper: an edge, no shadow. */
+.sm-card { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-xl); padding: 18px 20px; min-width: 0; }
 .sm-card h2 { font-size: 17px; margin: 0 0 10px; }
 .sm-card h3 { margin: 16px 0 8px; }
 .sm-note { color: var(--ash); font-size: 12px; margin: 6px 0; }
@@ -46,7 +43,7 @@ body.summary-page::before { content: ''; position: fixed; inset: 0; z-index: -1;
 .sm-stat.big b { font-size: 26px; color: var(--signal-ink); }
 .sm-stat.neg b { color: var(--bad); }
 .sm-stat.tone-no_workable b { color: var(--ash); }
-.sm-stat.tone-waiting_approval b { color: var(--warn); }
+.sm-stat.tone-waiting_approval b { color: var(--seal); }
 .sm-stat.tone-other_idle b { color: var(--signal-ink); }
 
 /* stacked bars and their legends */
@@ -70,9 +67,9 @@ body.summary-page::before { content: ''; position: fixed; inset: 0; z-index: -1;
 .st-unassigned { background: var(--st-unassigned); }
 .st-other { background: var(--charcoal); }
 .ok { background: var(--good); }
-.bad { background: var(--bad); }
+.bad { background: var(--warn); } /* late, as on the board */
 .idle-no_workable { background: var(--fog); }
-.idle-waiting_approval { background: var(--amber); }
+.idle-waiting_approval { background: repeating-linear-gradient(135deg, var(--seal) 0 2px, color-mix(in srgb, var(--seal) 35%, transparent) 2px 5px); }
 .idle-other_idle { background: var(--signal); }
 
 /* per-agent rows: name, bar, number */

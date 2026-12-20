@@ -1,3 +1,4 @@
+import { Ledger } from './approvals';
 import type { Control, Hello, Inspect, ServerMessage } from './messages';
 import { OVERTIME } from './time';
 import type { World } from './world';
@@ -12,6 +13,8 @@ const lines = (text: string) => text.split('\n').filter(line => line.trim()).map
  */
 export class Replay {
   tick = -1; // the recorded tick World shows
+  /** Approvals asked for, given and returned, over every recorded tick. */
+  readonly ledger = new Ledger();
   private hello: Hello | null = null;
   private ticks: ServerMessage[][] = []; // per tick: its frame, then that tick's events
   private panels = new Map<string, Inspect[]>();
@@ -48,6 +51,7 @@ export class Replay {
 
   /** Journals a message without showing it; a hello starts a new journal. */
   record(message: ServerMessage) {
+    this.ledger.record(message);
     switch (message.type) {
       case 'hello':
         this.hello = message;
