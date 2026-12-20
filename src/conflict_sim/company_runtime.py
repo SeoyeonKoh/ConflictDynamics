@@ -11,6 +11,7 @@ from .company import CompanyPreset, load_company_preset
 from .models import (
     AgentSpec,
     Config,
+    CognitiveBiasSpec,
     EnvironmentConfig,
     MemoryConfig,
     NonEmptyText,
@@ -156,6 +157,8 @@ class C15Scenario(ValidatedModel):
     prompt_style: Literal["engine", "human"] = "engine"  # see Config.prompt_style
     task_receipts_enabled: bool = False
     task_cost_evidence_enabled: bool = False
+    workflow_receipt_catchup: bool = False
+    cognitive_bias: dict[str, CognitiveBiasSpec] = {}
     workflow_speech_rules: list[WorkflowSpeechRule] = []
     conversation_recall_days: int = Field(default=1, ge=1, le=7)
     conversation_recall_chars: int = Field(default=70, ge=70, le=500)
@@ -384,6 +387,8 @@ def build_config(
         prompt_style=scenario.prompt_style,
         task_receipts_enabled=scenario.task_receipts_enabled,
         task_cost_evidence_enabled=scenario.task_cost_evidence_enabled,
+        workflow_receipt_catchup=scenario.workflow_receipt_catchup,
+        cognitive_bias=scenario.cognitive_bias,
         workflow_speech_rules=scenario.workflow_speech_rules,
         conversation_recall_days=scenario.conversation_recall_days,
         conversation_recall_chars=scenario.conversation_recall_chars,
@@ -563,7 +568,11 @@ def _validate_weekly_calendar(scenario, agents, tasks):
                     raise ValueError(f"Overlapping calendar obligations: {block.id}")
                 occupied.add(key)
         task_id = getattr(block, "task", None)
-        if task_id and (
+        if getattr(block, "kind", None) == "task_review":
+            if (task_id not in task_map or len(block.participants) != 1
+                    or block.participants[0] not in task_map[task_id].reviewers):
+                raise ValueError(f"Invalid calendar peer review: {task_id}")
+        elif task_id and (
             task_id not in task_map or task_map[task_id].owner not in block.participants
         ):
             raise ValueError(f"Invalid calendar work task: {task_id}")
