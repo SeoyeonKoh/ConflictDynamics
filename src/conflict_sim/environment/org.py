@@ -220,7 +220,7 @@ class Org:
         close = {lead} | {name for name, ticks in task.worked_by.items() if ticks > share}
         holders = {n for n in self.agents if self.can(n, "approve", task.spec.authority_scope)}
         signers = holders - close
-        if not holders:  # a scope nobody holds (a department project): its named reviewers sign
+        if task.spec.named_review_only or not holders:  # opt-in peer content review
             signers = {name for name in task.spec.reviewers if name not in close}
         manager = self.manager.get(lead) if lead else None
         while manager is not None and manager in close:
@@ -275,6 +275,9 @@ class Org:
         if actor is not None:
             task.worked_by[actor] = task.worked_by.get(actor, 0) + 1
         task.worked = round(task.worked + rate, 6)  # rounded: five 0.2s must make exactly 1
+        if task.spec.track_revision_cost and task.rejections:
+            row = task.rejections[-1]
+            row["actual_revision_work_ticks"] = sum(task.worked_by.values()) - row["work_ticks_at_return"]
         if task.worked < task.spec.effort_ticks:
             return
         if task.spec.reviewers and task.spec.authority_scope is not None:
@@ -295,9 +298,14 @@ class Org:
         self._changes.append((task.id, "approved"))
 
     def reject(self, task: Task, actor: str | None = None, note: str | None = None, tick=None):
-        task.rejections.append({"by": actor, "tick": tick, "note": note})
+        row = {"by": actor, "tick": tick, "note": note}
+        if task.spec.track_revision_cost:
+            row.update(work_ticks_at_return=sum(task.worked_by.values()),
+                       actual_revision_work_ticks=0,
+                       required_effective_revision_ticks=task.spec.revision_effort_ticks)
+        task.rejections.append(row)
         task.lifecycle = "in_progress"
-        task.worked = max(task.spec.effort_ticks - 1, 0)
+        task.worked = task.spec.effort_ticks - task.spec.revision_effort_ticks
         self._changes.append((task.id, "revision"))
 
     def record(self, task: Task) -> dict:

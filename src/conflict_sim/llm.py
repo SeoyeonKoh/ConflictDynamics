@@ -762,6 +762,16 @@ class OpenAIBackend:
             # Provider error bodies can echo credentials; report only type and status.
             status = getattr(exc, "status_code", None)
             detail = f", HTTP {status}" if status is not None else ""
+            safe = {}
+            for key in ("code", "param"):
+                value = getattr(exc, key, None)
+                if (isinstance(value, str)
+                    and re.fullmatch(r"[A-Za-z0-9_.\[\]-]{1,80}", value)
+                    and "sk-" not in value):
+                    safe[key] = value
+            log_call("transport_error", status_code=status, failure_type=type(exc).__name__,
+                     provider_fields=safe, call_count=0)
+            detail += " " + json.dumps(safe) if safe else ""
             raise LLMError(f"LLM request failed: {type(exc).__name__}{detail}") from None
         counters = self.usage["decide" if json_mode else "speak"]
         with self.lock:
@@ -790,6 +800,8 @@ class OpenAIBackend:
         usage = response.usage
         log_call(
             "completion",
+            service_tier=(getattr(response, "service_tier", None)
+                          or options.get("service_tier", "default")),
             call_count=1,
             model=response.model,
             input_tokens=usage.prompt_tokens if usage else None,
@@ -801,6 +813,13 @@ class OpenAIBackend:
             schema_chars=len(json.dumps(options.get("response_format", {}))),
             **completion_metadata(system, prompt),
             finish_reason=response.choices[0].finish_reason if response.choices else None,
+            response_content_chars=(len(response.choices[0].message.content or "")
+                                    if response.choices else None),
+            response_nonwhitespace_chars=(len((response.choices[0].message.content or "").strip())
+                                           if response.choices else None),
+            response_refusal=bool(response.choices[0].message.refusal) if response.choices else None,
+            response_tool_calls=(bool(getattr(response.choices[0].message, "tool_calls", None))
+                                 if response.choices else None),
         )
         if response.usage is None:
             raise LLMError("LLM returned no usage; cannot enforce the run token budget")

@@ -22,7 +22,7 @@ from typing import Literal
 from pydantic import BaseModel, create_model
 
 from ..models import LUNCH_TICKS, WORK_PLACES, Action, Config, Decision, PlanItem, Thread
-from . import human_en, human_ko
+from . import human_en, human_ko, workflow
 
 _SPOKEN = {"talk", "message", "gossip", "report", "evaluate", "ask_help", "approve", "reject"}
 FACES = ("neutral", "pleased", "amused", "surprised", "tired", "anxious", "annoyed", "angry")
@@ -77,6 +77,8 @@ class Directory:
     def __init__(self, config: Config):
         self.meetings = config.scenario.meetings
         self.operations = config.weekly_operations
+        self.recall_days = config.conversation_recall_days
+        self.recall_chars = config.conversation_recall_chars
         self.language = config.language
         self.w = words(config.language)
         self.weekday = config.start_weekday
@@ -128,8 +130,14 @@ class Directory:
         return f"{self.clock(first, now)}~{end}"
 
     def tick_of(self, hm: str, now: int) -> int:
+        day_offset = 0
+        for prefix, offset in ((self.w.YESTERDAY, -1), (self.w.TOMORROW, 1)):
+            if hm.startswith(prefix):
+                day_offset = offset
+                hm = hm[len(prefix):]
+                break
         h, m = (int(x) for x in hm.split(":"))
-        return (now // self.day_span) * self.day_span + ((h * 60 + m) - 9 * 60) // 15
+        return (now // self.day_span + day_offset) * self.day_span + ((h * 60 + m) - 9 * 60) // 15
 
     def person_line(self, pid: str) -> str:
         s, w = self.spec[pid], self.w
@@ -282,6 +290,34 @@ def system(d: Directory, pid: str, head: str) -> str:
     return "\n\n".join([shared_prefix(d), head, persona_card(d, pid)])
 
 
+def task_receipts(d: Directory, agent) -> list[str]:
+    if not agent.config.task_receipts_enabled or not agent._task_receipts:
+        bias = workflow.bias_context(agent)
+        return ["Your conditional interpretation tendencies: " + str(bias)] if bias else []
+    rows = (workflow.evidence(agent) if agent.config.task_cost_evidence_enabled
+            else sorted(agent._task_receipts.values(), key=lambda r: r["tick"])[-10:])
+    out = ["Latest workflow notifications you actually received (supersede older recollections; "
+           "available document does not mean operational agreement):"]
+    for row in rows:
+        status = f"{d.task(row['task'])}: {row['lifecycle']}"
+        if row.get("approved_by"):
+            status += f"; approved by {d.who(row['approved_by'])}"
+        if row.get("approval_note"):
+            status += "; approval reason: " + d.humanize(row["approval_note"])
+        if row.get("summary"):
+            status += "; " + _clip(d.humanize(row["summary"]), 400)
+        if row.get("rejections"):
+            status += "; actual returns: " + d.humanize(str(row["rejections"]))
+        if "actual_work_ticks" in row:
+            status += (f"; actual work={row['actual_work_ticks']} ticks; "
+                       f"of which actual revision={row['actual_revision_work_ticks']} ticks "
+                       "(15 minutes each). This is real time already spent, separate from staffing changes.")
+        out.append(status)
+    if bias := workflow.bias_context(agent):
+        out.append("Your conditional interpretation tendencies (not evidence about others): " + str(bias))
+    return out
+
+
 def _feelings(d: Directory, agent, others) -> list[str]:
     w, out = d.w, []
     for pid, row in agent._relations(others).items():
@@ -325,6 +361,7 @@ def situation(d: Directory, agent, view, tick: int, memories: list[str]) -> str:
             for p, f in view.present.items()))  # fmt: skip
     else:
         L.append(w.S_ALONE)
+    L += task_receipts(d, agent)
     L += _strain(d, agent)
     if agent.state.mood <= -0.3:
         L.append(w.S_MOOD)
@@ -553,14 +590,15 @@ _SAID = re.compile(r"(?s)(?:I said(?: to (\S+))?|(\S+) said|(\S+) wrote to me): 
 
 def talked(d: Directory, agent, tick: int, people=(), skip: str | None = None,
            most: int = 4) -> list[str]:  # fmt: skip
-    """Today's conversations as one remembers them: with whom, and the last words said — what
+    """Recent personally observed conversations (one day by default): with whom, and the last words said — what
     was settled is in them. Without this the same plan was agreed again and again (r10_human-v2:
     two colleagues agreed six times to go over the screens together). With `people`, only the
     conversations with any of them; `skip` is the one going on now."""
     me, day, w = agent.name, tick // d.day_span, d.w
     sessions: dict[str, list[tuple[int, str, str | None, str]]] = {}
     for r in agent.memory.records:
-        if not r.session_id or r.session_id == skip or r.created_tick // d.day_span != day:
+        within_window = day - d.recall_days < r.created_tick // d.day_span <= day
+        if not r.session_id or r.session_id == skip or not within_window or r.created_tick > tick:
             continue
         if m := _SAID.fullmatch(r.description):
             to, said_by, wrote, text = m.groups()
@@ -572,8 +610,9 @@ def talked(d: Directory, agent, tick: int, people=(), skip: str | None = None,
         others = list(dict.fromkeys(x for _, s, to, _ in lines for x in (s, to) if x and x != me))
         if not others or (people and not set(others) & set(people)):
             continue
-        said = " → ".join(f'{w.ME if s == me else d.who(s)} "{_clip(d.humanize(t), 70)}"'
-                          for _, s, _, t in lines[-2:])  # fmt: skip
+        recalled = lines[-2:] if d.recall_days == 1 else lines[:1] + lines[max(1, len(lines) - 2):]
+        said = " → ".join(f'{w.ME if s == me else d.who(s)} "{_clip(d.humanize(t), d.recall_chars)}"'
+                          for _, s, _, t in recalled)  # fmt: skip
         if all(s == me for _, s, _, _ in lines):
             # Nobody answered: not an open thread to pursue (r10_human-v5: a lunch-menu question
             # left unanswered was raised again at 15:15 and 16:30, and re-planned as a first task).
@@ -716,6 +755,8 @@ def plan_schema(d: Directory, agent, view, marks: list[str]) -> type[BaseModel]:
     titles = _choosable(d, view)
     people = [n for pid, n in d.name.items() if pid != agent.name]
     kinds = [k for k in d.w.KIND if k not in ("evaluate", "chat")]
+    if agent.config.trial_safe_plans and agent.spec.reports_to is None:
+        kinds = [k for k in kinds if k != "report"]
     places = [d.place(p) for p in view.places]
     T, P, W = (_enum(x, d.w.NONE) for x in (titles, people, places))
     block = create_model(
@@ -811,6 +852,7 @@ def thread_text(d: Directory, agent, thread: Thread, seen: int, kind: str, place
         L += _finished_today(d, agent, agent._view, at)
         L += [fill(w.C_REVIEW, who=d.who(t.owner), task=d.task(t.id)) for t in agent._view.tasks
               if t.lifecycle == "review" and t.can_approve and t.owner in people]  # fmt: skip
+    L += task_receipts(d, agent)
     L += _strain(d, agent)
     if feel := _feelings(d, agent, people):
         L.append(w.C_FEELINGS + "\n".join(feel))

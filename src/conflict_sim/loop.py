@@ -5,6 +5,7 @@ creates or ends sessions, and the only writer of events and memory rows — it s
 `TickWriter` once per tick and keeps nothing but the conversations themselves.
 """
 
+import json
 import random
 from collections import Counter
 from collections.abc import Callable
@@ -107,6 +108,7 @@ class Loop:
     outstanding: dict[tuple[str, str], int] = field(default_factory=dict)  # (from, to) → tick
     rejected: dict[str, Rejected] = field(default_factory=dict)
     tick_now: int = 0
+    calendar_reviewed: dict[str, int] = field(default_factory=dict)
     before_tick: Callable[[], None] | None = None
     on_tick: Callable | None = None  # (loop, events, retrievals), on the engine thread
     _events: list[Event] = field(default_factory=list, init=False)  # this tick's, until flushed
@@ -133,7 +135,7 @@ class Loop:
         first = [copy_context().run(jobs[0])] if warm and len(jobs) > 1 else []
         return first + [
             future.result()
-            for future in [self.pool.submit(copy_context().run, job) for job in jobs[len(first):]]
+            for future in [self.pool.submit(copy_context().run, job) for job in jobs[len(first) :]]
         ]
 
     def agent(self, name: str) -> Agent:
@@ -143,7 +145,11 @@ class Loop:
 
     @property
     def last_tick(self) -> int:
-        return self.cfg.max_days * self.day_span - 1
+        return (
+            self.cfg.end_tick_exclusive
+            if self.cfg.end_tick_exclusive is not None
+            else self.cfg.max_days * self.day_span
+        ) - 1
 
     @property
     def day_span(self) -> int:
@@ -360,7 +366,7 @@ class Loop:
             ],
         }
 
-    def checkpoint(self) -> dict:
+    def checkpoint(self, *, include_live: bool = False) -> dict:
         """Everything needed to continue from the next tick; taken at a day end, so no session is
         live. Memory records and vectors are already in `memory.sqlite`."""
         return {
@@ -372,8 +378,37 @@ class Loop:
                 sid: [u.model_dump() for u in t.utterances] for sid, t in self.threads.items()
             },
             "sessions": self.sessions,
-            "live": {},
-            "busy": {},
+            "live": {
+                sid: {
+                    "kind": s.kind,
+                    "participants": [[p.agent.name, p.last_seen] for p in s.participants],
+                    "instructions": {
+                        "decide": s.instructions.decide,
+                        "speak": s.instructions.speak,
+                    },
+                    "rule": s.rule,
+                    "turns_per_tick": s.turns_per_tick,
+                    "max_utterances": s.max_utterances,
+                    "decisions": s.decisions,
+                    "ticks": s.ticks,
+                    "finished": s.finished,
+                    "keep_open": s.keep_open,
+                    "public_override": s.public_override,
+                    "turn_cursor": s.turn_cursor,
+                    "seed_count": s.seed_count,
+                    "facilitation_stages": list(s.facilitation_stages),
+                }
+                for sid, s in self.live.items()
+            }
+            if include_live
+            else {},
+            "busy": dict(self.busy) if include_live else {},
+            "meeting_notes": dict(self.meeting_notes),
+            **(
+                {"calendar_reviewed": dict(self.calendar_reviewed)}
+                if self.calendar_reviewed
+                else {}
+            ),
             "inbox": {n: [m.model_dump() for m in ms] for n, ms in self.inbox.items()},
             "outbox": {n: [m.model_dump() for m in ms] for n, ms in self.outbox.items()},
             "outstanding": [[a, b, t] for (a, b), t in self.outstanding.items()],
@@ -385,6 +420,7 @@ class Loop:
     def restore(self, data: dict, memory: dict[str, tuple[list[MemoryRecord], dict]]) -> None:
         """Continue from a checkpoint; `memory` is `storage.read_memory`'s per-agent records."""
         self.tick_now = data["tick"]
+        self.calendar_reviewed = dict(data.get("calendar_reviewed", {}))
         self.rng.setstate(_rng_state_from(data["rng"]))
         self.env.restore(data["env"])
         for agent in self.agents:
@@ -403,6 +439,26 @@ class Loop:
         self.rejected = {n: Rejected.model_validate(r) for n, r in data["rejected"].items()}
         self.scheduled_end = dict(data.get("scheduled_end", {}))
         self.requests = dict(data.get("requests", {}))
+        self.meeting_notes = dict(data.get("meeting_notes", {}))
+        self.live = {}
+        self.busy = dict(data.get("busy", {}))
+        from .conversation import Instructions
+
+        for sid, saved in data.get("live", {}).items():
+            row = dict(saved)
+            participants = [Participant(self.agent(n), seen) for n, seen in row.pop("participants")]
+            seed_count = row.pop("seed_count")
+            row["instructions"] = Instructions(**row["instructions"])
+            session = Session(
+                id=sid,
+                participants=participants,
+                thread=self.threads[sid],
+                rng=self.rng,
+                pool=self.pool,
+                **row,
+            )
+            session.seed_count = seed_count
+            self.live[sid] = session
 
     def close(self) -> None:
         """Stop the judgement threads; in-flight jobs are abandoned, queued ones cancelled."""
@@ -478,6 +534,13 @@ class Loop:
             self._notice(task_id, change, tick)
             if change in ("review", "done"):
                 self._to_summarize.append(task_id)
+        if (
+            self.cfg.task_cost_evidence_enabled
+            and action.kind == "work"
+            and action.task in self.env.org.tasks
+            and self.env.org.tasks[action.task].spec.track_revision_cost
+        ):
+            self._task_receipt(action.task, tick)
         if action.kind == "evaluate":
             self._log(
                 tick,
@@ -524,8 +587,68 @@ class Loop:
             )
         return None
 
+    def _task_receipt(self, task_id: str, tick: int) -> None:
+        if not self.cfg.task_receipts_enabled:
+            return
+        task = self.env.org.tasks[task_id]
+        recipients = set(task.workers) | set(task.spec.reviewers)
+        if task.owner in self.env.org.manager:
+            recipients.add(self.env.org.manager[task.owner])
+        recipients |= {
+            later.owner
+            for later in self.env.org.tasks.values()
+            if task_id in later.spec.depends_on and self.env.org.arrived(later)
+        }
+        receipt = {
+            "task": task.id,
+            "owner": task.owner,
+            "tick": tick,
+            "lifecycle": task.lifecycle,
+            "approved_by": task.approved_by,
+            "summary": task.summary,
+            "review_round": task.review_round,
+            "rejections": json.loads(json.dumps(task.rejections)),
+            "meaning": (
+                "Document available/review status only; "
+                "not staffing, performance proof or customer acceptance."
+            ),
+        }
+        if self.cfg.cognitive_bias and task.approval_note:
+            receipt["approval_note"] = task.approval_note
+        if self.cfg.task_cost_evidence_enabled and task.spec.track_revision_cost:
+            receipt.update(
+                document_available=task.document is not None,
+                actual_work_ticks=sum(task.worked_by.values()),
+                actual_revision_work_ticks=sum(
+                    row.get("actual_revision_work_ticks", 0) for row in task.rejections
+                ),
+                minutes_per_tick=15,
+                record_source="accepted engine work ticks, not proposals or allocation changes",
+                meaning="Revision consumes real work time even without staffing/ownership changes. "
+                "A justified return may be legitimate; "
+                "cost alone does not imply blame or bad intent.",
+            )
+        for name in sorted(n for n in recipients if n in self.env.org.agents):
+            self.agent(name).receive_task_receipt(receipt)
+        self._log(
+            tick,
+            "task",
+            actor=task.id,
+            payload={
+                "change": "workflow_receipt",
+                "recipients": sorted(n for n in recipients if n in self.env.org.agents),
+                **receipt,
+            },
+        )
+
     def _notice(self, task_id: str, change: str, tick: int) -> None:
         """A finished task's team lets those working on the tasks after it know."""
+        if change == "arrived" and self.cfg.workflow_receipt_catchup:
+            for dependency in self.env.org.tasks[task_id].spec.depends_on:
+                if self.env.org.tasks[dependency].document is not None:
+                    self._task_receipt(dependency, tick)
+        if change in ("approved", "revision"):
+            self._task_receipt(task_id, tick)
         if change not in ("done", "approved"):
             return
         for task in self.env.org.tasks.values():
@@ -631,6 +754,39 @@ class Loop:
         from .operations import active_blocks
 
         blocks = active_blocks(policy, day, tick % self.day_span)
+        eligible = []
+        for block in blocks:
+            if block.task and (block.release_when_unavailable or block.kind == "task_review"):
+                task = self.env.org.tasks[block.task]
+                if block.kind == "task_review":
+                    key = f"{day}:{block.id}:{task.id}"
+                    ready = (
+                        task.lifecycle == "review"
+                        and block.participants[0] in self.env.org.signers(task)
+                        and self.calendar_reviewed.get(key) != task.review_round
+                    )
+                else:
+                    ready = (
+                        self.env.org.arrived(task)
+                        and not task.done
+                        and task.lifecycle != "review"
+                        and not self.env.org.unfinished_prerequisites(task, tick)
+                    )
+                if not ready:
+                    self._log(
+                        tick,
+                        "task",
+                        actor=task.id,
+                        payload={
+                            "change": "calendar_slot_released",
+                            "block": block.id,
+                            "reason": "not_ready_or_already_reviewed",
+                            "participants": block.participants,
+                        },
+                    )
+                    continue
+            eligible.append(block)
+        blocks = eligible
         reserved = {n for b in blocks for n in b.participants}
         self.env.unavailable = reserved
         worked = set()
@@ -655,11 +811,68 @@ class Loop:
                 )
                 if b.task:
                     task = self.env.org.tasks[b.task]
+                    if b.release_when_unavailable or b.kind == "task_review":
+                        location = self.env.office.location.get(name)
+                        if location not in ("office", "desk", "focus_room"):
+                            self._apply(
+                                self.agent(name),
+                                Action(
+                                    kind="move",
+                                    place="office",
+                                    expression="neutral",
+                                    reflection=b.text,
+                                    importance=3,
+                                    valence=0,
+                                    arousal=0,
+                                ),
+                                tick,
+                                day,
+                            )
+                            continue  # moving consumes this tick; do the review/work next tick
+                    if b.kind == "task_review":
+                        key = f"{day}:{b.id}:{task.id}"
+                        decision = self.agent(name).review_task(
+                            self.env.task_view(name, task.id), tick
+                        )
+                        self.calendar_reviewed[key] = task.review_round
+                        self._log(
+                            tick,
+                            "task",
+                            actor=task.id,
+                            target=name,
+                            payload={
+                                "change": "scheduled_review_decision",
+                                "block": b.id,
+                                "review_round": task.review_round,
+                                **decision.model_dump(),
+                            },
+                        )
+                        if decision.decision != "defer":
+                            self._apply(
+                                self.agent(name),
+                                Action(
+                                    kind=decision.decision,
+                                    task=task.id,
+                                    text=decision.reason,
+                                    expression="neutral",
+                                    reflection="Scheduled peer proposal review",
+                                    importance=5,
+                                    valence=0,
+                                    arousal=0,
+                                ),
+                                tick,
+                                day,
+                            )
+                        continue
                     if not task.done and task.lifecycle != "review":
                         action = Action(
                             kind="work",
                             task=b.task,
-                            place="office",
+                            place=(
+                                self.env.office.location.get(name)
+                                if b.release_when_unavailable
+                                else "office"
+                            ),
                             expression="neutral",
                             reflection=b.text,
                             importance=3,
@@ -889,6 +1102,7 @@ class Loop:
                 task.document = document
                 payload["document"] = document
             self._log(tick, "task", actor=task.id, target=writer, payload=payload)
+            self._task_receipt(task.id, tick)
 
     def _open_scheduled_meeting(self, meeting, tick: int) -> None:
         if self.cfg.weekly_operations:

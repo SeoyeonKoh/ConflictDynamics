@@ -570,6 +570,20 @@ def _summarize(run_dir: Path) -> dict:
         "tick": last_tick,
         "day": last_tick // day_span if last_tick >= 0 else 0,
         "day_span": day_span,
+        "log": [
+            {
+                "tick": frame["tick"],
+                "day": frame.get("day", frame["tick"] // day_span),
+                "agent": agent.get("id"),
+                "name": next((p.get("display_name") or p.get("name") for p in people
+                              if p.get("id") == agent.get("id")), agent.get("id")),
+                "action": agent.get("action"),
+                "text": agent["bubble"],
+            }
+            for frame in frames if frame.get("type") == "frame" and isinstance(frame.get("tick"), int)
+            for agent in frame.get("agents") or []
+            if isinstance(agent, dict) and isinstance(agent.get("bubble"), str) and agent["bubble"].strip()
+        ],
         "agents": [
             {"id": p["id"], "name": p.get("display_name") or p.get("name") or p["id"]}
             for p in people

@@ -40,6 +40,8 @@ from .stream import Stream
 from .tape import ReplayMismatch, Tape, full_tape, truncate_tape
 
 SCENARIOS = (
+    "handoff_base_en",
+    "release_quality_base_en",
     "r10_enterprise_weekly",
     "s0_baseline",
     "s1_dependency_failure",
@@ -140,6 +142,11 @@ def run_scenario(
     flex_fallback: bool | None = None,
     rate_gate: SharedRateGate | None = None,
     allow_repeated: bool = False,
+    resolved_config: Config | None = None,
+    on_tick=None,
+    configure_loop=None,
+    configure_backend=None,
+    record_tape: bool = True,
 ) -> dict:
     """One run, journalled as it goes. A budget stop (`LLMError`) pauses at the last day-end
     checkpoint instead of failing; `resume=True` on the same run directory continues it."""
@@ -153,7 +160,7 @@ def run_scenario(
     if not resume and run_dir.exists():
         raise FileExistsError(f"Run directory already exists: {run_dir}")
 
-    cfg = build_company_config(scenario, backend=backend)
+    cfg = resolved_config or build_company_config(scenario, backend=backend)
     cfg = cfg.model_copy(update={"random_seed": cfg.random_seed + seed_offset})
     if max_total_tokens is not None:  # 0 is no cap
         cfg = cfg.model_copy(update={"max_total_tokens": max_total_tokens or None})
@@ -245,10 +252,13 @@ def run_scenario(
     raw = llm  # the backend itself, before the caches and the tape wrap it
     attach_stop(raw, stop)  # a stop ends a 429/Flex wait at once, not after a minute's backoff
 
+    if configure_backend is not None:
+        llm = configure_backend(llm, cfg, run_dir)
+
     if retrieval_cache:
         llm = retrieval_cached_backend(llm, cache_path)
     tape = None  # a run resumed from a checkpoint has no tape from tick 0: it records none
-    if not restore:
+    if not restore and record_tape:
         llm = tape = Tape(llm, tape_path, replay_until=cut, fresh=not resume)  # outermost
     agents = [Agent(spec, cfg, llm) for spec in cfg.agents]
     apply_initial_relationships(agents)
@@ -278,6 +288,8 @@ def run_scenario(
 
         def publish_tick(world, events, retrievals):
             stream.publish(*frames.capture(world.viewer_snapshot(), events, retrievals), usage)
+            if on_tick is not None:
+                on_tick(world, events, retrievals)
             if stream.state != "running":  # a running status: a paused one reads as stopped
                 return
             for warning in getattr(raw, "warnings", [])[len(said):]:
@@ -306,6 +318,8 @@ def run_scenario(
         if stop is not None:  # last: a stop that ended a paused wait lands here
             hooks.append(lambda: _stop_check(stop))
         loop.before_tick = lambda: [hook() for hook in hooks]
+        if configure_loop is not None:
+            configure_loop(loop)
         if backend == "claude" and cfg.environment is not None:
             # An embedder that cannot load (the local model downloads on first use) pauses the
             # run here: after the viewer port is open, before tick 0, with the reason on screen.

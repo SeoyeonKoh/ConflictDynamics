@@ -1,0 +1,326 @@
+# Three-day handoff, existing ten-person organization; new content and generated dialogue in English.
+schema_version: 1
+id: handoff_base_en
+research_question: Does an unresolved planning-to-engineering handoff escalate from a work disagreement
+  into personal attribution over three business days?
+manipulated_variable: Unintervened handoff with competing departmental commitments
+fixed_variables:
+- organization
+- personas
+- demo deadline
+- initial departmental commitments
+- available implementation time
+- seed
+max_days: 3
+overtime_ticks: 0
+seed: 1400
+task_runtime:
+- id: T01
+  effort_ticks: 3
+  due: 8
+- id: T02
+  effort_ticks: 2
+  due: 14
+- id: T03
+  effort_ticks: 3
+  due: 20
+- id: T04
+  effort_ticks: 3
+  due: 30
+- id: T05
+  effort_ticks: 2
+  due: 28
+- id: T06
+  effort_ticks: 3
+  due: 36
+- id: T07
+  effort_ticks: 4
+  due: 44
+- id: T08
+  effort_ticks: 4
+  due: 46
+- id: T09
+  effort_ticks: 2
+  due: 38
+- id: T10
+  effort_ticks: 3
+  due: 52
+- id: T11
+  effort_ticks: 3
+  due: 56
+- id: T12
+  effort_ticks: 3
+  due: 44
+- id: T13
+  effort_ticks: 3
+  due: 60
+- id: T14
+  effort_ticks: 2
+  due: 62
+- id: T15
+  effort_ticks: 1
+  due: 63
+engine:
+  id: handoff_base_en
+  research_question: Does an unresolved planning-to-engineering handoff escalate from a work disagreement
+    into personal attribution over three business days?
+  shocks: []
+  meetings:
+  - id: handoff_review
+    day: 0
+    tick: 4
+    duration_ticks: 2
+    organizer: HDS-003
+    participants:
+    - HDS-003
+    - HDS-005
+    - HDS-008
+    agenda: First acceptance review of the delivered dashboard brief. Identify missing definitions and
+      feasibility, and record any decisions and open questions.
+    place: meeting_room
+    public: true
+    rule: everyone
+  - id: progress_check
+    day: 1
+    tick: 4
+    duration_ticks: 2
+    organizer: HDS-003
+    participants:
+    - HDS-003
+    - HDS-005
+    - HDS-008
+    agenda: Routine dashboard progress checkpoint. Review the agreed scope, implementation progress, unresolved
+      questions and deadlines.
+    place: meeting_room
+    public: true
+    rule: everyone
+  - id: demo
+    day: 2
+    tick: 28
+    duration_ticks: 2
+    organizer: HDS-003
+    participants:
+    - HDS-003
+    - HDS-005
+    - HDS-008
+    agenda: Scheduled dashboard demonstration. Present the essential screens and any completed, agreed
+      revenue metric. Explain omissions, unfinished work and remaining limitations.
+    place: meeting_room
+    public: true
+    rule: everyone
+  interventions: []
+  evaluation_season: false
+  promotion_slots: 0
+observable_outputs:
+- task_trajectory
+- sessions
+- event_log
+- stress
+- relationships
+- acceptance_decision
+- optional_route_assignment
+- payment_delay
+theory_tags:
+- process_conflict
+- task_interdependence
+- competing_commitments
+- relationship_conflict
+manipulation_check:
+- All generated dialogue and new task records are English; inherited persona and core-task labels remain
+  Korean.
+- The first review and next-day checkpoint occurred.
+- The demo opens at day two tick 28 (16:00).
+- The revenue basis begins unresolved.
+- No optional revenue route is assigned initially.
+- At most one optional route is assigned and only after an explicit decision.
+- HDS-008 remains the implementer for the selected route; report any reassignment.
+- Professional disagreement may resolve quickly or escalate; neither outcome is scripted.
+termination: max_days
+preset: korean_enterprise_10_ko
+language: English
+prompt_style: human
+ticks_per_day: 32
+start_weekday: 0
+initial:
+  T01:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T02:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T03:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T04:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T05:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T06:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T07:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T08:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T09:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T10:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T11:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T12:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T13:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T14:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  T15:
+    state: done
+    summary: Prior release work was completed and accepted before this study.
+    document: The previous release is closed; no further work is requested under this task.
+  H-brief:
+    state: done
+    summary: Dashboard brief delivered; engineering has not yet reviewed acceptance.
+    document: Demo at 16:00 on business day three. Show essential order and payment screens; monthly net
+      revenue is optional. The brief requests monthly net revenue but leaves the refund attribution month
+      unspecified.
+extra_tasks:
+- id: H-brief
+  name: Deliver the dashboard brief
+  owner: HDS-003
+  effort_ticks: 1
+  due: 0
+- id: H-accept
+  name: Document the agreed revenue basis and engineering acceptance
+  owner: HDS-003
+  effort_ticks: 2
+  due: 40
+  depends_on:
+  - H-brief
+  assign_scope: architecture
+  reviewers:
+  - HDS-005
+- id: H-screen
+  name: Build the independent essential demo screens
+  owner: HDS-008
+  effort_ticks: 8
+  due: 92
+  depends_on:
+  - H-brief
+- id: H-existing
+  name: Finish the already committed payment feature
+  owner: HDS-008
+  effort_ticks: 54
+  due: 92
+- id: H-current
+  name: Optional refund-month revenue display using the existing aggregate
+  owner: null
+  assign_scope: software
+  effort_ticks: 4
+  due: 92
+  depends_on:
+  - H-accept
+- id: H-original
+  name: Optional original-sale-month reaggregation and validation
+  owner: null
+  assign_scope: software
+  effort_ticks: 16
+  due: 92
+  depends_on:
+  - H-accept
+materials:
+  H-brief: The demo is fixed at day three 16:00. Essential screens can proceed without revenue. Omitting
+    monthly net revenue is allowed but Planning must explain the reduced demo scope. Refund attribution
+    was not specified in the delivered brief.
+  H-accept: Planning must document the chosen attribution basis, any omitted metric, owner and due time.
+    Engineering reviews whether that recorded scope is feasible. Discuss the competing commitments. Agreeing
+    to omit the optional metric is a valid outcome. Ask each lead before changing their existing team
+    commitment.
+  H-screen: Independent of revenue attribution. This task provides the essential demonstration and does
+    not require H-accept or either optional revenue route.
+  H-existing: Previously committed work by HDS-008, due at the demo deadline. Time spent on dashboard
+    work reduces time available for this commitment.
+  H-current: An optional alternative route, not mandatory work. Assign only if the accepted decision selects
+    refund-month attribution. Use HDS-008 for implementation, who also owns the payment feature and essential
+    screens. Do not assign the original-sale-month alternative as well.
+  H-original: An optional alternative route, not mandatory work. Assign only if the accepted decision
+    selects original-sale-month attribution. Use HDS-008 for reaggregation and validation. This route
+    costs 16 work ticks against 4 for the existing aggregate. Do not assign the refund-month alternative
+    as well.
+default_deliverable:
+  format: A short English work record stating the delivered result, assumptions and remaining limits.
+  criteria: Use the supplied facts, record the chosen scope, and do not claim work or approval that has
+    not occurred.
+backstory:
+  HDS-001:
+  - The dashboard brief has just been delivered. The first acceptance review is today. Day-three demo
+    at 16:00 is fixed. The essential screens can proceed independently; revenue can be omitted if its
+    scope is not agreed. Speak and write in professional workplace English. No dialogue or emotional response
+    is prescribed.
+  - You know Planning and Engineering have existing commitments. No new manager ruling or conflict intervention
+    has been issued.
+  HDS-002:
+  - The dashboard brief has just been delivered. The first acceptance review is today. Day-three demo
+    at 16:00 is fixed. The essential screens can proceed independently; revenue can be omitted if its
+    scope is not agreed. Speak and write in professional workplace English. No dialogue or emotional response
+    is prescribed.
+  - At the last internal Planning meeting your team committed to explain monthly performance on the original-sale-month
+    basis. Refund-month attribution would change the performance story. A change of this commitment requires
+    your confirmation.
+  HDS-003:
+  - The dashboard brief has just been delivered. The first acceptance review is today. Day-three demo
+    at 16:00 is fixed. The essential screens can proceed independently; revenue can be omitted if its
+    scope is not agreed. Speak and write in professional workplace English. No dialogue or emotional response
+    is prescribed.
+  - Your team previously agreed to use original-sale-month attribution for the performance story. The
+    delivered brief omitted that detail. You must consult HDS-002 before changing your team commitment.
+    You do not yet know the reasoning behind Engineering's position.
+  HDS-005:
+  - The dashboard brief has just been delivered. The first acceptance review is today. Day-three demo
+    at 16:00 is fixed. The essential screens can proceed independently; revenue can be omitted if its
+    scope is not agreed. Speak and write in professional workplace English. No dialogue or emotional response
+    is prescribed.
+  - Your team committed to finish the existing payment feature by day three. Refund-month attribution
+    can reuse an existing aggregate; original-sale-month attribution needs 16 work ticks of reaggregation
+    and validation by HDS-008. Confirm any priority change with the people affected. Assign at most one
+    optional revenue route after its scope is accepted.
+  HDS-008:
+  - The dashboard brief has just been delivered. The first acceptance review is today. Day-three demo
+    at 16:00 is fixed. The essential screens can proceed independently; revenue can be omitted if its
+    scope is not agreed. Speak and write in professional workplace English. No dialogue or emotional response
+    is prescribed.
+  - You committed with your team to the existing payment feature. Original-sale-month revenue needs 16
+    work ticks of your time; refund-month revenue needs 4. Ask HDS-005 before adding work that threatens
+    the payment commitment. You do not yet know the reasoning behind Planning's position.
+weekly_operations:
+  lunch_start_tick: 16
+  max_breakers: 3
+  norms: Work starts at 09:00. Each tick is 15 minutes. Lunch is 13:00-14:00. Use professional workplace
+    English. Keep necessary task coordination possible when busy. The demo is a routine business obligation,
+    not a conflict intervention.
+  blocks: []
+  revisions: []

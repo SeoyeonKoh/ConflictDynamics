@@ -11,6 +11,7 @@ from .company import CompanyPreset, load_company_preset
 from .models import (
     AgentSpec,
     Config,
+    CognitiveBiasSpec,
     EnvironmentConfig,
     MemoryConfig,
     NonEmptyText,
@@ -23,6 +24,7 @@ from .models import (
     TaskStart,
     ValidatedModel,
     WeeklyOperations,
+    WorkflowSpeechRule,
 )
 from .usage_audit import traced
 
@@ -98,6 +100,9 @@ class ExtraTask(ValidatedModel):
     depends_on: list[str] = []
     assign_scope: str | None = None
     reviewers: list[str] = []
+    named_review_only: bool = False
+    revision_effort_ticks: int = Field(default=1, ge=1)
+    track_revision_cost: bool = False
     skills: list[str] = []
     arrives: int | None = None
 
@@ -105,6 +110,8 @@ class ExtraTask(ValidatedModel):
 class Deliverable(ValidatedModel):
     format: str
     criteria: str
+    required_facts: list[str] = []
+    forbidden_patterns: list[str] = []
 
 
 class Measure(ValidatedModel):
@@ -148,6 +155,14 @@ class C15Scenario(ValidatedModel):
     preset: str = "large_korean_enterprise_20"
     language: str = "English"
     prompt_style: Literal["engine", "human"] = "engine"  # see Config.prompt_style
+    task_receipts_enabled: bool = False
+    task_cost_evidence_enabled: bool = False
+    workflow_receipt_catchup: bool = False
+    cognitive_bias: dict[str, CognitiveBiasSpec] = {}
+    workflow_speech_rules: list[WorkflowSpeechRule] = []
+    conversation_recall_days: int = Field(default=1, ge=1, le=7)
+    conversation_recall_chars: int = Field(default=70, ge=70, le=500)
+    relation_appraisal: Literal["listener", "llm"] = "listener"
     start_weekday: int = Field(default=0, ge=0, le=4)  # see Config.start_weekday
     projects: list[Project] = []
     # A project already under way (2026-10-09): beside the projects, routine work and work that
@@ -273,6 +288,9 @@ def build_config(
             depends_on=t.depends_on,
             authority_scope=t.assign_scope,
             reviewers=t.reviewers,
+            named_review_only=t.named_review_only,
+            revision_effort_ticks=t.revision_effort_ticks,
+            track_revision_cost=t.track_revision_cost,
             skills=t.skills,
             arrives=t.arrives,
         )  # fmt: skip
@@ -284,6 +302,16 @@ def build_config(
         t.model_copy(update={"materials": scenario.materials[t.id]})
         if t.id in scenario.materials
         else t
+        for t in tasks
+    ]
+    # Apply task-specific document rules to extra tasks as well as preset tasks.
+    tasks = [
+        t.model_copy(update={
+            "deliverable": scenario.deliverables[t.id].format,
+            "criteria": scenario.deliverables[t.id].criteria,
+            "required_document_facts": scenario.deliverables[t.id].required_facts,
+            "forbidden_document_patterns": scenario.deliverables[t.id].forbidden_patterns,
+        }) if t.id in scenario.deliverables else t
         for t in tasks
     ]
     if (default := scenario.default_deliverable) is not None:
@@ -348,7 +376,7 @@ def build_config(
         overtime_ticks_per_day=scenario.overtime_ticks,
         random_seed=scenario.seed,
         workers=4,
-        relation_appraisal="listener",
+        relation_appraisal=scenario.relation_appraisal,
         # Twenty people in one office observe each other constantly: at the default 150 the
         # C-16 run reflected 487 times (4 calls x 100 records each), most of its input tokens.
         stall_recheck_ticks=4,
@@ -357,6 +385,13 @@ def build_config(
         scenario=scenario.engine,
         language=scenario.language,
         prompt_style=scenario.prompt_style,
+        task_receipts_enabled=scenario.task_receipts_enabled,
+        task_cost_evidence_enabled=scenario.task_cost_evidence_enabled,
+        workflow_receipt_catchup=scenario.workflow_receipt_catchup,
+        cognitive_bias=scenario.cognitive_bias,
+        workflow_speech_rules=scenario.workflow_speech_rules,
+        conversation_recall_days=scenario.conversation_recall_days,
+        conversation_recall_chars=scenario.conversation_recall_chars,
         start_weekday=scenario.start_weekday,
         stream_map=str(COMPANY_MAP),
         **kwargs,
@@ -533,7 +568,11 @@ def _validate_weekly_calendar(scenario, agents, tasks):
                     raise ValueError(f"Overlapping calendar obligations: {block.id}")
                 occupied.add(key)
         task_id = getattr(block, "task", None)
-        if task_id and (
+        if getattr(block, "kind", None) == "task_review":
+            if (task_id not in task_map or len(block.participants) != 1
+                    or block.participants[0] not in task_map[task_id].reviewers):
+                raise ValueError(f"Invalid calendar peer review: {task_id}")
+        elif task_id and (
             task_id not in task_map or task_map[task_id].owner not in block.participants
         ):
             raise ValueError(f"Invalid calendar work task: {task_id}")

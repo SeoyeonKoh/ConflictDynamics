@@ -190,11 +190,16 @@ class TaskSpec(ValidatedModel):
     skills: list[NonEmptyText] = []
     contributors: list[NonEmptyText] = []
     reviewers: list[NonEmptyText] = []
+    named_review_only: bool = False  # peer content review; manager escalation still applies
+    revision_effort_ticks: int = Field(default=1, ge=1)
+    track_revision_cost: bool = False
     handoff_to: list[NonEmptyText] = []
     authority_scope: NonEmptyText | None = None
     # A deliverable: the document finishing the task produces (its form) and what review checks.
     deliverable: NonEmptyText | None = None
     criteria: NonEmptyText | None = None
+    required_document_facts: list[str] = []
+    forbidden_document_patterns: list[str] = []
     # What the office has on the task to work from: facts, figures, constraints (scenario text).
     materials: NonEmptyText | None = None
     group: NonEmptyText | None = None  # the department project it belongs to, if any
@@ -269,9 +274,10 @@ class CalendarBlock(ValidatedModel):
     tick: Tick
     duration_ticks: int = Field(ge=1)
     participants: list[NonEmptyText] = Field(min_length=1)
-    kind: Literal["preparation", "external_meeting", "transition", "briefing"]
+    kind: Literal["preparation", "external_meeting", "transition", "briefing", "task_review"]
     text: NonEmptyText
     task: NonEmptyText | None = None
+    release_when_unavailable: bool = False
 
 
 class PriorityRevision(ValidatedModel):
@@ -380,6 +386,27 @@ class MemoryConfig(ValidatedModel):
     observation_importance: Importance = 3
 
 
+class CognitiveBiasSpec(ValidatedModel):
+    initial_activation: Probability = 0.0
+    hostile_attribution: Probability = 0.6
+    confirmation: Probability = 0.6
+    self_protection: Probability = 0.5
+    minimum_returns: int = Field(default=1, ge=1)
+    minimum_actual_revision_ticks: int = Field(default=2, ge=1)
+    fulfillment_multiplier: Probability = 0.5
+
+
+class TaskReviewDecision(ValidatedModel):
+    decision: Literal["approve", "reject", "defer"]
+    reason: NonEmptyText
+
+
+class WorkflowSpeechRule(ValidatedModel):
+    task: NonEmptyText
+    condition: Literal["receipt", "review_decision", "document", "revision_work"]
+    pattern: NonEmptyText
+
+
 class Config(ValidatedModel):
     """The whole resolved run. Hydra composes it; Pydantic validates it."""
 
@@ -392,6 +419,11 @@ class Config(ValidatedModel):
     seed_file: NonEmptyText | None = None
     agents: list[AgentSpec]
     backend: Literal["demo", "openai", "claude"] = "demo"
+    trial_allow_provider_refusal_gaps: bool = False  # preserve refusal as missing observation
+    trial_allow_speech_gaps: bool = False  # record unavailable speech; never invent words
+    end_tick_exclusive: int | None = Field(default=None, ge=1)
+    trial_strict_work_adjustment: bool = False
+    trial_safe_plans: bool = False  # opt-in validation of impossible top-manager reports
     live: bool = False
     stream_port: int = Field(default=8765, ge=0, le=65535)
     stream_paused: bool = False
@@ -428,6 +460,13 @@ class Config(ValidatedModel):
     # "engine": JSON views and engine field names (the default). "human": what the person knows,
     # told in Korean with names and task titles (agent/human.py, docs/agent-context-research.md).
     prompt_style: Literal["engine", "human"] = "engine"
+    task_receipts_enabled: bool = False
+    task_cost_evidence_enabled: bool = False
+    workflow_receipt_catchup: bool = False
+    cognitive_bias: dict[str, CognitiveBiasSpec] = {}
+    workflow_speech_rules: list[WorkflowSpeechRule] = []
+    conversation_recall_days: int = Field(default=1, ge=1, le=7)
+    conversation_recall_chars: int = Field(default=70, ge=70, le=500)
 
     # Company world (plan §1-1, §1-7, §2-6). None environment means a wiki run.
     environment: EnvironmentConfig | None = None
@@ -607,6 +646,8 @@ class TaskView(ValidatedModel):
     summary: str | None = None  # the owner's account of the work, once it reached review or done
     deliverable: str | None = None  # the form of the document this task produces, if any
     criteria: str | None = None  # what review checks the document against
+    required_document_facts: list[str] = []
+    forbidden_document_patterns: list[str] = []
     materials: str | None = None  # the facts the office has on it, while it is open
     document: str | None = None  # the document itself, once written
     inputs: list[dict] = []  # prerequisites' documents or summaries, for those working on it

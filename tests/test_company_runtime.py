@@ -50,6 +50,15 @@ def runtime(scenario="s0_smoke"):
     return cfg, loop
 
 
+@pytest.mark.parametrize("mode", ["listener", "llm"])
+def test_scenario_selects_relation_appraisal_without_changing_default(mode):
+    scenario = load_c15_scenario("s0_smoke")
+    assert scenario.relation_appraisal == "listener"
+    selected = scenario.model_copy(update={"relation_appraisal": mode})
+    cfg = build_config(selected, load_company_preset(selected.preset), backend="demo")
+    assert cfg.relation_appraisal == mode
+
+
 def action(kind, **kwargs):
     return Action(
         kind=kind,

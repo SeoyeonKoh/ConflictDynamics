@@ -37,6 +37,13 @@ body.summary-page::before { content: ''; position: fixed; inset: 0; z-index: -1;
 .sm-card h2 { font-size: 17px; margin: 0 0 10px; }
 .sm-card h3 { margin: 16px 0 8px; }
 .sm-note { color: var(--ash); font-size: 12px; margin: 6px 0; }
+.sm-log-list { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.sm-log-list li { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); padding: 10px 12px; }
+.sm-log-meta { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; color: var(--charcoal); font-size: 12px; }
+.sm-log-meta small { color: var(--ash); }
+.sm-log-list p { margin: 6px 0 0; color: var(--ink); font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sm-log-more { margin-top: 10px; color: var(--signal-ink); font-size: 13px; }
+.sm-log-more summary { cursor: pointer; }
 
 .sm-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .sm-stat { flex: 1 1 90px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 9px 12px; min-width: 0; }
