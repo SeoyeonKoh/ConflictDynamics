@@ -8,6 +8,8 @@ import argparse
 import gzip
 import hashlib
 import json
+import signal
+import threading
 from pathlib import Path
 
 from conflict_sim.company_runtime import build_company_config
@@ -56,13 +58,21 @@ def main(argv=None):
     root.mkdir(parents=True, exist_ok=True)
     # Includes historical audit usage and conservative reservations for parallel calls.
     budget = SharedBudget(root, args.token_cap, args.token_cap)
-    result = run_scenario(
-        args.scenario, root / "replicate-1", backend="openai", pilot=True,
-        resume=args.resume, resolved_config=cfg, flex=True, flex_fallback=False,
-        max_total_tokens=args.token_cap, workers=args.workers,
-        on_tick=lambda loop, events, retrievals: capture_fork(root, loop, events, retrievals),
-        configure_backend=budget.wrap,
-    )
+    stop = threading.Event()
+    previous_handlers = {sig: signal.getsignal(sig) for sig in (signal.SIGINT, signal.SIGTERM)}
+    for sig in previous_handlers:
+        signal.signal(sig, lambda signum, frame: stop.set())
+    try:
+        result = run_scenario(
+            args.scenario, root / "replicate-1", backend="openai", pilot=True,
+            resume=args.resume, resolved_config=cfg, flex=True, flex_fallback=False,
+            max_total_tokens=args.token_cap, workers=args.workers,
+            on_tick=lambda loop, events, retrievals: capture_fork(root, loop, events, retrievals),
+            configure_backend=budget.wrap, stop=stop,
+        )
+    finally:
+        for sig, handler in previous_handlers.items():
+            signal.signal(sig, handler)
     atomic(root / "execution_result.json", result)
     return 0 if result.get("run_status") == "completed" else 2
 
