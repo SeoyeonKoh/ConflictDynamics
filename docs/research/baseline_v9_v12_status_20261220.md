@@ -47,3 +47,8 @@
 - [v10 기억 수정](v10_cross_day_recall.md)
 - [v11 실제 작업 부담](v11_peer_cost_changes.md)
 - [v12 수신 상태·책임 결정](v12_reciprocal_decisions.md)
+
+## 후속 v13
+
+[v13 최종 비교](v13_final_review_20261220.md)에서 실제 작업·반려 사실을 기억/관계 appraisal에 연결한 결과를 정리했다.
+3일 완료, 개발→기획 반려1건, 실제 수정1틱(15분). 공개 관계 갈등 임계점은 미도달해 개입 실험은 진행하지 않았다.
