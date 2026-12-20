@@ -1,0 +1,164 @@
+/* Micro-interactions shared by every page (motion.ts). Colours and shapes are style.css tokens.
+   style.css already cuts durations under prefers-reduced-motion; the delays are cut at the end. */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); --out: cubic-bezier(.2, .8, .2, 1); }
+
+/* Text and icons that change state need a box to move */
+.swap { display: inline-block; }
+
+/* Number pop-in */
+.pop { display: inline-block; white-space: pre; animation: pop .4s var(--spring) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(.45em) scale(.6); filter: blur(2px); } }
+
+/* Text reveal */
+.reveal-word { display: inline-block; animation: reveal-word .6s var(--out) both; }
+@keyframes reveal-word { from { opacity: 0; transform: translateY(.4em); filter: blur(8px); } }
+
+/* 3D tilt */
+.choice.tilt:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-2px); }
+.choice.tilt .icon { transition: transform .2s var(--out); }
+.choice.tilt:hover .icon { transform: translate(calc(var(--ry, 0deg) / 1deg * .5px), calc(var(--rx, 0deg) / 1deg * -.4px)); }
+
+/* Card stack: the newest runs, fanned out on hover */
+.card-stack { position: relative; width: 2.2em; height: 1.7em; flex: none; font-size: clamp(12px, 1.7vmin, 19px); }
+.card-stack i { position: absolute; inset: 0 .5em; border-radius: .3em; background: var(--paper); border: 1px solid var(--line-strong);
+  box-shadow: var(--card-shadow); transform-origin: 50% 120%; transition: transform .35s var(--spring); }
+.card-stack i::before { content: ''; position: absolute; left: .22em; right: .22em; top: .28em; height: .2em; border-radius: 1em; background: var(--fog); }
+.card-stack i.ok::before { background: var(--good); } .card-stack i.run::before { background: var(--signal); }
+.card-stack i.pause::before { background: var(--amber); } .card-stack i.bad::before { background: var(--bad); }
+.card-stack i:nth-last-child(2) { transform: translate(.16em, -.1em) rotate(6deg); } .card-stack i:nth-last-child(3) { transform: translate(-.16em, -.1em) rotate(-6deg); }
+:is(.choice:hover, .choice:focus-visible) .card-stack i:last-child { transform: translateX(.55em) rotate(14deg); }
+:is(.choice:hover, .choice:focus-visible) .card-stack i:nth-last-child(2) { transform: translateY(-.15em); }
+:is(.choice:hover, .choice:focus-visible) .card-stack i:nth-last-child(3) { transform: translateX(-.55em) rotate(-14deg); }
+
+/* Avatar group: the one under the pointer rises, its neighbours half way */
+.avatars { display: flex; padding: 8px 0 2px 6px; }
+.avatar { width: 28px; height: 28px; margin-left: -6px; border-radius: 50%; display: grid; place-items: center; position: relative;
+  font: 600 11px/1 var(--sans); color: var(--ink); border: 2px solid var(--paper); transition: transform .3s var(--spring);
+  background: color-mix(in srgb, var(--tone, var(--signal)) 30%, var(--paper)); }
+.avatar:nth-child(4n+2) { --tone: var(--good); } .avatar:nth-child(4n+3) { --tone: var(--amber); } .avatar:nth-child(4n) { --tone: var(--violet); }
+.avatar:hover { transform: translateY(-6px) scale(1.08); z-index: 1; }
+.avatar:hover + .avatar, .avatar:has(+ .avatar:hover) { transform: translateY(-3px); }
+
+/* Success check */
+.success-check { display: inline-grid; vertical-align: -4px; margin-right: 6px; animation: pop .35s var(--spring) both; }
+.success-check circle { fill: var(--good); }
+.success-check path { fill: none; stroke: var(--paper); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; animation: draw .3s .15s ease-out both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Error shake */
+.shake { animation: shake .4s ease-in-out; }
+@keyframes shake { 20% { translate: -6px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; } }
+
+/* Search field with a clear button */
+.search-box { position: relative; display: block; }
+.tools .search-box { flex: 1; min-width: 180px; }
+.grid .search-box { margin-bottom: 8px; }
+.search-box .search { width: 100%; margin: 0; padding-right: 36px; }
+.search-box button { position: absolute; right: 5px; top: 5px; width: 26px; height: 26px; padding: 0; border: 0; background: var(--well);
+  color: var(--ash); font-size: 16px; transition: opacity .15s, scale .2s var(--spring); }
+.search-box .search:placeholder-shown ~ button { opacity: 0; scale: .5; visibility: hidden; }
+.dissolve { position: absolute; left: 13px; top: 0; line-height: 36px; font-size: 13px; color: var(--ink); white-space: pre; pointer-events: none;
+  max-width: calc(100% - 48px); overflow: hidden; animation: dissolve .35s ease-out both; }
+@keyframes dissolve { to { opacity: 0; filter: blur(7px); letter-spacing: .12em; transform: translateY(-4px); } }
+
+/* Skeletons, and what replaces them */
+.skeleton { display: grid; gap: 10px; padding: 8px 0; }
+.skeleton i { height: 40px; border-radius: var(--r-sm); background: linear-gradient(100deg, var(--well) 35%, var(--line) 50%, var(--well) 65%) 100% 0 / 250% 100%;
+  animation: sweep 1.5s linear infinite; }
+.skeleton i:last-child { width: 62%; }
+.skeleton.lines { gap: 8px; } .skeleton.lines i { height: 12px; border-radius: var(--r-xs); }
+.skeleton.cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; margin-top: 20px; }
+.skeleton.cards i { height: 280px; width: auto; border-radius: var(--r-xl); }
+@keyframes sweep { to { background-position: 0 0; } }
+.loaded { animation: loaded .4s var(--out) both; }
+@keyframes loaded { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
+
+/* Shimmer text: something is working on it */
+.shimmer { color: transparent !important; background: linear-gradient(100deg, var(--ash) 40%, var(--fog) 50%, var(--ash) 60%) 100% 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; animation: sweep 1.8s linear infinite; }
+/* Organic shimmer: slow colour clouds behind an AI answer being written */
+.organic { position: relative; overflow: hidden; isolation: isolate; }
+.organic::before { content: ''; position: absolute; inset: -60%; z-index: -1; filter: blur(16px); opacity: .34;
+  background: radial-gradient(circle at 30% 40%, var(--signal), transparent 32%), radial-gradient(circle at 68% 58%, var(--violet), transparent 32%),
+    radial-gradient(circle at 48% 72%, var(--good), transparent 28%);
+  animation: drift 7s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: rotate(0) scale(1); } to { transform: rotate(150deg) scale(1.35); } }
+
+/* Toasts: individual transform properties, so the centring transform stays */
+.toast-in { animation: toast-in .38s var(--spring); }
+.toast-out { animation: toast-out .22s ease-in both; }
+@keyframes toast-in { from { opacity: 0; translate: 0 var(--toast-from, -14px); scale: .94; filter: blur(4px); } }
+@keyframes toast-out { to { opacity: 0; translate: 0 var(--toast-from, -14px); scale: .96; filter: blur(4px); } }
+.cg-toast { --toast-from: 14px; }
+
+.confetti { position: fixed; z-index: 60; width: 0; height: 0; pointer-events: none; }
+.confetti i { position: absolute; width: 7px; height: 11px; border-radius: 2px; }
+
+/* Like button: keep a run */
+.like { width: 28px; height: 28px; padding: 0; display: inline-grid; place-items: center; position: relative; border-color: transparent; background: transparent; color: var(--ash); }
+.like svg { fill: transparent; transition: fill .15s, transform .25s var(--spring); }
+.like:hover { color: var(--bad); border-color: transparent; background: var(--bad-tint); }
+.like[aria-pressed=true] { color: var(--bad); } .like[aria-pressed=true] svg { fill: currentColor; }
+.like.burst svg { animation: beat .45s var(--spring); }
+.like.burst::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; color: var(--bad);
+  animation: spark .6s ease-out both; }
+@keyframes beat { from { transform: scale(.4); } }
+@keyframes spark { from { box-shadow: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; opacity: 1; }
+  to { box-shadow: 0 -18px 0 -1px, 16px -9px 0 -1px, 16px 9px 0 -1px, 0 18px 0 -1px, -16px 9px 0 -1px, -16px -9px 0 -1px; opacity: 0; } }
+
+/* Learn more: the chevron grows a stem */
+.more { display: inline-flex; width: 16px; height: 12px; }
+.more svg { width: 16px !important; height: 12px !important; overflow: visible; transition: transform .25s var(--out); }
+.more .stem { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .25s var(--out); }
+:is(button, a):is(:hover, :focus-visible) > .more svg { transform: translateX(3px); }
+:is(button, a):is(:hover, :focus-visible) > .more .stem { stroke-dashoffset: 0; }
+
+/* Checkbox */
+input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; margin: 0; border-radius: 5px; cursor: pointer;
+  display: inline-grid; place-items: center; background: var(--paper); border: 1.5px solid var(--fog); transition: background .15s, border-color .15s, scale .2s var(--spring); }
+input[type=checkbox]:active { scale: .85; }
+input[type=checkbox]:checked { background: var(--signal-fill); border-color: var(--signal-fill); }
+input[type=checkbox]::after { content: ''; width: 8px; height: 4px; margin-top: -2px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg);
+  clip-path: inset(-2px 100% -2px -2px); transition: clip-path .22s ease-out; }
+input[type=checkbox]:checked::after { clip-path: inset(-2px); }
+
+/* Dropdown: the list grows out of its button. Browsers without base-select keep their own menu. */
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select { display: inline-flex; align-items: center; gap: 6px; }
+  select::picker-icon { color: var(--ash); font-size: 9px; transition: rotate .25s var(--out); }
+  select:open::picker-icon { rotate: 180deg; }
+  ::picker(select) { margin: 6px 0; padding: 4px; border: 1px solid var(--glass-edge); border-radius: var(--r-md); background: var(--paper); color: var(--charcoal);
+    box-shadow: var(--pop-shadow); opacity: 0; clip-path: inset(0 12% 88% 12% round 16px); filter: blur(3px);
+    transition: opacity .18s, clip-path .28s var(--out), filter .2s, display .28s allow-discrete, overlay .28s allow-discrete; }
+  select:open::picker(select) { opacity: 1; clip-path: inset(-80px round var(--r-md)); filter: blur(0); }
+  @starting-style { select:open::picker(select) { opacity: 0; clip-path: inset(0 12% 88% 12% round 16px); filter: blur(3px); } }
+  option { padding: 7px 10px; border-radius: var(--r-sm); font-size: 12px; line-height: 1.2; }
+  option:is(:hover, :focus-visible) { background: var(--hover); outline: none; }
+  option:checked { color: var(--signal-ink); font-weight: 600; background: var(--signal-tint); }
+  option::checkmark { font-size: 10px; }
+}
+
+/* Gooey plus: two actions pinch off the button. Only the blobs go through the filter, never text. */
+.goo { position: relative; width: 40px; height: 40px; flex: none; z-index: 5; }
+.goo-blobs { position: absolute; inset: -16px -340px -16px -16px; filter: url(#goo); pointer-events: none; }
+.goo-blobs i { position: absolute; left: 16px; top: 16px; width: 40px; height: 40px; border-radius: 20px; background: var(--signal-fill);
+  transition: transform .45s var(--out), width .45s var(--out); }
+.goo button { position: absolute; left: 0; top: 0; height: 40px; border: 0; background: transparent; color: #fff; white-space: nowrap; }
+.goo .goo-plus { width: 40px; padding: 0; display: grid; place-items: center; z-index: 1; }
+.goo .goo-plus svg { transition: transform .35s var(--spring); }
+.goo .goo-item { left: 52px; width: 130px; padding: 0; opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
+.goo .goo-item + .goo-item { left: 194px; }
+.goo.open .goo-plus svg { transform: rotate(45deg); }
+.goo.open .goo-blobs i:nth-child(2) { width: 130px; transform: translateX(52px); }
+.goo.open .goo-blobs i:nth-child(3) { width: 130px; transform: translateX(194px); }
+.goo.open .goo-item { opacity: 1; visibility: visible; transition: opacity .2s .18s; }
+.goo.open ~ .cg-title { opacity: 0; } /* the two actions open over the draft's title */
+.cg-title { transition: opacity .15s; }
+@media (max-width: 860px) { .goo { display: none; } } /* no room beside the nav; the list link is there */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-delay: 0s !important; transition-delay: 0s !important; }
+  .choice.tilt:hover { transform: none; }
+}

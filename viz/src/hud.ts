@@ -1,3 +1,4 @@
+import { closeToast, confetti, openToast, shake, skeleton, swapIcon, swapText } from './motion';
 import { attachThoughts, ConversationTab } from './conversations';
 import { PlanTab } from './plans';
 import { InterviewPanel } from './interview';
@@ -5,6 +6,7 @@ import { t, type Key } from './i18n';
 import { BUDGET_SPENT, engineStopped, type Link } from './connection';
 import type { Control, Event, Status } from './messages';
 import { TaskViews } from './tasks';
+import { runName } from './runs';
 import type { World } from './world';
 
 const glyph = (d: string) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">${d}</svg>`;
@@ -84,6 +86,7 @@ export class Hud {
   private toastTimer?: ReturnType<typeof setTimeout>;
   private budgetNoticed = false;
   private noticed = '';
+  private lastState = '';
   /** The run under runs/ this viewer shows: a replay's path or a server run's; null for ?ws=. */
   runPath: string | null = null;
 
@@ -141,9 +144,11 @@ export class Hud {
     const box = $('toast');
     box.querySelector('span')!.textContent = text;
     box.hidden = false;
+    openToast(box);
     clearTimeout(this.toastTimer);
-    this.toastTimer = setTimeout(() => { box.hidden = true; }, 10000);
-    box.querySelector('button')!.onclick = () => { box.hidden = true; };
+    const close = () => closeToast(box, () => { box.hidden = true; });
+    this.toastTimer = setTimeout(close, 10000);
+    box.querySelector('button')!.onclick = close;
   }
 
   select(agent: string | null) {
@@ -165,9 +170,11 @@ export class Hud {
 
   private render() {
     const { hello, frame, status } = this.world;
-    $('run').textContent = hello ? hello.run_id : '—';
+    $('run').textContent = this.runPath ? runName(this.runPath) : hello ? hello.run_id : '—';
+    $('run').title = this.runPath ?? '';
+    $('clock').title = frame ? `tick ${frame.tick}` : '';
     $('clock').textContent = frame && hello
-      ? t('clockLine', { day: frame.day + 1, tick: frame.tick % hello.config.ticks_per_day + 1, per: hello.config.ticks_per_day, phase: PHASE_LABEL[frame.phase] ? t(PHASE_LABEL[frame.phase]) : frame.phase })
+      ? t('clockLine', { when: this.world.when(frame.tick), phase: PHASE_LABEL[frame.phase] ? t(PHASE_LABEL[frame.phase]) : frame.phase })
       : t('waiting');
     // A run the engine stopped (token cap, subscription limit) is over for now: it can be
     // resumed from the replay list. The reason is shown once; so is a running notice (a
@@ -177,21 +184,28 @@ export class Hud {
     this.budgetNoticed = spent;
     if (status?.state === 'running' && status.message && status.message !== this.noticed) this.toast(status.message);
     this.noticed = status?.state === 'running' ? status.message : this.noticed;
-    $('state').textContent = spent ? t('ended') : t(STATE_LABEL[status?.state ?? 'connecting'] ?? 'stConnecting');
+    swapText($('state').firstElementChild as HTMLElement, spent ? t('ended') : t(STATE_LABEL[status?.state ?? 'connecting'] ?? 'stConnecting'));
+    // Only a run seen finishing: opening one that is already over stays quiet.
+    if (!spent && status?.state === 'completed' && this.lastState === 'running') confetti($('state'));
+    this.lastState = status?.state ?? '';
     // Resuming a run replays its record first: show how far, until the run goes live again.
     const replaying = status?.state === 'replaying';
     $('replaying').hidden = !replaying;
-    if (replaying) $('replaying').textContent = t('replaying', { tick: frame?.tick ?? 0, cut: status?.message ?? '' });
+    if (replaying) $('replaying').firstElementChild!.textContent = t('replaying', { now: this.world.when(frame?.tick ?? 0), cut: /^\d+$/.test(status!.message) ? this.world.when(Number(status!.message)) : status!.message });
     $('state').dataset.state = spent ? 'completed' : status?.state ?? '';
     const paused = status?.state === 'paused';
     if ($('pause').dataset.paused !== String(paused)) {
       $('pause').dataset.paused = String(paused);
-      $('pause').innerHTML = paused ? PLAY_ICON : PAUSE_ICON;
+      swapIcon($('pause').firstElementChild as HTMLElement, paused ? 'play' : 'pause', paused ? PLAY_ICON : PAUSE_ICON);
       $('pause').title = paused ? t('resume') : t('pause');
       $('pause').setAttribute('aria-label', $('pause').title);
     }
     this.renderTokens(status);
-    $('error').textContent = this.world.error ?? '';
+    const error = this.world.error ?? '';
+    if ($('error').textContent !== error) {
+      $('error').textContent = error;
+      if (error) shake($('error'));
+    }
     if (!$('tasks').hidden) this.tasks.renderBoard($('tasks'));
     this.tasks.renderGraph($('graph'));
     this.renderRelations();
@@ -316,14 +330,11 @@ export class Hud {
   }
 
   private describe(agent: string) {
-    const span = this.world.hello?.config.ticks_per_day ?? 34, tick = this.world.frame?.tick ?? 0;
-    const minutes = 9 * 60 + 15 * (tick % span);
     const state = this.world.inspect.get(agent)?.state;
     return {
       name: this.world.people.get(agent)?.name ?? agent, title: this.world.people.get(agent)?.title ?? null,
       stress: state?.stress ?? 0, mood: state?.mood ?? 0,
-      clock: t('dayClock', { day: Math.floor(tick / span) + 1,
-        clock: `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}` }),
+      clock: this.world.when(this.world.frame?.tick ?? 0),
     };
   }
 
@@ -347,7 +358,7 @@ export class Hud {
     const data = this.world.inspect.get(this.selected);
     const body = $('inspect-body');
     if (!data) {
-      body.replaceChildren(el('p', 'muted', t('loading')));
+      if (!body.querySelector('.skeleton')) body.replaceChildren(skeleton(t('loading'), 5, 'lines'));
       return;
     }
     const state = el('div', 'state');
@@ -367,7 +378,7 @@ export class Hud {
     const reflection = el('ul', 'reflection');
     for (const line of data.reflection) reflection.append(el('li', '', line));
     body.replaceChildren(
-      el('p', 'muted', t('asOf', { tick: data.tick, n: data.retrieved.length })),
+      el('p', 'muted', t('asOf', { when: this.world.when(data.tick), n: data.retrieved.length })),
       state, el('h3', '', t('relationships')), relations, el('h3', '', t('reflection')),
       data.reflection.length ? reflection : el('p', 'muted', t('noneYet')),
     );
@@ -384,7 +395,9 @@ export class Hud {
     ].sort((x, y) => x.tick - y.tick || x.rank - y.rank || x.i - y.i);
     const rows = items.slice(-200).reverse().map(item => {
       const row = el('li', `event ${item.kind === 'says' || item.kind === '✉ says' ? 'line' : item.kind}`);
-      row.append(el('span', 'tick', `t${item.tick}`), el('span', 'kind', KIND_LABEL[item.kind] ? t(KIND_LABEL[item.kind]) : item.kind), el('span', '', item.text));
+      const when = el('span', 'tick', this.world.at(item.tick));
+      when.title = `tick ${item.tick}`;
+      row.append(when, el('span', 'kind', KIND_LABEL[item.kind] ? t(KIND_LABEL[item.kind]) : item.kind), el('span', '', item.text));
       return row;
     });
     $('timeline').replaceChildren(...rows);

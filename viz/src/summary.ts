@@ -2,36 +2,12 @@
 // relationships, from `GET /api/runs/<run>/summary` (src/conflict_sim/run_summary.py).
 // `?run=<dir under runs/>` names the run; `&live=<id>` marks one conflict-server is running, which
 // refreshes while it runs and links back to the live view.
+import { popNumber, revealText, shake, skeleton, swapIcon, swapText } from './motion';
 import { t, type Key } from './i18n';
 import { applyTheme, getLang } from './prefs';
-import { ApiError, ICONS, api, h, langSwitch, navPill } from './ui';
-
-interface Stats { n: number; mean: number | null; std: number | null; min: number | null; max: number | null }
-type IdleKind = 'no_workable' | 'waiting_approval' | 'other_idle';
-interface Summary {
-  run: string; scenario: string | null; status: string; tick: number; day: number; day_span: number;
-  agents: { id: string; name: string }[];
-  tasks: {
-    total: number; done: number; started: number; done_before_start: number; completion_pct: number;
-    mean_progress_pct: number; by_status: Record<string, number>; on_time: number; late: number; overdue_open: number;
-  };
-  idle: {
-    work_ticks: number; idle_ticks: number; idle_pct: number; counts: Record<IdleKind, number>;
-    pct_of_work: Record<IdleKind, number>; share_of_idle: Record<IdleKind, number>;
-    per_agent: Record<string, Record<IdleKind, number> & { work_ticks: number }>;
-  };
-  stress: Stats & {
-    agents: { agent: string; stress: number }[];
-    timeline: { tick: number; day: number; mean: number; min: number; max: number }[];
-    daily: { day: number; mean: number }[];
-  };
-  relations: Stats & {
-    edges: number; pairs: number; negative_edges: number; negative_pairs: number; conflict_threshold: number; conflict_pairs: number;
-    mutual_negative_pairs: number; grievances: number;
-    histogram: { from: number; to: number; n: number }[];
-    changes: { from: string; to: string; start: number; now: number; delta: number }[];
-  };
-}
+import { runName, runPath, type IdleKind, type Summary } from './runs';
+import { dayClock } from './time';
+import { ApiError, ICONS, api, h, langSwitch, navPill, notice } from './ui';
 
 const REFRESH_S = 5;
 const IDLE: [IdleKind, Key, Key][] = [
@@ -52,10 +28,6 @@ applyTheme();
 const num = (v: number | null, digits = 2) => (v === null ? '–' : v.toFixed(digits));
 const pct = (v: number) => `${v.toFixed(v > 0 && v < 10 ? 1 : 0)}%`;
 const signed = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(2)}`;
-const clock = (tick: number, span: number) => {
-  const minutes = 9 * 60 + 15 * (tick % span);
-  return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
-};
 
 function card(title: Key, ...children: (Node | null)[]) {
   return h('section', { class: 'sm-card' }, h('h2', {}, t(title)), ...children);
@@ -152,7 +124,7 @@ function trend(s: Summary) {
     svg('polyline', { points: points.map(p => `${x(p.tick)},${y(p.mean)}`).join(' '), class: 'mean' }));
   for (const p of points) {
     chart.append(svg('circle', { cx: x(p.tick), cy: y(p.mean), r: 6, class: 'hit' },
-      svg('title', {}, document.createTextNode(`tick ${p.tick} · ${t('smMean')} ${p.mean.toFixed(3)} · ${p.min.toFixed(2)}–${p.max.toFixed(2)}`))));
+      svg('title', {}, document.createTextNode(`${dayClock(p.tick, s.day_span)} · ${t('smMean')} ${p.mean.toFixed(3)} · ${p.min.toFixed(2)}–${p.max.toFixed(2)}`))));
   }
   return chart;
 }
@@ -195,10 +167,9 @@ const root = document.getElementById('summary-root')!;
 let data: Summary | null = null;
 let failure: string | null = null;
 let stale = false; // a live refresh failed: what shows is the last summary that loaded
+let numbers: (string | null)[] = []; // the figures drawn last
 let shown = ''; // what the page last drew, so an unchanged refresh keeps hover and scroll as they are
 
-/** A run's folder as a URL path: each segment encoded, the slashes kept. */
-const runPath = (r: string) => r.split('/').map(encodeURIComponent).join('/');
 const STATE: Record<string, Key> = { running: 'running', completed: 'done', paused: 'paused', failed: 'failed' };
 
 /** The summary as `<run>-metrics.json`, the server's numbers exactly as this page drew them. */
@@ -212,20 +183,22 @@ function exportJson(summary: Summary) {
 /** The same numbers as Markdown tables (run_summary.to_markdown, one formatter for the page and
  * the CLI) on the clipboard, ready to paste into an agent's prompt. */
 async function copyMarkdown(button: HTMLButtonElement) {
-  const label = button.lastElementChild!, icon = button.firstElementChild!;
+  const label = button.lastElementChild as HTMLElement, icon = button.firstElementChild as HTMLElement;
+  icon.dataset.icon ??= 'copy';
   try {
     const got = await api<{ markdown: string }>(`/api/runs/${runPath(run!)}/summary?format=md`);
     await navigator.clipboard.writeText(got.markdown);
-    icon.innerHTML = ICONS.check;
-    label.textContent = t('smCopied');
+    swapIcon(icon, 'check', ICONS.check);
+    swapText(label, t('smCopied'));
     button.classList.add('done');
   } catch {
-    label.textContent = t('smCopyFailed');
+    swapText(label, t('smCopyFailed'));
     button.classList.add('failed');
+    shake(button);
   }
   setTimeout(() => {
-    icon.innerHTML = ICONS.copy;
-    label.textContent = t('smCopyMd');
+    swapIcon(icon, 'copy', ICONS.copy);
+    swapText(label, t('smCopyMd'));
     button.classList.remove('done', 'failed');
   }, 1800);
 }
@@ -234,7 +207,7 @@ async function copyMarkdown(button: HTMLButtonElement) {
 function exportPill(): HTMLElement {
   const ready = !!data && !failure;
   const button = (icon: string, label: string, title: string) => {
-    const b = h('button', { type: 'button', class: 'nav-link', title }, h('span', { class: 'nav-ico', 'aria-hidden': 'true' }), h('span', {}, label));
+    const b = h('button', { type: 'button', class: 'nav-link', title }, h('span', { class: 'nav-ico', 'aria-hidden': 'true' }), h('span', { class: 'swap' }, label));
     b.firstElementChild!.innerHTML = icon;
     b.disabled = !ready;
     return b;
@@ -260,11 +233,12 @@ function render() {
   const head = h('header', { class: 'sm-head' },
     h('div', { class: 'sm-nav' }, nav, h('span', { class: 'spacer' }), run ? exportPill() : null, lang),
     h('h1', {}, t('smTitle')),
-    h('p', { class: 'sm-sub' }, run ?? '', data?.scenario ? ` · ${data.scenario}` : ''),
-    data ? h('div', { class: 'sm-meta' }, state, h('span', { class: 'sm-when' }, t('smAsOf', { day: data.day + 1, clock: clock(Math.max(data.tick, 0), data.day_span), tick: data.tick })),
+    h('p', { class: 'sm-sub' }, run ? h('b', {}, runName(run)) : null, run ? ` ${run}` : ''),
+    data ? h('div', { class: 'sm-meta' }, state, h('span', { class: 'sm-when', title: `tick ${data.tick}` }, t('smAsOf', { when: dayClock(Math.max(data.tick, 0), data.day_span) })),
       liveId ? h('span', { class: 'sm-live' }, t(stale ? 'smRetrying' : 'smRefreshing', { s: REFRESH_S })) : null) : null);
   if (failure || !data) {
-    root.replaceChildren(h('div', { class: 'sm-page' }, head, h('p', { class: 'sm-note' }, failure ?? t('loading'))));
+    root.replaceChildren(h('div', { class: 'sm-page' }, head, failure ? notice(failure) : skeleton(t('loading'), 4, 'cards')));
+    if (!failure) revealText(root.querySelector('h1')!);
     return;
   }
   const names = new Map(data.agents.map(a => [a.id, a.name]));
@@ -272,6 +246,12 @@ function render() {
   root.replaceChildren(h('div', { class: 'sm-page' }, head, h('div', { class: 'sm-grid' },
     h('div', { class: 'sm-col' }, tasksCard(data), stressCard(data, names)),
     h('div', { class: 'sm-col' }, idleCard(data, names), relationsCard(data, names)))));
+  // Only numbers that moved pop in: all of them on the first draw, a few on a live refresh.
+  const stats = [...root.querySelectorAll<HTMLElement>('.sm-stat b')];
+  const values = stats.map(b => b.textContent);
+  if (!numbers.length) root.querySelector('.sm-grid')!.classList.add('loaded');
+  stats.forEach((b, i) => { if (b.textContent !== numbers[i]) popNumber(b, b.textContent ?? ''); });
+  numbers = values;
 }
 
 let requested = 0; // numbers each read: only the newest one's answer is drawn

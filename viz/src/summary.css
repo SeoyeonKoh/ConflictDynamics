@@ -42,6 +42,7 @@ body.summary-page::before { content: ''; position: fixed; inset: 0; z-index: -1;
 .sm-stat { flex: 1 1 90px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 9px 12px; min-width: 0; }
 .sm-stat b { display: block; font: 700 18px/1.2 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
 .sm-stat span { display: block; font-size: 11px; color: var(--ash); }
+.sm-stat b span { display: inline-block; font: inherit; color: inherit; } /* a figure popping in, not a label */
 .sm-stat.big b { font-size: 26px; color: var(--signal-ink); }
 .sm-stat.neg b { color: var(--bad); }
 .sm-stat.tone-no_workable b { color: var(--ash); }

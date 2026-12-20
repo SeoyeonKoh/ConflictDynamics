@@ -9,6 +9,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/motion.css">
 </head>
 <body>
   <main>
@@ -49,12 +50,15 @@
     </div>
     <div id="hint" class="glass chip"><span class="talk" data-i18n="hintTalk">● talk</span><span class="note" data-i18n="hintNote">┄ ✉ message</span><span data-i18n="hintNav">scroll to zoom · drag to pan · double-click to fit</span></div>
   </main>
-  <div id="replaying" class="glass chip" hidden></div>
+  <div id="caption" class="glass" hidden><b></b><span></span></div>
+  <div id="panes" class="seg glass"><button type="button" data-i18n="paneMap">Map</button><button type="button" data-i18n="panePanel">Panel</button></div>
+  <div id="replaying" class="glass chip" hidden><span class="shimmer"></span></div>
   <div id="toast" class="glass" role="status" hidden><span></span><button class="icon" aria-label="close">×</button></div>
   <header id="bar">
     <div class="glass pill nav">
       <a id="to-menu" class="icon-link" href="/" data-i18n-title="menu" aria-label="menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></a>
       <a id="to-summary" class="icon-link" hidden data-i18n-title="summaryDesc" aria-label="summary"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a>
+      <button id="present" class="icon" data-i18n-title="present" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M5 4v11h14V4M12 15v5M8.5 20h7"/></svg></button>
       <button id="stop-run" hidden data-i18n="stop">Stop</button>
     </div>
     <div class="glass pill brand">
@@ -62,7 +66,7 @@
       <span id="run" class="muted">—</span>
       <span class="divider"></span>
       <span id="clock" data-i18n="waiting">waiting for first tick</span>
-      <span id="state" class="badge">connecting</span>
+      <span id="state" class="badge"><span class="swap">connecting</span></span>
     </div>
     <div id="transport" class="glass pill">
       <button id="back" class="icon" data-i18n-title="prevTick" title="previous tick" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg></button>
@@ -72,7 +76,7 @@
     </div>
     <div class="glass pill controls">
       <span id="error"></span>
-      <button id="pause" class="primary icon" data-i18n-title="pause"></button>
+      <button id="pause" class="primary icon" data-i18n-title="pause"><span class="swap"></span></button>
       <button id="step" class="icon" data-i18n-title="step"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 5.5v13a1 1 0 0 0 1.5.86l9-6.5a1 1 0 0 0 0-1.72l-9-6.5A1 1 0 0 0 6 5.5z"/><rect x="17" y="5" width="2.5" height="14" rx="1"/></svg></button>
       <label class="speed"><span data-i18n="speed">speed</span>
         <select id="speed">

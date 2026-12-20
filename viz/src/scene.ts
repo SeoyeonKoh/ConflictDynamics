@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import type { Frame, Hello } from './messages';
 import type { World } from './world';
+import { place } from './i18n';
 import { props, Walkways, type Point, type TiledObject } from './walkways';
 
 const ASSETS = '/assets/';
@@ -29,6 +30,7 @@ const STATUS: Record<string, number> = {
 const CALM = new Set(['neutral', 'pleased', 'amused']);
 const GATHER_MAX = 5; // larger talks keep their seats
 const BUBBLES_KEPT = 3; // speech bubbles left on screen within one tick
+const NAMES_FOR = 12; // a run this small shows every name once the desks are a name apart
 const NAMES_FROM_ZOOM = 1.25; // closer than this every name shows; farther, only the ones in focus
 interface CharacterManifest {
   animations: Record<string, { frames: string[]; durations: number[] }>;
@@ -94,6 +96,12 @@ class Tag {
 export class OfficeScene extends Phaser.Scene {
   onSelect: (agent: string) => void = () => {};
   selected: string | null = null;
+  /** Every name shows whatever the zoom (the presentation view). */
+  allNames = false;
+  /** The bar's bottom edge in CSS pixels: speech bubbles stay below it. */
+  top = 64;
+  /** The line being said now, for the caption; null when a tick has none. */
+  onLine: (who: string | null, text: string) => void = () => {};
   private built: Hello | null = null;
   private shown: Frame | null = null;
   private ready = false;
@@ -206,7 +214,8 @@ export class OfficeScene extends Phaser.Scene {
         if (typeof p.place_id === 'string') {
           add(floor(o, (p.floor as string) ?? 'oak', -2));
           add(this.add.rectangle(o.x, o.y, o.width, o.height).setOrigin(0).setStrokeStyle(3, 0x5b5f58).setDepth(-1));
-          const label = new Tag(this.tags, 'room', o.name, [0, 0]).setPosition(o.x + 6, o.y + 6);
+          const label = new Tag(this.tags, 'room', place(o.name), [0, 0]).setPosition(o.x + 6, o.y + 6);
+          label.el.dataset.name = place(o.name);
           this.labels.push(label);
           this.rooms.set(p.place_id, label);
           this.areas.set(p.place_id, o);
@@ -214,7 +223,7 @@ export class OfficeScene extends Phaser.Scene {
           // A department's corner of a room: a low partition around it and its name.
           add(this.add.rectangle(o.x, o.y, o.width, o.height).setOrigin(0)
             .setStrokeStyle(3, 0xb8bcc6, 0.9).setDepth(-1.5));
-          this.labels.push(new Tag(this.tags, 'zone', p.zone, [0, 1]).setPosition(o.x + 4, o.y + o.height - 4));
+          this.labels.push(new Tag(this.tags, 'zone', place(p.zone), [0, 1]).setPosition(o.x + 4, o.y + o.height - 4));
         } else if (p.walkway === 'corridor') {
           add(floor(o, 'stone', -2));
         } else if (p.walkway === 'door') {
@@ -299,16 +308,16 @@ export class OfficeScene extends Phaser.Scene {
       if (!frame.lines) {
         // Journals from before `lines`: each speaker's last utterance only.
         const note = a.action === 'message' || a.action === 'report';
-        this.say(actor, a.bubble && note && a.target ? `✉ → ${a.target}: ${a.bubble}` : a.bubble, note);
+        this.say(actor, a.bubble && note && a.target ? `✉ → ${this.world.who(a.target)}: ${a.bubble}` : a.bubble, note);
       } else {
         this.say(actor, undefined, false);
       }
     }
     this.sendNotes(frame);
     this.playLines(frame);
-    for (const [place, label] of this.rooms) {
-      const resource = this.world.resources.get(place);
-      const name = (label.el.textContent ?? '').split(' · ')[0];
+    for (const [room, label] of this.rooms) {
+      const resource = this.world.resources.get(room);
+      const name = label.el.dataset.name!;
       label.setText(resource ? `${name} · ${resource.holders.length}/${resource.capacity}` : name);
       label.el.classList.toggle('full', !!resource && resource.holders.length >= resource.capacity);
     }
@@ -332,6 +341,7 @@ export class OfficeScene extends Phaser.Scene {
     this.lineTimers = [];
     for (const actor of this.actors.values()) actor.bubble.classList.remove('speaking');
     const lines = frame.lines ?? [];
+    if (!lines.length) this.onLine(null, '');
     const gap = Phaser.Math.Clamp((this.tickMs * 0.85) / Math.max(1, lines.length), 150, 2500);
     let recent: Actor[] = [];
     lines.forEach((line, i) => {
@@ -339,8 +349,9 @@ export class OfficeScene extends Phaser.Scene {
         const actor = this.actors.get(line.speaker);
         if (!actor) return;
         const [kind, a, b] = line.session.split(':');
-        const dm = kind === 'dm';
-        this.say(actor, dm ? `✉ → ${this.world.who(line.speaker === a ? b : a)}: ${line.text}` : line.text, dm);
+        const dm = kind === 'dm', to = dm ? this.world.who(line.speaker === a ? b : a) : '';
+        this.say(actor, dm ? `✉ → ${to}: ${line.text}` : line.text, dm);
+        this.onLine(dm ? `${this.world.who(line.speaker)} ✉ → ${to}` : this.world.who(line.speaker), line.text);
         for (const other of this.actors.values()) other.bubble.classList.toggle('speaking', other === actor);
         // Only the last few speakers keep a bubble, so a table-wide talk does not stack a wall.
         recent = [...recent.filter(r => r !== actor), actor];
@@ -450,7 +461,7 @@ export class OfficeScene extends Phaser.Scene {
       if (e.kind !== 'outcome' || !delta || e.tick !== this.shown?.tick) continue;
       const a = this.actors.get(String(e.payload.a));
       if (!a) continue;
-      const text = this.add.text(a.sprite.x, a.sprite.y - 56, `→${e.payload.b} ${delta > 0 ? '+' : ''}${delta.toFixed(2)}`, {
+      const text = this.add.text(a.sprite.x, a.sprite.y - 56, `→${this.world.who(String(e.payload.b))} ${delta > 0 ? '+' : ''}${delta.toFixed(2)}`, {
         fontFamily: '"Pretendard Variable", Pretendard, system-ui, sans-serif', fontSize: '8px', fontStyle: 'bold',
         color: delta > 0 ? '#3f7f5a' : '#b5483b', stroke: '#ffffff', strokeThickness: 2,
       }).setOrigin(0.5, 1).setResolution(4).setDepth(1e6);
@@ -500,12 +511,14 @@ export class OfficeScene extends Phaser.Scene {
     for (const { sprite, bubble } of byX) {
       if (bubble.hidden) continue;
       const row = Math.round(sprite.y);
-      const x = (sprite.x - cam.worldView.x) * css;
-      const y = (sprite.y - 54 - cam.worldView.y) * css - (lift.get(row) ?? 0);
+      // Kept whole on screen: never past the sides, never under the bar.
+      const half = bubble.offsetWidth / 2 + 8;
+      const x = Phaser.Math.Clamp((sprite.x - cam.worldView.x) * css, half, this.scale.width / this.density - half);
+      const y = Math.max((sprite.y - 54 - cam.worldView.y) * css - (lift.get(row) ?? 0), this.top + bubble.offsetHeight + 4);
       bubble.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
       lift.set(row, (lift.get(row) ?? 0) + bubble.offsetHeight + 4);
     }
-    const close = css >= NAMES_FROM_ZOOM;
+    const close = css >= NAMES_FROM_ZOOM || this.allNames || (this.actors.size <= NAMES_FOR && css >= 0.65);
     for (const [id, { sprite, shade, face, name, bubble, action }] of this.actors) {
       sprite.setDepth(sprite.y);
       shade.setPosition(sprite.x, sprite.y - 1).setAlpha(sprite.alpha);
@@ -523,6 +536,7 @@ export class OfficeScene extends Phaser.Scene {
       const named = close || id === this.selected || id === this.hovered || !bubble.hidden;
       name.setPosition(sprite.x, sprite.y + 2).setVisible(named).place(cam);
       name.el.style.zIndex = String(Math.round(sprite.y));
+      name.el.classList.toggle('speaking', bubble.classList.contains('speaking'));
       if (id === this.selected) {
         this.links.lineStyle(2.5 * px, 0x282834, 0.9).strokeEllipse(sprite.x, sprite.y, 28, 9);
       }

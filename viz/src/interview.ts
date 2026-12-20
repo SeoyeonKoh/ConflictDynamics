@@ -1,6 +1,7 @@
 // Post-run interview: ask one agent, at the tick on screen, what it knew then
 // (spec docs/superpowers/specs/2026-11-03-agent-interview-design.md, mockup interview.html).
 import { t } from './i18n';
+import { paidTag } from './ui';
 
 export interface Summary { name: string; title: string | null; stress: number; mood: number; clock: string }
 interface Turn { q: string; a: string; relevance?: boolean }
@@ -81,7 +82,7 @@ export class InterviewPanel {
     head.firstElementChild!.append(title,
       el('small', 'muted', s ? `${s.title ?? ''} · ${t('stress')} ${s.stress.toFixed(2)} · ${t('mood')} ${s.mood >= 0 ? '+' : ''}${s.mood.toFixed(2)}` : ''));
     const when = el('div', 'iv-when');
-    when.append(el('span', 'iv-tag', t('interviewWhen', { clock: this.current?.clock ?? s?.clock ?? `t${this.tick}` })));
+    when.append(el('span', 'iv-tag', t('interviewWhen', { clock: this.current?.clock ?? s.clock })));
     const past = el('select', 'iv-past');
     past.append(new Option(t('interviewNew'), ''));
     for (const r of list) past.append(new Option(`${r.clock} · ${t('questionsN', { n: r.questions })}`, r.id, false, r.id === this.current?.id));
@@ -97,16 +98,19 @@ export class InterviewPanel {
       msgs.append(el('div', 'iv-me', turn.q), el('div', 'iv-ag', turn.a));
       if (turn.relevance === false) msgs.append(el('div', 'iv-sys', t('interviewNoRelevance')));
     }
-    if (error) msgs.append(el('div', 'iv-sys warn', error));
+    if (error) msgs.append(el('div', 'iv-sys warn shake', error));
     const cost = el('div', 'iv-cost', this.paid ? t('interviewCost', { model: this.model }) : t('interviewFree'));
     const input = el('input');
     input.placeholder = t('interviewAsk', { name: s?.name ?? this.agent });
     const send = el('button', 'iv-send', t('send'));
+    if (this.paid) send.append(paidTag());
     const go = async () => {
       const q = input.value.trim();
       if (!q || send.disabled) return;
       send.disabled = input.disabled = true;
-      msgs.append(el('div', 'iv-me', q), el('div', 'iv-ag pending', '…'));
+      const pending = el('div', 'iv-ag pending organic');
+      pending.append(el('span', 'shimmer', t('answering')));
+      msgs.append(el('div', 'iv-me', q), pending);
       msgs.scrollTop = msgs.scrollHeight;
       try {
         if (!this.current) {

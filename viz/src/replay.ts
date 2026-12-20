@@ -1,4 +1,5 @@
 import type { Control, Hello, Inspect, ServerMessage } from './messages';
+import { OVERTIME } from './time';
 import type { World } from './world';
 
 const lines = (text: string) => text.split('\n').filter(line => line.trim()).map(line => JSON.parse(line));
@@ -53,10 +54,15 @@ export class Replay {
         this.ticks = [];
         this.panels = new Map();
         this.tick = -1;
+        this.world.span = message.config.ticks_per_day + OVERTIME;
         break;
-      case 'frame':
+      case 'frame': {
+        // The first tick of a new day says how long a day is (old runs had no overtime).
+        const before = this.ticks.at(-1)?.[0];
+        if (before?.type === 'frame' && before.day < message.day) this.world.span = message.tick / message.day;
         this.ticks.push([message]);
         break;
+      }
       case 'event':
         this.ticks.at(-1)?.push(message);
         break;

@@ -264,9 +264,10 @@
   const go = i => deck.scrollTo({ top: slides[clamp(i, 0, slides.length - 1)].offsetTop, behavior: still ? 'auto' : 'smooth' });
 
   let shown = 0, counting = 0;
+  const PHASES = { arrival: '출근', morning: '오전', lunch: '점심', afternoon: '오후', closing: '퇴근 무렵', overtime: '야근' };
   function paintClock(t) { // the viewer's own wording (hud.ts)
     shown = t;
-    $('#clock').textContent = `Day 1 · tick ${Math.min(t, R.ticksPerDay - 1) + 1}/${R.ticksPerDay} · ${R.frames[t][0]}`;
+    $('#clock').textContent = `${tr('1일차', 'day 1')} · ${tr(PHASES[R.frames[t][0]] ?? R.frames[t][0], R.frames[t][0])}`;
     $('#time').textContent = clock(t);
   }
   function bar(i) {
