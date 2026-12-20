@@ -1,6 +1,7 @@
 // Small helpers the menu page and the scenario generator page share: the server call, the element
 // builder, the dialog frame and the segmented switch.
 import { t, type Key } from './i18n';
+import { dissolveClear } from './motion';
 import { getLang, setLang, type Lang } from './prefs';
 
 /** A refused call: the server's `{error}` as the message, with the HTTP status beside it. */
@@ -47,6 +48,22 @@ export function dialog(title: string, body: (Node | null)[], foot: Node[], wide 
   return d;
 }
 
+/** The one mark on every button that spends money. */
+export const paidTag = () => h('span', { class: 'paid' }, t('paidMark'));
+
+/** What went wrong with a run's page, and the way back to the list of runs. */
+export const notice = (title: string, detail = '') => h('div', { class: 'notice', role: 'alert' }, h('h2', {}, title),
+  detail ? h('p', {}, detail) : null, h('a', { class: 'notice-go', href: '/#replay' }, t('toRuns')));
+
+/** A search field with a × that clears it; `onInput` hears typing and clearing alike. */
+export function searchBox(placeholder: string, onInput: (value: string) => void): HTMLElement {
+  const input = h('input', { class: 'search', placeholder, 'aria-label': placeholder });
+  const clear = h('button', { type: 'button', title: t('clear'), 'aria-label': t('clear') }, '×');
+  input.oninput = () => onInput(input.value);
+  clear.onclick = () => dissolveClear(input);
+  return h('div', { class: 'search-box' }, input, clear);
+}
+
 export function segmented<T extends string>(options: [T, Key][], value: T, onPick: (v: T) => void): HTMLElement {
   const seg = h('div', { class: 'seg' });
   for (const [v, key] of options) {
@@ -69,6 +86,8 @@ export const ICONS = {
   download: glyph('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>'),
   copy: glyph('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),
   check: glyph('<path d="m5 12.5 4.5 4.5L19 7"/>'),
+  heart: glyph('<path d="M12 20.5S3.5 15.6 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.3-8.5 11.2-8.5 11.2z"/>'),
+  plus: glyph('<path d="M12 5v14M5 12h14"/>'),
   list: glyph('<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>'),
 };
 

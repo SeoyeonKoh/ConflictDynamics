@@ -6,6 +6,7 @@ import { Hud } from './hud';
 import type { Control } from './messages';
 import { Replay } from './replay';
 import { OfficeScene } from './scene';
+import { notice } from './ui';
 import { World } from './world';
 
 // Live: `?ws=ws://127.0.0.1:<port>` for a run on another stream_port (default 8765).
@@ -33,21 +34,57 @@ scene.insets = () => {
   // toward where it will end up.
   const css = getComputedStyle(document.documentElement);
   const gap = parseFloat(css.getPropertyValue('--gap')) || 16;
+  const present = document.body.classList.contains('present');
+  if (present || narrow.matches) { // the panel is away, or a sheet along the bottom
+    return { top: bar.bottom + 8, right: 16, bottom: !present && !sideHidden() && !phone.matches ? innerHeight * 0.44 + gap * 2 : 60, left: 16 };
+  }
   const width = parseFloat(css.getPropertyValue(sideHidden() ? '--side-rail' : '--side-w')) || 360;
   return { top: bar.bottom + 8, right: side ? width + gap + 8 : 16, bottom: 56, left: 16 };
 };
+const narrow = matchMedia('(max-width: 1100px)'), phone = matchMedia('(max-width: 640px)'); // as in style.css
 const sideHidden = () => document.body.classList.contains('side-hidden');
 function showSide(show: boolean, slide = true) {
   if (show === !sideHidden() && slide) return;
   const before = scene.insets().right;
   document.body.classList.toggle('side-hidden', !show);
-  setSideHidden(!show);
+  if (!phone.matches) setSideHidden(!show); // on a phone it is a page switch, not a preference
+  [...$('panes').children].forEach((b, i) => b.classList.toggle('on', (i === 1) === show));
   const toggle = $('side-toggle');
   toggle.title = t(show ? 'hidePanel' : 'showPanel');
   toggle.setAttribute('aria-label', toggle.title);
   if (slide) scene.reframe(before, 250); // the map moves with the panel, on the same curve
 }
-showSide(!getSideHidden(), false);
+showSide(!getSideHidden() && !phone.matches, false); // a phone starts on the map
+phone.onchange = () => showSide(!phone.matches && !getSideHidden());
+[...$('panes').children].forEach((b, i) => { (b as HTMLElement).onclick = () => showSide(i === 1); });
+// Everything below the bar starts where the bar ends, however many rows it wraps to.
+new ResizeObserver(() => {
+  scene.top = $('bar').getBoundingClientRect().bottom;
+  document.documentElement.style.setProperty('--bar-b', `${scene.top}px`);
+  if (scene.fitted && scene.cameras?.main) scene.fit();
+}).observe($('bar'));
+// The presentation view: the map, every name, and the line being said as a caption.
+function present(on: boolean) {
+  document.body.classList.toggle('present', on);
+  scene.allNames = on;
+  const button = $('present');
+  button.setAttribute('aria-pressed', String(on));
+  button.title = t(on ? 'presentOff' : 'present');
+  button.setAttribute('aria-label', button.title);
+  if (scene.cameras?.main) scene.fit();
+}
+$('present').onclick = () => present(!scene.allNames);
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest('input:not([type=range]), textarea, select')) return;
+  if (e.code === 'KeyP') present(!scene.allNames); // the key, not its letter: a Korean layout types ㅔ
+});
+scene.onLine = (who, text) => {
+  const box = $('caption');
+  box.hidden = who === null;
+  box.firstElementChild!.textContent = who;
+  box.lastElementChild!.textContent = text;
+};
+if (params.get('present')) present(true); // `&present=1` opens in it
 $('side-toggle').onclick = () => showSide(sideHidden());
 // Drag the panel's left edge to widen or narrow it; the map refits as it goes when fitted.
 const sideWidth = (px: number) => {
@@ -77,6 +114,13 @@ $('side-resize').onpointerdown = down => {
 $('zoom-in').onclick = () => scene.zoomBy(1.25);
 $('zoom-out').onclick = () => scene.zoomBy(1 / 1.25);
 $('zoom-fit').onclick = () => scene.fit();
+/** No such run: say so over an empty stage, with the way back to the list. */
+let missing = false;
+function gone(detail: string) {
+  missing = true;
+  document.body.classList.add('gone');
+  document.querySelector('main')!.append(notice(t('smNoRun'), detail));
+}
 let send: (control: Control) => void = () => {};
 const hud = new Hud(world, control => send(control), agent => select(agent));
 // `&graph` opens the dependency graph, `&task=<id>` that task's evidence.
@@ -114,11 +158,14 @@ if (liveId !== null) {
   } else {
     const { runs: rows }: { runs: { run: string }[] } = await (await fetch('/api/runs')).json();
     const done = rows.find(r => r.run.startsWith(`${liveId}/`));
-    location.replace(done ? `/view.html?replay=${done.run}` : '/');
+    missing = true;
+    if (done) location.replace(`/view.html?replay=${done.run}`); else gone(t('runGone'));
   }
 }
 
-if (run === null) {
+if (missing) {
+  // Nothing to connect to: the notice is the page.
+} else if (run === null) {
   // Live: every message is journaled; World follows the newest tick until the viewer looks back.
   const timeline = new Replay(world, shown);
   let following = true;
@@ -167,8 +214,15 @@ if (run === null) {
 } else {
   hud.link('replay');
   hud.runPath = run;
+  const replay = await Replay.load(world, run, shown).catch((error: unknown) => {
+    console.error(error);
+    gone(t('runGone'));
+  });
+  if (replay) await play(run, replay);
+}
+
+async function play(run: string, replay: Replay) {
   toSummary(run);
-  const replay = await Replay.load(world, run, shown);
   if (!world.people.size) {  // journals before 2026-11 name people only by id
     const found: { id: string; name: string; title: string | null }[] = await fetch(`/api/runs/${run}/people`)
       .then(r => (r.ok ? r.json() : [])).catch(() => []);
@@ -188,6 +242,7 @@ if (run === null) {
   if (params.get('tick')) seek(Number(params.get('tick'))); // `&tick=<n>` starts there
   if (params.get('interview')) { // `&interview=<agent>` opens an interview with them at that tick
     select(params.get('interview'));
+    send({ type: 'control', cmd: 'inspect', agent: params.get('interview')! }); // their state first: the interview quotes it
     document.getElementById('inspect-interview')?.click();
   }
 }
@@ -198,7 +253,7 @@ function select(agent: string | null) {
   hud.select(agent);
 }
 scene.onSelect = select;
-if (run !== '') {
+if (run !== '' && !missing) {
   // Canvas labels measure their font once: wait for Pretendard so they are not sized by a fallback.
   await Promise.all(['500 11px', '600 11px', '400 10px', 'bold 8px'].map(f =>
     document.fonts.load(`${f} "Pretendard Variable"`).catch(() => []))); // offline: system font

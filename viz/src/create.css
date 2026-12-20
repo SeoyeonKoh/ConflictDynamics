@@ -70,7 +70,7 @@ body.create-page::before { content: ''; position: fixed; inset: 0; z-index: -1; 
 .cg-attach { height: 30px; font-size: 12px; }
 .cg-send { min-width: 76px; margin-left: auto; }
 .cg-reason { font-size: 12px; color: var(--warn); }
-.cg-cost { font-size: 11px; color: var(--fog); text-align: right; margin-top: -4px; }
+.cg-cost { text-align: right; margin-top: -4px; }
 .cg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .cg-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 4px 3px 10px; border-radius: 999px;
   background: var(--paper); border: 1px solid var(--mist); color: var(--charcoal); max-width: 100%; }
@@ -188,9 +188,9 @@ body.create-page::before { content: ''; position: fixed; inset: 0; z-index: -1; 
 /* toast */
 .cg-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; max-width: calc(100% - 32px);
   padding: 10px 16px; border-radius: var(--r-md); font-size: 13px; color: var(--ink); background: var(--glass-strong); border: 1px solid var(--glass-edge);
-  box-shadow: var(--glass-shadow); backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter); transition: opacity .5s; overflow-wrap: anywhere; }
+  box-shadow: var(--glass-shadow); backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter); overflow-wrap: anywhere; }
 .cg-toast.ok { border-color: color-mix(in srgb, var(--good) 40%, transparent); } .cg-toast.bad { border-color: var(--bad-line); color: var(--bad); }
-.cg-toast.out { opacity: 0; }
+.cg-copy { display: inline-flex; align-items: center; gap: 6px; }
 
 /* phone and narrow windows: chat over preview, the page scrolls */
 @media (max-width: 860px) {

@@ -1,6 +1,7 @@
 // The schedule tab: every agent's day plan as it stands at the tick on screen. "All" is one
 // row per person across the working day; picking a person lists their blocks with times.
-import { t } from './i18n';
+import { place, t } from './i18n';
+import { hm } from './time';
 import type { Block, World } from './world';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') => {
@@ -33,12 +34,9 @@ export class PlanTab {
   render() {
     const { hello, frame } = this.world;
     if (!hello || !frame) return this.box.replaceChildren(el('p', 'muted', t('waiting')));
-    const span = hello.config.ticks_per_day;
+    const { span } = this.world;
     const day = Math.floor(frame.tick / span) * span;
-    const clock = (tick: number) => {
-      const m = 9 * 60 + 15 * (tick - day);
-      return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-    };
+    const clock = (tick: number) => hm(tick - day);
     const name = (id: string) => this.world.people.get(id)?.name ?? id;
     const agents = hello.agents.map(a => a.id);
 
@@ -47,7 +45,7 @@ export class PlanTab {
     pickBox.append(new Option(t('planAll'), ''));
     for (const id of agents) pickBox.append(new Option(name(id), id, false, id === this.who));
     pickBox.onchange = () => { this.who = pickBox.value || null; this.render(); };
-    head.append(pickBox, el('span', 'muted', t('planNow', { clock: clock(frame.tick) })));
+    head.append(pickBox, el('span', 'muted', t('planNow', { clock: this.world.when(frame.tick) })));
 
     if (![...this.world.plans.values()].some(b => b.length)) {
       return this.box.replaceChildren(head, el('p', 'muted plan-empty', t('planNone')));
@@ -102,7 +100,7 @@ export class PlanTab {
       const item = el('li', `plan-item ${family(b.kind)} ${state}`);
       const when = el('div', 'plan-when', `${clock(b.start)}–${clock(b.until)}`);
       const what = el('div', 'plan-what');
-      const tags = [b.kind, b.task, b.place, b.target].filter(Boolean).join(' · ');
+      const tags = [b.kind, b.task, b.place && place(b.place), b.target && this.world.who(b.target)].filter(Boolean).join(' · ');
       what.append(el('div', 'plan-kind', tags), el('div', 'plan-text', b.text));
       item.append(when, what);
       list.append(item);
