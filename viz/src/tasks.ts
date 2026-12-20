@@ -79,9 +79,12 @@ export class TaskViews {
     this.filter = 'all';
   }
 
+  /** The evidence on file: the frame's own, or rebuilt for recordings made before frames carried it. */
+  record(t: Task): TaskRecord | null { return t.record ?? this.rebuilt(t); }
+
   /** "written" when the task's document is on file, "pending" when one is expected, else null. */
   private docStatus(t: Task): 'written' | 'pending' | null {
-    if ((t.record ?? this.rebuilt(t))?.document) return 'written';
+    if (this.record(t)?.document) return 'written';
     return t.deliverable ? 'pending' : null;
   }
 
@@ -201,7 +204,7 @@ export class TaskViews {
       }
       fact(tr('evNeeds'), chips);
     }
-    const r = t.record ?? this.rebuilt(t);
+    const r = this.record(t);
     if (!r) {
       box.append(facts, el('p', 'muted', tr('evNoEvidence')));
       return box;

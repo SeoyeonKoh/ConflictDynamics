@@ -1,8 +1,5 @@
 /* The scenario generator page (create.html): menu.css tokens and dialogs, chat beside preview. */
-body.create-page { overflow-x: hidden; overflow-y: auto; min-height: 100%; background: var(--linen); }
-body.create-page::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(1200px 600px at 50% 0%, var(--parchment) 0%, transparent 70%),
-    linear-gradient(180deg, var(--linen) 0%, var(--mist) 100%); }
+body.create-page { overflow-x: hidden; overflow-y: auto; min-height: 100%; background: var(--parchment); }
 .create-page a { color: var(--signal); text-decoration: none; }
 .create-page a:hover { text-decoration: underline; }
 .cg-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -11,10 +8,9 @@ body.create-page::before { content: ''; position: fixed; inset: 0; z-index: -1; 
 /* ---- start screen ---- */
 .cg-start { width: min(680px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 64px; display: flex; flex-direction: column; gap: 16px; }
 .cg-start header { margin: 10px 0 6px; }
-.cg-start h1 { font: 800 clamp(30px, 6vw, 48px)/1.1 var(--sans); color: var(--ink); margin: 10px 0 0; letter-spacing: -.04em; }
+.cg-start h1 { font: 700 clamp(30px, 5vw, 40px)/1.2 var(--serif); color: var(--ink); margin: 10px 0 0; letter-spacing: -.04em; }
 .cg-lede { color: var(--ash); margin: 8px 0 0; }
-.cg-card, .cg-panel { background: var(--glass-bg); border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow);
-  backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter); border-radius: var(--r-xl); }
+.cg-card, .cg-panel { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-xl); }
 .cg-card { padding: 18px 20px; }
 .cg-news { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .cg-new { height: auto; display: flex; gap: 14px; align-items: flex-start; text-align: left; padding: 14px; border-radius: var(--r-md);
@@ -22,9 +18,7 @@ body.create-page::before { content: ''; position: fixed; inset: 0; z-index: -1; 
 .cg-new:hover { border-color: var(--signal-line); background: var(--surface); }
 .cg-new b { display: block; font: 700 16px/1.3 var(--sans); color: var(--ink); }
 .cg-new small { display: block; color: var(--ash); font-size: 12px; line-height: 1.45; margin-top: 4px; white-space: normal; }
-.cg-new-icon { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; color: #fff;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--good) 60%, white), var(--good)); }
-.cg-new + .cg-new .cg-new-icon { background: linear-gradient(135deg, color-mix(in srgb, var(--signal) 60%, white), var(--signal-fill)); }
+.cg-new-icon { flex: none; width: 40px; height: 40px; border-radius: var(--r-md); display: grid; place-items: center; font-size: 18px; color: var(--on-mat); background: var(--mat); }
 .cg-drafts { display: grid; gap: 6px; }
 .cg-draft { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface);
   border: 1px solid var(--line); color: inherit !important; }
@@ -80,14 +74,12 @@ body.create-page::before { content: ''; position: fixed; inset: 0; z-index: -1; 
 /* preview */
 .cg-phead { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 0; }
 .cg-versions .seg button { height: 26px; }
-/* The design system's capsule segments (style.css .tabs/.seg), scrolling sideways when narrow. */
-.cg-tabs { display: flex; gap: 2px; padding: 3px; overflow-x: auto; scrollbar-width: none; border-radius: var(--r-pill);
-  background: var(--well); box-shadow: inset 0 0 0 1px var(--line); margin-bottom: 2px; }
+/* As the viewer's tabs: the one being read is underlined in highlighter; they scroll sideways when narrow. */
+.cg-tabs { display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1.5px solid var(--ink); }
 .cg-tabs::-webkit-scrollbar { display: none; }
-.cg-tabs button { flex: none; border: 0; border-radius: var(--r-pill); background: transparent; height: 28px; padding: 0 12px; color: var(--ash); }
-.cg-tabs button:hover { background: rgba(var(--white), 0.6); color: var(--twilight); }
-.cg-tabs button.on { color: var(--ink); background: var(--raised); font-weight: 600;
-  box-shadow: 0 0 0 0.5px var(--line-strong), 0 1px 3px rgba(var(--ink-rgb), 0.16); }
+.cg-tabs button { flex: none; height: 34px; padding: 4px 12px 0; border: 0; border-bottom: 4px solid transparent; border-radius: 0; background: transparent; color: var(--ash); }
+.cg-tabs button:hover { background: var(--hover); color: var(--twilight); }
+.cg-tabs button.on { color: var(--ink); font-weight: 700; border-bottom-color: var(--hl); }
 .cg-pbody { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 18px; }
 .cg-empty { color: var(--ash); font-size: 13px; padding: 18px 2px; }
 .cg-sec .cg-empty { padding: 2px; }
