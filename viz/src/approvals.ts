@@ -106,7 +106,7 @@ export function drawRuler(box: HTMLElement, ledger: Ledger, span: number, total:
     const tick = first + i, at = tick % span;
     if (at % 4 === 0 || at === 0) add(svg, 'line', { x1: x(i), x2: x(i), y1: BASE, y2: BASE + (at === 0 || days === 1 ? 7 : 4), class: 'base' });
     if (days > 1 ? at !== 0 : at % step !== 0) continue;
-    const label = h('span', { class: `hour${i === 0 ? ' from' : i > end - 1.5 ? ' to' : ''}${days === 1 && at % 8 !== 0 ? ' odd' : ''}` },
+    const label = h('span', { class: `hour${i === 0 ? ' from' : i === end ? ' to' : ''}${days === 1 && at % 8 !== 0 ? ' odd' : ''}` },
       days > 1 ? t('dayOrd', { n: Math.floor(tick / span) + 1 }) : hm(at));
     label.style.left = x(i);
     labels.push(label);
@@ -145,7 +145,7 @@ export class ApprovalTab {
     const oldest = waiting[0];
     box.replaceChildren(
       h('header', { class: 'ap-head' }, h('h2', {}, waiting.length ? t('apWaitingN', { n: waiting.length }) : t('apNoneWaiting')),
-        h('p', {}, oldest ? t('apOldest', { task: oldest[0].title, d: this.since(oldest[1].review_tick!, now) })
+        h('p', {}, oldest ? t(now > oldest[1].review_tick! ? 'apOldest' : 'apNewest', { task: oldest[0].title, d: this.since(oldest[1].review_tick!, now) })
           : done.length || back.length ? t('apAllClear') : t('apEmpty'))),
       ...[section(t('apWaiting'), waiting), section(t('apBack'), back), section(t('apDone'), done)].filter(n => n !== null));
     this.seen = `${this.world.hello?.run_id} ${now}`;

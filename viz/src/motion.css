@@ -95,7 +95,7 @@ input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; w
   display: inline-grid; place-items: center; background: var(--paper); border: 1.5px solid var(--fog); transition: background .15s, border-color .15s, scale .2s var(--spring); }
 input[type=checkbox]:active { scale: .85; }
 input[type=checkbox]:checked { background: var(--signal-fill); border-color: var(--signal-fill); }
-input[type=checkbox]::after { content: ''; width: 8px; height: 4px; margin-top: -2px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg);
+input[type=checkbox]::after { content: ''; width: 8px; height: 4px; margin-top: -2px; border: solid var(--on-fill); border-width: 0 0 2px 2px; transform: rotate(-45deg);
   clip-path: inset(-2px 100% -2px -2px); transition: clip-path .22s ease-out; }
 input[type=checkbox]:checked::after { clip-path: inset(-2px); }
 
@@ -121,7 +121,7 @@ input[type=checkbox]:checked::after { clip-path: inset(-2px); }
 .goo-blobs { position: absolute; inset: -16px -340px -16px -16px; filter: url(#goo); pointer-events: none; }
 .goo-blobs i { position: absolute; left: 16px; top: 16px; width: 40px; height: 40px; border-radius: 20px; background: var(--signal-fill);
   transition: transform .45s var(--out), width .45s var(--out); }
-.goo button { position: absolute; left: 0; top: 0; height: 40px; border: 0; background: transparent; color: #fff; white-space: nowrap; }
+.goo button { position: absolute; left: 0; top: 0; height: 40px; border: 0; background: transparent; color: var(--on-fill); white-space: nowrap; }
 .goo .goo-plus { width: 40px; padding: 0; display: grid; place-items: center; z-index: 1; }
 .goo .goo-plus svg { transition: transform .35s var(--spring); }
 .goo .goo-item { left: 52px; width: 130px; padding: 0; opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }

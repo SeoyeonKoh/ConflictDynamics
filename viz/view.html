@@ -30,12 +30,12 @@
         <div class="board-head">
         <button id="side-toggle" class="icon" data-i18n-title="hidePanel"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
         <div class="tabs" role="tablist">
-          <button data-tab="approvals" class="on" data-i18n="approvals">Approvals</button>
-          <button data-tab="tasks" data-i18n="tasks">Tasks</button>
-          <button data-tab="relations" data-i18n="relations">Relations</button>
-          <button data-tab="timeline" data-i18n="events">Events</button>
-          <button data-tab="conversations" data-i18n="conversations">Talk</button>
-          <button data-tab="plans" data-i18n="plans">Plans</button>
+          <button role="tab" data-tab="approvals" aria-selected="true" class="on" data-i18n="approvals">Approvals</button>
+          <button role="tab" aria-selected="false" data-tab="tasks" data-i18n="tasks">Tasks</button>
+          <button role="tab" aria-selected="false" data-tab="relations" data-i18n="relations">Relations</button>
+          <button role="tab" aria-selected="false" data-tab="timeline" data-i18n="events">Events</button>
+          <button role="tab" aria-selected="false" data-tab="conversations" data-i18n="conversations">Talk</button>
+          <button role="tab" aria-selected="false" data-tab="plans" data-i18n="plans">Plans</button>
         </div>
         </div>
         <div id="approvals" class="tab"></div>
@@ -52,7 +52,7 @@
       <button id="zoom-fit" class="icon" data-i18n-title="zoomFit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button id="zoom-in" class="icon" data-i18n-title="zoomIn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button>
     </div>
-    <div id="hint" class="glass chip"><span class="talk" data-i18n="hintTalk">● talk</span><span class="note" data-i18n="hintNote">┄ ✉ message</span><span data-i18n="hintNav">scroll to zoom · drag to pan · double-click to fit</span></div>
+    <div id="hint" class="glass chip"><span class="talk" data-i18n="hintTalk">● talk</span><span class="note" data-i18n="hintNote">┄ ✉ message</span><span class="ring" data-i18n="apWaiting">Waiting for approval</span><span data-i18n="hintNav">scroll to zoom · drag to pan · double-click to fit</span></div>
   </main>
   <footer id="day" class="glass">
     <div class="day-top"><button id="back" class="icon" data-i18n-title="prevTick" title="previous tick" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg></button><button id="fwd" class="icon" data-i18n-title="nextTick" title="next tick" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></button><button id="live" data-i18n-title="toNewest" title="back to the newest tick" hidden data-i18n="liveBadge">● Live</button><span id="day-key"></span></div>
@@ -75,11 +75,10 @@
       <button id="stop-run" hidden data-i18n="stop">Stop</button>
     </div>
     <div class="glass pill brand">
-      <strong>Office</strong>
-      <span id="run" class="muted">—</span>
+      <span id="run">—</span>
       <span class="divider"></span>
       <span id="clock" data-i18n="waiting">waiting for first tick</span>
-      <span id="state" class="badge"><span class="swap">connecting</span></span>
+      <span id="state" class="badge"><span class="swap" data-i18n="stConnecting">connecting</span></span>
     </div>
     <div class="glass pill controls">
       <span id="error"></span>
@@ -92,7 +91,7 @@
         </select>
       </label>
       <span id="tokens" class="badge" hidden></span>
-      <span id="link" class="badge">connecting</span>
+      <span id="link" class="badge" data-i18n="lkConnecting">connecting</span>
     </div>
   </header>
   <script type="module" src="/src/main.ts"></script>

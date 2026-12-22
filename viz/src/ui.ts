@@ -34,8 +34,8 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 }
 
 export function dialog(title: string, body: (Node | null)[], foot: Node[], wide = false): HTMLDialogElement {
-  const close = h('button', { class: 'x', title: t('close') }, '×');
-  const d = h('dialog', { class: `panel${wide ? ' wide' : ''}` },
+  const close = h('button', { class: 'x', title: t('close'), 'aria-label': t('close') }, '×');
+  const d = h('dialog', { class: `panel${wide ? ' wide' : ''}`, 'aria-label': title },
     h('div', { class: 'd-head' }, h('h1', {}, title), close), ...body.filter((n): n is Node => n !== null),
     h('div', { class: 'd-foot' }, ...foot));
   close.onclick = () => d.close();
@@ -67,9 +67,9 @@ export function searchBox(placeholder: string, onInput: (value: string) => void)
 export function segmented<T extends string>(options: [T, Key][], value: T, onPick: (v: T) => void): HTMLElement {
   const seg = h('div', { class: 'seg' });
   for (const [v, key] of options) {
-    const b = h('button', { type: 'button', class: v === value ? 'on' : '' }, t(key));
+    const b = h('button', { type: 'button', class: v === value ? 'on' : '', 'aria-pressed': String(v === value) }, t(key));
     b.onclick = () => {
-      seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      seg.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       onPick(v);
     };
     seg.append(b);

@@ -158,13 +158,14 @@ async function start() {
     api<Settings>('/api/settings').catch(() => null),
   ]);
   const choice = (icon: string, title: Key, desc: Key, onClick: () => void) => {
-    const b = h('button', { type: 'button', class: 'cg-new' }, h('span', { class: 'cg-new-icon' }, icon),
+    const b = h('button', { type: 'button', class: 'cg-new' }, h('span', { class: 'cg-new-icon', 'aria-hidden': 'true' }),
       h('span', {}, h('b', {}, t(title)), h('small', {}, t(desc))));
+    b.firstElementChild!.innerHTML = icon;
     b.onclick = onClick;
     return b;
   };
-  const scratch = choice('✦', 'fromScratch', 'fromScratchDesc', () => void newScratch());
-  const variant = choice('⎘', 'fromScenario', 'fromScenarioDesc', () => void pickSource());
+  const scratch = choice(ICONS.plus, 'fromScratch', 'fromScratchDesc', () => void newScratch());
+  const variant = choice(ICONS.copy, 'fromScenario', 'fromScenarioDesc', () => void pickSource());
   const rows = drafts === null ? [h('p', { class: 'hint warn' }, t('serverDown'))]
     : drafts.length === 0 ? [h('p', { class: 'hint' }, t('noDrafts'))]
       : drafts.map(d => h('a', { class: 'cg-draft', href: `/create.html?draft=${d.id}` },

@@ -1,14 +1,12 @@
 /* The menu page and its dialogs (docs/superpowers/specs/2026-11-03-viz-main-menu/*.html).
    Tokens, glass, buttons, fields, segmented controls and chips come from style.css. */
-body.menu-page { overflow-x: hidden; overflow-y: auto; min-height: 100%; }
-
-body.menu-page { background: var(--parchment); }
+body.menu-page { overflow-x: hidden; overflow-y: auto; min-height: 100%; background: var(--parchment); }
 .home { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 18px 0 64px; }
 .top { display: flex; align-items: center; justify-content: space-between; }
 .mark, .top button { white-space: nowrap; }
 .mark { display: flex; align-items: center; gap: 10px; font: 700 17px/1 var(--sans); letter-spacing: -.02em; color: var(--ink); }
 .mark .seal { width: 32px; height: 32px; font-size: 12px; }
-.top nav { display: flex; gap: 2px; }
+.top nav { display: flex; gap: 2px; margin-right: -12px; } /* the last label, not its padding, meets the edge */
 .menu-page button.plain { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-color: transparent; background: transparent; font-size: 14px; }
 .menu-page button.plain:hover { background: var(--hover); }
 
@@ -39,9 +37,9 @@ body.menu-page { background: var(--parchment); }
 .on-mat:hover { background: #fff; }
 .on-mat-link { font-size: 14px; font-weight: 500; color: inherit; text-underline-offset: 4px; }
 .last :focus-visible { outline-color: var(--hl); }
-.story { max-width: 46em; margin: 8px 0 18px; font-size: 15px; line-height: 1.6; word-break: keep-all; }
+.story { max-width: 46em; min-height: 1.6em; margin: 8px 0 18px; font-size: 15px; line-height: 1.6; word-break: keep-all; }
 .strip { padding: 10px 24px 12px; border-radius: 6px; background: var(--paper); box-shadow: 0 8px 18px -10px #0c1c16b0; }
-.strip .ruler-key { justify-content: flex-end; }
+.strip .ruler-key { justify-content: flex-end; margin-bottom: 6px; }
 /* The one thing that moves by itself: the day draws in, morning to evening. */
 .strip .ruler svg { animation: day-in .9s cubic-bezier(.3, 0, .3, 1) both; }
 @keyframes day-in { from { clip-path: inset(-10px 100% -10px -10px); } to { clip-path: inset(-10px); } }
@@ -54,6 +52,7 @@ body.menu-page { background: var(--parchment); }
 .recent table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 .recent th { padding: 8px 12px 8px 0; text-align: left; font: 500 12px/1.2 var(--sans); color: var(--ash); border-bottom: 1.5px solid var(--ink); }
 .recent td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; color: var(--charcoal); }
+.recent th:first-child { padding-left: 4px; }
 .recent tbody tr { cursor: pointer; } .recent tbody tr:hover td { background: var(--hover); }
 .recent .run-name { display: block; width: 100%; height: auto; padding: 0 0 0 4px; border: 0; background: none; text-align: left; font: 600 15px/1.35 var(--sans); color: var(--ink); }
 .recent .run-name small { display: block; font-size: 12px; font-weight: 400; color: var(--ash); overflow: hidden; text-overflow: ellipsis; }
@@ -68,7 +67,7 @@ body.menu-page { background: var(--parchment); }
   .recent .c-colDate { display: none; }
 }
 @media (max-width: 600px) {
-  .home { width: calc(100% - 32px); } .menu-page .top button.plain { padding: 0 8px; } .top { margin-right: -8px; } .mark { font-size: 15px; gap: 8px; } .last { padding: 20px 16px; } .strip { padding: 10px 14px; }
+  .home { width: calc(100% - 32px); } .menu-page .top button.plain { padding: 0 8px; } .top nav { margin-right: -8px; } .mark { font-size: 15px; gap: 8px; } .last { padding: 20px 16px; } .strip { padding: 10px 14px; }
   .acts .big { flex: 1 1 100%; justify-content: center; }
   .gauge { display: none; } .recent .c-colState { display: none; } .recent .c-colRun { white-space: normal; }
 }

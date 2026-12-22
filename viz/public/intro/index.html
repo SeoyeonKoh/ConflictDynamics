@@ -7,6 +7,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&display=swap">
   <link rel="stylesheet" href="intro.css">
   <script>
     // Before first paint: the language and theme the app saved in this browser (viz/src/prefs.ts).
@@ -38,8 +39,7 @@
       <a id="to-menu" href="#arrival" aria-label="Home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></a>
     </div>
     <div class="glass pill brand">
-      <strong>Office</strong>
-      <span id="run" class="muted">r10_midweek</span>
+      <span id="run">r10_midweek</span>
       <span class="divider"></span>
       <span id="clock">1일차 · 출근</span>
       <span id="time" class="badge">09:00</span>
@@ -65,7 +65,7 @@
     <!-- 09:00 · everyone walks in -->
     <section class="slide" id="arrival" data-lay="top" data-tick="0" data-focus="0,0,1536,960">
       <div class="hero-head">
-        <img class="hero-icon" src="../favicon.svg" alt="" width="48" height="48">
+        <span class="seal" aria-hidden="true">CD</span>
         <p class="kicker"><span lang="ko">LLM 에이전트 사무실 시뮬레이션</span><span lang="en">LLM agent office simulation</span></p>
         <h1>Conflict Dynamics</h1>
         <p class="lead">

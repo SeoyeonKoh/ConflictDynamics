@@ -5,7 +5,7 @@
 import { popNumber, revealText, shake, skeleton, swapIcon, swapText } from './motion';
 import { t, type Key } from './i18n';
 import { applyTheme, getLang } from './prefs';
-import { runName, runPath, type IdleKind, type Summary } from './runs';
+import { runName, runParts, runPath, type IdleKind, type Summary } from './runs';
 import { dayClock } from './time';
 import { ApiError, ICONS, api, h, langSwitch, navPill, notice } from './ui';
 
@@ -224,6 +224,7 @@ function render() {
   if (key === shown) return;
   shown = key;
   document.documentElement.lang = getLang();
+  document.title = `${run ? `${runName(run)} · ` : ''}${t('smTitle')}`;
   const nav = navPill([{ href: '/', icon: ICONS.home, label: t('menu') }, ...(run ? [{
     href: liveId ? `/view.html?live=${encodeURIComponent(liveId)}` : `/view.html?replay=${encodeURIComponent(run)}`,
     icon: liveId ? ICONS.live : ICONS.replay, label: t(liveId ? 'smToLive' : 'smToReplay'),
@@ -232,8 +233,9 @@ function render() {
   const state = data ? h('span', { class: `sm-state ${data.status}` }, STATE[data.status] ? t(STATE[data.status]) : data.status) : null;
   const head = h('header', { class: 'sm-head' },
     h('div', { class: 'sm-nav' }, nav, h('span', { class: 'spacer' }), run ? exportPill() : null, lang),
-    h('h1', {}, t('smTitle')),
-    h('p', { class: 'sm-sub' }, run ? h('b', {}, runName(run)) : null, run ? ` ${run}` : ''),
+    run ? h('p', { class: 'sm-kicker' }, t('smTitle')) : null,
+    h('h1', { title: run ?? '' }, run ? runName(run) : t('smTitle')),
+    run ? h('p', { class: 'sm-sub' }, runParts(run).experiment) : null,
     data ? h('div', { class: 'sm-meta' }, state, h('span', { class: 'sm-when', title: `tick ${data.tick}` }, t('smAsOf', { when: dayClock(Math.max(data.tick, 0), data.day_span) })),
       liveId ? h('span', { class: 'sm-live' }, t(stale ? 'smRetrying' : 'smRefreshing', { s: REFRESH_S })) : null) : null);
   if (failure || !data) {
