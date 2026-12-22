@@ -97,17 +97,23 @@
     shade.style.cssText = `left:${x + w / 2 - sw / 2}px;top:${y + hh - 2 - sh / 2}px;width:${sw}px;height:${sh}px`;
     things.append(shade);
   }
+  // Room and corner names in Korean, as in the app (src/i18n.ts `PLACES`); the map has the English ones.
+  const KO = { Office: '사무실', Lobby: '로비', 'Meeting Room': '회의실', 'Focus Room': '집중실', Pantry: '탕비실', Cafeteria: '구내식당',
+    'Software Engineering': '소프트웨어 개발', 'Product Strategy': '제품 전략', 'Product Experience': '제품 경험', 'Quality Engineering': '품질 관리',
+    'Go-to-Market': '시장 출시', 'Business Operations': '사업 운영', 'Booth A': '부스 A', 'Booth B': '부스 B' };
+  const place = name => tr(KO[name] ?? name, name);
   const roomTags = R.places.map(p => {
-    const el = h('span', 'tag room', p[1]);
+    const el = h('span', 'tag room');
     el.style.cssText = `left:${p[2] + 6}px;top:${p[3] + 6}px`;
     tags.append(el);
     return el;
   });
-  for (const [name, x, y, , hh] of R.zones) {
-    const el = h('span', 'tag zone', name);
+  const zoneTags = R.zones.map(([name, x, y, , hh]) => {
+    const el = h('span', 'tag zone', place(name));
     el.style.cssText = `left:${x + 4}px;top:${y + hh - 4}px`;
     tags.append(el);
-  }
+    return el;
+  });
 
   // ---- actors ----
   const LOBBY = R.places.findIndex(p => p[0] === 'lobby');
@@ -223,7 +229,8 @@
       walk(a, path, i * stagger, () => settle(a));
     });
     roomTags.forEach((el, i) => {
-      el.textContent = `${R.places[i][1]} · ${count[i]}/${R.places[i][7]}`;
+      el.dataset.count = ` · ${count[i]}/${R.places[i][7]}`;
+      el.textContent = place(R.places[i][1]) + el.dataset.count;
       el.classList.toggle('full', count[i] >= R.places[i][7]);
     });
     for (const { cx, cy, r } of rings) {
@@ -445,7 +452,7 @@
     marks.append(el);
   }
   const placeButtons = R.places.map((p, i) => {
-    const b = h('button', '', `${p[1]} · ${p[7]}`);
+    const b = h('button', '', `${place(p[1])} · ${p[7]}`);
     b.addEventListener('pointerenter', () => light(i));
     b.addEventListener('pointerleave', () => light(null));
     b.addEventListener('click', () => {
@@ -471,11 +478,11 @@
   const spotOf = (t, i) => ({ x: R.frames[t][1][i][0], y: R.frames[t][1][i][1] });
   const VERDICT = {
     idle: ['', '행동을 고르면 여기에 환경의 판정이 나옵니다.', 'Pick an action and the environment\'s verdict appears here.'],
-    work: ['ok', '<code>work</code> → T08 웹·모바일 구현. Office는 일할 수 있는 곳이라 받아들여집니다.',
+    work: ['ok', '<code>work</code> → T08 웹·모바일 구현. 사무실은 일할 수 있는 곳이라 받아들여집니다.',
       '<code>work</code> → T08 Web & mobile build. The Office is a place for work, so it is accepted.'],
     rest: ['ok', '<code>rest</code> @ pantry. 쉬는 곳에서 쉬면 스트레스가 더 내려갑니다.',
       '<code>rest</code> @ pantry. Resting in a break place brings stress down further.'],
-    focus: ['no', '거절: <code>focus_room is full</code>. Focus Room은 2/2입니다. 이유를 읽고 다시 고릅니다.',
+    focus: ['no', '거절: <code>focus_room is full</code>. 집중실은 2/2입니다. 이유를 읽고 다시 고릅니다.',
       'Rejected: <code>focus_room is full</code>. The Focus Room is at 2/2. She reads the reason and chooses again.'],
     talk: ['ok', '<code>talk</code> → 이도윤. 대화는 같은 방에 있는 사람과만 열립니다.',
       '<code>talk</code> → Lee Doyun. A talk opens only with someone in the same room.'],
@@ -823,6 +830,9 @@
       b.children[1].textContent = nameOf(i);
       b.children[2].textContent = roleOf(i);
     });
+    roomTags.forEach((el, i) => { el.textContent = place(R.places[i][1]) + (el.dataset.count ?? ''); });
+    zoneTags.forEach((el, i) => { el.textContent = place(R.zones[i][0]); });
+    placeButtons.forEach((b, i) => { b.textContent = `${place(R.places[i][1])} · ${R.places[i][7]}`; });
     $('#chat-name').textContent = nameOf(IV.who);
     $('#chat-role').textContent = roleOf(IV.who);
     const label = { back: ['이전', 'Previous'], fwd: ['다음', 'Next'], play: ['자동으로 넘기기', 'Advance automatically'],
