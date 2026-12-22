@@ -140,6 +140,7 @@ dialog.panel.wide.runs { width: min(1120px, calc(100% - 32px)); }
 .list tr.exp th { position: static; padding: 14px 12px 6px; color: var(--graphite); font-size: 12px; box-shadow: none; border-bottom: 1px solid var(--line-strong); }
 .list tr.exp small { margin-left: 8px; font-weight: 500; color: var(--ash); }
 .list .rep { margin-left: 8px; font-weight: 500; color: var(--signal-ink); }
+.list .when { display: none; } /* the date column, on a phone */
 .list tbody tr:focus-visible { outline-offset: -2px; }
 .compare th { white-space: nowrap; } .compare thead th { vertical-align: top; } .compare thead b { display: block; font-size: 13px; color: var(--ink); }
 .compare thead small { display: block; margin: 3px 0; font-weight: 400; } .compare thead a { color: var(--signal-ink); text-decoration: none; }
@@ -147,7 +148,11 @@ dialog.panel.wide.runs { width: min(1120px, calc(100% - 32px)); }
 .compare .diff { font-weight: 600; color: var(--ink); }
 @media (max-width: 900px) { .hide-mid { display: none; } }
 @media (max-width: 640px) {
-  .hide-narrow { display: none; } .list td, .list th { padding: 9px 8px; }
+  .hide-narrow { display: none; } .list td, .list th { padding: 9px 4px; } .list td:nth-child(3) { width: 100%; }
+  .list td :is(b, small), .list tr.exp th { white-space: normal; overflow-wrap: anywhere; } .list .rep { display: block; margin: 0; } .list .when { display: block; }
+  .list th button { height: 32px; } .list .like { width: 32px; height: 36px; } .on-mat-link { padding: 10px 0; }
+  .compare table { table-layout: fixed; font-size: 12px; } .compare :is(td, th):nth-child(n) { width: auto; white-space: normal; overflow-wrap: anywhere; padding: 9px 4px; }
+  .compare thead tr > :first-child:nth-child(n) { width: 26%; } .compare thead tr > :last-child:nth-child(n) { width: 21%; } .compare .diff:nth-child(n) { white-space: nowrap; } .compare thead a { display: inline-block; padding: 8px 0; }
   .d-foot { flex-wrap: wrap; } .d-foot .spacer { display: none; } .d-foot .note, .d-foot .cost { flex: 1 0 100%; }
   .chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; } .chips button { flex: none; }
 }

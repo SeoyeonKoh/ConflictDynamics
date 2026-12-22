@@ -47,6 +47,14 @@ function loading(title: string): () => void {
   };
 }
 
+/** A label over its control, tied to the input in it. */
+let fields = 0;
+function field(key: Key, control: HTMLElement) {
+  const label = h('label', {}, t(key)), input = control.matches('input') ? control : control.querySelector('input');
+  if (input) label.htmlFor = input.id = `field-${++fields}`;
+  return h('div', { class: 'field' }, label, control);
+}
+
 /** A token cap input with a cap/unlimited switch; `value()` is null for unlimited. */
 export function capInput(initial: number | null, hint?: HTMLElement) {
   const input = h('input', { inputmode: 'numeric' }) as HTMLInputElement;
@@ -236,7 +244,7 @@ export async function openSettings() {
     prov('google', 'Google', 'soon', false), prov('local', t('local'), 'localDesc', false));
   const model = (key: Key, value: string) => {
     const input = h('input', { value }) as HTMLInputElement;
-    return { input, el: h('div', { class: 'field' }, h('label', {}, t(key)), input) };
+    return { input, el: field(key, input) };
   };
   const decide = model('modelDecide', s.model_decide), speak = model('modelSpeak', s.model_speak);
   const embed = model('modelEmbed', s.model_embed);
@@ -245,10 +253,10 @@ export async function openSettings() {
     s.openai_key ? h('span', { class: 'status-ok' }, h('span', { class: 'dot' }), t('keyFromEnv'))
       : h('span', { class: 'status-bad' }, t('noKey')));
   const price = h('input', { inputmode: 'decimal', value: String(getPrice() ?? '') });
-  const openaiFields = h('div', {}, h('div', { class: 'field' }, h('label', {}, t('apiKey')), key),
+  const openaiFields = h('div', {}, field('apiKey', key),
     h('div', { class: 'two' }, decide.el, speak.el), embed.el,
-    h('div', { class: 'field' }, h('label', {}, t('defaultCap')), cap.el),
-    h('div', { class: 'field' }, h('label', {}, t('price')), price), h('div', { class: 'hint' }, t('priceHint')),
+    field('defaultCap', cap.el),
+    field('price', price), h('div', { class: 'hint' }, t('priceHint')),
     h('div', { class: 'hint warn' }, t('costNote')));
   const demoFields = h('div', {}, h('div', { class: 'hint' }, t('demoNote')));
   const claude = claudeSection(s);
@@ -293,11 +301,11 @@ export async function openSettings() {
 
 /** The Claude (subscription) fields: login, models, embeddings, cap. */
 function claudeSection(s: Settings) {
-  const field = (key: Key, value: string) => {
+  const model = (key: Key, value: string) => {
     const input = h('input', { value }) as HTMLInputElement;
-    return { input, el: h('div', { class: 'field' }, h('label', {}, t(key)), input) };
+    return { input, el: field(key, input) };
   };
-  const decide = field('modelDecide', s.claude_model_decide), speak = field('modelSpeak', s.claude_model_speak);
+  const decide = model('modelDecide', s.claude_model_decide), speak = model('modelSpeak', s.claude_model_speak);
   const cap = capInput(s.claude_max_total_tokens);
   let embed = s.claude_embed;
   const embedWarn = h('div', { class: 'hint warn' }, t('embedNeedsPackage'));
@@ -327,10 +335,10 @@ function claudeSection(s: Settings) {
   };
   const el = s.claude_sdk
     ? h('div', {},
-      h('div', { class: 'field' }, h('label', {}, t('claudeLogin')), h('div', { class: 'keyrow' }, login, check)),
+      field('claudeLogin', h('div', { class: 'keyrow' }, login, check)),
       h('div', { class: 'two' }, decide.el, speak.el),
       h('div', { class: 'row' }, h('span', {}, t('embedChoice')), embedChoice), embedWarn,
-      h('div', { class: 'field' }, h('label', {}, t('capForLimits')), cap.el),
+      field('capForLimits', cap.el),
       h('div', { class: 'hint' }, t('claudeLimitNote')), h('div', { class: 'hint' }, t('claudeScope')))
     : h('div', {}, h('div', { class: 'hint warn' }, t('claudeNeedsSdk')), h('div', { class: 'hint' }, t('claudeScope')));
   const values = () => s.claude_sdk ? {
@@ -427,10 +435,10 @@ export async function openReplayPicker() {
       foot();
     };
     const from = h('small', {}, runParts(r.run).experiment);
-    const done = h('td', { class: 'num' }, '…'), wait = h('td', { class: 'num' }, '…');
+    const done = h('td', { class: 'num' }, '…'), wait = h('td', { class: 'num hide-narrow' }, '…');
     const { scenario: name, replicate } = runParts(r.run);
     const tr = h('tr', { tabindex: '0', title: r.run }, h('td', { class: 'like-cell' }, box), h('td', { class: 'like-cell' }, likeButton(r)),
-      h('td', {}, h('b', {}, r.scenario ?? name, replicate === null ? null : h('span', { class: 'rep' }, t('replicateN', { n: replicate }))), from),
+      h('td', {}, h('b', {}, ...breakable(r.scenario ?? name), replicate === null ? null : h('span', { class: 'rep' }, t('replicateN', { n: replicate }))), from, h('small', { class: 'when' }, shortDate(r))),
       h('td', {}, h('span', { class: `st ${cls}` }, label)), done, wait,
       h('td', { class: 'num hide-mid', title: `${r.ticks + 1} ticks` }, t('lengthDays', { days: r.days.toFixed(1).replace(/\.0$/, '') })),
       h('td', { class: 'hide-mid' }, r.model ?? '-'),
@@ -535,8 +543,10 @@ export async function openReplayPicker() {
 }
 
 type SortKey = 'colRun' | 'colState' | 'colDone' | 'colWait' | 'colLength' | 'colModel' | 'colTokens' | 'colDate';
-const SORTS: [SortKey, string][] = [['colRun', ''], ['colState', ''], ['colDone', 'num'], ['colWait', 'num'],
+const SORTS: [SortKey, string][] = [['colRun', ''], ['colState', ''], ['colDone', 'num'], ['colWait', 'num hide-narrow'],
   ['colLength', 'num hide-mid'], ['colModel', 'hide-mid'], ['colTokens', 'num hide-narrow'], ['colDate', 'num hide-narrow']];
+/** A run's name may wrap after an underscore, not inside a word. */
+const breakable = (name: string) => name.split(/(?<=_)/).flatMap(part => [part, h('wbr')]);
 const shortDate = (r: RunRow) => new Date(r.modified / 1e6).toLocaleString(getLang(), { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
 
 /** Two runs side by side, with how far the second is from the first. */
@@ -557,7 +567,7 @@ async function openCompare(pair: RunRow[], known: Map<string, Summary | null>) {
   const whole = (v: number) => String(v), pct = (v: number) => `${v.toFixed(1)}%`, points = (v: number) => `${v.toFixed(1)}%p`, two = (v: number) => v.toFixed(2);
   const millions = (r: RunRow) => `${(r.tokens / 1e6).toFixed(2)}M`;
   const gap = (pair[1].tokens - pair[0].tokens) / 1e6;
-  const head = (r: RunRow) => h('th', { class: 'num', scope: 'col' }, h('b', {}, runName(r.run)), h('small', {}, runParts(r.run).experiment),
+  const head = (r: RunRow) => h('th', { class: 'num', scope: 'col' }, h('b', {}, ...breakable(runName(r.run))), h('small', {}, ...breakable(runParts(r.run).experiment)),
     h('a', { href: `/summary.html?run=${encodeURIComponent(r.run)}` }, t('summary')));
   const close = h('button', { type: 'button' }, t('close'));
   const d = dialog(t('compareTitle'), [h('div', { class: 'list compare' }, h('table', {},
@@ -581,7 +591,7 @@ async function openResume(row: RunRow) {
   const goLabel = h('span', { class: 'swap' }, t('resumeRun'));
   const go = h('button', { type: 'button', class: 'primary-btn' }, goLabel, row.paid ? paidTag() : null);
   const d = dialog(t('resumeRun'), [h('p', { title: row.run }, runName(row.run)),
-    h('div', { class: 'field' }, h('label', {}, t('cap')), cap.el), hint,
+    field('cap', cap.el), hint,
     row.tape ? null : h('p', { class: 'hint warn' }, t('resumeOld'))],
   [h('span', { class: 'cost' }, !row.paid ? '' : t(row.backend === 'claude' ? 'embedOnlyCost' : 'paidRun')), cancel, go]);
   cancel.onclick = () => d.close();
@@ -669,7 +679,7 @@ export async function openLiveSetup(running: LiveRun[] = [], preselect?: string)
     h('div', {}, h('div', { class: 'label' }, t('scenario')), search, list),
     h('div', {}, h('div', { class: 'label' }, t('runSetup')),
       h('div', { class: 'row' }, h('span', {}, t('days')), h('div', { class: 'stepper' }, minus, daysOut, plus)), defaultHint,
-      h('div', { class: 'field' }, h('label', {}, t('cap')), cap.el), capHint))],
+      field('cap', cap.el), capHint))],
   [estimate, back, start], true);
   toSettings.onclick = e => { e.preventDefault(); d.close(); void openSettings(); };
   back.onclick = () => d.close();

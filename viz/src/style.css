@@ -678,7 +678,7 @@ body.side-hidden #zoom { right: var(--gap); }
 }
 #panes { display: none; }
 @media (max-width: 640px) { /* one at a time: the map or the panel (main.ts `phone`) */
-  :root { --gap: 10px; --day-h: 96px; --foot: calc(var(--gap) * 3 + var(--day-h) + 42px); }
+  :root { --gap: 10px; --ctl-sm: 36px; --day-h: 106px; --foot: calc(var(--gap) * 3 + var(--day-h) + 42px); }
   #panes { display: inline-flex; position: fixed; z-index: 12; bottom: var(--gap); left: 50%; transform: translateX(-50%); background: var(--glass-strong); }
   #panes button { height: 36px; padding: 0 22px; }
   #side { height: auto; top: calc(var(--bar-b) + var(--gap)); bottom: var(--foot); }
@@ -693,6 +693,9 @@ body.side-hidden #zoom { right: var(--gap); }
   #clock { width: auto; }
   #state { width: auto; }
   #conversations { grid-template-columns: 112px minmax(0, 1fr); }
+  /* Big enough for a thumb. */
+  .seg button { height: 36px; }
+  #inspect-close, .iv-head .icon, .graph-head .icon, #toast .icon, .d-head .x { width: 40px; height: 40px; }
 }
 
 /* ---- Presentation view: the map, names you can read from the back, and a caption ---- */

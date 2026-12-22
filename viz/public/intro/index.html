@@ -54,7 +54,7 @@
         <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>
         <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" hidden><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
       </button>
-      <label class="speed">speed
+      <label class="speed"><span lang="ko">속도</span><span lang="en">speed</span>
         <select id="speed"><option>0.5</option><option selected>1</option><option>2</option></select>
       </label>
     </div>
@@ -115,7 +115,7 @@
         <div class="cast" id="cast"></div>
         <div class="chips" id="places"></div>
         <p class="fine">
-          <span lang="ko">일은 Office와 Focus Room에서만 됩니다. Pantry, Cafeteria, Lobby에서 쉬면 스트레스가 내려갑니다.</span>
+          <span lang="ko">일은 사무실과 집중실에서만 됩니다. 탕비실, 구내식당, 로비에서 쉬면 스트레스가 내려갑니다.</span>
           <span lang="en">Work only counts in the Office and the Focus Room. Resting in the Pantry, Cafeteria or Lobby brings stress down.</span>
         </p>
       </div>
@@ -137,11 +137,11 @@
         </ol>
         <p class="label"><span lang="ko">오유진에게 행동을 시켜 보세요</span><span lang="en">Give Oh Yujin an action</span></p>
         <div class="chips" id="acts">
-          <button data-act="work">work</button>
-          <button data-act="rest">rest</button>
-          <button data-act="focus">move → Focus Room</button>
-          <button data-act="talk">talk</button>
-          <button data-act="message">message</button>
+          <button data-act="work"><span lang="ko">업무</span><span lang="en">work</span></button>
+          <button data-act="rest"><span lang="ko">휴식</span><span lang="en">rest</span></button>
+          <button data-act="focus"><span lang="ko">집중실로 이동</span><span lang="en">move → Focus Room</span></button>
+          <button data-act="talk"><span lang="ko">대화</span><span lang="en">talk</span></button>
+          <button data-act="message"><span lang="ko">메시지</span><span lang="en">message</span></button>
         </div>
         <p class="verdict" id="verdict" aria-live="polite"></p>
       </div>
@@ -154,7 +154,7 @@
       <div class="card">
         <h2><span lang="ko">대화가 끝나면 서로를 다시 평가합니다</span><span lang="en">Every talk ends in an appraisal</span></h2>
         <p>
-          <span lang="ko">대화가 닫히면 참여자마다 상대의 말을 평가합니다. 그 값이 ‘내가 보는 상대’와 스트레스에 쌓이고, 이유는 기억으로 남습니다. 아래는 이 run에서 관계가 하루 동안 움직인 기록입니다.</span>
+          <span lang="ko">대화가 닫히면 참여자마다 상대의 말을 평가합니다. 그 값이 ‘내가 보는 상대’와 스트레스에 쌓이고, 이유는 기억으로 남습니다. 아래는 이 실행에서 관계가 하루 동안 움직인 기록입니다.</span>
           <span lang="en">When a talk closes, each participant appraises what the other said. The value adds to how they see that person and to their stress, and the reason stays in memory. Below is how relations moved over the day in this run.</span>
         </p>
         <div class="rel" id="rel"><svg viewBox="0 0 320 320" aria-hidden="true"></svg></div>
@@ -237,7 +237,7 @@
       <div class="card">
         <h2><span lang="ko">끝난 뒤에 당사자에게 묻습니다</span><span lang="en">Afterwards, ask the person</span></h2>
         <p>
-          <span lang="ko">뷰어에서 사람을 고르고 인터뷰를 열면, 그 에이전트가 화면에 보이는 시점까지의 기억만으로 답합니다. 인터뷰는 run을 바꾸지 않고 run 폴더에 저장됩니다.</span>
+          <span lang="ko">뷰어에서 사람을 고르고 인터뷰를 열면, 그 에이전트가 화면에 보이는 시점까지의 기억만으로 답합니다. 인터뷰는 실행 기록을 바꾸지 않고 실행 폴더에 저장됩니다.</span>
           <span lang="en">Pick someone in the viewer and open an interview. The agent answers with only the memories it had at the moment on screen. Interviews leave the run untouched and are saved in its folder.</span>
         </p>
         <div class="chat" id="chat">
@@ -256,7 +256,7 @@
         <div class="row">
           <button id="chat-replay"><span lang="ko">다시 재생</span><span lang="en">Play again</span></button>
           <button data-zoom-shot="interview"><span lang="ko">앱의 실제 화면</span><span lang="en">The real screen</span></button>
-          <span class="fine"><span lang="ko">이 run에 저장된 인터뷰 · gpt-6-luna</span><span lang="en">An interview saved in this run · gpt-6-luna</span></span>
+          <span class="fine"><span lang="ko">이 실행에 저장된 인터뷰 · gpt-6-luna</span><span lang="en">An interview saved in this run · gpt-6-luna</span></span>
         </div>
       </div>
     </section>
@@ -317,7 +317,7 @@
           <button data-copy="uv run conflict-sim --config-name company"><span lang="ko">복사</span><span lang="en">Copy</span></button>
         </div>
         <p class="fine">
-          <span lang="ko">모든 run은 events.jsonl, memory.sqlite, frames.jsonl, tape.sqlite를 남깁니다. 그래서 언제든 되감고, 멈춘 곳에서 이어서 실행할 수 있습니다.</span>
+          <span lang="ko">실행할 때마다 events.jsonl, memory.sqlite, frames.jsonl, tape.sqlite가 남습니다. 그래서 언제든 되감고, 멈춘 곳에서 이어서 실행할 수 있습니다.</span>
           <span lang="en">Every run leaves events.jsonl, memory.sqlite, frames.jsonl and tape.sqlite, so you can rewind it or resume it from where it stopped.</span>
         </p>
         <div class="goes" id="goes" hidden>
@@ -334,7 +334,7 @@
   </main>
 
   <div id="hint" class="glass">
-    <span class="talk">● talk</span><span class="note">┄ ✉ message</span>
+    <span class="talk">● <span lang="ko">대화</span><span lang="en">talk</span></span><span class="note">┄ ✉ <span lang="ko">메시지</span><span lang="en">message</span></span>
     <span><span lang="ko">스크롤하거나 ↑ ↓ 키로 하루를 넘깁니다 · 지도의 사람을 눌러 보세요</span><span lang="en">scroll or press ↑ ↓ to move through the day · click anyone on the map</span></span>
   </div>
   <div id="prefs" class="glass pill">

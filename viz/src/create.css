@@ -196,3 +196,4 @@ body.create-page { overflow-x: hidden; overflow-y: auto; min-height: 100%; backg
   .cg-slot { grid-template-columns: 82px 1fr; }
   .cg-people { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 640px) { .cg-attach, .cg-versions .seg button { height: 36px; } .cg-live { display: inline-block; padding: 9px 0; } }

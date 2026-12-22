@@ -76,4 +76,4 @@
 .chip .ring::before { margin: 0 5px 0 0; border-color: var(--seal); }
 #tags .tag.name.speaking { color: #1e2a30; background: #ffe45c; }
 @media (max-width: 1100px) { .hour.odd { display: none; } }
-@media (max-width: 640px) { #day { bottom: calc(var(--gap) * 2 + 42px); padding: 4px 16px; } .day-top { margin: 0 -8px; } .ruler-key { gap: 9px; font-size: 11px; } }
+@media (max-width: 640px) { #day { bottom: calc(var(--gap) * 2 + 42px); padding: 4px 16px; } .day-top { height: 36px; margin: 0 -8px; } .day-top button { height: 36px; } .day-top button.icon { width: 40px; } .ap-title { padding: 8px 0; margin: -8px 0; } .ruler-key { gap: 9px; font-size: 11px; } }
