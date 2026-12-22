@@ -108,13 +108,14 @@ async function home() {
   };
   const live = button('primary-btn big', 'play', 'live', 'liveDesc', () => void openLiveSetup(running));
   const create = button('big', 'create', 'create', 'createDesc', () => { location.href = '/create.html'; });
+  const settings = button('plain', 'settings', 'settings', 'settings', () => void openSettings());
   const ready = h('dl', { class: 'ready', 'aria-label': t('homeReady') });
   const last = h('section', { class: 'last' }), recent = h('section', { class: 'recent' });
   last.hidden = true;
   root.replaceChildren(h('div', { class: 'home' },
     h('header', { class: 'top' }, h('div', { class: 'mark' }, h('span', { class: 'seal', 'aria-hidden': 'true' }, 'CD'), t('title')),
       h('nav', {}, button('plain', 'intro', 'intro', 'introDesc', () => { location.href = '/intro/index.html'; }), // vite dev only serves it by file name
-        button('plain', 'settings', 'settings', 'settings', () => void openSettings()))),
+        settings)),
     h('div', { class: 'start' }, h('div', {}, h('h1', {}, t('homeAsk')), h('p', { class: 'lede' }, t('homeLede')), h('div', { class: 'acts' }, live, create)), ready),
     last, recent));
 
@@ -129,7 +130,7 @@ async function home() {
   } catch {
     ready.append(...check('homeServer', t('homeServerOff'), false));
     recent.append(h('p', { class: 'none' }, t('homeServerHelp')));
-    live.disabled = create.disabled = true;
+    live.disabled = create.disabled = settings.disabled = true; // each asks the server first
     return;
   }
   if (s.paid) live.append(paidTag());
@@ -177,12 +178,15 @@ function recentRow(r: RunRow, sum: Promise<Summary | null>): HTMLElement {
 
 /** The run on top: its day as a ruler, and in two sentences how it went. */
 async function lastRun(box: HTMLElement, r: RunRow, sums: Map<string, Promise<Summary | null>>) {
-  const ruler = h('div', { class: 'ruler' }), story = h('p', { class: 'story' });
+  const ruler = h('div', { class: 'ruler' }), story = h('p', { class: 'story' }, t('loading'));
+  const strip = h('div', { class: 'strip' }, rulerKey(), ruler);
   const open = h('button', { type: 'button', class: 'on-mat' }, t(r.live ? 'homeWatch' : 'homeOpen'));
   open.onclick = () => goTo(r);
   const summary = h('a', { class: 'on-mat-link', href: `/summary.html?run=${encodeURIComponent(r.run)}${r.live ? `&live=${encodeURIComponent(r.live.id)}` : ''}` }, t('homeSummary'));
   box.replaceChildren(h('div', { class: 'last-head' }, h('div', {}, h('span', { class: 'last-kind' }, t(r.live ? 'homeNow' : 'homeLast')),
-    h('h2', { title: r.run }, runName(r.run))), h('div', { class: 'last-acts' }, summary, open)), story, h('div', { class: 'strip' }, rulerKey(), ruler));
+    h('h2', { title: r.run }, runName(r.run))), h('div', { class: 'last-acts' }, summary, open)), story, strip);
+  box.hidden = false; // at full height from the start, so the list below does not jump
+  const nothing = () => { story.textContent = t('smEmpty'); strip.hidden = true; };
   const world = new World(), journal = new Replay(world, () => {});
   try {
     const response = await fetch(`/runs/${runPath(r.run)}/frames.jsonl`);
@@ -193,14 +197,13 @@ async function lastRun(box: HTMLElement, r: RunRow, sums: Map<string, Promise<Su
       .filter((m, i) => m.type !== 'hello' || i === 0) // a resumed run says hello again
       .forEach(m => journal.record(m));
   } catch {
-    return; // nothing recorded to draw: the list below still has the run
+    return nothing();
   }
   const { ledger } = journal, s = await (sums.get(r.run) ?? api<Summary>(`/api/runs/${runPath(r.run)}/summary`).catch(() => null));
-  if (journal.last < 1) return;
+  if (journal.last < 1) return nothing();
   const wait = ledger.longest;
   story.textContent = [s && t('homeDone', { done: s.tasks.done, total: s.tasks.total }),
     !ledger.any ? null : wait ? t('homeLongest', { task: ledger.titles.get(wait.task) ?? wait.task, d: duration(wait.ticks) }) : t('homeNoWait')].filter(Boolean).join(' ');
-  box.hidden = false;
   drawRuler(ruler, ledger, world.span, r.live ? Math.max(journal.last, world.span * r.days - 1) : journal.last);
 }
 

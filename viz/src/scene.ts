@@ -59,6 +59,8 @@ class Tag {
   x = 0;
   y = 0;
   dx = 0; // screen-pixel nudge after placing
+  dy = 0;
+  fit = 0; // world pixels it may span: a room's label drops its count there, a corner's is left out; 0: any
   constructor(parent: HTMLElement, cls: string, text: string, private anchor: [number, number]) {
     this.el.className = `tag ${cls}`;
     this.el.textContent = text;
@@ -84,10 +86,11 @@ class Tag {
     if (this.el.hidden) return;
     const k = cam.zoom * cam.scene.scale.zoom; // CSS pixels per world pixel
     const sx = Math.round((this.x - cam.worldView.x) * k + this.dx);
-    const sy = Math.round((this.y - cam.worldView.y) * k);
+    const sy = Math.round((this.y - cam.worldView.y) * k + this.dy);
     const [ax, ay] = this.anchor;
     this.el.style.transform = `translate(${sx}px, ${sy}px) translate(${-ax * 100}%, ${-ay * 100}%)`;
-    this.el.style.visibility = '';
+    if (this.fit) this.el.style.maxWidth = `${Math.floor(this.fit * k)}px`;
+    this.el.style.visibility = this.el.classList.contains('zone') && this.el.scrollWidth > this.el.clientWidth ? 'hidden' : '';
   }
   destroy() { this.el.remove(); }
 }
@@ -96,7 +99,7 @@ class Tag {
 export class OfficeScene extends Phaser.Scene {
   onSelect: (agent: string) => void = () => {};
   selected: string | null = null;
-  /** Every name shows whatever the zoom (the presentation view). */
+  /** Every name shows, however many people there are (the presentation view). */
   allNames = false;
   /** People with something waiting for approval: a dashed ring beside their name. */
   waiting = new Set<string>();
@@ -217,7 +220,7 @@ export class OfficeScene extends Phaser.Scene {
           add(floor(o, (p.floor as string) ?? 'oak', -2));
           add(this.add.rectangle(o.x, o.y, o.width, o.height).setOrigin(0).setStrokeStyle(3, 0x5b5f58).setDepth(-1));
           const label = new Tag(this.tags, 'room', place(o.name), [0, 0]).setPosition(o.x + 6, o.y + 6);
-          label.el.dataset.name = place(o.name);
+          label.fit = o.width - 6;
           this.labels.push(label);
           this.rooms.set(p.place_id, label);
           this.areas.set(p.place_id, o);
@@ -225,7 +228,9 @@ export class OfficeScene extends Phaser.Scene {
           // A department's corner of a room: a low partition around it and its name.
           add(this.add.rectangle(o.x, o.y, o.width, o.height).setOrigin(0)
             .setStrokeStyle(3, 0xb8bcc6, 0.9).setDepth(-1.5));
-          this.labels.push(new Tag(this.tags, 'zone', place(p.zone), [0, 1]).setPosition(o.x + 4, o.y + o.height - 4));
+          const label = new Tag(this.tags, 'zone', place(p.zone), [0, 1]).setPosition(o.x + 4, o.y + o.height - 4);
+          label.fit = o.width - 8;
+          this.labels.push(label);
         } else if (p.walkway === 'corridor') {
           add(floor(o, 'stone', -2));
         } else if (p.walkway === 'door') {
@@ -319,8 +324,7 @@ export class OfficeScene extends Phaser.Scene {
     this.playLines(frame);
     for (const [room, label] of this.rooms) {
       const resource = this.world.resources.get(room);
-      const name = label.el.dataset.name!;
-      label.setText(resource ? `${name} · ${resource.holders.length}/${resource.capacity}` : name);
+      label.el.dataset.count = resource ? ` · ${resource.holders.length}/${resource.capacity}` : ''; // style.css writes it
       label.el.classList.toggle('full', !!resource && resource.holders.length >= resource.capacity);
     }
   }
@@ -509,19 +513,22 @@ export class OfficeScene extends Phaser.Scene {
     }
     // Neighbours' bubbles stack upward instead of overlapping: each rises above those to its left.
     const lift = new Map<number, number>();
-    const byX = [...this.actors.values()].sort((a, b) => a.sprite.x - b.sprite.x);
-    for (const { sprite, bubble } of byX) {
+    const free = this.scale.width / this.density - this.insets().right; // left of the panel
+    const byX = [...this.actors].sort(([, a], [, b]) => a.sprite.x - b.sprite.x);
+    for (const [, { sprite, bubble }] of byX) {
       if (bubble.hidden) continue;
       const row = Math.round(sprite.y);
-      // Kept whole on screen: never past the sides, never under the bar.
+      // Kept whole on screen: never past the sides, never under the panel or the bar.
       const half = bubble.offsetWidth / 2 + 8;
-      const x = Phaser.Math.Clamp((sprite.x - cam.worldView.x) * css, half, this.scale.width / this.density - half);
+      const x = Phaser.Math.Clamp((sprite.x - cam.worldView.x) * css, half, free + 8 - half);
       const y = Math.max((sprite.y - 54 - cam.worldView.y) * css - (lift.get(row) ?? 0), this.top + bubble.offsetHeight + 4);
       bubble.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
       lift.set(row, (lift.get(row) ?? 0) + bubble.offsetHeight + 4);
     }
-    const close = css >= NAMES_FROM_ZOOM || this.allNames || (this.actors.size <= NAMES_FOR && css >= 0.55);
-    for (const [id, { sprite, shade, face, name, bubble, action }] of this.actors) {
+    // On a phone's map no name fits, whatever the view.
+    const close = css >= (this.allNames ? 0.35 : this.actors.size <= NAMES_FOR ? 0.42 : NAMES_FROM_ZOOM);
+    const taken: { left: number; right: number; top: number; bottom: number }[] = [];
+    for (const [id, { sprite, shade, face, name, bubble, action, walk }] of byX) {
       sprite.setDepth(sprite.y);
       shade.setPosition(sprite.x, sprite.y - 1).setAlpha(sprite.alpha);
       // Labels stay above furniture so seated agents behind a desk remain identifiable.
@@ -536,10 +543,18 @@ export class OfficeScene extends Phaser.Scene {
       face.el.style.zIndex = String(Math.round(sprite.y));
       // Far out, twenty names would bury the room: only the selected, hovered or speaking show.
       const named = close || id === this.selected || id === this.hovered || !bubble.hidden;
-      name.setPosition(sprite.x, sprite.y + 2).setVisible(named).place(cam);
       name.el.style.zIndex = String(Math.round(sprite.y));
       name.el.classList.toggle('speaking', bubble.classList.contains('speaking'));
       name.el.classList.toggle('wait', this.waiting.has(id));
+      name.setPosition(sprite.x, sprite.y + 2).setVisible(named);
+      name.dy = 0;
+      if (named && !walk) { // people side by side: a name steps down rather than cover the one to its left
+        const w = name.el.offsetWidth, h = name.el.offsetHeight, left = sprite.x * css - w / 2, y = name.y * css;
+        const under = () => taken.find(o => left < o.right && left + w > o.left && y + name.dy < o.bottom && y + name.dy + h > o.top);
+        for (let o = under(); o; o = under()) name.dy = o.bottom - y + 1; // + 1: rounding must not leave it under the same one forever
+        taken.push({ left, right: left + w, top: y + name.dy, bottom: y + name.dy + h });
+      }
+      name.place(cam);
       if (id === this.selected) {
         this.links.lineStyle(2.5 * px, 0x282834, 0.9).strokeEllipse(sprite.x, sprite.y, 28, 9);
       }

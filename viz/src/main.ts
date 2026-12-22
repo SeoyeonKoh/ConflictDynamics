@@ -6,18 +6,21 @@ import { applyTheme, getSideHidden, getSideWidth, setSideHidden, setSideWidth } 
 import { Hud } from './hud';
 import type { Control } from './messages';
 import { Replay } from './replay';
+import { runName } from './runs';
 import { OfficeScene } from './scene';
 import { notice } from './ui';
 import { World } from './world';
 
 // Live: `?ws=ws://127.0.0.1:<port>` for a run on another stream_port (default 8765).
-// Replay: `?replay=<dir under runs/>`; a bare `?replay` lists the runs that have a journal.
+// Replay: `?replay=<dir under runs/>`; a bare `?replay` opens the menu's list of runs.
 const params = new URLSearchParams(location.search);
 // The menu (index.html) picks what to view; without a choice there is nothing to show here.
 if (!params.has('ws') && !params.has('live') && !params.has('replay')) location.replace('/');
+if (params.get('replay') === '') location.replace('/#replay');
 applyTheme();
 translate();
 const run = params.get('replay');
+if (run) document.title = `${runName(run)} · Conflict Dynamics`;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const scrub = $<HTMLInputElement>('scrub');
 /** The bar's chart button: this run's summary page, which links back here. */
@@ -118,7 +121,7 @@ $('zoom-in').onclick = () => scene.zoomBy(1.25);
 $('zoom-out').onclick = () => scene.zoomBy(1 / 1.25);
 $('zoom-fit').onclick = () => scene.fit();
 /** No such run: say so over an empty stage, with the way back to the list. */
-let missing = false;
+let missing = run === ''; // on its way to the list
 function gone(detail: string) {
   missing = true;
   document.body.classList.add('gone');
@@ -147,8 +150,13 @@ function now() {
   const at = Number(scrub.value) / Math.max(1, reach(journal)), mark = $('now');
   mark.hidden = false;
   mark.style.left = `${at * 100}%`;
-  mark.dataset.side = at > 0.85 ? 'left' : 'right';
+  mark.dataset.side = at < 0.06 ? 'first' : at > 0.94 ? 'last' : '';
   mark.dataset.t = world.frame ? world.at(world.frame.tick) : '';
+  // An hour the flag would half cover gives way to it.
+  const reachPx = 18 + 4 * mark.dataset.t.length, width = $('day-line').clientWidth;
+  for (const hour of $('ruler').querySelectorAll<HTMLElement>('.hour')) {
+    hour.style.visibility = Math.abs(parseFloat(hour.style.left) / 100 - at) * width < reachPx ? 'hidden' : '';
+  }
   scene.waiting = new Set([...world.tasks.values()].filter(x => x.lifecycle === 'review' && x.owner).map(x => x.owner!));
   scrub.setAttribute('aria-valuetext', world.frame ? world.when(world.frame.tick) : '');
 }
@@ -198,7 +206,7 @@ if (liveId !== null) {
 }
 
 if (missing) {
-  // Nothing to connect to: the notice is the page.
+  // Nothing to connect to: the notice is the page, or the list is on its way.
 } else if (run === null) {
   // Live: every message is journaled; World follows the newest tick until the viewer looks back.
   const timeline = journal = new Replay(world, shown);
@@ -244,14 +252,6 @@ if (missing) {
   $('live').hidden = false;
   scrub.hidden = $('back').hidden = $('fwd').hidden = false;
   follow(true);
-} else if (run === '') {
-  const runs: string[] = await (await fetch('/runs')).json();
-  const list = document.createElement('div');
-  list.id = 'runs';
-  list.append(Object.assign(document.createElement('h2'), { textContent: t('runsHeading') }));
-  list.append(...runs.map(r => Object.assign(document.createElement('a'), { href: `?replay=${r}`, textContent: r })));
-  list.querySelectorAll('a').forEach(a => a.after(document.createElement('br')));
-  document.querySelector('main')!.replaceWith(list);
 } else {
   hud.link('replay');
   hud.runPath = run;
@@ -297,7 +297,7 @@ function select(agent: string | null) {
   hud.select(agent);
 }
 scene.onSelect = select;
-if (run !== '' && !missing) {
+if (!missing) {
   // Canvas labels measure their font once: wait for Pretendard so they are not sized by a fallback.
   await Promise.all(['500 11px', '600 11px', '400 10px', 'bold 8px'].map(f =>
     document.fonts.load(`${f} "Pretendard Variable"`).catch(() => []))); // offline: system font

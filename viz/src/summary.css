@@ -4,7 +4,8 @@ body.summary-page { overflow-x: hidden; overflow-y: auto; min-height: 100%; back
 .summary-page a:hover { text-decoration: underline; }
 
 .sm-page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 22px 0 64px; }
-.sm-head h1 { font: 700 clamp(28px, 4vw, 38px)/1.2 var(--serif); color: var(--ink); margin: 18px 0 4px; letter-spacing: -.04em; }
+.sm-head h1 { font: 700 clamp(28px, 4vw, 38px)/1.2 var(--serif); color: var(--ink); margin: 0 0 4px; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.sm-kicker { margin: 22px 0 2px; color: var(--ash); }
 .sm-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .sm-nav .spacer { flex: 1; }
 /* Export · copy: buttons in the nav's capsule, the global button chrome taken off. */
@@ -35,6 +36,7 @@ body.summary-page { overflow-x: hidden; overflow-y: auto; min-height: 100%; back
 .sm-card h3 { margin: 16px 0 8px; }
 .sm-note { color: var(--ash); font-size: 12px; margin: 6px 0; }
 
+@media (max-width: 640px) { .sm-stats .sm-stat { flex-basis: 40%; } } /* four figures as two and two */
 .sm-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .sm-stat { flex: 1 1 90px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 9px 12px; min-width: 0; }
 .sm-stat b { display: block; font: 700 18px/1.2 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }

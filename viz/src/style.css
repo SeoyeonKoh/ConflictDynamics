@@ -7,7 +7,6 @@
    Stamps, the approval line and the day ruler are in approval.css. */
 :root {
   --mat: #3c5a4f;
-  --mat-deep: #31493f;
   --mat-line: #ffffff12;
   --on-mat: #f4f7f2;
   --seal: #c5321f;
@@ -76,18 +75,15 @@
   --glass-bg: var(--paper);
   --glass-strong: var(--paper);
   --glass-edge: transparent;
-  --glass-filter: none;
   --glass-shadow: 0 1px 0 #0000001a, 0 8px 20px -8px #0c1c1666;
   --pop-shadow: 0 1px 0 #0000001a, 0 28px 60px -16px #0c1c1699;
   --card-shadow: none;
-  --sheen: 0;
   color-scheme: light;
 }
 
 /* Dark theme (prefs.ts sets data-theme): the same tokens, dimmed. The office map art stays. */
 :root[data-theme="dark"] {
   --mat: #24382f;
-  --mat-deep: #1c2c25;
   --mat-line: #ffffff0b;
   --on-mat: #e9eee6;
   --seal: #f2745f;
@@ -117,7 +113,6 @@
   --violet: #b09fe6;
   --glass-shadow: 0 1px 0 #ffffff0d inset, 0 8px 20px -8px #000000a0;
   --pop-shadow: 0 1px 0 #ffffff0d inset, 0 28px 60px -16px #000000d0;
-  --sheen: 0;
   color-scheme: dark;
 }
 
@@ -142,18 +137,12 @@ p { margin: 0 0 6px; }
 /* ---- Material ---- */
 .glass, dialog.panel, .bubble, #error {
   background: var(--glass-bg);
-  backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter);
   border: 1px solid var(--glass-edge);
   box-shadow: var(--glass-shadow);
 }
 /* Strong glass: anything read closely, or laid over other text, is nearly opaque. */
 dialog.panel, #graph, #toast, #replaying, .bubble, #error { background: var(--glass-strong); }
 .glass { position: relative; isolation: isolate; }
-.glass::before { /* specular sheen across the top-left of the pane */
-  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
-  opacity: var(--sheen);
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.08) 34%, rgba(255, 255, 255, 0) 56%);
-}
 .pill { border-radius: var(--r-pill); }
 
 /* ---- Controls ---- */
@@ -223,6 +212,9 @@ button.primary:hover { background: color-mix(in srgb, var(--signal) 22%, transpa
 #state[data-state=running]::before, #link[data-link=open]::before { background: var(--good); }
 #state[data-state=paused], #link[data-link=reconnecting] { color: var(--warn); }
 #state[data-state=paused]::before, #link[data-link=reconnecting]::before { background: var(--warn); }
+/* A replay standing still is nothing to worry about. */
+#bar:has(#link[data-link=replay]) #state[data-state=paused] { color: var(--ash); }
+#bar:has(#link[data-link=replay]) #state[data-state=paused]::before { background: var(--fog); }
 #state[data-state=failed] { color: var(--bad); }
 #state[data-state=failed]::before { background: var(--bad); }
 #state[data-state=completed], #link[data-link=closed] { color: var(--good); }
@@ -251,15 +243,14 @@ button.primary:hover { background: color-mix(in srgb, var(--signal) 22%, transpa
 #to-menu:hover, #to-summary:hover { background: var(--hover); }
 #stop-run { color: var(--bad); border-color: var(--bad-line); }
 /* The same capsule on the summary and generator pages (ui.ts navPill), with labels beside the glyphs. */
-.nav-pill { display: inline-flex; align-items: center; gap: 2px; padding: 4px; }
+.nav-pill { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-color: var(--rule); box-shadow: none; }
 .nav-link { display: inline-flex; align-items: center; gap: 7px; height: var(--ctl); padding: 0 14px 0 10px; border-radius: var(--r-pill);
   font: 600 13px/1 var(--sans); color: var(--twilight) !important; text-decoration: none !important; white-space: nowrap; }
 .nav-link:hover { background: var(--hover); }
 .nav-ico { display: inline-grid; place-items: center; }
 .nav-divider { width: 1px; height: 18px; background: var(--line-strong); margin: 0 2px; }
-.brand strong { font: 700 15px/1 var(--sans); letter-spacing: -0.02em; color: var(--ink); }
 /* Every text that changes while a run plays has a fixed width, so the bar never reflows. */
-.brand #run { font-size: 12px; max-width: 17em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brand #run { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); max-width: 17em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .brand .divider { width: 1px; height: 18px; background: var(--line-strong); }
 #clock {
   color: var(--graphite); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -299,6 +290,7 @@ main { position: fixed; inset: 0; }
 }
 .chip .talk { color: var(--warn); font-weight: 500; }
 .chip .note { color: var(--signal-ink); font-weight: 500; }
+.chip .ring { color: var(--seal); font-weight: 500; }
 #replaying {
   position: fixed; left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); z-index: 20;
   height: auto; padding: 12px 18px; border-radius: var(--r-md); font-size: 13px; font-weight: 600; color: var(--ink);
@@ -317,6 +309,7 @@ main { position: fixed; inset: 0; }
 .bubble.note { background: color-mix(in srgb, var(--signal) 12%, var(--paper)); border-color: var(--signal-line); }
 #bubbles:has(.speaking) .bubble:not(.speaking) { opacity: .6; }
 .bubble.speaking { border-color: var(--on-hl); z-index: 1; }
+main:has(#graph:not([hidden])) #bubbles { display: none; } /* they would peek out above it */
 
 /* ---- Side panel ---- */
 /* Everything along the bottom stands on the day ruler. */
@@ -381,7 +374,7 @@ body.side-hidden #zoom { right: var(--gap); }
 .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
 .panel-head h2 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* An agent's id beside their name: small and grey, the name stays the title. */
-.agent-id { margin-left: 8px; font-size: 12px; font-weight: 500; color: var(--ash); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.agent-id { margin-left: 8px; font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--ash); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 #inspect-interview { height: 28px; padding: 0 12px; font-size: 12px; }
 #inspect-close, .iv-head .icon, .graph-head .icon, #toast .icon, .d-head .x {
   flex: none; width: 28px; height: 28px; padding: 0; display: inline-grid; place-items: center;
@@ -433,7 +426,7 @@ body.side-hidden #zoom { right: var(--gap); }
   display: grid; grid-template-columns: 12px minmax(0, 1fr) 64px 3.2em; gap: 8px; align-items: center; text-align: left;
 }
 .project-head:hover { background: var(--hover); border: 0; }
-.project-head .caret { color: var(--ash); font-size: 10px; }
+.project-head .caret { color: var(--ash); font-size: 18px; line-height: 1; }
 .project-name { color: var(--charcoal); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .project-name b { font-weight: 700; color: var(--ink); }
 .project-head .meter { min-width: 0; }
@@ -568,9 +561,9 @@ body.side-hidden #zoom { right: var(--gap); }
 .conv small { display: block; color: var(--ash); font-size: 11px; line-height: 1.35; margin-top: 2px; font-weight: 400; }
 .conv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px; }
 .k { padding: 0 7px; }
-.k-talk { background: var(--signal-tint); color: var(--signal-ink); }
-.k-meeting { background: var(--warn-tint); color: var(--warn); }
-.k-message { background: var(--good-tint); color: var(--good); }
+/* As on the map: talk is amber, a message is blue. */
+.k-talk, .k-meeting { background: var(--warn-tint); color: var(--warn); }
+.k-message { background: var(--signal-tint); color: var(--signal-ink); }
 .when { white-space: nowrap; font-size: 11px; font-weight: 400; color: var(--ash); font-variant-numeric: tabular-nums; }
 .conv-thread { overflow: auto; padding: 2px 4px 16px 12px; }
 .conv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 8px; }
@@ -598,7 +591,7 @@ body.side-hidden #zoom { right: var(--gap); }
 .sheet.iv { flex: 1; max-height: none; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
 .iv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 14px 14px 8px 16px; }
 .iv-title { min-width: 0; }
-.iv-head small { display: block; margin-top: 2px; font-size: 12px; }
+.iv-head small:not(.agent-id) { display: block; margin-top: 2px; font-size: 12px; }
 .iv-when { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 0 14px 10px 16px; border-bottom: 1px solid var(--line); }
 .iv-tag { background: var(--signal-tint); color: var(--signal-ink); padding: 2px 9px; }
 .iv-past { margin-left: auto; height: 28px; font-size: 12px; max-width: 55%; }
@@ -636,12 +629,15 @@ body.side-hidden #zoom { right: var(--gap); }
 .plan-seg { position: absolute; top: 0; bottom: 0; border-right: 1px solid rgba(var(--white), 0.9); }
 .plan-seg.past { opacity: .45; }
 .plan-now { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
-.plan-seg.work, .plan-item.work::before { background: var(--signal); }
-.plan-seg.talk, .plan-item.talk::before { background: var(--amber); }
-.plan-seg.lead, .plan-item.lead::before { background: var(--violet); }
-.plan-seg.eat, .plan-item.eat::before { background: var(--good); }
-.plan-seg.rest, .plan-item.rest::before { background: var(--fog); }
+.plan-seg.work, :is(.plan-item, .plan-key span).work::before { background: var(--signal); }
+.plan-seg.talk, :is(.plan-item, .plan-key span).talk::before { background: var(--amber); }
+.plan-seg.lead, :is(.plan-item, .plan-key span).lead::before { background: var(--violet); }
+.plan-seg.eat, :is(.plan-item, .plan-key span).eat::before { background: var(--good); }
+.plan-seg.rest, :is(.plan-item, .plan-key span).rest::before { background: var(--fog); }
 .plan-seg.move, .plan-item.move::before { background: color-mix(in srgb, var(--fog) 55%, transparent); }
+.plan-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; padding: 0 4px; font-size: 12px; color: var(--charcoal); }
+.plan-key span { display: inline-flex; align-items: center; gap: 5px; }
+.plan-key span::before { content: ''; width: 10px; height: 10px; border-radius: 2px; }
 .plan-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .plan-item {
   position: relative; display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px; padding: 8px 10px 8px 14px;
@@ -664,16 +660,6 @@ body.side-hidden #zoom { right: var(--gap); }
   content: ''; order: -1; flex: none; width: 8px; height: 8px; border-radius: 50%;
   background: var(--warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 18%, transparent);
 }
-
-/* ---- Run list (replay without a run) ---- */
-#runs {
-  position: fixed; inset: calc(var(--bar-b) + var(--gap)) var(--gap) var(--gap); overflow-y: auto;
-  padding: 32px 40px; border-radius: var(--r-xl); line-height: 2.2;
-  background: var(--parchment); border: 1px solid var(--line); box-shadow: var(--card-shadow);
-}
-#runs h2 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 20px; }
-#runs a { color: var(--twilight); text-decoration: none; border-bottom: 1px solid var(--signal); }
-#runs a:hover { color: var(--signal-ink); }
 
 @media (min-width: 1500px) { /* a big screen is read from farther away */
   #side .tab, #side .sheet > * { zoom: 1.1; }
@@ -700,8 +686,9 @@ body.side-hidden #zoom { right: var(--gap); }
   body.side-hidden #side, #side-toggle { display: none; }
   #zoom, body.side-hidden #zoom { bottom: var(--foot); }
   body:not(.side-hidden) #zoom { display: none; }
-  #bar .brand { order: 1; flex: 1 1 100%; justify-content: space-between; }
-  #bar .brand strong, #bar .brand .divider, #link, .speed > span { display: none; }
+  #bar .brand { order: 1; flex: 1 1 100%; min-width: 0; }
+  /* The play button already says a replay is paused. */
+  #bar .brand .divider, #link, .speed > span, #bar:has(#link[data-link=replay]) #state { display: none; }
   .brand #run { flex: 1; min-width: 0; max-width: none; }
   #clock { width: auto; }
   #state { width: auto; }
@@ -717,10 +704,12 @@ body.present #caption:not([hidden]) {
   font-size: clamp(18px, 1.7vw, 30px); line-height: 1.45; color: var(--ink); background: var(--glass-strong); text-align: center; word-break: keep-all;
 }
 #caption b { display: block; font-size: .72em; color: var(--signal-ink); }
-body.present #tags .tag.name { font-size: 15px; font-weight: 600; padding: 2px 7px; }
-body.present #tags .tag.room { font-size: 16px; padding: 4px 9px; }
-body.present #tags .tag.zone { font-size: 14px; }
-body.present #tags .tag.face { font-size: 20px; }
+@media (min-width: 641px) {
+  body.present #tags .tag.name { font-size: 15px; font-weight: 600; padding: 2px 7px; }
+  body.present #tags .tag.room { font-size: 16px; padding: 4px 9px; max-height: calc(1.25em + 8px); }
+  body.present #tags .tag.zone { font-size: 14px; }
+  body.present #tags .tag.face { font-size: 20px; }
+}
 body.present .bubble { display: none; } /* the caption says it; the speaker's name lights up */
 body.present #tags .tag.name.speaking { color: var(--on-hl); background: var(--hl); z-index: 99998 !important; }
 #present { border-color: transparent; background: transparent; }
@@ -751,9 +740,13 @@ a.notice-go:hover { background: var(--signal-fill-hover); }
   position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
   font-family: var(--sans); font-weight: 400; line-height: 1.25; color: #2c2c2c;
 }
+#tags .tag:is(.room, .zone) { overflow: hidden; }
+/* A count that does not fit the room wraps to a second line, which is cut off. */
+#tags .tag.room { display: flex; flex-wrap: wrap; row-gap: 6px; max-height: calc(1.25em + 6px); }
+#tags .tag.room::after { content: attr(data-count); white-space: pre; }
 #tags .tag.room { z-index: 100000; font-size: 11px; font-weight: 600; padding: 3px 6px; background: #ffffffeb; }
 #tags .tag.room.full { color: #8a5a00; }
-#tags .tag.zone { z-index: 99999; font-size: 10px; padding: 2px 5px; color: #646464; background: #f9faf7e6; }
+#tags .tag.zone { z-index: 0; font-size: 10px; padding: 2px 5px; color: #646464; background: #f9faf7e6; }
 #tags .tag.name { font-size: 11px; font-weight: 500; padding: 2px 5px; background: #ffffffeb; }
 #tags .tag.face { font-size: 14px; line-height: 1; padding: 1px 6px; }
 
