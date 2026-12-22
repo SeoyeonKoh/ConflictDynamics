@@ -2,6 +2,7 @@ import json
 import threading
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
@@ -78,6 +79,12 @@ def test_other_paths_are_the_built_viewer(server):
     assert _call(base, "/") == (200, "<p>menu</p>")
     assert _call(base, "/index.html") == (200, "<p>menu</p>")
     assert _call(base, "/../secret")[0] == 404
+
+
+def test_a_burst_of_requests_loses_none(server):
+    base, _ = server
+    with ThreadPoolExecutor(48) as pool:
+        assert {status for status, _ in pool.map(lambda _: _call(base, "/"), range(480))} == {200}
 
 
 def test_live_runs_through_the_api(server, monkeypatch):

@@ -78,6 +78,7 @@ Route = tuple[str, re.Pattern, Callable]
 
 class Server(ThreadingHTTPServer):
     daemon_threads = True
+    request_queue_size = 128  # the default 5 resets connections when a page loads its assets
 
     def __init__(self, port, *, runs_root, settings_path, static_root, env_file):
         super().__init__(("127.0.0.1", port), Handler)
