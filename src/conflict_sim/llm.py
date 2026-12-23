@@ -72,8 +72,9 @@ _CAPACITY = re.compile(r"resource.?unavailable|capacity|flex.*(unavailable|busy)
 
 class SharedRateGate:
     """One API budget shared by runs in the same process (experiment --parallel-runs): at most
-    `max_in_flight` calls at once across them, and a 429 any of them receives makes all of them
-    hold off until it has passed, instead of each run hammering the API on its own schedule.
+    `max_in_flight` calls at once across them, and a per-minute limit (429) any of them meets
+    makes all of them hold off until it has passed, instead of each run hammering the API on its
+    own schedule. Flex being out of capacity is not such a limit: only the refused call waits.
     A backend without a gate (a single run) waits on its own, as it always did."""
 
     def __init__(self, max_in_flight: int):
@@ -675,7 +676,9 @@ class OpenAIBackend:
                     wait = _backoff(refused - 1)
                     log.warning("Flex unavailable (%d); waiting %.0f s for Flex", refused, wait)
                     annotate(flex_wait=refused)
-                    self._pause(wait)
+                    # This call's alone, even with a shared gate: Flex turns single calls away,
+                    # and holding every run for each refusal idled an n=10 batch for hours.
+                    _sleep(wait, self.stop)
                     continue
                 limited += 1
                 if limited >= RATE_LIMIT_WAITS:
@@ -686,8 +689,8 @@ class OpenAIBackend:
                 self._pause(_retry_after(headers) or fallback)
 
     def _pause(self, seconds: float) -> None:
-        """Wait before retrying: alone, or, with a shared gate, by making every run sharing it
-        hold off (the next call waits for the cooldown in `SharedRateGate.slot`)."""
+        """Wait out a per-minute limit: alone, or, with a shared gate, by making every run sharing
+        it hold off (the next call waits for the cooldown in `SharedRateGate.slot`)."""
         if self.rate_gate is None:
             _sleep(seconds, self.stop)
         else:

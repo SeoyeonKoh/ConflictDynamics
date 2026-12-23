@@ -48,8 +48,8 @@ Instructions for Claude Code in this repository.
 **Batches in one process.**
 - `conflict-company-experiment --scenarios A B C --parallel-runs N --max-in-flight M
   --replicates R` runs replicate-major (A, B, C, A, B, C, ...).
-- All runs share one `SharedRateGate`: at most M calls in flight across all runs, and a 429 in
-  one run holds all of them off.
+- All runs share one `SharedRateGate`: at most M calls in flight across all runs, and a
+  per-minute 429 in one run holds all of them off (a Flex capacity refusal: only that call).
 - `--resume` with the same command:
   - skips finished runs, continues paused ones, starts missing ones;
   - re-applies `--flex`, `--no-flex-fallback`, `--workers`, `--max-total-tokens` and
