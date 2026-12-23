@@ -5,6 +5,7 @@ import pytest
 
 from conflict_sim.agent.memory import MemoryStore
 from conflict_sim.models import Insights, MemoryConfig, MemoryRecord, Questions
+from conflict_sim.usage_audit import audit_context
 
 
 class FakeLLM:
@@ -251,3 +252,18 @@ def test_memory_prompts_send_korean_as_written_not_as_escapes():
     prompt = llm.requests[0]["prompt"]
     assert "정태우가 API 계약 검토를 미뤘다." in prompt and "API 계약 마무리" in prompt
     assert "\\u" not in prompt
+
+
+def test_retrieval_is_fingerprinted_only_when_the_audit_keeps_it(tmp_path, monkeypatch):
+    """Hashing every vector took ~70 ms a retrieval in runs that threw the entry away."""
+    logged = []
+    monkeypatch.setattr("conflict_sim.agent.memory.log_call", lambda *a, **k: logged.append(k))
+    s = store()
+    spec = record(s, "Worked on spec.", 1)
+    s.set_embeddings({spec.id: [1.0, 0.0]})
+    unaudited = s.retrieve("spec", [1.0, 0.0], 2, 0.0, 1)
+    assert logged == []
+    with audit_context(audit_path=tmp_path / "audit.jsonl"):
+        audited = s.retrieve("spec", [1.0, 0.0], 2, 0.0, 1)
+    assert audited == unaudited == [spec] and len(logged) == 1
+    assert logged[0]["scoring_context_sha256"]

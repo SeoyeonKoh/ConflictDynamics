@@ -26,6 +26,7 @@ def test_demo_pair_and_metadata(tmp_path, ticks):
         assert result["on"]["efficiency"]["cache_hits"] > 0
     saved = validation.rows(tmp_path / "run/on/audit.jsonl")
     retrieval = [r for r in saved if r["event"] == "retrieval_result"]
+    assert retrieval or ticks < 8
     assert all(r["cache_status"] in {"hit", "miss"} for r in retrieval)
     assert all("query" not in r and "description" not in r for r in retrieval)
     prompt = next(r for r in saved if r["event"] == "completion_replay")
