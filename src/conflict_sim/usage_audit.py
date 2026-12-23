@@ -88,6 +88,13 @@ def traced(call_type):
     return decorate
 
 
+def audited():
+    """Whether a `log_call` here is kept anywhere: an audit file, or a log at INFO. For callers
+    whose metadata is costly to build."""
+    logger = logging.getLogger("conflict_sim.llm.audit")
+    return _CONTEXT.get().get("audit_path") is not None or logger.isEnabledFor(logging.INFO)
+
+
 def log_call(event, **fields):
     metadata = (
         {
