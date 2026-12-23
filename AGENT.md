@@ -144,8 +144,8 @@ these are in `CLAUDE.md`; the code is as follows.
   `LLMError`), so it pauses at once on the budget-stop path.
 - *Batches in one process* (`experiment.py`). `--scenarios … --parallel-runs N --max-in-flight M`
   runs `run_batch` in replicate-major order with one `SharedRateGate` per process. The gate
-  allows at most M calls in flight; a 429 in any run sets a cooldown all runs honour, re-checked
-  after a slot is taken. Each run has its own stop event plus a batch-wide cancel that keeps
+  allows at most M calls in flight; a per-minute 429 in any run sets a cooldown all runs
+  honour, re-checked after a slot is taken (Flex out of capacity holds only the refused call). Each run has its own stop event plus a batch-wide cancel that keeps
   queued runs from starting. SIGTERM or a first Ctrl+C pauses all; a second exits (130,
   `console_main` is the script entry). `_check_replicates` is the cost guard: paid backends get
   one `--pilot` run unless `--allow-repeated` and `ALLOW_PAID_API_EXPERIMENTS=1` (1-100
