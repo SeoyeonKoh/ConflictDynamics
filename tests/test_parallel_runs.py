@@ -133,6 +133,35 @@ def test_a_429_in_one_run_holds_every_run_sharing_the_gate(monkeypatch):
     assert b_sent - start >= 0.3 and gate.cooldowns == 1
 
 
+def test_flex_out_of_capacity_holds_only_the_refused_call(monkeypatch):
+    """Run A's call is refused by Flex and waits; run B, sharing the gate, calls meanwhile."""
+    monkeypatch.setattr("conflict_sim.llm._backoff", lambda attempt: 0.5)
+    gate, sent, refused = SharedRateGate(4), [], threading.Event()
+    busy = {"error": {"message": "Resource Unavailable", "code": "flex_unavailable"}}
+
+    def respond(request):
+        run = request.headers["x-run"]
+        sent.append(run)
+        if run == "a" and not refused.is_set():
+            refused.set()
+            return httpx.Response(429, json=busy)
+        return httpx.Response(200, json=_completion("ok"))
+
+    def call(run):
+        client = openai.OpenAI(api_key="k", base_url="https://example.invalid/v1",
+                               default_headers={"x-run": run},
+                               http_client=_http(respond))  # fmt: skip
+        OpenAIBackend(client, flex=True, flex_fallback=False, rate_gate=gate).complete(
+            system="S", prompt="P", model="m", temperature=0, json_mode=False)  # fmt: skip
+
+    first = threading.Thread(target=call, args=("a",))
+    first.start()
+    assert refused.wait(5)
+    call("b")
+    first.join(5)
+    assert sent == ["a", "b", "a"] and gate.cooldowns == 0
+
+
 def test_without_a_gate_a_run_waits_alone_as_before(monkeypatch):
     waits = []
     monkeypatch.setattr("conflict_sim.llm.time.sleep", waits.append)
