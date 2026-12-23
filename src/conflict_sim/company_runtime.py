@@ -311,7 +311,7 @@ def build_config(
             "model_speak": "gpt-6-luna",
             "model_embed": "text-embedding-3-small",
             "reasoning_effort": "none",
-            "max_tokens_decide": 2048,
+            "max_tokens_decide": 4096,  # as in conf/company.yaml
             "max_total_tokens": 500_000,
         }
     elif backend == "claude":  # the subscription route: no paid call unless embeddings say so
