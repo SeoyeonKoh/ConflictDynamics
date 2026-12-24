@@ -22,3 +22,8 @@ node_modules/
 
 .superpowers/
 .conflict-sim/
+
+# Local Stacklit binary and generated browser map
+.local-tools/
+stacklit.html
+stacklit.graph.json
