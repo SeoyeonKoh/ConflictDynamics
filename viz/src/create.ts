@@ -4,6 +4,8 @@
 import { t, translate, type Key } from './i18n';
 import { applyTheme, getLang } from './prefs';
 import { closeToast, confetti, openToast, revealText, shake, skeleton, successCheck, swapIcon, swapText } from './motion';
+import { draftEditor, FACTOR_KINDS, isNotThere, type DraftSettings } from './draft-edit';
+import { addButton, editButton, openForm } from './draft-form';
 import { duration, hm, OVERTIME, shortClock } from './time';
 import { api, ApiError, dialog, h, ICONS, navPill, paidTag, searchBox, segmented } from './ui';
 
@@ -22,38 +24,41 @@ interface Scenario { name: string; research_question: string; extends: string | 
 interface Listed { id: string; title: string; mode: Mode; updated: string; saved: string[] }
 interface Message { role: 'user' | 'ai' | 'check'; text: string; tokens?: number }
 interface Change { path: string; factor: string; a: unknown; b: unknown }
-interface Person {
+export interface Person {
   id: string; name: string; department?: string; role?: string; position?: string; reports_to?: string | null;
   disc?: string; communication_style?: string; pressure_response?: string; conflict_engagement_style?: string;
+  authorities?: { kind: string; scope: string }[]; main_dependencies?: string[];
 }
-interface Task {
+export interface Task {
   id: string; name: string; owner?: string | null; contributors?: string[]; reviewers?: string[];
-  predecessors?: string[]; authority_scope?: string | null;
+  predecessors?: string[]; handoff_to?: string[]; authority_scope?: string | null;
 }
-interface Step { key: string; name: string; effort_ticks: number; department?: string | null; after?: string[] }
-interface Project { id: string; name: string; department: string; lead: string; due: number; start_after?: string[]; steps?: Step[] }
-interface Extra {
+export interface Step { key: string; name: string; effort_ticks: number; department?: string | null; after?: string[] }
+export interface Project { id: string; name: string; department: string; lead: string; due: number; start_after?: string[]; steps?: Step[] }
+export interface Extra {
   id: string; name: string; effort_ticks: number; due: number; owner?: string | null; assign_scope?: string | null;
   reviewers?: string[]; depends_on?: string[]; arrives?: number | null;
 }
-interface Meeting { id: string; day: number; tick: number; duration_ticks: number; organizer: string; participants: string[]; agenda: string }
-interface Shock { id: string; day: number; tick: number; kind: string; task?: string | null; agent?: string | null; until_tick?: number | null }
-interface Block { id: string; day: number; tick: number; duration_ticks: number; participants: string[]; kind: string; text: string }
+export interface Meeting { id: string; day: number; tick: number; duration_ticks: number; organizer: string; participants: string[]; agenda: string; place?: string; public?: boolean; rule?: string }
+export interface Shock { id: string; day: number; tick: number; kind: string; task?: string | null; agent?: string | null; until_tick?: number | null;
+  event_id?: string; resource?: string | null; amount?: number }
+export interface Block { id: string; day: number; tick: number; duration_ticks: number; participants: string[]; kind: string; text: string }
 interface ScenarioPart {
   task_runtime?: { id: string; effort_ticks: number; due: number }[]; projects?: Project[]; extra_tasks?: Extra[];
   engine?: { meetings?: Meeting[]; shocks?: Shock[] };
   weekly_operations?: { lunch_start_tick?: number; blocks?: Block[] } | null;
+  materials?: Record<string, string>; deliverables?: Record<string, unknown>;
   unassigned?: string[]; ticks_per_day?: number | null; overtime_ticks?: number; max_days?: number;
   research_question?: string; manipulated_variable?: string; fixed_variables?: string[]; manipulation_check?: string[];
 }
-interface Version {
+export interface Version {
   company: { organization?: string; project?: string; departments?: { id: string; name: string }[]; people?: Person[]; tasks?: Task[] };
   scenario: ScenarioPart;
 }
 interface Measure { metric: string; subject: string; toward?: string | null; direction: string }
-interface Experiment { id?: string; factor?: string | null; hypothesis?: string; measures?: Measure[]; behaviour_checks?: string[] }
+export interface Experiment { id?: string; factor?: string | null; hypothesis?: string; measures?: Measure[]; behaviour_checks?: string[] }
 interface Draft {
-  id: string; mode: Mode; source: string | null; title: string; pair: boolean; factor: string | null;
+  id: string; updated: string; mode: Mode; source: string | null; title: string; pair: boolean; factor: string | null;
   experiment: Experiment | null; materials: { name: string; text: string }[];
   versions: Record<Role, Version | null>; messages: Message[]; saved: string[];
   checks: Record<Role, string[] | null>; diff: Change[]; outside: Change[];
@@ -85,10 +90,13 @@ const SERVER_ERRORS: Record<string, Key> = {
   'the Claude Agent SDK is not installed. Install the Claude extra: uv sync --extra claude': 'claudeNeedsSdk',
   "no OpenAI key in the server's .env": 'needKey',
   'no such draft': 'errNoDraft',
+  'the draft has changed': 'edStale',
+  'a version is a company and a scenario': 'edYamlShape',
 };
 const errorText = (error: unknown) => {
   const message = error instanceof Error ? error.message : String(error);
-  return SERVER_ERRORS[message] ? t(SERVER_ERRORS[message]) : message;
+  const yaml = /^the YAML cannot be read: ([\s\S]*)/.exec(message);
+  return yaml ? t('edYamlBad', { why: yaml[1] }) : SERVER_ERRORS[message] ? t(SERVER_ERRORS[message]) : message;
 };
 
 /** The top of every generator screen: the page nav capsule. */
@@ -252,6 +260,7 @@ async function work(id: string) {
   const blocked = sendBlocked(settings);
   let role: Role = 'baseline', tab: Tab = 'org', busy = false, saving = false; // one request at a time: a turn or a save
   let pending: { text: string; files: string[] } | null = null;
+  let undo: Record<string, unknown>[] = []; // what puts back each hand edit since the AI last wrote
   let attached: Attachment[] = [];
 
   // frame
@@ -285,8 +294,10 @@ async function work(id: string) {
   const savedLine = h('div', { class: 'cg-saved' });
   const save = h('button', { type: 'button', class: 'primary-btn cg-savebtn' }, h('span', { class: 'swap' }, t('saveDraft')));
   const saveWhy = h('span', { class: 'cg-why' });
+  const back = h('button', { type: 'button', class: 'cg-undo' }, h('span', { class: 'nav-ico', 'aria-hidden': 'true' }), t('edUndo'));
+  back.firstElementChild!.innerHTML = ICONS.undo;
   const preview = h('section', { class: 'cg-panel cg-preview' }, h('div', { class: 'cg-phead' }, versions, tabs), body,
-    h('div', { class: 'cg-pfoot' }, status, h('div', { class: 'cg-saverow' }, savedLine, h('span', { class: 'spacer' }), saveWhy, save)));
+    h('div', { class: 'cg-pfoot' }, status, h('div', { class: 'cg-saverow' }, savedLine, h('span', { class: 'spacer' }), saveWhy, back, save)));
 
   root.replaceChildren(h('div', { class: 'cg-work' }, bar, h('div', { class: 'cg-split' }, chat, preview)));
 
@@ -362,6 +373,7 @@ async function work(id: string) {
       const next = await api<Draft>(`/api/drafts/${draft.id}/messages`, { method: 'POST', body: { text, files: attached } });
       input.value = '';
       attached = [];
+      undo = [];
       show(next);
     } catch (error) {
       // The text and the files stay in the composer for a retry; they clear only on success.
@@ -393,6 +405,86 @@ async function work(id: string) {
   const current = () => draft.versions[role];
   const other = () => draft.versions[role === 'baseline' ? 'variant' : 'baseline'];
 
+  // ---- editing by hand (draft-edit.ts): free, no model call ----
+  /** A variant draft's baseline is an existing scenario, which stays as it is. */
+  const editable = () => draft.mode === 'scratch' || role === 'variant';
+  const store = async (body: Record<string, unknown>): Promise<string | null> => {
+    if (busy || saving) return t('errBusy');
+    saving = true;
+    drawFoot();
+    drawCompose();
+    try {
+      const top = body.start ? 0 : preview.querySelector('.cg-pbody')!.scrollTop;
+      const next = await api<Draft>(`/api/drafts/${draft.id}/edit`, { method: 'POST', body: { ...body, updated: draft.updated } });
+      show(next);
+      preview.querySelector('.cg-pbody')!.scrollTop = top;
+      return null;
+    } catch (error) {
+      return errorText(error);
+    } finally {
+      saving = false;
+      drawFoot();
+      drawCompose();
+    }
+  };
+  /** Stores an edit and remembers what puts it back. */
+  const edit = async (what: string, versionsNow: Partial<Record<Role, unknown>>, settingsNow: DraftSettings = {}) => {
+    const before = {
+      versions: Object.fromEntries(Object.keys(versionsNow).map(r => [r, draft.versions[r as Role]])),
+      settings: Object.fromEntries(Object.keys(settingsNow).map(k => [k, draft[k as keyof DraftSettings]])),
+    };
+    const refused = await store({ versions: versionsNow, settings: settingsNow, note: what });
+    if (refused !== null) return refused;
+    undo.push(before);
+    drawFoot();
+    toast([t('edApplied', { what })], 'ok');
+    return null;
+  };
+  back.onclick = async () => {
+    const before = undo[undo.length - 1];
+    if (!before) return;
+    const refused = await store({ ...before, note: t('edUndo') });
+    if (refused !== null) { toast([refused], 'bad'); return; }
+    undo.pop();
+    drawFoot();
+    toast([t('edUndone')]);
+  };
+  const forms = draftEditor({
+    version: () => current()!,
+    // A shared premise goes to both versions of a pair; what the variant changes is its own.
+    both: () => (draft.mode === 'scratch' && draft.versions.baseline && draft.versions.variant ? role === 'baseline' : undefined),
+    settings: () => ({ title: draft.title, factor: draft.factor, experiment: draft.experiment }),
+    save: async (what, change, both, settingsNow) => {
+      const made: Partial<Record<Role, Version>> = {};
+      try {
+        if (change) for (const r of both ? ROLES : [role]) { made[r] = structuredClone(draft.versions[r]!); change(made[r]!); }
+      } catch (error) {
+        if (!isNotThere(error)) throw error;
+        return t('edNotInBoth');
+      }
+      return edit(what, made, settingsNow);
+    },
+  });
+  const pencil = (name: string, open: () => void) => (editable() ? editButton(t('edEdit', { name }), open) : null);
+  const adder = (label: string, open: () => void, named = false) => (editable() ? addButton(label, open, named) : null);
+
+  const startVariant = () => openForm({ title: t('edStart'), hint: t('edStartNote'), adding: true, values: { factor: draft.factor ?? 'disposition' },
+    fields: [{ key: 'factor', label: t('factor'), kind: 'pick', options: FACTOR_KINDS.map(([v, k]) => [v, t(k)]) }],
+    apply: x => edit(t('edStartWhat'), { variant: draft.versions.baseline }, { factor: String(x.factor) }) });
+  const lockedNote = () => {
+    const start = draft.versions.variant ? null : h('button', { type: 'button', class: 'primary' }, t('edStart'));
+    if (start) start.onclick = startVariant;
+    return h('div', { class: 'cg-locked' }, h('span', {}, t(start ? 'edLocked' : 'edLockedHas')), start);
+  };
+
+  const editYaml = async () => {
+    const at = role;
+    let text: string;
+    try { ({ text } = await api<{ text: string }>(`/api/drafts/${draft.id}/yaml?role=${at}`)); } catch (error) { toast([errorText(error)], 'bad'); return; }
+    openForm({ title: t('edYaml'), hint: t('edYamlHint'), values: { text }, fields: [{ key: 'text', label: 'YAML', kind: 'code', required: true }],
+      apply: x => edit('YAML', { [at]: x.text }) });
+  };
+
   const drawPreview = () => {
     const hasVariant = draft.versions.variant !== null;
     if (!hasVariant) role = 'baseline';
@@ -416,7 +508,7 @@ async function work(id: string) {
       content = [h('div', { class: 'cg-empty' }, t('cannotDraw'))];
     }
     const errors = draft.checks[role];
-    body.replaceChildren(...(errors?.length && tab !== 'yaml' ? [h('p', { class: 'hint warn cg-inline' }, t('drawnWithErrors'))] : []), ...content);
+    body.replaceChildren(...(editable() ? [] : [lockedNote()]), ...(errors?.length && tab !== 'yaml' ? [h('p', { class: 'hint warn cg-inline' }, t('drawnWithErrors'))] : []), ...content);
     body.scrollTop = 0;
   };
 
@@ -433,7 +525,8 @@ async function work(id: string) {
     };
   };
   const dot = (color: string) => h('span', { class: 'cg-dot', style: `background:${color}` });
-  const section = (label: string, ...children: (Node | null)[]) => h('section', { class: 'cg-sec' }, h('h3', {}, label), ...children);
+  /** `add` sits on the heading's line. */
+  const section = (label: string, add: Node | null, ...children: (Node | null)[]) => h('section', { class: 'cg-sec' }, h('div', { class: 'cg-sec-head' }, h('h3', {}, label), add), ...children);
 
   function orgTab(v: Version): Node[] {
     const all = people(v), ids = new Set(all.map(p => p.id)), dept = deptOf(v);
@@ -450,17 +543,17 @@ async function work(id: string) {
       return h('ul', { class: 'cg-tree' }, ...under.map(p => {
         const d = dept(p.department);
         return h('li', {}, h('div', { class: 'cg-node' }, dot(d.color), h('b', {}, p.name || p.id),
-          h('span', {}, p.role ?? ''), h('small', {}, `${d.name}${p.position ? ` · ${p.position}` : ''} · ${p.id}`)), tree(p.id));
+          h('span', {}, p.role ?? ''), h('small', {}, `${d.name}${p.position ? ` · ${p.position}` : ''} · ${p.id}`), pencil(p.name || p.id, () => forms.person(p))), tree(p.id));
       }));
     };
     const top = tree(null);
     const loose = all.filter(p => !seen.has(p.id)); // a reports_to loop: shown flat rather than lost
     const legend = h('div', { class: 'cg-legend' }, ...list<{ id: string; name: string }>(v.company?.departments)
       .map(d => h('span', {}, dot(dept(d.id).color), d.name)));
-    return [h('div', { class: 'cg-org-head' }, h('b', {}, v.company?.organization ?? ''), h('span', {}, v.company?.project ?? '')),
+    return [h('div', { class: 'cg-org-head' }, h('b', {}, v.company?.organization ?? ''), h('span', {}, v.company?.project ?? ''), pencil(t('edCompany'), forms.company), adder(t('edPerson'), () => forms.person(), true)),
       legend, top ?? h('div', { class: 'cg-empty' }, t('noPeople')),
-      loose.length ? section(t('orgLoop'), h('ul', { class: 'cg-tree' }, ...loose.map(p => h('li', {}, h('div', { class: 'cg-node' },
-        dot(dept(p.department).color), h('b', {}, p.name || p.id), h('small', {}, `→ ${p.reports_to ?? ''}`)))))) : null]
+      loose.length ? section(t('orgLoop'), null, h('ul', { class: 'cg-tree' }, ...loose.map(p => h('li', {}, h('div', { class: 'cg-node' },
+        dot(dept(p.department).color), h('b', {}, p.name || p.id), h('small', {}, `→ ${p.reports_to ?? ''}`), pencil(p.name || p.id, () => forms.person(p))))))) : null]
       .filter((n): n is HTMLElement => n !== null);
   }
 
@@ -473,10 +566,11 @@ async function work(id: string) {
       return [h('dt', {}, t(label)), h('dd', { class: changed ? 'cg-changed' : '' }, p[key] || '—',
         changed ? h('span', { class: 'cg-changed-tag' }, t('changed')) : null)];
     };
-    return [h('div', { class: 'cg-people' }, ...people(v).map(p => {
+    const plus = adder(t('edPerson'), () => forms.person(), true);
+    return [...(plus ? [h('div', { class: 'cg-over' }, plus)] : []), h('div', { class: 'cg-people' }, ...people(v).map(p => {
       const d = dept(p.department);
       return h('article', { class: 'cg-person' },
-        h('div', { class: 'cg-person-head' }, dot(d.color), h('b', {}, p.name || p.id), p.disc ? h('span', { class: 'cg-disc', title: 'DISC' }, p.disc) : null),
+        h('div', { class: 'cg-person-head' }, dot(d.color), h('b', {}, p.name || p.id), p.disc ? h('span', { class: 'cg-disc', title: 'DISC' }, p.disc) : null, pencil(p.name || p.id, () => forms.person(p))),
         h('div', { class: 'cg-person-sub' }, `${d.name} · ${p.role ?? ''}`),
         h('dl', {}, ...trait(p, 'communication_style', 'commStyle'), ...trait(p, 'pressure_response', 'pressureStyle'),
           ...trait(p, 'conflict_engagement_style', 'conflictStyle')));
@@ -498,7 +592,7 @@ async function work(id: string) {
     const core = list<Task>(v.company?.tasks).map(task => {
       const r = runtime.get(task.id);
       return h('li', { class: 'cg-item' }, h('div', { class: 'cg-item-head' }, h('span', { class: 'cg-id' }, task.id), h('b', {}, task.name),
-        unowned.has(task.id) ? h('span', { class: 'st pause' }, t('unowned')) : null),
+        unowned.has(task.id) ? h('span', { class: 'st pause' }, t('unowned')) : null, pencil(task.name, () => forms.task(task))),
       meta(unowned.has(task.id) ? false : t('ownerIs', { name: name(task.owner) }), r ? duration(r.effort_ticks) : false,
         r ? t('dueAt', { at: dueAt(v, r.due) }) : false,
         list(task.reviewers).length ? t('signOff', { names: names(task.reviewers) }) : t('noSignOff'),
@@ -506,46 +600,50 @@ async function work(id: string) {
         list(task.predecessors).length ? t('after', { ids: list<string>(task.predecessors).join(', ') }) : false));
     });
     const projects = list<Project>(s.projects).map(p => h('li', { class: 'cg-item' },
-      h('div', { class: 'cg-item-head' }, dot(dept(p.department).color), h('b', {}, p.name || p.id), h('span', { class: 'cg-id' }, p.id)),
+      h('div', { class: 'cg-item-head' }, dot(dept(p.department).color), h('b', {}, p.name || p.id), h('span', { class: 'cg-id' }, p.id), pencil(p.name || p.id, () => forms.project(p))),
       meta(dept(p.department).name, t('leadSigns', { name: name(p.lead) }), t('dueAt', { at: dueAt(v, p.due) }),
         list(p.start_after).length ? t('startsAfter', { ids: list<string>(p.start_after).join(', ') }) : false),
       h('ol', { class: 'cg-steps' }, ...list<Step>(p.steps).map(st => h('li', {}, h('span', {}, st.name),
         meta(duration(st.effort_ticks), st.department ? t('crossPoint', { dept: dept(st.department).name }) : false,
-          list(st.after).length ? t('after', { ids: list<string>(st.after).join(', ') }) : false))))));
+          list(st.after).length ? t('after', { ids: list<string>(st.after).join(', ') }) : false), pencil(st.name, () => forms.step(p, st))))),
+      adder(`${p.name} ${t('edStep')}`, () => forms.step(p))));
     const extras = list<Extra>(s.extra_tasks);
     const arriving = extras.filter(x => x.arrives !== null && x.arrives !== undefined).sort((a, b) => (a.arrives ?? 0) - (b.arrives ?? 0));
     const routine = extras.filter(x => x.arrives === null || x.arrives === undefined);
     const extraRow = (x: Extra, arrives: boolean) => h('li', { class: 'cg-item' },
-      h('div', { class: 'cg-item-head' }, arrives ? h('span', { class: 'cg-time' }, dueAt(v, x.arrives ?? 0)) : null, h('b', {}, x.name), h('span', { class: 'cg-id' }, x.id)),
+      h('div', { class: 'cg-item-head' }, arrives ? h('span', { class: 'cg-time' }, dueAt(v, x.arrives ?? 0)) : null, h('b', {}, x.name), h('span', { class: 'cg-id' }, x.id), pencil(x.name, () => forms.extra(arrives, x))),
       meta(arrives ? (x.assign_scope ? t('assignedBy', { scope: x.assign_scope }) : false) : t('ownerIs', { name: name(x.owner) }),
         duration(x.effort_ticks), t('dueAt', { at: dueAt(v, x.due) }),
         list(x.reviewers).length ? t('signOff', { names: names(x.reviewers) }) : false));
     return [
-      section(t('coreTasks', { n: core.length }), core.length ? h('ul', { class: 'cg-items' }, ...core) : h('div', { class: 'cg-empty' }, t('none'))),
-      section(t('projectsN', { n: projects.length }), projects.length ? h('ul', { class: 'cg-items' }, ...projects) : h('div', { class: 'cg-empty' }, t('none'))),
-      section(t('arrivingN', { n: arriving.length }), arriving.length ? h('ul', { class: 'cg-items' }, ...arriving.map(x => extraRow(x, true))) : h('div', { class: 'cg-empty' }, t('none'))),
-      ...(routine.length ? [section(t('routineN', { n: routine.length }), h('ul', { class: 'cg-items' }, ...routine.map(x => extraRow(x, false))))] : []),
+      section(t('coreTasks', { n: core.length }), adder(t('edTask'), () => forms.task()), core.length ? h('ul', { class: 'cg-items' }, ...core) : h('div', { class: 'cg-empty' }, t('none'))),
+      section(t('projectsN', { n: projects.length }), adder(t('edProject'), () => forms.project()), projects.length ? h('ul', { class: 'cg-items' }, ...projects) : h('div', { class: 'cg-empty' }, t('none'))),
+      section(t('arrivingN', { n: arriving.length }), adder(t('edArriving'), () => forms.extra(true)), arriving.length ? h('ul', { class: 'cg-items' }, ...arriving.map(x => extraRow(x, true))) : h('div', { class: 'cg-empty' }, t('none'))),
+      ...(routine.length || editable() ? [section(t('routineN', { n: routine.length }), adder(t('edRoutine'), () => forms.extra(false)),
+        routine.length ? h('ul', { class: 'cg-items' }, ...routine.map(x => extraRow(x, false))) : h('div', { class: 'cg-empty' }, t('none')))] : []),
     ];
   }
 
   function scheduleTab(v: Version): Node[] {
     const s = v.scenario, name = nameOf(v);
     const who = (ids: unknown) => list<string>(ids).map(name).join(', ');
-    interface Row { day: number; tick: number; ticks: number; kind: string; label: string; text: string; who: string }
+    interface Row { day: number; tick: number; ticks: number; kind: string; label: string; text: string; who: string; open?: () => void }
     const rows: Row[] = [
       ...list<Meeting>(s.engine?.meetings).map(m => ({ day: m.day, tick: m.tick, ticks: m.duration_ticks, kind: 'meeting', label: t('meeting'),
-        text: m.agenda, who: `${t('organizer', { name: name(m.organizer) })} · ${who(m.participants)}` })),
+        text: m.agenda, who: `${t('organizer', { name: name(m.organizer) })} · ${who(m.participants)}`, open: () => forms.meeting(m) })),
       ...list<Shock>(s.engine?.shocks).map(x => ({ day: x.day, tick: x.tick, ticks: 0, kind: 'shock', label: t('shock'),
-        text: `${x.kind.replace(/_/g, ' ')}${x.task ? ` · ${x.task}` : ''}`, who: x.agent ? name(x.agent) : '' })),
+        text: `${x.kind.replace(/_/g, ' ')}${x.task ? ` · ${x.task}` : ''}`, who: x.agent ? name(x.agent) : '', open: () => forms.shock(x) })),
       ...list<Block>(s.weekly_operations?.blocks).map(b => ({ day: b.day, tick: b.tick, ticks: b.duration_ticks, kind: 'block',
-        label: BLOCKS[b.kind] ? t(BLOCKS[b.kind]) : b.kind, text: b.text, who: who(b.participants) })),
+        label: BLOCKS[b.kind] ? t(BLOCKS[b.kind]) : b.kind, text: b.text, who: who(b.participants), open: () => forms.block(b) })),
     ];
     if (s.weekly_operations) {
       const days = new Set([0, ...rows.map(r => r.day)]);
       for (const day of days) rows.push({ day, tick: s.weekly_operations.lunch_start_tick ?? 16, ticks: 4, kind: 'lunch', label: t('lunch'), text: '', who: '' });
     }
     rows.sort((a, b) => a.day - b.day || a.tick - b.tick);
-    if (!rows.length) return [h('div', { class: 'cg-empty' }, t('noSchedule'))];
+    const adds = editable() ? [h('div', { class: 'cg-over' }, ...([['meeting', () => forms.meeting()], ['edEvent', () => forms.shock()]] as [Key, () => void][])
+      .map(([label, open]) => addButton(t(label), open, true)))] : [];
+    if (!rows.length) return [...adds, h('div', { class: 'cg-empty' }, t('noSchedule'))];
     const multi = new Set(rows.map(r => r.day)).size > 1 || (s.max_days ?? 1) > 1;
     const out: Node[] = [];
     let day = -1;
@@ -553,10 +651,10 @@ async function work(id: string) {
       if (multi && r.day !== day) { day = r.day; out.push(h('h3', { class: 'cg-day' }, t('dayN', { n: day + 1 }))); }
       out.push(h('div', { class: `cg-slot ${r.kind}` },
         h('div', { class: 'cg-time' }, r.ticks ? `${hm(r.tick)}–${hm(r.tick + r.ticks)}` : hm(r.tick)),
-        h('div', { class: 'cg-slot-body' }, h('span', { class: `cg-kind ${r.kind}` }, r.label), r.text ? h('span', { class: 'cg-slot-text' }, r.text) : null,
+        h('div', { class: 'cg-slot-body' }, h('span', { class: `cg-kind ${r.kind}` }, r.label), r.open ? pencil(r.label, r.open) : null, r.text ? h('span', { class: 'cg-slot-text' }, r.text) : null,
           r.who ? h('small', {}, r.who) : null)));
     }
-    return [h('p', { class: 'hint cg-inline' }, t('clockRule')), ...out];
+    return [...adds, h('p', { class: 'hint cg-inline' }, t('clockRule')), ...out];
   }
 
   function experimentTab(v: Version): Node[] {
@@ -567,17 +665,17 @@ async function work(id: string) {
     const field = (label: Key, value: Node | string | null) => h('div', { class: 'cg-field' }, h('dt', {}, t(label)), h('dd', {}, value ?? '—'));
     const ul = (items: string[]) => (items.length ? h('ul', { class: 'cg-bullets' }, ...items.map(x => h('li', {}, x))) : '—');
     return [
-      e ? section(t('experiment'), h('dl', { class: 'cg-fields' },
+      e ? section(t('experiment'), pencil(t('edExperiment'), forms.experiment), h('dl', { class: 'cg-fields' },
         field('experimentId', e.id || t('idOnSave')), field('thisRole', t(role === 'baseline' ? 'baseline' : 'variantLabel')),
         field('factor', factorName(e.factor ?? draft.factor)), field('hypothesis', e.hypothesis || null),
         field('measures', list<Measure>(e.measures).length ? h('ul', { class: 'cg-bullets' }, ...list<Measure>(e.measures).map(measure)) : null),
         field('behaviourChecks', ul(list<string>(e.behaviour_checks)))))
-        : section(t('experiment'), h('div', { class: 'cg-empty' }, t('noExperiment'))),
-      section(t('inScenario'), h('dl', { class: 'cg-fields' },
+        : section(t('experiment'), pencil(t('edExperiment'), forms.experiment), h('div', { class: 'cg-empty' }, t('noExperiment'))),
+      section(t('inScenario'), null, h('dl', { class: 'cg-fields' },
         field('researchQuestion', s.research_question || null), field('manipulated', s.manipulated_variable || null),
         field('fixedVars', list<string>(s.fixed_variables).length ? h('div', { class: 'cg-tags' }, ...list<string>(s.fixed_variables).map(x => h('span', { class: 'cg-tag' }, x))) : null),
         field('manipulationCheck', ul(list<string>(s.manipulation_check))))),
-      section(t('materialsN', { n: draft.materials.length }), draft.materials.length
+      section(t('materialsN', { n: draft.materials.length }), null, draft.materials.length
         ? h('ul', { class: 'cg-bullets' }, ...draft.materials.map(m => h('li', {}, `📄 ${m.name}`, h('small', {}, ` ${Math.ceil(bytes(m.text) / 1000)} KB`))))
         : h('div', { class: 'cg-empty' }, t('noMaterials'))),
     ];
@@ -585,8 +683,11 @@ async function work(id: string) {
 
   function yamlTab(_v: Version): Node[] {
     const files = draft.files[role];
-    if (!files) return [h('div', { class: 'cg-empty' }, t('yamlAfterPass'))];
-    return [h('p', { class: 'hint cg-inline' }, t('yamlNote')), ...Object.entries(files).map(([path, text]) => {
+    const open = editable() ? h('button', { type: 'button', class: 'primary' }, t('edYaml')) : null;
+    if (open) open.onclick = () => void editYaml();
+    const top = open ? [h('div', { class: 'cg-over' }, open)] : [];
+    if (!files) return [...top, h('div', { class: 'cg-empty' }, t('yamlAfterPass'))];
+    return [...top, h('p', { class: 'hint cg-inline' }, t('yamlNote')), ...Object.entries(files).map(([path, text]) => {
       const icon = h('span', { class: 'nav-ico', 'aria-hidden': 'true' }), label = h('span', { class: 'swap' }, t('copy'));
       swapIcon(icon, 'copy', ICONS.copy);
       const copy = h('button', { type: 'button', class: 'cg-copy' }, icon, label);
@@ -628,6 +729,8 @@ async function work(id: string) {
     savedLine.replaceChildren(...(draft.saved.length ? [h('span', {}, t('savedAs')), ...draft.saved.map(liveLink)] : []));
     const why = saveBlock();
     save.disabled = why !== null || busy || saving;
+    back.hidden = !undo.length;
+    back.disabled = busy || saving;
     swapText(save.firstElementChild as HTMLElement, t(saving ? 'saving' : 'saveDraft'));
     save.title = why ? t(why) : '';
     saveWhy.textContent = why ? t(why) : '';

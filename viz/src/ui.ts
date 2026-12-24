@@ -32,13 +32,16 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   return el;
 }
 
-export function dialog(title: string, body: (Node | null)[], foot: Node[], wide = false): HTMLDialogElement {
+/** `mayLeave` is asked before ×, Escape or a click outside closes the dialog (unsaved input). */
+export function dialog(title: string, body: (Node | null)[], foot: Node[], wide = false, mayLeave = () => true): HTMLDialogElement {
   const close = h('button', { class: 'x', title: t('close'), 'aria-label': t('close') }, '×');
   const d = h('dialog', { class: `panel${wide ? ' wide' : ''}`, 'aria-label': title },
     h('div', { class: 'd-head' }, h('h1', {}, title), close), ...body.filter((n): n is Node => n !== null),
     h('div', { class: 'd-foot' }, ...foot));
-  close.onclick = () => d.close();
-  d.addEventListener('click', e => { if (e.target === d) d.close(); }); // a click on the backdrop
+  const leave = () => { if (mayLeave()) d.close(); };
+  close.onclick = leave;
+  d.addEventListener('click', e => { if (e.target === d) leave(); }); // a click on the backdrop
+  d.addEventListener('cancel', e => { if (e.target === d) { e.preventDefault(); leave(); } });
   d.addEventListener('close', () => d.remove());
   document.body.append(d);
   d.tabIndex = -1;
@@ -87,6 +90,8 @@ export const ICONS = {
   check: glyph('<path d="m5 12.5 4.5 4.5L19 7"/>'),
   heart: glyph('<path d="M12 20.5S3.5 15.6 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.3-8.5 11.2-8.5 11.2z"/>'),
   plus: glyph('<path d="M12 5v14M5 12h14"/>'),
+  edit: glyph('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'),
+  undo: glyph('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),
   list: glyph('<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>'),
 };
 

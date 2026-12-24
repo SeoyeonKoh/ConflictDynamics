@@ -253,6 +253,23 @@ def test_drafts_through_the_api(server, monkeypatch):
     assert any(d["id"] == draft_id for d in json.loads(_call(base, "/api/drafts")[1]))
 
 
+def test_a_draft_is_edited_by_hand_without_a_model(server, monkeypatch):
+    base, _ = server
+    llm = _fake_generator(monkeypatch, [])
+    draft_id = _new_draft(base, "variant", "r10_human")
+    path = f"/api/drafts/{draft_id}"
+    updated = json.loads(_call(base, path)[1])["updated"]
+    text = json.loads(_call(base, f"{path}/yaml?role=baseline")[1])["text"]
+    assert _call(base, f"{path}/yaml?role=variant")[0] == 404
+    change = {"updated": updated, "versions": {"variant": text}, "note": "YAML"}
+    status, body = _call(base, f"{path}/edit", "POST", change)
+    edited = json.loads(body)
+    assert status == 200 and edited["checks"]["variant"] == [] and llm.requests == []
+    assert json.loads(_call(base, path)[1])["updated"] == edited["updated"] != updated
+    status, body = _call(base, f"{path}/edit", "POST", change)  # a screen left behind
+    assert status == 409 and json.loads(body)["error"] == "the draft has changed"
+
+
 def test_draft_creation_and_lookup_errors(server):
     base, _ = server
     assert _call(base, "/api/drafts", "POST", {"mode": "variant", "source": "nope"})[0] == 404

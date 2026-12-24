@@ -486,6 +486,27 @@ def _draft_message(server: Server, match, body):
         raise HTTPError(409, "the draft is busy") from error
 
 
+def _draft_yaml(server: Server, match, body):
+    try:
+        return {"text": generator.version_yaml(_draft(server, match), body.get("role", ""))}
+    except generator.EditRefused as error:
+        raise HTTPError(404, str(error)) from error
+
+
+def _draft_edit(server: Server, match, body):
+    """A person's own edit: free, no model call."""
+    try:
+        with server.drafts.busy(match["id"]):
+            draft = generator.hand_edit(_draft(server, match), _object(body))
+            shown = generator.view(draft)  # before the write: a draft that cannot be shown is lost
+            server.drafts.write(draft)
+            return {**shown, "updated": draft["updated"]}
+    except generator.DraftBusy as error:
+        raise HTTPError(409, "the draft is busy") from error
+    except generator.EditRefused as error:
+        raise HTTPError(409, str(error)) from error
+
+
 def _draft_save(server: Server, match, body):
     accept = bool(_object(body).get("accept_outside"))
     try:
@@ -534,6 +555,8 @@ def make_server(
     server.route("POST", r"/api/drafts")(_create_draft)
     server.route("GET", r"/api/drafts/(?P<id>[^/]+)")(lambda s, m, _b: generator.view(_draft(s, m)))
     server.route("POST", r"/api/drafts/(?P<id>[^/]+)/messages")(_draft_message)
+    server.route("GET", r"/api/drafts/(?P<id>[^/]+)/yaml")(_draft_yaml)
+    server.route("POST", r"/api/drafts/(?P<id>[^/]+)/edit")(_draft_edit)
     server.route("POST", r"/api/drafts/(?P<id>[^/]+)/save")(_draft_save)
     server.listeners.append(lambda rows: live.mark(server.runs_root, rows))
     return server
