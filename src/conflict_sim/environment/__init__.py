@@ -44,6 +44,9 @@ class Environment:
         self.chased: dict[str, int] = {}  # "asker>owner": tick the asker last chased the owner
         self.departments = {a.name: a.department for a in agents}
         self.skills = {a.name: a.skills for a in agents}
+        self.protected_deadlines = set(config.protected_deadlines)
+        self.skill_checked_tasks = set(config.skill_checked_tasks)
+        self.uncapped_review_tasks = set(config.uncapped_review_tasks)
         self.operations = config.weekly_operations
         self.normal_ticks, self.day_span = config.normal_ticks, config.day_span
         self.deferred: set[str] = set()
@@ -126,6 +129,23 @@ class Environment:
                 return f"unknown place {action.place}"
             if office.location[actor] != action.place and office.free(action.place) == 0:
                 return f"{action.place} is full"
+        if action.task in self.skill_checked_tasks and action.kind in ("work", "help", "assign"):
+            task = org.tasks[action.task]
+            targets = [action.target, *action.targets] if action.kind == "assign" else [actor]
+            if any(
+                not set(self.skills.get(person, [])) & set(task.spec.skills) for person in targets
+            ):
+                return (
+                    "this technical task requires a matching existing skill; "
+                    "no extra staff invented"
+                )
+        if (
+            action.task in self.protected_deadlines
+            and action.kind == "approve"
+            and action.task in org.tasks
+            and org.tasks[action.task].lifecycle != "review"
+        ):
+            return "external commitment cannot be extended by internal approval; document tradeoff"
         here = office.places[action.place].kind if action.place else office.kind(actor)
         match action.kind:
             case "work":
@@ -214,7 +234,11 @@ class Environment:
                             return f"{task.id} is {actor}'s own work; someone else signs it off"
                         scope = task.spec.authority_scope or task.id
                         return f"{actor} may not {action.kind} {scope}"
-                    if action.kind == "reject" and len(task.rejections) >= MAX_RETURNS:
+                    if (
+                        action.kind == "reject"
+                        and len(task.rejections) >= MAX_RETURNS
+                        and task.id not in self.uncapped_review_tasks
+                    ):
                         times = len(task.rejections)
                         return f"{task.id} was returned {times} times; it can only be approved now"
                     return None

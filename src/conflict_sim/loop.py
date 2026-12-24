@@ -283,6 +283,10 @@ class Loop:
                     )
         if day_end:  # leaving work: each looks back on the day (one call each, in parallel)
             self._judge([lambda a=a: a.end_day(tick, views[a.name]) for a in self.agents])
+        if self.cfg.experience_protocol:
+            from .nightly_design import record_experience
+
+            record_experience(self)
         self._embed()  # after reflections, so every record is written with its vector
         events = list(self._events)
         retrievals = self._flush()

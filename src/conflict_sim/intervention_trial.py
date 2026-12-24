@@ -229,6 +229,7 @@ class SharedBudget:
                 # On ambiguous API errors keep the reservation: do not hide possible charges.
                 reservation_keys = [key]
                 started = time.monotonic()
+                succeeded = False
                 try:
                     for empty_attempt in range(2):
                         try:
@@ -258,6 +259,7 @@ class SharedBudget:
                                         "aggregate_token_cap": budget.cap,
                                     },
                                 )
+                    succeeded = True
                 finally:
                     with budget.lock:
                         with (directory / "request_times.jsonl").open("a") as stream:
@@ -266,6 +268,7 @@ class SharedBudget:
                                     {
                                         "method": method,
                                         "seconds_including_wait_retry": time.monotonic() - started,
+                                        "succeeded": succeeded,
                                         "kst": datetime.now(KST).isoformat(),
                                     }
                                 )
@@ -646,6 +649,7 @@ def managerial_decision(loop, manager, transcript, tick, demo=False):
         old = task.due
         if loop.cfg.trial_strict_work_adjustment and (
             not task.id.startswith(("W-", "B-", "X-"))
+            or task.id in loop.env.protected_deadlines
             or row["due"] == old
             or isinstance(row["due"], bool)
         ):

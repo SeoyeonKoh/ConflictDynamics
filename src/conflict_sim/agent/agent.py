@@ -247,6 +247,7 @@ class Agent:
     # What I know about whether each of my tasks can be worked on: a form, not prose, kept from
     # the briefing, prerequisite notices, refusals and my own work (see `brief`).
     _task_receipts: dict[str, dict] = field(default_factory=dict, init=False)
+    _experienced_events: dict[str, dict] = field(default_factory=dict, init=False)
     _notes: dict[str, dict] = field(default_factory=dict, init=False)
     _left: int | None = field(default=None, init=False)  # the day I went home early
     _ate: tuple[int, int] | None = field(default=None, init=False)  # (day, tick) I last ate
@@ -327,6 +328,11 @@ class Agent:
         payload["private_memory"] = self.memory.reflections(k)
         if self.config.task_cost_evidence_enabled:
             payload["observed_workflow_evidence"] = workflow.evidence(self)
+        if self.config.experience_protocol:
+            payload["experienced_organizational_events"] = list(self._experienced_events.values())[
+                -12:
+            ]
+            payload["evaluation_basis"] = self.config.organizational_kpis.get(self.name, [])
         if bias := workflow.bias_context(self):
             payload["cognitive_context"] = bias
         return payload
@@ -1479,6 +1485,11 @@ class Agent:
             "recent": self._recent,
             "notes": self._notes,
             "task_receipts": self._task_receipts,
+            **(
+                {"experienced_events": self._experienced_events}
+                if self.config.experience_protocol
+                else {}
+            ),
             "runtime_context": {
                 "recalled": list(self._recalled),
                 "spent": [i.model_dump() for i in self._spent],
@@ -1514,6 +1525,7 @@ class Agent:
         self._recent = list(data.get("recent", []))
         self._notes = dict(data.get("notes", {}))
         self._task_receipts = dict(data.get("task_receipts", {}))
+        self._experienced_events = dict(data.get("experienced_events", {}))
         if runtime := data.get("runtime_context"):
             self._recalled = list(runtime["recalled"])
             self._spent = _plan_items.validate_python(runtime["spent"])

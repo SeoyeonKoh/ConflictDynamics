@@ -1,0 +1,32 @@
+schema_version: 1
+base_scenario: release_quality_v14_early_exchange_bias_en
+seeds: [1400, 1401, 1402]
+conditions: [A, B, C, D]
+observation_ticks: 96
+intervention_states: 5
+intervention_repeats: 3
+aggregate_token_cap: 36000000
+per_run_token_cap: 9000000
+max_in_flight: 8
+parallel_runs: 4
+minimum_free_bytes: 2147483648
+stop_at_kst: '2026-12-25T09:00:00+09:00'
+backend: openai
+model_decide: gpt-6-luna
+model_speak: gpt-6-luna
+model_embed: text-embedding-3-small
+craft: true
+maintenance_effort_ticks: 32
+maintenance_due: 60
+bias_parameters:
+  initial_activation: 0.45
+  hostile_attribution: 0.80
+  confirmation: 0.80
+  self_protection: 0.70
+criteria:
+  completion_ticks: 96
+  task_conflict_by_tick: 31
+  distinct_disagreement_contacts: 2
+  relationship_conflict: generated_public_negative_person_or_team_intent_attribution
+  review_required: true
+  intervention_followup_ticks: 96

@@ -301,6 +301,9 @@ class WeeklyOperations(ValidatedModel):
 
 
 class EnvironmentConfig(ValidatedModel):
+    protected_deadlines: list[str] = []
+    skill_checked_tasks: list[str] = []
+    uncapped_review_tasks: list[str] = []
     weekly_operations: WeeklyOperations | None = None
     normal_ticks: int = Field(default=32, ge=1)
     day_span: int = Field(default=32, ge=1)
@@ -394,6 +397,8 @@ class CognitiveBiasSpec(ValidatedModel):
     minimum_returns: int = Field(default=1, ge=1)
     minimum_actual_revision_ticks: int = Field(default=2, ge=1)
     fulfillment_multiplier: Probability = 0.5
+    observed_pressure_enabled: bool = False
+    exposure_units_for_full: float = Field(default=4, gt=0)
 
 
 class TaskReviewDecision(ValidatedModel):
@@ -464,6 +469,8 @@ class Config(ValidatedModel):
     task_cost_evidence_enabled: bool = False
     workflow_receipt_catchup: bool = False
     cognitive_bias: dict[str, CognitiveBiasSpec] = {}
+    experience_protocol: bool = False
+    organizational_kpis: dict[str, list[str]] = {}
     workflow_speech_rules: list[WorkflowSpeechRule] = []
     conversation_recall_days: int = Field(default=1, ge=1, le=7)
     conversation_recall_chars: int = Field(default=70, ge=70, le=500)
@@ -782,6 +789,7 @@ class Event(ValidatedModel):
         "evaluation",
         "intervention",
         "overtime",
+        "organizational_experience",
     ]
     actor: NonEmptyText
     target: NonEmptyText | None = None
