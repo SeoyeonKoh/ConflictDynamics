@@ -134,7 +134,7 @@ class Directory:
         for prefix, offset in ((self.w.YESTERDAY, -1), (self.w.TOMORROW, 1)):
             if hm.startswith(prefix):
                 day_offset = offset
-                hm = hm[len(prefix):]
+                hm = hm[len(prefix) :]
                 break
         h, m = (int(x) for x in hm.split(":"))
         return (now // self.day_span + day_offset) * self.day_span + ((h * 60 + m) - 9 * 60) // 15
@@ -294,10 +294,24 @@ def task_receipts(d: Directory, agent) -> list[str]:
     if not agent.config.task_receipts_enabled or not agent._task_receipts:
         bias = workflow.bias_context(agent)
         return ["Your conditional interpretation tendencies: " + str(bias)] if bias else []
-    rows = (workflow.evidence(agent) if agent.config.task_cost_evidence_enabled
-            else sorted(agent._task_receipts.values(), key=lambda r: r["tick"])[-10:])
-    out = ["Latest workflow notifications you actually received (supersede older recollections; "
-           "available document does not mean operational agreement):"]
+    rows = (
+        workflow.evidence(agent)
+        if agent.config.task_cost_evidence_enabled
+        else sorted(agent._task_receipts.values(), key=lambda r: r["tick"])[-10:]
+    )
+    out = [
+        "Latest workflow notifications you actually received (supersede older recollections; "
+        "available document does not mean operational agreement):"
+    ]
+    if agent.config.experience_protocol:
+        out.append(
+            "Your team evaluation tasks: "
+            + str(agent.config.organizational_kpis.get(agent.name, []))
+        )
+        out.extend(
+            "Observed team cost/risk, not hostile intent: " + str(e)
+            for e in list(agent._experienced_events.values())[-8:]
+        )
     for row in rows:
         status = f"{d.task(row['task'])}: {row['lifecycle']}"
         if row.get("approved_by"):
@@ -309,12 +323,16 @@ def task_receipts(d: Directory, agent) -> list[str]:
         if row.get("rejections"):
             status += "; actual returns: " + d.humanize(str(row["rejections"]))
         if "actual_work_ticks" in row:
-            status += (f"; actual work={row['actual_work_ticks']} ticks; "
-                       f"of which actual revision={row['actual_revision_work_ticks']} ticks "
-                       "(15 minutes each). This is real time already spent, separate from staffing changes.")
+            status += (
+                f"; actual work={row['actual_work_ticks']} ticks; "
+                f"of which actual revision={row['actual_revision_work_ticks']} ticks "
+                "(15 minutes each). This is real time already spent, separate from staffing changes."
+            )
         out.append(status)
     if bias := workflow.bias_context(agent):
-        out.append("Your conditional interpretation tendencies (not evidence about others): " + str(bias))
+        out.append(
+            "Your conditional interpretation tendencies (not evidence about others): " + str(bias)
+        )
     return out
 
 
@@ -610,7 +628,7 @@ def talked(d: Directory, agent, tick: int, people=(), skip: str | None = None,
         others = list(dict.fromkeys(x for _, s, to, _ in lines for x in (s, to) if x and x != me))
         if not others or (people and not set(others) & set(people)):
             continue
-        recalled = lines[-2:] if d.recall_days == 1 else lines[:1] + lines[max(1, len(lines) - 2):]
+        recalled = lines[-2:] if d.recall_days == 1 else lines[:1] + lines[max(1, len(lines) - 2) :]
         said = " → ".join(f'{w.ME if s == me else d.who(s)} "{_clip(d.humanize(t), d.recall_chars)}"'
                           for _, s, _, t in recalled)  # fmt: skip
         if all(s == me for _, s, _, _ in lines):

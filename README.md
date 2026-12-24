@@ -22,6 +22,12 @@ v12는 API 빈 발화 진단·재개 후 실제 반려 2건과 수정 작업 3�
 [기여 자료 지도](docs/research/contribution_map.md)와 [GitHub 표시 진단](docs/research/github_contribution_visibility.md)도 정리했습니다.
 관계 갈등 안정화 또는 개입 효과 검증이 완료된 상태는 아닙니다.
 
+## 야간 자동 반복 실행
+
+[v15 2×2 설계·실행·중단·재개 안내](docs/research/overnight_factorial_protocol.md)를 추가했습니다.
+베이스라인12회와 검토 통과 상태가 있을 때만 개입60회를 실행하며, Flex 전용·기존 총 예산 상한을 공유합니다.
+실행 결과는 배치 폴더의 STATUS.json·RESULTS.md·RESULTS.csv·COMPARISONS.json에 모입니다.
+
 ## 주요 구성
 
 | 영역 | 내용 |
