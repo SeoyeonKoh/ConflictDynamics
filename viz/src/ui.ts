@@ -2,7 +2,6 @@
 // builder, the dialog frame and the segmented switch.
 import { t, type Key } from './i18n';
 import { dissolveClear } from './motion';
-import { getLang, setLang, type Lang } from './prefs';
 
 /** A refused call: the server's `{error}` as the message, with the HTTP status beside it. */
 export class ApiError extends Error {
@@ -101,12 +100,4 @@ export function navPill(links: { href: string; icon: string; label: string }[]):
     nav.append(a);
   });
   return nav;
-}
-
-/** The 한국어 | English switch, each language by its own name, as the menu shows them. */
-export function langSwitch(onChange: (lang: Lang) => void): HTMLElement {
-  const lang = segmented<Lang>([['ko', 'uiLang'], ['en', 'uiLang']], getLang(), v => { setLang(v); onChange(v); });
-  lang.querySelectorAll('button')[0].textContent = '한국어';
-  lang.querySelectorAll('button')[1].textContent = 'English';
-  return lang;
 }
