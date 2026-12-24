@@ -1,0 +1,1325 @@
+{
+  "$schema": "https://stacklit.dev/schema/v1.json",
+  "version": "1",
+  "schema_version": 1,
+  "stacklit_version": "dev",
+  "merkle_hash": "49cf466a07f65f0430ad1a3891527e9e2d699648f5db422002149d0dc5a0eef7",
+  "project": {
+    "name": "ConflictDynamics",
+    "root": ".",
+    "type": "single"
+  },
+  "tech": {
+    "primary_language": "python",
+    "languages": {
+      "javascript": {
+        "files": 10,
+        "lines": 1197
+      },
+      "json": {
+        "files": 100,
+        "lines": 55466
+      },
+      "python": {
+        "files": 116,
+        "lines": 39493
+      },
+      "shell": {
+        "files": 1,
+        "lines": 82
+      },
+      "toml": {
+        "files": 1,
+        "lines": 65
+      },
+      "typescript": {
+        "files": 19,
+        "lines": 4489
+      },
+      "yaml": {
+        "files": 105,
+        "lines": 20158
+      }
+    }
+  },
+  "structure": {
+    "entrypoints": [
+      "probes/naturalness/metrics.py",
+      "scripts/review_release_baseline.py",
+      "scripts/run_overnight.py",
+      "scripts/run_release_baseline.py",
+      "scripts/token_efficiency_h3_cache.py",
+      "scripts/weekly_operations_validation.py",
+      "viz/public/assets/characters-v3/build_metadata.py",
+      "viz/public/assets/characters-v4/build_metadata.py",
+      "viz/public/assets/icon/build.py",
+      "viz/public/assets/office-v2/build_metadata.py",
+      "viz/public/assets/office-v3/build.py",
+      "viz/public/intro/build.py"
+    ],
+    "total_files": 352,
+    "total_lines": 120950
+  },
+  "modules": {
+    "conf": {
+      "purpose": "Conf",
+      "language": "yaml",
+      "files": 3,
+      "lines": 210,
+      "file_list": [
+        "config.yaml",
+        "company.yaml",
+        "openai_smoke.yaml"
+      ],
+      "exports": [
+        "defaults",
+        "backend",
+        "live",
+        "n_agents",
+        "rule",
+        "max_ticks",
+        "max_utterances",
+        "seed_file",
+        "random_seed",
+        "language"
+      ],
+      "depended_by": [
+        "src/conflict_sim"
+      ],
+      "activity": "low"
+    },
+    "conf/company": {
+      "purpose": "Company",
+      "language": "yaml",
+      "files": 6,
+      "lines": 93,
+      "file_list": [
+        "gen_seodonghyun_feedback_tone_var.yaml",
+        "korean_enterprise_10_ko.yaml",
+        "korean_enterprise_10_ko_auth_cross.yaml",
+        "korean_enterprise_10_ko_auth_single.yaml",
+        "large_korean_enterprise_20.yaml",
+        "large_korean_enterprise_20_ko.yaml"
+      ],
+      "exports": [
+        "defaults",
+        "preset_id",
+        "baseline",
+        "generated",
+        "runtime"
+      ],
+      "activity": "low"
+    },
+    "conf/environment/office": {
+      "purpose": "Office",
+      "language": "yaml",
+      "files": 2,
+      "lines": 55,
+      "file_list": [
+        "large_korean_enterprise.yaml",
+        "small.yaml"
+      ],
+      "exports": [
+        "schema_version",
+        "id",
+        "label",
+        "reference_note",
+        "time",
+        "places",
+        "constraints",
+        "evidence_tags"
+      ],
+      "activity": "low"
+    },
+    "conf/environment/org": {
+      "purpose": "Org",
+      "language": "yaml",
+      "files": 5,
+      "lines": 1865,
+      "file_list": [
+        "gen_seodonghyun_feedback_tone_var.yaml",
+        "korean_enterprise_10_ko.yaml",
+        "large_korean_enterprise_ko.yaml",
+        "large_korean_enterprise.yaml",
+        "flat.yaml"
+      ],
+      "exports": [
+        "schema_version",
+        "id",
+        "organization",
+        "project",
+        "departments",
+        "department_names",
+        "job_families",
+        "roles",
+        "career_levels",
+        "positions"
+      ],
+      "activity": "low"
+    },
+    "conf/experiments": {
+      "purpose": "Experiments",
+      "language": "yaml",
+      "files": 5,
+      "lines": 160,
+      "file_list": [
+        "intervention_v8_observer_gaps.yaml",
+        "intervention_v8_partial_repair_v2.yaml",
+        "intervention_v8_partial_repair.yaml",
+        "intervention_v8_reuse.yaml",
+        "intervention_trial.yaml"
+      ],
+      "exports": [
+        "scenario",
+        "backend",
+        "states",
+        "max_state_attempts",
+        "repeats",
+        "days",
+        "generation_seed",
+        "repeat_seed",
+        "manager",
+        "planning_agents"
+      ],
+      "activity": "low"
+    },
+    "conf/experiments/c16": {
+      "purpose": "C16",
+      "language": "yaml",
+      "files": 1,
+      "lines": 44,
+      "file_list": [
+        "manifest.yaml"
+      ],
+      "exports": [
+        "schema_version",
+        "experiment_id",
+        "status",
+        "scale",
+        "replicates_per_condition",
+        "seed_policy",
+        "fixed",
+        "conditions",
+        "intervention_pairs",
+        "backend"
+      ],
+      "activity": "low"
+    },
+    "conf/experiments/gpt-luna": {
+      "purpose": "Gpt-luna",
+      "language": "json",
+      "files": 2,
+      "lines": 73,
+      "file_list": [
+        "config.yaml",
+        "seed.json"
+      ],
+      "exports": [
+        "rule",
+        "max_ticks",
+        "max_utterances",
+        "random_seed",
+        "n_agents",
+        "seed_file",
+        "agents",
+        "backend",
+        "persona_placement",
+        "live"
+      ],
+      "activity": "low"
+    },
+    "conf/experiments/gpt-luna-irrational": {
+      "purpose": "Gpt-luna-irrational",
+      "language": "json",
+      "files": 2,
+      "lines": 79,
+      "file_list": [
+        "config.yaml",
+        "seed.json"
+      ],
+      "exports": [
+        "rule",
+        "max_ticks",
+        "max_utterances",
+        "random_seed",
+        "n_agents",
+        "seed_file",
+        "agents",
+        "backend",
+        "persona_placement",
+        "live"
+      ],
+      "activity": "low"
+    },
+    "conf/experiments/gpt-luna-irrational-system": {
+      "purpose": "Gpt-luna-irrational-system",
+      "language": "json",
+      "files": 2,
+      "lines": 79,
+      "file_list": [
+        "config.yaml",
+        "seed.json"
+      ],
+      "exports": [
+        "rule",
+        "max_ticks",
+        "max_utterances",
+        "random_seed",
+        "n_agents",
+        "seed_file",
+        "agents",
+        "backend",
+        "live",
+        "model_decide"
+      ],
+      "activity": "low"
+    },
+    "conf/personas": {
+      "purpose": "Personas",
+      "language": "yaml",
+      "files": 6,
+      "lines": 2749,
+      "file_list": [
+        "gen_seodonghyun_feedback_tone_var.yaml",
+        "korean_enterprise_10_ko.yaml",
+        "korean_enterprise_10_ko_auth_cross.yaml",
+        "korean_enterprise_10_ko_auth_single.yaml",
+        "large_korean_enterprise_20.yaml",
+        "large_korean_enterprise_20_ko.yaml"
+      ],
+      "exports": [
+        "schema_version",
+        "dataset_id",
+        "synthetic",
+        "project",
+        "disc_policy",
+        "agents"
+      ],
+      "activity": "low"
+    },
+    "conf/relations": {
+      "purpose": "Relations",
+      "language": "yaml",
+      "files": 1,
+      "lines": 30,
+      "file_list": [
+        "hds_initial.yaml"
+      ],
+      "exports": [
+        "schema_version",
+        "default",
+        "relations"
+      ],
+      "activity": "low"
+    },
+    "conf/research": {
+      "purpose": "Research",
+      "language": "yaml",
+      "files": 3,
+      "lines": 230,
+      "file_list": [
+        "overnight_factorial.yaml",
+        "intervention_v9_revision.yaml",
+        "workplace_glossary.yaml"
+      ],
+      "exports": [
+        "schema_version",
+        "base_scenario",
+        "seeds",
+        "conditions",
+        "observation_ticks",
+        "intervention_states",
+        "intervention_repeats",
+        "aggregate_token_cap",
+        "per_run_token_cap",
+        "max_in_flight"
+      ],
+      "activity": "low"
+    },
+    "conf/scenario": {
+      "purpose": "Scenario",
+      "language": "yaml",
+      "files": 2,
+      "lines": 64,
+      "file_list": [
+        "editing.yaml",
+        "wording.yaml"
+      ],
+      "exports": [
+        "n_agents",
+        "language",
+        "seed_file",
+        "agents"
+      ],
+      "activity": "low"
+    },
+    "conf/scenario/company_c15": {
+      "purpose": "Company C15",
+      "language": "yaml",
+      "files": 30,
+      "lines": 13692,
+      "file_list": [
+        "release_quality_v14_early_exchange_bias_en.yaml",
+        "release_quality_v13_grounded_work_en.yaml",
+        "release_quality_v12_reciprocal_decisions_en.yaml",
+        "gen_seodonghyun_feedback_tone_var.yaml",
+        "release_quality_v11_peer_cost_en.yaml",
+        "release_quality_v10_recall_en.yaml",
+        "release_quality_base_en.yaml",
+        "release_quality_v9_draft_en.yaml",
+        "handoff_base_en.yaml",
+        "r10_enterprise_weekly.yaml",
+        "p0_kickoff_ko.yaml",
+        "r10_midweek.yaml",
+        "s0_baseline.yaml",
+        "s0_smoke.yaml",
+        "p0_kickoff.yaml",
+        "r10_documents_ko.yaml",
+        "s1_dependency_failure.yaml",
+        "s2_deadline_pressure.yaml",
+        "s3_resource_competition.yaml",
+        "s4_evaluation_season.yaml",
+        "i1_manager_clarification.yaml",
+        "i2_deadline_adjustment.yaml",
+        "i3_private_mediation.yaml",
+        "r10_auth_cross.yaml",
+        "r10_auth_scoped.yaml",
+        "r10_auth_single.yaml",
+        "r10_human.yaml",
+        "p0_documents.yaml",
+        "p0_documents_ko.yaml",
+        "p0_human.yaml"
+      ],
+      "exports": [
+        "schema_version",
+        "id",
+        "research_question",
+        "manipulated_variable",
+        "fixed_variables",
+        "max_days",
+        "overtime_ticks",
+        "seed",
+        "task_runtime",
+        "engine"
+      ],
+      "activity": "low"
+    },
+    "conf/seeds": {
+      "purpose": "Seeds",
+      "language": "json",
+      "files": 3,
+      "lines": 60,
+      "file_list": [
+        "editing.json",
+        "example.json",
+        "wording.json"
+      ],
+      "exports": [
+        "source",
+        "description",
+        "utterances"
+      ],
+      "activity": "low"
+    },
+    "docs/assets": {
+      "purpose": "Static assets",
+      "language": "json",
+      "files": 3,
+      "lines": 6077,
+      "file_list": [
+        "defensive-persona-20260915.json",
+        "irrational-persona-20260915.json",
+        "persona-placement-20260915.json"
+      ],
+      "exports": [
+        "date",
+        "study",
+        "baseline_config",
+        "seed",
+        "annotation_method",
+        "runs",
+        "common_generated_prefixes"
+      ],
+      "activity": "low"
+    },
+    "docs/research": {
+      "purpose": "Research",
+      "language": "json",
+      "files": 1,
+      "lines": 128,
+      "file_list": [
+        "enterprise_weekly_validation_2026-10-14.json"
+      ],
+      "exports": [
+        "scenario",
+        "backend",
+        "paid_api_used",
+        "agents",
+        "days",
+        "ticks",
+        "tasks",
+        "sessions",
+        "checks",
+        "all_checks_passed"
+      ],
+      "activity": "low"
+    },
+    "probes": {
+      "purpose": "Probes",
+      "language": "yaml",
+      "files": 5,
+      "lines": 75,
+      "file_list": [
+        "blocked_plan.yaml",
+        "eta_question.yaml",
+        "day2_morning_all.yaml",
+        "retry_after_refusal.yaml",
+        "stale_belief.yaml"
+      ],
+      "exports": [
+        "name",
+        "base",
+        "agent",
+        "tick",
+        "world",
+        "context",
+        "expect",
+        "repeat",
+        "refused"
+      ],
+      "activity": "low"
+    },
+    "probes/kickoff": {
+      "purpose": "Kickoff",
+      "language": "yaml",
+      "files": 5,
+      "lines": 70,
+      "file_list": [
+        "e1_organizer_first.yaml",
+        "e2_gtm_after_others.yaml",
+        "e3_gtm_t12_open.yaml",
+        "e4_e1_organizer_first_agenda.yaml",
+        "e4_e2_gtm_after_others_agenda.yaml"
+      ],
+      "exports": [
+        "name",
+        "base",
+        "agent",
+        "tick",
+        "call",
+        "speak",
+        "repeat"
+      ],
+      "activity": "low"
+    },
+    "probes/naturalness": {
+      "purpose": "Naturalness",
+      "language": "python",
+      "files": 7,
+      "lines": 1587,
+      "file_list": [
+        "judge.py",
+        "speak.py",
+        "run.py",
+        "human.py",
+        "metrics.py",
+        "reststats.py",
+        "runstats.py"
+      ],
+      "exports": [
+        "class Pair",
+        "class Match",
+        "class Matches",
+        "describe(r, w_names)",
+        "situation_of(case_file)",
+        "main()",
+        "thread_of(case, me)",
+        "speak_base(agent, thread, kind, tick)",
+        "speak_human( w, agent, view, tick, thread, kind, llm, rich=True, brief=True, voice=False, candor=False, life=False, )",
+        "one(case, variant, prepared, real, preset)"
+      ],
+      "activity": "low"
+    },
+    "probes/naturalness/cases": {
+      "purpose": "Cases",
+      "language": "yaml",
+      "files": 15,
+      "lines": 214,
+      "file_list": [
+        "s1_dm_repeat.yaml",
+        "s2_talk_loop.yaml",
+        "s3_review_meeting.yaml",
+        "s4_blame.yaml",
+        "s5_lunch_smalltalk.yaml",
+        "s6_favor.yaml",
+        "a1_r10_morning.yaml",
+        "a2a_blocked_backend.yaml",
+        "a2b_blocked_qa.yaml",
+        "a3_eta_question.yaml",
+        "a4_manager_loop.yaml",
+        "a5_lunch.yaml",
+        "a6_review_nag.yaml",
+        "a7_pressure.yaml",
+        "a8_long_blocked.yaml"
+      ],
+      "exports": [
+        "name",
+        "base",
+        "agent",
+        "tick",
+        "context",
+        "speak"
+      ],
+      "activity": "low"
+    },
+    "probes/naturalness/cases_h": {
+      "purpose": "Cases H",
+      "language": "yaml",
+      "files": 8,
+      "lines": 300,
+      "file_list": [
+        "h0_HDS-006.yaml",
+        "h0_HDS-015.yaml",
+        "h1_HDS-006.yaml",
+        "h1_HDS-015.yaml",
+        "h2_HDS-006.yaml",
+        "h2_HDS-015.yaml",
+        "h3_HDS-006.yaml",
+        "h3_HDS-015.yaml"
+      ],
+      "exports": [
+        "name",
+        "base",
+        "agent",
+        "tick",
+        "context"
+      ],
+      "activity": "low"
+    },
+    "probes/stale_context": {
+      "purpose": "Stale Context",
+      "language": "yaml",
+      "files": 5,
+      "lines": 136,
+      "file_list": [
+        "c5_return_replans.yaml",
+        "c3_returned_work.yaml",
+        "c1_planned_claim_api.yaml",
+        "c2_planned_claim_build.yaml",
+        "c4_review_credit.yaml"
+      ],
+      "exports": [
+        "name",
+        "base",
+        "agent",
+        "tick",
+        "call",
+        "planned_at",
+        "world",
+        "before",
+        "context",
+        "expect"
+      ],
+      "activity": "low"
+    },
+    "results/token_efficiency": {
+      "purpose": "Token Efficiency",
+      "language": "json",
+      "files": 5,
+      "lines": 16534,
+      "file_list": [
+        "hypothesis_analysis.json",
+        "h3_cache_parallel.json",
+        "h3_cache_sequential.json",
+        "h3_final_preflight_8.json",
+        "h3_final_preflight_32.json"
+      ],
+      "exports": [
+        "H1",
+        "H2",
+        "H3",
+        "call_types",
+        "embedding_types",
+        "method",
+        "comparison",
+        "recommended_implementations",
+        "baseline",
+        "cache_on"
+      ],
+      "activity": "low"
+    },
+    "root": {
+      "purpose": "Root package",
+      "language": "toml",
+      "files": 1,
+      "lines": 65,
+      "file_list": [
+        "pyproject.toml"
+      ],
+      "exports": [
+        "[build-system]",
+        "[project]",
+        "[project.optional-dependencies]",
+        "[dependency-groups]",
+        "[project.scripts]",
+        "[tool.hatch.build]",
+        "[tool.hatch.build.targets.wheel]",
+        "[tool.pytest.ini_options]",
+        "[tool.ruff]",
+        "[tool.ruff.lint]"
+      ],
+      "activity": "low"
+    },
+    "scripts": {
+      "purpose": "Scripts",
+      "language": "python",
+      "files": 10,
+      "lines": 1854,
+      "file_list": [
+        "token_efficiency_final_validation.py",
+        "token_efficiency_analysis.py",
+        "token_efficiency_h3_cache.py",
+        "review_release_baseline.py",
+        "app.sh",
+        "run_checkpoint_interventions.py",
+        "audit_baseline_eligibility.py",
+        "run_release_baseline.py",
+        "weekly_operations_validation.py",
+        "run_overnight.py"
+      ],
+      "exports": [
+        "efficiency(records, enabled, seconds, wall)",
+        "behavioral(loop, states, recorder)",
+        "run_arm(cfg, output, backend_name, tape, enabled, ticks, budget)",
+        "indexed(records, event)",
+        "compare_metadata(off, on)",
+        "paired(output, *, backend=\"demo\", ticks=8, workers=4, approved=False, cost_cap=0.5)",
+        "class Recorder",
+        "class TraceDemo",
+        "section_summary(calls)",
+        "duplicate_summary(rows)"
+      ],
+      "type_defs": {
+        "Recorder": "write_tick, write_checkpoint",
+        "TraceDemo": "complete, embed"
+      },
+      "activity": "low"
+    },
+    "src/conflict_sim": {
+      "purpose": "Conflict Sim",
+      "language": "python",
+      "files": 33,
+      "lines": 15261,
+      "file_list": [
+        "company.py",
+        "intervention_trial.py",
+        "run_summary.py",
+        "company_runtime.py",
+        "server.py",
+        "nightly.py",
+        "score.py",
+        "dashboard.py",
+        "experiment.py",
+        "llm.py",
+        "scenario_draft.py",
+        "usage_audit.py",
+        "models.py",
+        "operations.py",
+        "interview.py",
+        "loop.py",
+        "probe.py",
+        "tape.py",
+        "conversation.py",
+        "historical_checkpoint.py",
+        "runs.py",
+        "storage.py",
+        "claude_backend.py",
+        "cli.py",
+        "frames.py",
+        "generator.py",
+        "live.py",
+        "local_embed.py",
+        "nightly_design.py",
+        "stream.py"
+      ],
+      "exports": [
+        "class AuthorityGrant",
+        "class DiscPolicy",
+        "class CompanyAgent",
+        "class PersonaDataset",
+        "class OfficeTime",
+        "class OfficePlace",
+        "class OfficeSpec",
+        "class OrganizationIdentity",
+        "class ProjectDefinition",
+        "class OrganizationRules"
+      ],
+      "type_defs": {
+        "DemoBackend": "complete, embed, complete",
+        "DemoInterviewer": "complete",
+        "DraftBusy": "create",
+        "Loop": "restore",
+        "OfflineOnly": "complete, embed",
+        "SharedBudget": "wrap",
+        "SharedRateGate": "cool_down",
+        "Stream": "start, publish, status, before_tick, wake, control, close",
+        "Switch": "complete, embed",
+        "Tape": "complete"
+      },
+      "depends_on": [
+        "conf",
+        "src/conflict_sim/agent",
+        "src/conflict_sim/environment"
+      ],
+      "depended_by": [
+        "src/conflict_sim/agent",
+        "src/conflict_sim/environment"
+      ],
+      "activity": "low"
+    },
+    "src/conflict_sim/agent": {
+      "purpose": "Agent",
+      "language": "python",
+      "files": 8,
+      "lines": 3776,
+      "file_list": [
+        "human.py",
+        "workflow.py",
+        "agent.py",
+        "memory.py",
+        "__init__.py",
+        "human_en.py",
+        "human_ko.py",
+        "state.py"
+      ],
+      "exports": [
+        "words(language: str)",
+        "act_head(d: \"Directory\", evaluation: bool = False) -\u003e str",
+        "shared_prefix(d: Directory) -\u003e str",
+        "system(d: Directory, pid: str, head: str) -\u003e str",
+        "task_receipts(d: Directory, agent) -\u003e list[str]",
+        "evidence(agent)",
+        "speech_error(agent, text)",
+        "class Agent",
+        "class MemoryStore"
+      ],
+      "depends_on": [
+        "src/conflict_sim"
+      ],
+      "depended_by": [
+        "src/conflict_sim"
+      ],
+      "activity": "low"
+    },
+    "src/conflict_sim/environment": {
+      "purpose": "Environment",
+      "language": "python",
+      "files": 3,
+      "lines": 953,
+      "file_list": [
+        "__init__.py",
+        "office.py",
+        "org.py"
+      ],
+      "exports": [
+        "class Environment",
+        "class Office",
+        "class Org"
+      ],
+      "type_defs": {
+        "Environment": "advance",
+        "Office": "leave, kind, occupants, present, free",
+        "Org": "arrived, can, owned, participating, signers, free_slots, unfinished_prerequisites, advance, work, approve, reject, record, evaluate, drain_changes, snapshot, restore"
+      },
+      "depends_on": [
+        "src/conflict_sim"
+      ],
+      "depended_by": [
+        "src/conflict_sim"
+      ],
+      "activity": "low"
+    },
+    "src/conflict_sim/maps": {
+      "purpose": "Maps",
+      "language": "json",
+      "files": 2,
+      "lines": 2917,
+      "file_list": [
+        "company_office.json",
+        "office.json"
+      ],
+      "exports": [
+        "type",
+        "version",
+        "tiledversion",
+        "orientation",
+        "renderorder",
+        "width",
+        "height",
+        "tilewidth",
+        "tileheight",
+        "infinite"
+      ],
+      "activity": "low"
+    },
+    "viz": {
+      "purpose": "Viz",
+      "language": "typescript",
+      "files": 3,
+      "lines": 48,
+      "file_list": [
+        "package.json",
+        "tsconfig.json",
+        "vite.config.ts"
+      ],
+      "exports": [
+        "name",
+        "private",
+        "type",
+        "scripts",
+        "dependencies",
+        "devDependencies",
+        "compilerOptions",
+        "include"
+      ],
+      "activity": "low"
+    },
+    "viz/artwork/pixel-v4": {
+      "purpose": "Pixel-v4",
+      "language": "json",
+      "files": 2,
+      "lines": 211,
+      "file_list": [
+        "generation.json",
+        "prompts.json"
+      ],
+      "activity": "low"
+    },
+    "viz/public/assets/characters-v3": {
+      "purpose": "Characters-v3",
+      "language": "javascript",
+      "files": 26,
+      "lines": 9135,
+      "file_list": [
+        "manifest.json",
+        "phaser.mjs",
+        "prompts.json",
+        "agent-0.atlas.json",
+        "agent-1.atlas.json",
+        "agent-10.atlas.json",
+        "agent-11.atlas.json",
+        "agent-12.atlas.json",
+        "agent-13.atlas.json",
+        "agent-14.atlas.json",
+        "agent-15.atlas.json",
+        "agent-16.atlas.json",
+        "agent-17.atlas.json",
+        "agent-18.atlas.json",
+        "agent-19.atlas.json",
+        "agent-2.atlas.json",
+        "agent-3.atlas.json",
+        "agent-4.atlas.json",
+        "agent-5.atlas.json",
+        "agent-6.atlas.json",
+        "agent-7.atlas.json",
+        "agent-8.atlas.json",
+        "agent-9.atlas.json",
+        "build_metadata.py",
+        "gallery-data.js",
+        "preview.js"
+      ],
+      "exports": [
+        "version",
+        "generator",
+        "direction",
+        "worldTileSize",
+        "animations",
+        "characters",
+        "agentAssignments",
+        "preloadCharacters(scene, manifest, base = '/assets/characters-v3/')",
+        "registerCharacterAnimations(scene, manifest)",
+        "createCharacter(scene, manifest, id, x, y, motion = 'idle')"
+      ],
+      "activity": "low"
+    },
+    "viz/public/assets/characters-v4": {
+      "purpose": "Characters-v4",
+      "language": "javascript",
+      "files": 26,
+      "lines": 9169,
+      "file_list": [
+        "manifest.json",
+        "prompts.json",
+        "build_metadata.py",
+        "phaser.mjs",
+        "agent-0.atlas.json",
+        "agent-1.atlas.json",
+        "agent-10.atlas.json",
+        "agent-11.atlas.json",
+        "agent-12.atlas.json",
+        "agent-13.atlas.json",
+        "agent-14.atlas.json",
+        "agent-15.atlas.json",
+        "agent-16.atlas.json",
+        "agent-17.atlas.json",
+        "agent-18.atlas.json",
+        "agent-19.atlas.json",
+        "agent-2.atlas.json",
+        "agent-3.atlas.json",
+        "agent-4.atlas.json",
+        "agent-5.atlas.json",
+        "agent-6.atlas.json",
+        "agent-7.atlas.json",
+        "agent-8.atlas.json",
+        "agent-9.atlas.json",
+        "gallery-data.js",
+        "preview.js"
+      ],
+      "exports": [
+        "version",
+        "generator",
+        "direction",
+        "worldTileSize",
+        "animations",
+        "characters",
+        "agentAssignments",
+        "reference",
+        "prompts",
+        "export"
+      ],
+      "activity": "low"
+    },
+    "viz/public/assets/characters-v5": {
+      "purpose": "Characters-v5",
+      "language": "python",
+      "files": 22,
+      "lines": 9265,
+      "file_list": [
+        "build.py",
+        "manifest.json",
+        "agent-0.atlas.json",
+        "agent-1.atlas.json",
+        "agent-10.atlas.json",
+        "agent-11.atlas.json",
+        "agent-12.atlas.json",
+        "agent-13.atlas.json",
+        "agent-14.atlas.json",
+        "agent-15.atlas.json",
+        "agent-16.atlas.json",
+        "agent-17.atlas.json",
+        "agent-18.atlas.json",
+        "agent-19.atlas.json",
+        "agent-2.atlas.json",
+        "agent-3.atlas.json",
+        "agent-4.atlas.json",
+        "agent-5.atlas.json",
+        "agent-6.atlas.json",
+        "agent-7.atlas.json",
+        "agent-8.atlas.json",
+        "agent-9.atlas.json"
+      ],
+      "exports": [
+        "pose_canvas(sheet, entry)",
+        "palette(canvas)",
+        "pixelate(canvas, pal)",
+        "clean(grid)",
+        "eye_blobs(grid)",
+        "find_eyes(grid)",
+        "skin_of(grid)",
+        "eyes_of(grid, like=None)",
+        "source_eyes(canvas)",
+        "glasses_of(grid, round_frames, eyes=None)"
+      ],
+      "activity": "low"
+    },
+    "viz/public/assets/icon": {
+      "purpose": "Icon",
+      "language": "python",
+      "files": 1,
+      "lines": 101,
+      "file_list": [
+        "build.py"
+      ],
+      "exports": [
+        "tile(grid)",
+        "bubble(grid, x0, y0, x1, y1, fill, hi, tail)",
+        "draw()",
+        "svg(grid)",
+        "png(grid, scale)",
+        "main()"
+      ],
+      "activity": "low"
+    },
+    "viz/public/assets/office-v1": {
+      "purpose": "Office-v1",
+      "language": "json",
+      "files": 6,
+      "lines": 885,
+      "file_list": [
+        "manifest.json",
+        "characters-chibi-v2.atlas.json",
+        "characters.atlas.json",
+        "desk-rear.atlas.json",
+        "floors.atlas.json",
+        "furniture.atlas.json"
+      ],
+      "exports": [
+        "version",
+        "generatedAt",
+        "generator",
+        "worldTileSize",
+        "atlases",
+        "agents",
+        "notes",
+        "frames",
+        "meta"
+      ],
+      "activity": "low"
+    },
+    "viz/public/assets/office-v2": {
+      "purpose": "Office-v2",
+      "language": "javascript",
+      "files": 6,
+      "lines": 991,
+      "file_list": [
+        "manifest.json",
+        "build_metadata.py",
+        "desk-rear.atlas.json",
+        "floors.atlas.json",
+        "furniture.atlas.json",
+        "gallery-data.js"
+      ],
+      "exports": [
+        "version",
+        "export",
+        "furniture",
+        "floors",
+        "desk-rear",
+        "frame(x, y, w, h)",
+        "atlas(name, image, frames)",
+        "main()",
+        "frames",
+        "meta"
+      ],
+      "activity": "low"
+    },
+    "viz/public/assets/office-v3": {
+      "purpose": "Office-v3",
+      "language": "python",
+      "files": 5,
+      "lines": 1922,
+      "file_list": [
+        "build.py",
+        "manifest.json",
+        "desk-rear.atlas.json",
+        "floors.atlas.json",
+        "furniture.atlas.json"
+      ],
+      "exports": [
+        "tint(c, d)",
+        "mix(a, b, t)",
+        "class Sprite",
+        "floor(fill)",
+        "oak_floor()",
+        "carpet_floor()",
+        "ceramic_floor()",
+        "stone_floor()",
+        "wood_top(s, x, y, w, h, grain=True)",
+        "wood_edge(s, x, y, w)"
+      ],
+      "type_defs": {
+        "Sprite": "put, clear, rect, hline, vline, rrect, ellipse, shade, bevel, text, outline"
+      },
+      "activity": "low"
+    },
+    "viz/public/intro": {
+      "purpose": "Intro",
+      "language": "javascript",
+      "files": 3,
+      "lines": 1022,
+      "file_list": [
+        "build.py",
+        "intro.js",
+        "replay.js"
+      ],
+      "exports": [
+        "props(o)",
+        "box(o)",
+        "main(run_dir: Path)"
+      ],
+      "activity": "low"
+    },
+    "viz/scripts": {
+      "purpose": "Scripts",
+      "language": "javascript",
+      "files": 1,
+      "lines": 38,
+      "file_list": [
+        "export-pixel-assets.mjs"
+      ],
+      "activity": "low"
+    },
+    "viz/src": {
+      "purpose": "Src",
+      "language": "typescript",
+      "files": 18,
+      "lines": 4471,
+      "file_list": [
+        "messages.d.ts",
+        "prefs.ts",
+        "menu.ts",
+        "ui.ts",
+        "conversations.ts",
+        "connection.ts",
+        "walkways.ts",
+        "i18n.ts",
+        "interview.ts",
+        "world.ts",
+        "hud.ts",
+        "plans.ts",
+        "replay.ts",
+        "scene.ts",
+        "create.ts",
+        "main.ts",
+        "summary.ts",
+        "tasks.ts"
+      ],
+      "exports": [
+        "interface Task",
+        "interface TaskRecord",
+        "interface PlanItem",
+        "interface Resource",
+        "interface Hello",
+        "interface Frame",
+        "interface Event",
+        "interface Inspect",
+        "interface Status",
+        "type Control"
+      ],
+      "type_defs": {
+        "ApiError": "constructor",
+        "ConversationTab": "constructor, render",
+        "Hud": "constructor, openGraph, showTask, link, toast, select, changed",
+        "InterviewPanel": "constructor, open, start, close",
+        "OfficeScene": "constructor, preload, create, update, fit, reframe, zoomBy",
+        "PlanTab": "constructor, follow, render",
+        "Replay": "constructor, last, load, record, followed, seek, handle",
+        "Walkways": "constructor, route",
+        "World": "who, whoTitle, apply"
+      },
+      "activity": "low"
+    }
+  },
+  "dependencies": {
+    "edges": [
+      [
+        "src/conflict_sim",
+        "conf"
+      ],
+      [
+        "src/conflict_sim",
+        "src/conflict_sim/agent"
+      ],
+      [
+        "src/conflict_sim",
+        "src/conflict_sim/environment"
+      ],
+      [
+        "src/conflict_sim/agent",
+        "src/conflict_sim"
+      ],
+      [
+        "src/conflict_sim/environment",
+        "src/conflict_sim"
+      ]
+    ],
+    "entrypoints": [
+      "probes/naturalness/metrics.py",
+      "scripts/review_release_baseline.py",
+      "scripts/run_overnight.py",
+      "scripts/run_release_baseline.py",
+      "scripts/token_efficiency_h3_cache.py",
+      "scripts/weekly_operations_validation.py",
+      "viz/public/assets/characters-v3/build_metadata.py",
+      "viz/public/assets/characters-v4/build_metadata.py",
+      "viz/public/assets/icon/build.py",
+      "viz/public/assets/office-v2/build_metadata.py",
+      "viz/public/assets/office-v3/build.py",
+      "viz/public/intro/build.py"
+    ],
+    "most_depended": [
+      "src/conflict_sim",
+      "conf",
+      "src/conflict_sim/agent",
+      "src/conflict_sim/environment",
+      "conf/company",
+      "conf/environment/office",
+      "conf/environment/org",
+      "conf/experiments",
+      "conf/experiments/c16",
+      "conf/experiments/gpt-luna"
+    ],
+    "isolated": [
+      "conf/company",
+      "conf/environment/office",
+      "conf/environment/org",
+      "conf/experiments",
+      "conf/experiments/c16",
+      "conf/experiments/gpt-luna",
+      "conf/experiments/gpt-luna-irrational",
+      "conf/experiments/gpt-luna-irrational-system",
+      "conf/personas",
+      "conf/relations",
+      "conf/research",
+      "conf/scenario",
+      "conf/scenario/company_c15",
+      "conf/seeds",
+      "docs/assets",
+      "docs/research",
+      "probes",
+      "probes/kickoff",
+      "probes/naturalness",
+      "probes/naturalness/cases",
+      "probes/naturalness/cases_h",
+      "probes/stale_context",
+      "results/token_efficiency",
+      "root",
+      "scripts",
+      "src/conflict_sim/maps",
+      "viz",
+      "viz/artwork/pixel-v4",
+      "viz/public/assets/characters-v3",
+      "viz/public/assets/characters-v4",
+      "viz/public/assets/characters-v5",
+      "viz/public/assets/icon",
+      "viz/public/assets/office-v1",
+      "viz/public/assets/office-v2",
+      "viz/public/assets/office-v3",
+      "viz/public/intro",
+      "viz/scripts",
+      "viz/src"
+    ]
+  },
+  "git": {},
+  "hints": {
+    "add_feature": "Start from entrypoint probes/naturalness/metrics.py",
+    "test_command": "pytest",
+    "env_vars": [
+      "ALLOW_PAID_API_EXPERIMENTS",
+      "ANTHROPIC_API_KEY",
+      "CONFLICT_CRAFT_INTEGRATION",
+      "OPENAI_API_KEY"
+    ]
+  },
+  "architecture": {},
+  "scan": {
+    "lightweight": [
+      "docs/assets/persona-placement-20260915.json (large)",
+      "results/token_efficiency/h3_final_preflight_32.json (large)",
+      "viz/public/assets/characters-v3/gallery-data.js (minified)",
+      "viz/public/assets/characters-v4/gallery-data.js (minified)",
+      "viz/public/assets/office-v2/gallery-data.js (minified)",
+      "viz/public/intro/replay.js (minified)"
+    ]
+  }
+}

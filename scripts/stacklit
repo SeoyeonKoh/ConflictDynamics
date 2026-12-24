@@ -1,0 +1,4 @@
+#!/bin/sh
+repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export STACKLIT_MAP_ICONS=off
+exec "$repo_dir/.local-tools/node_modules/.bin/stacklit" "$@"
