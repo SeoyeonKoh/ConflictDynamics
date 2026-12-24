@@ -3,7 +3,6 @@ body.create-page { overflow-x: hidden; overflow-y: auto; min-height: 100%; backg
 .create-page a { color: var(--signal); text-decoration: none; }
 .create-page a:hover { text-decoration: underline; }
 .cg-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.cg-nav .spacer { flex: 1; }
 
 /* ---- start screen ---- */
 .cg-start { width: min(680px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 64px; display: flex; flex-direction: column; gap: 16px; }

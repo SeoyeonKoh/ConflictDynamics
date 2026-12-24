@@ -7,7 +7,7 @@ import { t, type Key } from './i18n';
 import { applyTheme, getLang } from './prefs';
 import { runName, runParts, runPath, type IdleKind, type Summary } from './runs';
 import { dayClock } from './time';
-import { ApiError, ICONS, api, h, langSwitch, navPill, notice } from './ui';
+import { ApiError, ICONS, api, h, navPill, notice } from './ui';
 
 const REFRESH_S = 5;
 const IDLE: [IdleKind, Key, Key][] = [
@@ -229,10 +229,9 @@ function render() {
     href: liveId ? `/view.html?live=${encodeURIComponent(liveId)}` : `/view.html?replay=${encodeURIComponent(run)}`,
     icon: liveId ? ICONS.live : ICONS.replay, label: t(liveId ? 'smToLive' : 'smToReplay'),
   }] : [])]);
-  const lang = langSwitch(() => render());
   const state = data ? h('span', { class: `sm-state ${data.status}` }, STATE[data.status] ? t(STATE[data.status]) : data.status) : null;
   const head = h('header', { class: 'sm-head' },
-    h('div', { class: 'sm-nav' }, nav, h('span', { class: 'spacer' }), run ? exportPill() : null, lang),
+    h('div', { class: 'sm-nav' }, nav, h('span', { class: 'spacer' }), run ? exportPill() : null),
     run ? h('p', { class: 'sm-kicker' }, t('smTitle')) : null,
     h('h1', { title: run ?? '' }, run ? runName(run) : t('smTitle')),
     run ? h('p', { class: 'sm-sub' }, runParts(run).experiment) : null,

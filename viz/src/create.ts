@@ -5,7 +5,7 @@ import { t, translate, type Key } from './i18n';
 import { applyTheme, getLang } from './prefs';
 import { closeToast, confetti, openToast, revealText, shake, skeleton, successCheck, swapIcon, swapText } from './motion';
 import { duration, hm, OVERTIME, shortClock } from './time';
-import { api, ApiError, dialog, h, ICONS, langSwitch, navPill, paidTag, searchBox, segmented } from './ui';
+import { api, ApiError, dialog, h, ICONS, navPill, paidTag, searchBox, segmented } from './ui';
 
 applyTheme();
 translate();
@@ -91,12 +91,10 @@ const errorText = (error: unknown) => {
   return SERVER_ERRORS[message] ? t(SERVER_ERRORS[message]) : message;
 };
 
-/** The top of every generator screen: the page nav capsule on the left, the language switch on the
- * right. Switching language reloads, since every screen here is built once from `t()`. */
+/** The top of every generator screen: the page nav capsule. */
 function topNav(withList: boolean): HTMLElement {
   return h('div', { class: 'cg-nav' }, navPill([{ href: '/', icon: ICONS.home, label: t('menu') },
-    ...(withList ? [{ href: '/create.html', icon: ICONS.list, label: t('draftList') }] : [])]),
-  h('span', { class: 'spacer' }), langSwitch(() => location.reload()));
+    ...(withList ? [{ href: '/create.html', icon: ICONS.list, label: t('draftList') }] : [])]));
 }
 
 function toast(children: (Node | string)[], kind = '') {
@@ -261,7 +259,7 @@ async function work(id: string) {
   const mode = h('span', { class: 'cg-mode' });
   const bar = h('header', { class: 'cg-bar' }, navPill([{ href: '/', icon: ICONS.home, label: t('menu') },
     { href: '/create.html', icon: ICONS.list, label: t('draftList') }]),
-  gooeyPlus(), h('div', { class: 'cg-title' }, title, mode), langSwitch(() => location.reload()));
+  gooeyPlus(), h('div', { class: 'cg-title' }, title, mode));
 
   const log = h('div', { class: 'cg-log', 'aria-live': 'polite' });
   const chips = h('div', { class: 'cg-chips' });
