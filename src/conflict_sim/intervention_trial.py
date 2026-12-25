@@ -181,7 +181,10 @@ class SharedBudget:
     reservation until process end; a restart detects unknown charges and halts.
     """
 
-    def __init__(self, root, cap, run_cap):
+    def __init__(self, root, cap, run_cap, *, empty_response_attempts=2):
+        if not 1 <= empty_response_attempts <= 4:
+            raise ValueError("Empty response attempts must be bounded between 1 and 4")
+        self.empty_response_attempts = empty_response_attempts
         self.root, self.cap, self.run_cap = root, cap, run_cap
         self.lock = threading.Lock()
         self.reservations = {}
@@ -231,12 +234,15 @@ class SharedBudget:
                 started = time.monotonic()
                 succeeded = False
                 try:
-                    for empty_attempt in range(2):
+                    for empty_attempt in range(budget.empty_response_attempts):
                         try:
                             result = getattr(raw, method)(*args, **kwargs)
                             break
                         except LLMError as exc:
-                            if empty_attempt or "empty content" not in str(exc):
+                            if (
+                                empty_attempt + 1 >= budget.empty_response_attempts
+                                or "empty content" not in str(exc)
+                            ):
                                 raise
                             with budget.lock:
                                 spent = budget.previous + sum(b._spent() for b in budget.backends)

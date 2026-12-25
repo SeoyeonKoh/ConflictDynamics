@@ -214,6 +214,18 @@ def choose_next_min_tick(cfg, checkpoint, gate):
 
 def run(root, plan, max_baselines):
     batch = Batch(root, plan)
+    # Operational retry only: unchanged prompt/model/Flex, bounded and fully charged.
+    batch.budget.empty_response_attempts = 4
+    atomic(
+        root / "RETRY_POLICY.json",
+        {
+            "max_attempts_including_initial": 4,
+            "only_error": "empty content",
+            "same_prompt_model_and_tier": True,
+            "no_speech_skip_or_replacement": True,
+            "usage_audited_for_every_response": True,
+        },
+    )
     notes = load(root / "NOTES.json", [])
     started = time.monotonic()
 

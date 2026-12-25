@@ -179,3 +179,31 @@ def test_budget_change_requires_explicit_approval_and_retains_history(tmp_path):
     history = json.loads((tmp_path / "BUDGET_REVISIONS.json").read_text())
     assert history[0]["before"]["aggregate_token_cap"] == 5_335_351
     assert history[0]["after"]["aggregate_token_cap"] == 19_335_351
+
+
+def test_opt_in_four_exact_flex_attempts_preserve_prompt_and_charge_each(tmp_path):
+    from test_llm import client_for, completion, httpx
+
+    from conflict_sim.intervention_trial import SharedBudget
+    from conflict_sim.llm import OpenAIBackend
+    from conflict_sim.nightly_design import build_condition
+
+    requests = []
+
+    def respond(request):
+        requests.append(json.loads(request.content))
+        return httpx.Response(
+            200, json=completion("" if len(requests) < 4 else "Generated response.")
+        )
+
+    cfg = build_condition("D", 1400, "openai")
+    with client_for(respond) as client:
+        raw = OpenAIBackend(client, flex=True, flex_fallback=False)
+        budget = SharedBudget(tmp_path, 9_000_000, 9_000_000, empty_response_attempts=4)
+        answer = budget.wrap(raw, cfg, tmp_path).complete(
+            system="Employee", prompt="Conversation", model="m", temperature=0.8, json_mode=False
+        )
+    assert answer == "Generated response."
+    assert len(requests) == 4 and all(r == requests[0] for r in requests)
+    assert requests[0]["service_tier"] == "flex"
+    assert raw.usage["speak"]["calls"] == 4 and not budget.reservations
