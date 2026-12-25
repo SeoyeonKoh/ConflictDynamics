@@ -15,8 +15,10 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
+from typing import Literal
 from zoneinfo import ZoneInfo
 
 import yaml
@@ -48,6 +50,8 @@ REPO = Path(__file__).resolve().parents[2]
 class Plan(BaseModel):
     model_config = ConfigDict(extra="forbid")
     schema_version: int = 1
+    revision: Literal["v15", "v16"] = "v15"
+    budget_parent: str | None = None
     base_scenario: str = BASE
     seeds: list[int] = Field(min_length=3, max_length=3)
     conditions: list[str] = ["A", "B", "C", "D"]
@@ -75,8 +79,11 @@ class Plan(BaseModel):
     @model_validator(mode="after")
     def fixed_design(self):
         if (
-            set(self.conditions) != set(CONDITIONS)
-            or len(self.conditions) != 4
+            (
+                self.conditions != ["D"]
+                if self.revision == "v16"
+                else set(self.conditions) != set(CONDITIONS) or len(self.conditions) != 4
+            )
             or len(set(self.seeds)) != 3
             or self.observation_ticks != 96
             or self.intervention_states != 5
@@ -135,6 +142,17 @@ def extract(folder, after=0):
     ]
     public.sort(key=lambda u: (u["timestamp"], u["id"]))
     tasks = summary.get("tasks", {})
+    cfg = load(folder / "resolved_config.json", {})
+    specs = {t["id"]: t for t in cfg.get("environment", {}).get("org", {}).get("tasks", [])}
+    observed_tasks = {
+        key: t
+        for key, t in tasks.items()
+        if t.get("activation")
+        or specs.get(key, {}).get("arrives") is None
+        or specs[key]["arrives"] < summary.get("ticks", 0)
+    }
+    chosen = {key: t for key, t in tasks.items() if t.get("activation")}
+
     returns = [r for t in tasks.values() for r in t.get("rejections", []) if r["tick"] >= after]
     revision = sum(r.get("actual_revision_work_ticks", 0) for r in returns)
     candidates = []
@@ -155,8 +173,9 @@ def extract(folder, after=0):
         "public_generated_utterances": len(public),
         "actual_returns": len(returns) if summary else None,
         "actual_revision_minutes": revision * 15 if summary else None,
-        "task_completion": sum(t.get("lifecycle") == "done" for t in tasks.values()) / len(tasks)
-        if tasks
+        "task_completion": sum(t.get("lifecycle") == "done" for t in observed_tasks.values())
+        / len(observed_tasks)
+        if observed_tasks
         else None,
         "overdue_tasks": sum(t.get("status") == "overdue" for t in tasks.values()),
         "relationship_conflict": None,
@@ -165,6 +184,12 @@ def extract(folder, after=0):
         "recurrence": None,
         "state_accuracy": None,
         "semantic_review": "pending",
+        "activated_local_tasks": len(chosen),
+        "actual_local_choice_work_minutes": sum(
+            sum(t.get("worked_by", {}).values()) for t in chosen.values()
+        )
+        * 15,
+        "observed_task_denominator": len(observed_tasks),
         "candidate_contacts": len({c["utterance"]["conversation_id"] for c in candidates}),
         "candidate_task_conflict_day1": any(c["utterance"]["timestamp"] < 32 for c in candidates),
         "candidate_count": len(candidates),
@@ -188,6 +213,7 @@ def extract(folder, after=0):
                 "repair or renewed escalation",
             ],
             "all_scene_semantics_pending": True,
+            "actual_choice_work": chosen,
             "instruction": "Link original quote/time and "
             "fork_points/next-tick-NNN.json.gz for work state; "
             "do not treat documents as actual agreement. Review surrounding dialogue.",
@@ -306,6 +332,7 @@ class Batch:
         self.root, self.plan = root, plan
         self.stop = threading.Event()
         self.lock = threading.RLock()
+        self.score_lock = threading.Lock()
         self.rate = SharedRateGate(plan.max_in_flight)
         self.budget = SharedBudget(root, plan.aggregate_token_cap, plan.per_run_token_cap)
         self.state = load(root / "STATUS.json", {"sets": {}, "jobs": {}, "alerts": []})
@@ -326,7 +353,9 @@ class Batch:
             completed = sum(j.get("status") == "completed" for j in self.state["jobs"].values())
             done_sets = sum(s.get("complete", False) for s in self.state["sets"].values())
             durations = [s["seconds"] for s in self.state["sets"].values() if s.get("complete")]
-            remaining = 18 - done_sets
+            planned_sets = 16 if self.plan.revision == "v16" else 18
+            planned_jobs = len(self.plan.conditions) * 3 + 60
+            remaining = planned_sets - done_sets
             eta = (
                 datetime.now(KST) + timedelta(seconds=(sum(durations) / len(durations)) * remaining)
                 if durations
@@ -338,19 +367,25 @@ class Batch:
                     "no cap increase."
                 )
             usage = usage_in(self.root)
-            projected_tokens = (usage["total"] / completed * 72) if completed else None
+            projected_tokens = (usage["total"] / completed * planned_jobs) if completed else None
             if projected_tokens and projected_tokens > self.plan.aggregate_token_cap:
                 self.alert(
                     "Projected 72-run token usage exceeds approved ceiling; cap remains unchanged."
                 )
             self.state.update(
                 projected_full_plan_tokens=projected_tokens,
+                baseline_completed=sum(
+                    j.get("status") == "completed"
+                    for name, j in self.state["jobs"].items()
+                    if name.startswith("baseline/")
+                ),
+                baseline_planned=len(self.plan.conditions) * 3,
                 completed_jobs=completed,
-                planned_jobs=72,
+                planned_jobs=planned_jobs,
                 completed_sets=done_sets,
-                planned_sets=18,
+                planned_sets=planned_sets,
                 remaining_sets=remaining,
-                remaining_baseline_sets=3
+                remaining_baseline_sets=(1 if self.plan.revision == "v16" else 3)
                 - sum(
                     s.get("complete", False)
                     for k, s in self.state["sets"].items()
@@ -381,9 +416,13 @@ class Batch:
                     }
                 )
         lines = [
-            "# 야간 실험 결과",
+            "# 자동 실험 결과",
             "",
-            f"완료: {self.state['completed_jobs']}/72회 · {self.state['completed_sets']}/18세트",
+            f"베이스라인 {self.state.get('baseline_completed', 0)}/"
+            f"{len(self.plan.conditions) * 3}회 완료. "
+            "개입은 별도 의미 검토와 시작 상태 확보 후에만 실행.",
+            f"완료: {self.state['completed_jobs']}/{self.state['planned_jobs']}회 · "
+            f"{self.state['completed_sets']}/{self.state['planned_sets']}실행 묶음",
             f"상태: {self.state['status']} · ETA: {self.state.get('eta_kst') or '계산 대기'}",
             "",
             "|실험|상태|반려|실제 수정(분)|공개 관계 갈등|",
@@ -487,7 +526,7 @@ class Batch:
                 self.state["observed_tick_progress"] = sum(
                     96 if j.get("status") == "completed" else j.get("observed_ticks", 0)
                     for j in self.state["jobs"].values()
-                ) / (72 * 96)
+                ) / ((len(self.plan.conditions) * 3 + 60) * 96)
                 atomic(self.root / "STATUS.json", self.state)
             # Independent engine-state time series, no judgments, no extra model calls.
             with (folder / "observations.jsonl").open("a") as stream:
@@ -570,7 +609,12 @@ class Batch:
                     },
                 )
             if status == "completed" and self.plan.craft:
-                self.score(folder)
+                with self.score_lock:
+                    self.score(folder)
+                public_score = load(folder / "public-scores.json", {})
+                if public_score:
+                    m["craft_public_metrics"] = public_score["metrics"]
+                    atomic(folder / "automatic_metrics.json", m)
             reason = load(folder / "paused.json", {}).get("reason")
         except Exception as exc:
             status = "failed"
@@ -600,7 +644,7 @@ class Batch:
         try:
             with (folder / "craft_observer.log").open("w") as out:
                 r = subprocess.run(
-                    [sys.executable, "-m", "conflict_sim.score", str(folder)],
+                    [sys.executable, "-m", "conflict_sim.score", "--public-only", str(folder)],
                     stdout=out,
                     stderr=subprocess.STDOUT,
                     timeout=180,
@@ -622,7 +666,7 @@ class Batch:
                 "complete": all(done),
                 "seconds": time.monotonic() - started,
                 "completed_runs": sum(done),
-                "planned_runs": 4,
+                "planned_runs": len(jobs),
                 "usage_at_end": usage_in(self.root),
                 "timing": timing(self.root),
             }
@@ -636,11 +680,15 @@ class Batch:
         return all(done) and self.allowed()
 
     def run(self):
-        for repeat, seed in enumerate(self.plan.seeds):
-            # Rotate order across repeats; same seed and all other models/settings controlled.
-            order = self.plan.conditions[repeat:] + self.plan.conditions[:repeat]
+        groups = [
+            [(seed, c) for c in self.plan.conditions[i:] + self.plan.conditions[:i]]
+            for i, seed in enumerate(self.plan.seeds)
+        ]
+        if self.plan.revision == "v16":
+            groups = [[(seed, "D") for seed in self.plan.seeds]]
+        for repeat, pairs in enumerate(groups):
             jobs = []
-            for condition in order:
+            for seed, condition in pairs:
                 cfg = build_condition(
                     condition,
                     seed,
@@ -657,6 +705,10 @@ class Batch:
                         for k in ("model_decide", "model_speak", "model_embed")
                     }
                 )
+                if self.plan.revision == "v16":
+                    from .local_decisions import configure_v16
+
+                    cfg = configure_v16(cfg)
                 parent = self.root / "baselines" / f"seed-{seed}-{condition}"
                 if not parent.exists():
                     parent.mkdir(parents=True)
@@ -695,7 +747,7 @@ class Batch:
         atomic(
             self.root / "REVIEW_QUEUE.json",
             {
-                "completed_baselines": 12,
+                "completed_baselines": len(self.plan.conditions) * 3,
                 "reviewed_eligible_states": len(gates),
                 "required_states": 5,
                 "independent_source_runs": [str(b) for b, g in gates],
@@ -744,6 +796,45 @@ class Batch:
         return "completed"
 
 
+@contextmanager
+def family_budget(root, plan):
+    if plan.budget_parent is None:
+        if plan.revision == "v16" and plan.backend != "demo":
+            raise ValueError("v16 must inherit the existing budget")
+        yield
+        return
+    parent = Path(plan.budget_parent).absolute()
+    if not parent.is_relative_to(REPO / "runs") or not (parent / "STATUS.json").exists():
+        raise ValueError("Budget parent must be an existing local experiment")
+    with (parent / ".budget-family.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("Budget family is in use") from None
+        used = usage_in(parent)["total"]
+        siblings = []
+        for file in parent.parent.glob("*/plan.json"):
+            other = load(file, {})
+            if file.parent != root and other.get("budget_parent") == str(parent):
+                used += usage_in(file.parent)["total"]
+                siblings.append(str(file.parent))
+                if load(file.parent / "budget_reservations.json", {}).get("in_flight"):
+                    raise ValueError("Sibling has unsettled API reservations")
+        if used + plan.aggregate_token_cap > 36_000_000:
+            raise ValueError("Inherited budget ceiling would be exceeded")
+        atomic(
+            root / "budget_lineage.json",
+            {
+                "parent": str(parent),
+                "prior_used_tokens": used,
+                "child_cap": plan.aggregate_token_cap,
+                "family_cap": 36_000_000,
+                "siblings": siblings,
+            },
+        )
+        yield
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=["preview", "start", "resume", "status", "stop"])
@@ -769,7 +860,7 @@ def main(argv=None):
             json.dumps(
                 {
                     "plan": plan.model_dump(mode="json"),
-                    "baseline_runs": 12,
+                    "baseline_runs": len(plan.conditions) * 3,
                     "conditional_intervention_runs": 60,
                     "free_bytes": shutil.disk_usage(root.parent).free,
                     "api_calls": 0,
@@ -786,7 +877,7 @@ def main(argv=None):
     if a.action == "resume" and not (root / "plan.json").exists():
         raise FileNotFoundError("No existing plan")
     root.mkdir(parents=True, exist_ok=True)
-    with (root / ".batch.lock").open("w") as lock:
+    with (root / ".batch.lock").open("w") as lock, family_budget(root, plan):
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:

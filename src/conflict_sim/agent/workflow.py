@@ -10,6 +10,9 @@ def evidence(agent):
 
 
 def speech_error(agent, text):
+    if agent.config.cost_attribution_grounding:
+        if error := cost_claim_error(agent, text):
+            return error
     for rule in agent.config.workflow_speech_rules:
         row = agent._task_receipts.get(rule.task)
         if row is None:
@@ -41,7 +44,14 @@ def bias_context(agent):
     # Only personally borne, observed costs activate the tendency. No invented grievances.
     own = [r for r in agent._task_receipts.values() if r.get("owner") == agent.name]
     returns = sum(len(r.get("rejections", [])) for r in own)
-    ticks = sum(r.get("actual_revision_work_ticks", 0) for r in own)
+    ticks = (
+        sum(
+            r.get("actual_revision_work_by", {}).get(agent.name, 0)
+            for r in agent._task_receipts.values()
+        )
+        if agent.config.cost_attribution_grounding
+        else sum(r.get("actual_revision_work_ticks", 0) for r in own)
+    )
     exposure = (
         min(1.0, ticks / spec.minimum_actual_revision_ticks)
         if returns >= spec.minimum_returns
@@ -86,3 +96,45 @@ def bias_context(agent):
             "own words and appraisal; no grievance, emotion or ending is required."
         ),
     }
+
+
+def cost_claim_error(agent, text):
+    """Check explicit numeric self-cost and named return claims; never infer sentiment."""
+    rows = list(agent._task_receipts.values())
+    complete = [
+        r
+        for r in rows
+        if "actual_revision_work_by" in r
+        and sum(r["actual_revision_work_by"].values()) == r.get("actual_revision_work_ticks", 0)
+    ]
+    if not complete:
+        return None
+    personal = sum(r["actual_revision_work_by"].get(agent.name, 0) for r in complete)
+    patterns = (
+        r"\bI(?:['’]ve| have)?\s+(?:already\s+)?(?:spent|used|logged)"
+        r"\s+(\d+)\s+revision\s+(?:ticks|blocks)",
+        r"\bmy (?:review|revision)\s+(?:has\s+)?(?:already\s+)?(?:taken|used|cost)"
+        r"\s+(\d+)\s+revision\s+ticks",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, text, re.I)
+        if match and int(match[1]) > personal:
+            return (
+                f"Your received records show {personal} actual revision ticks performed by you. "
+                "Do not describe another worker's revision time as your personal work. "
+                "Keep any disagreement or opinion; correct only the factual cost attribution."
+            )
+    for row in complete:
+        if row["task"] == "X-plan-rework" and not row.get("rejections"):
+            if re.search(
+                r"(?:returned (?:the |my |our )?responsibility.options draft|"
+                r"(?:the )?returned responsibility.options draft)",
+                text,
+                re.I,
+            ):
+                return (
+                    "The observed responsibility-options task has zero actual returns. "
+                    "Preparation/adaptation work is not return-induced revision. "
+                    "Correct only this factual claim; tone and judgment remain your choice."
+                )
+    return None

@@ -193,6 +193,7 @@ class TaskSpec(ValidatedModel):
     named_review_only: bool = False  # peer content review; manager escalation still applies
     revision_effort_ticks: int = Field(default=1, ge=1)
     track_revision_cost: bool = False
+    track_cost_workers: bool = False
     handoff_to: list[NonEmptyText] = []
     authority_scope: NonEmptyText | None = None
     # A deliverable: the document finishing the task produces (its form) and what review checks.
@@ -470,6 +471,8 @@ class Config(ValidatedModel):
     workflow_receipt_catchup: bool = False
     cognitive_bias: dict[str, CognitiveBiasSpec] = {}
     experience_protocol: bool = False
+    cost_attribution_grounding: bool = False
+    local_decisions_enabled: bool = False
     organizational_kpis: dict[str, list[str]] = {}
     workflow_speech_rules: list[WorkflowSpeechRule] = []
     conversation_recall_days: int = Field(default=1, ge=1, le=7)

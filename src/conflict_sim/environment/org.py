@@ -33,6 +33,7 @@ class Task:
     review_tick: int | None = None
     approved_by: str | None = None
     approval_note: str | None = None
+    activation: dict | None = None
     rejections: list[dict] = field(default_factory=list)  # {"by", "tick", "note"}
     summary: str | None = None  # the owner's account of what was delivered
     document: str | None = None  # the deliverable, for a task that produces one
@@ -101,7 +102,11 @@ class Task:
             "worked_by": dict(self.worked_by),
             "rejections": list(self.rejections),
         }
-        return fields | {"progress": self.progress, "status": self.status}
+        return (
+            fields
+            | {"progress": self.progress, "status": self.status}
+            | ({"activation": dict(self.activation)} if self.activation else {})
+        )
 
     def legacy_snapshot(self) -> dict:
         """Stable reader view retained for the original six-agent demo."""
@@ -121,6 +126,9 @@ class Task:
         }
 
     def restore(self, data: dict) -> None:
+        self.activation = data.get("activation")
+        if self.activation:
+            self.spec = self.spec.model_copy(update={"arrives": self.activation["tick"]})
         for name in self.STATE:
             if name in data:
                 setattr(self, name, data[name])
@@ -277,7 +285,12 @@ class Org:
         task.worked = round(task.worked + rate, 6)  # rounded: five 0.2s must make exactly 1
         if task.spec.track_revision_cost and task.rejections:
             row = task.rejections[-1]
-            row["actual_revision_work_ticks"] = sum(task.worked_by.values()) - row["work_ticks_at_return"]
+            row["actual_revision_work_ticks"] = (
+                sum(task.worked_by.values()) - row["work_ticks_at_return"]
+            )
+            if actor is not None and task.spec.track_cost_workers:
+                by = row.setdefault("actual_revision_work_by", {})
+                by[actor] = by.get(actor, 0) + 1
         if task.worked < task.spec.effort_ticks:
             return
         if task.spec.reviewers and task.spec.authority_scope is not None:
@@ -300,9 +313,13 @@ class Org:
     def reject(self, task: Task, actor: str | None = None, note: str | None = None, tick=None):
         row = {"by": actor, "tick": tick, "note": note}
         if task.spec.track_revision_cost:
-            row.update(work_ticks_at_return=sum(task.worked_by.values()),
-                       actual_revision_work_ticks=0,
-                       required_effective_revision_ticks=task.spec.revision_effort_ticks)
+            row.update(
+                work_ticks_at_return=sum(task.worked_by.values()),
+                actual_revision_work_ticks=0,
+                required_effective_revision_ticks=task.spec.revision_effort_ticks,
+            )
+        if task.spec.track_cost_workers:
+            row["actual_revision_work_by"] = {}
         task.rejections.append(row)
         task.lifecycle = "in_progress"
         task.worked = task.spec.effort_ticks - task.spec.revision_effort_ticks

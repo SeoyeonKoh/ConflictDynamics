@@ -90,6 +90,14 @@ class Directory:
         for t in tasks:
             group = t.group.split(" ", 1)[-1] if t.group else None
             self.title[t.id] = f"{group} - {t.description}" if group else t.description
+        # Display labels are reversible even when two tasks share a description.
+        counts = {}
+        for title in self.title.values():
+            counts[title] = counts.get(title, 0) + 1
+        self.title = {
+            tid: (f"{title} [{tid}]" if counts[title] > 1 else title)
+            for tid, title in self.title.items()
+        }
         self.by_name = {v: k for k, v in self.name.items()}
         self.by_title = {v: k for k, v in self.title.items()}
         # Any task id in engine text, with the particle after it (the scenario's own ids too,
@@ -322,6 +330,21 @@ def task_receipts(d: Directory, agent) -> list[str]:
             status += "; " + _clip(d.humanize(row["summary"]), 400)
         if row.get("rejections"):
             status += "; actual returns: " + d.humanize(str(row["rejections"]))
+        if row.get("actual_revision_work_by") is not None:
+            by = row["actual_revision_work_by"]
+            team = {a.name for a in agent.config.agents if a.department == agent.spec.department}
+            out.append(
+                "Revision work performed by: "
+                + str({d.who(k): v for k, v in by.items()})
+                + f"; personally performed={by.get(agent.name, 0)} ticks; own team="
+                + str(sum(v for k, v in by.items() if k in team))
+                + " ticks. The reviewer requested correction; the reviewer did not necessarily perform it."
+            )
+        if row.get("activation"):
+            out.append(
+                "Incremental queue created by an actual local choice: "
+                + d.humanize(str(row["activation"]))
+            )
         if "actual_work_ticks" in row:
             status += (
                 f"; actual work={row['actual_work_ticks']} ticks; "

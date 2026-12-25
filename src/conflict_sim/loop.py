@@ -116,6 +116,7 @@ class Loop:
     meeting_notes: dict[str, list[str]] = field(default_factory=dict, init=False)  # last meeting
     scheduled_end: dict[str, int] = field(default_factory=dict)
     requests: dict[str, dict] = field(default_factory=dict)
+    local_choices: dict[str, dict] = field(default_factory=dict)
 
     def __post_init__(self):
         self.by_name = {agent.name: agent for agent in self.agents}
@@ -193,6 +194,10 @@ class Loop:
         for task_id, change in self.env.advance(tick):
             self._log(tick, "task", actor=task_id, payload={"change": change})
             self._notice(task_id, change, tick)
+        if self.cfg.local_decisions_enabled:
+            from .local_decisions import decide_local_work
+
+            decide_local_work(self, tick)
         self._record_ignored(tick)
         if phase == "arrival":
             if not self.cfg.weekly_operations:
@@ -419,6 +424,11 @@ class Loop:
             "rejected": {n: r.model_dump() for n, r in self.rejected.items()},
             "scheduled_end": dict(self.scheduled_end),
             **({"requests": self.requests} if self.cfg.weekly_operations else {}),
+            **(
+                {"local_choices": dict(self.local_choices)}
+                if self.cfg.local_decisions_enabled
+                else {}
+            ),
         }
 
     def restore(self, data: dict, memory: dict[str, tuple[list[MemoryRecord], dict]]) -> None:
@@ -443,6 +453,7 @@ class Loop:
         self.rejected = {n: Rejected.model_validate(r) for n, r in data["rejected"].items()}
         self.scheduled_end = dict(data.get("scheduled_end", {}))
         self.requests = dict(data.get("requests", {}))
+        self.local_choices = dict(data.get("local_choices", {}))
         self.meeting_notes = dict(data.get("meeting_notes", {}))
         self.live = {}
         self.busy = dict(data.get("busy", {}))
@@ -595,7 +606,7 @@ class Loop:
         if not self.cfg.task_receipts_enabled:
             return
         task = self.env.org.tasks[task_id]
-        recipients = set(task.workers) | set(task.spec.reviewers)
+        recipients = set(task.workers) | set(task.spec.reviewers) | set(task.spec.handoff_to)
         if task.owner in self.env.org.manager:
             recipients.add(self.env.org.manager[task.owner])
         recipients |= {
@@ -632,6 +643,20 @@ class Loop:
                 "A justified return may be legitimate; "
                 "cost alone does not imply blame or bad intent.",
             )
+        if self.cfg.cost_attribution_grounding:
+            by = {}
+            for rejection in task.rejections:
+                for person, count in rejection.get("actual_revision_work_by", {}).items():
+                    by[person] = by.get(person, 0) + count
+            receipt.update(
+                actual_work_by=dict(task.worked_by),
+                actual_revision_work_by=by,
+                unattributed_revision_ticks=max(
+                    0, receipt.get("actual_revision_work_ticks", 0) - sum(by.values())
+                ),
+            )
+            if task.activation:
+                receipt["activation"] = dict(task.activation)
         for name in sorted(n for n in recipients if n in self.env.org.agents):
             self.agent(name).receive_task_receipt(receipt)
         self._log(
