@@ -146,7 +146,7 @@ def record_experience(loop):
                     "task": task.id,
                     "source_key": task.id,
                     "exposure_units": units,
-                    "facts": facts,
+                    "facts": facts | ({"caused_by": task.activation} if task.activation else {}),
                     "interpretation": "Observed cost/risk only; no evidence of hostile intent.",
                 }
                 agent._experienced_events[eid] = row
@@ -156,6 +156,6 @@ def record_experience(loop):
                     importance=5,
                     valence=0,
                     arousal=0,
-                    subjects=[],
+                    subjects=[task.activation["by"]] if task.activation else [],
                 )
                 loop._log(tick, "organizational_experience", actor=lead, payload=row)
