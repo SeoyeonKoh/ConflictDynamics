@@ -320,6 +320,37 @@ def task_receipts(d: Directory, agent) -> list[str]:
             "Observed team cost/risk, not hostile intent: " + str(e)
             for e in list(agent._experienced_events.values())[-8:]
         )
+    if agent.config.decision_scope_grounding:
+        out.append(
+            "Current factual ledger. Estimated effort is not elapsed time; different task/round IDs are different scopes:"
+        )
+        for receipt in agent._task_receipts.values():
+            if receipt.get("accepted_work_ticks") is not None and (
+                receipt["task"].startswith(("L-", "X-"))
+                or receipt["task"] in {"W-003", "Q-staffing"}
+            ):
+                out.append(
+                    str(
+                        {
+                            k: receipt.get(k)
+                            for k in (
+                                "task",
+                                "status_as_of_tick",
+                                "scope",
+                                "effort_estimate_ticks",
+                                "accepted_work_ticks",
+                                "actual_work_by",
+                                "completed",
+                                "activation",
+                            )
+                        }
+                    )
+                )
+        out.append(
+            "Do not call a new pending clarification completed because an older round is done. "
+            "An older cost-threshold event is not the latest cumulative total. "
+            "Proposal adaptation and broader acceptance/training preparation are different tasks."
+        )
     for row in rows:
         status = f"{d.task(row['task'])}: {row['lifecycle']}"
         if row.get("approved_by"):

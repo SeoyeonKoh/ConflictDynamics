@@ -139,6 +139,12 @@ def record_experience(loop):
                 eid = f"{lead}:{task.id}:{kind}"
                 if eid in agent._experienced_events:
                     continue
+                if loop.cfg.decision_scope_grounding and kind == "peer_work":
+                    facts = {
+                        "work_threshold_crossed": 4,
+                        "observed_team_ticks_at_event": team_work,
+                        "count_is_historical_not_current_total": True,
+                    }
                 row = {
                     "id": eid,
                     "tick": tick,

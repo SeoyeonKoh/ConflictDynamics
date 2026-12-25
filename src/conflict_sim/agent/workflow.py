@@ -100,6 +100,9 @@ def bias_context(agent):
 
 def cost_claim_error(agent, text):
     """Check explicit numeric self-cost and named return claims; never infer sentiment."""
+    if agent.config.decision_scope_grounding:
+        if error := current_scope_error(agent, text):
+            return error
     rows = list(agent._task_receipts.values())
     complete = [
         r
@@ -137,4 +140,55 @@ def cost_claim_error(agent, text):
                     "Preparation/adaptation work is not return-induced revision. "
                     "Correct only this factual claim; tone and judgment remain your choice."
                 )
+    return None
+
+
+def current_scope_error(agent, text):
+    own = [
+        r
+        for r in agent._task_receipts.values()
+        if (r.get("activation") or {}).get("by") == agent.name
+        and (r.get("activation") or {}).get("choice") == "defer_for_evidence"
+    ]
+    if own:
+        latest = max(own, key=lambda r: r["activation"].get("cycle", -1))
+        if latest.get("completed") is False and re.search(
+            r"deferred again and completed|completed (?:the )?second.{0,35}clarification",
+            text,
+            re.I,
+        ):
+            return f"Latest clarification {latest['task']} is pending as of tick{latest.get('status_as_of_tick')}; an earlier round's completion is not this round. Correct only the factual completion claim."  # noqa: E501
+    numbers = {
+        "one": 1,
+        "two": 2,
+        "three": 3,
+        "four": 4,
+        "five": 5,
+        "six": 6,
+        "seven": 7,
+        "eight": 8,
+        "nine": 9,
+        "ten": 10,
+    }
+    m = re.search(
+        r"\b(Engineering|Planning) has spent (\d+|one|two|three|four|five|six|seven|eight|nine|ten) (?:team )?ticks on (?:the|my|our) (?:[a-z-]+ )?package",  # noqa: E501
+        text,
+        re.I,
+    )
+    if m:
+        count = int(m[2]) if m[2].isdigit() else numbers[m[2].lower()]
+        department = "Software Engineering" if m[1].lower() == "engineering" else "Product Strategy"
+        people = {a.name for a in agent.config.agents if a.department == department}
+        known = [
+            r
+            for r in agent._task_receipts.values()
+            if r["task"].startswith("X-")
+            and r.get("owner") in people
+            and r.get("accepted_work_ticks") is not None
+        ]
+        totals = [
+            sum(v for p, v in r.get("actual_work_by", {}).items() if p in people) for r in known
+        ]
+        if known and count not in totals:
+            return "No received package record for that team has the claimed elapsed ticks. Name the exact task/round and use accepted_work_ticks, not an older threshold event or effort estimate. Preserve opinions."  # noqa: E501
     return None

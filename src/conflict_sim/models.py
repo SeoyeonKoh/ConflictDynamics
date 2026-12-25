@@ -473,6 +473,8 @@ class Config(ValidatedModel):
     experience_protocol: bool = False
     cost_attribution_grounding: bool = False
     local_decisions_enabled: bool = False
+    decision_scope_grounding: bool = False
+    decision_recheck_min_tick: int = Field(default=38, ge=20, le=64)
     organizational_kpis: dict[str, list[str]] = {}
     workflow_speech_rules: list[WorkflowSpeechRule] = []
     conversation_recall_days: int = Field(default=1, ge=1, le=7)

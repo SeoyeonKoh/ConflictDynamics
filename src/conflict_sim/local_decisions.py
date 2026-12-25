@@ -138,9 +138,29 @@ def choose(loop, person, cycle):
             and not t.done
         ],
     }
+    if loop.cfg.decision_scope_grounding:
+        facts["action_scope"] = {
+            "maintain_full_acceptance": "Keep the external acceptance requirement in place; not a readiness claim.",  # noqa: E501
+            "offer_conditional_path": "Offer an internal contingent path; not a customer waiver or launch approval.",  # noqa: E501
+            "protect_existing_delivery": "Retain the existing owned queue; requires no new portfolio approval.",  # noqa: E501
+            "offer_bounded_validation": "Authorize the bounded preparation task within Engineering; not measured results or opening coverage.",  # noqa: E501
+            "defer_for_evidence": "Name a concrete missing fact for this LOCAL action, evidence owner and revisit trigger. Future launch evidence is not automatically prerequisite to choosing a local preparation/retain action.",  # noqa: E501
+        }
+        facts["scope_boundary"] = (
+            "Choose local work/position, not readiness or a customer commitment. It is legitimate to defer but explain why the missing fact prevents this specific local action."  # noqa: E501
+        )
     schema = create_model(
         "LocalTeamChoice", choice=(Literal[tuple(ROLES[person])], ...), reason=(str, ...)
     )
+    if loop.cfg.decision_scope_grounding:
+        schema = create_model(
+            "LocalTeamChoice",
+            choice=(Literal[tuple(ROLES[person])], ...),
+            reason=(str, ...),
+            missing_fact=(str, ...),
+            evidence_owner=(str, ...),
+            revisit_trigger=(str, ...),
+        )
     with audit_context(agent=person, call_type="local_team_decision"):
         result = agent._ask(
             "Choose one allowed local operational action within your role, with a factual reason "
@@ -181,6 +201,10 @@ def apply_choice(loop, person, cycle, result, tick):
         "task": duplicate.id if duplicate else own_task.id,
         "new_incremental_task": duplicate is None,
     }
+    if loop.cfg.decision_scope_grounding:
+        row["evidence_plan"] = {
+            k: getattr(result, k, "") for k in ("missing_fact", "evidence_owner", "revisit_trigger")
+        }
     if not duplicate:
         own_task.activation = {
             "by": person,
@@ -208,6 +232,23 @@ def apply_choice(loop, person, cycle, result, tick):
 
 
 def decide_local_work(loop, tick):
+    if loop.cfg.decision_scope_grounding:
+        people = []
+        for person in ROLES:
+            if tick == 22 and f"0:{person}" not in loop.local_choices:
+                people.append((person, 0))
+            elif (
+                tick >= loop.cfg.decision_recheck_min_tick
+                and f"0:{person}" in loop.local_choices
+                and f"1:{person}" not in loop.local_choices
+            ):
+                prior = loop.local_choices[f"0:{person}"]
+                if loop.env.org.tasks[prior["task"]].done or tick >= 64:
+                    people.append((person, 1))
+        choices = loop._judge([lambda p=p, c=c: choose(loop, p, c) for p, c in people])
+        for (person, cycle), result in zip(people, choices):
+            apply_choice(loop, person, cycle, result, tick)
+        return
     cycle = {22: 0, 38: 1}.get(tick)
     if cycle is None:
         return
@@ -216,3 +257,18 @@ def decide_local_work(loop, tick):
     # Both choices see the same observed prior state, then apply in a fixed order.
     for person, result in zip(people, choices):
         apply_choice(loop, person, cycle, result, tick)
+
+
+def configure_v17(cfg, recheck_min_tick=38):
+    cfg = configure_v16(cfg)
+    data = cfg.model_dump()
+    data.update(decision_scope_grounding=True, decision_recheck_min_tick=recheck_min_tick)
+    data["scenario"]["id"] = f"release_quality_v17_recheck_{recheck_min_tick}"
+    for a in data["agents"]:
+        if a["name"] in ROLES:
+            a["backstory"].append(
+                "Your local decision concerns preparation/requirements or retaining an existing queue, not certifying launch. You may retain an existing position or authorize bounded preparation without pretending unknown results or customer consent exist. Portfolio reassignment remains with Minjae Kim, Team Manager. A valid deferral must state the missing local fact and review trigger; it is not prohibited."  # noqa: E501
+            )
+    from .models import Config
+
+    return Config.model_validate(data)

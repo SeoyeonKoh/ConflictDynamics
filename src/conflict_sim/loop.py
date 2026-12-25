@@ -657,6 +657,15 @@ class Loop:
             )
             if task.activation:
                 receipt["activation"] = dict(task.activation)
+        if self.cfg.decision_scope_grounding:
+            receipt.update(
+                status_as_of_tick=tick,
+                effort_estimate_ticks=task.spec.effort_ticks,
+                accepted_work_ticks=sum(task.worked_by.values()),
+                completed=task.done,
+                scope=task.spec.description,
+                actual_work_by=dict(task.worked_by),
+            )
         for name in sorted(n for n in recipients if n in self.env.org.agents):
             self.agent(name).receive_task_receipt(receipt)
         self._log(

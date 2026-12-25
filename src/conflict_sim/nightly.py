@@ -52,6 +52,7 @@ class Plan(BaseModel):
     schema_version: int = 1
     revision: Literal["v15", "v16"] = "v15"
     budget_parent: str | None = None
+    approved_family_token_cap: int = Field(default=36_000_000, ge=36_000_000, le=50_000_000)
     base_scenario: str = BASE
     seeds: list[int] = Field(min_length=3, max_length=3)
     conditions: list[str] = ["A", "B", "C", "D"]
@@ -820,7 +821,7 @@ def family_budget(root, plan):
                 siblings.append(str(file.parent))
                 if load(file.parent / "budget_reservations.json", {}).get("in_flight"):
                     raise ValueError("Sibling has unsettled API reservations")
-        if used + plan.aggregate_token_cap > 36_000_000:
+        if used + plan.aggregate_token_cap > plan.approved_family_token_cap:
             raise ValueError("Inherited budget ceiling would be exceeded")
         atomic(
             root / "budget_lineage.json",
@@ -828,7 +829,7 @@ def family_budget(root, plan):
                 "parent": str(parent),
                 "prior_used_tokens": used,
                 "child_cap": plan.aggregate_token_cap,
-                "family_cap": 36_000_000,
+                "family_cap": plan.approved_family_token_cap,
                 "siblings": siblings,
             },
         )
