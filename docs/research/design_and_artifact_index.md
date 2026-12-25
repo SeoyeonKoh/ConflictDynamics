@@ -2,6 +2,8 @@
 
 |내용|자료|
 |---|---|
+|v16 독립 에이전트 블라인드 검토 결과·원문 근거|[검토 결과](v16_blind_semantic_review_20261225.md)|
+|새 에이전트의 블라인드 의미 검토·스킬 설치·출처|[설치와 분리 절차](blind_semantic_review_setup.md), [검토 계약](blind_semantic_review_contract.md)|
 |업무 식별·개인별 비용·로컬 CRAFT 수정과 팀별 실제 선택|[v16 설계](v16_repair_and_local_choices.md), [실행 설정](../../conf/research/v16_revised_baseline.yaml)|
 |v15 전체12회 공개 원문 의미 검토·조건별 결과·남은 오류|[베이스라인 검토](v15_baseline_review_20261225.md)|
 |v15 2×2 야간 반복·공유 예산·의미 검토 대기|[운영 안내](overnight_factorial_protocol.md), [설정](../../conf/research/overnight_factorial.yaml), [CLI](../../scripts/run_overnight.py)|
