@@ -9,7 +9,8 @@ conditions:
 observation_ticks: 96
 intervention_states: 5
 intervention_repeats: 3
-aggregate_token_cap: 5335351
+aggregate_token_cap: 19308393
+approved_family_token_cap: 50000000
 per_run_token_cap: 9000000
 max_in_flight: 8
 parallel_runs: 4

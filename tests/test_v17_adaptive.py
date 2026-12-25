@@ -152,3 +152,30 @@ def test_v17_full_96_tick_demo_uses_existing_runner(tmp_path, monkeypatch):
     assert cp["tick"] == 96
     assert len(cp["local_choices"]) == 4
     assert all(c["choice"] == "defer_for_evidence" for c in cp["local_choices"].values())
+
+
+def test_budget_change_requires_explicit_approval_and_retains_history(tmp_path):
+    from test_nightly import plan
+
+    p = plan(revision="v16", conditions=["D"], aggregate_token_cap=5_335_351)
+    adaptive.freeze_plan(tmp_path, p)
+    raised = p.model_copy(
+        update={"aggregate_token_cap": 19_335_351, "approved_family_token_cap": 50_000_000}
+    )
+    with pytest.raises(ValueError):
+        adaptive.freeze_plan(tmp_path, raised)
+    approval = tmp_path / "approval.json"
+    approval.write_text(
+        json.dumps(
+            dict(
+                source="explicit_user_message",
+                user_text="5,000만 승인",
+                approved_family_token_cap=50_000_000,
+                approved_child_token_cap=19_335_351,
+            )
+        )
+    )
+    adaptive.freeze_plan(tmp_path, raised, approval)
+    history = json.loads((tmp_path / "BUDGET_REVISIONS.json").read_text())
+    assert history[0]["before"]["aggregate_token_cap"] == 5_335_351
+    assert history[0]["after"]["aggregate_token_cap"] == 19_335_351

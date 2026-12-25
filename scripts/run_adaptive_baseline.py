@@ -396,12 +396,41 @@ def run(root, plan, max_baselines):
         batch.publish()
 
 
+def freeze_plan(root, plan, approval_path=None):
+    frozen = plan.model_dump(mode="json")
+    previous = load(root / "plan.json")
+    if previous and previous != frozen:
+        changed = {k for k in set(previous) | set(frozen) if previous.get(k) != frozen.get(k)}
+        approval = load(approval_path, {}) if approval_path else {}
+        if (
+            not changed <= {"aggregate_token_cap", "approved_family_token_cap"}
+            or approval.get("approved_family_token_cap") != plan.approved_family_token_cap
+            or approval.get("approved_child_token_cap") != plan.aggregate_token_cap
+            or approval.get("source") != "explicit_user_message"
+            or not approval.get("user_text")
+        ):
+            raise ValueError("Config change requires explicit matching budget approval")
+        revisions = load(root / "BUDGET_REVISIONS.json", [])
+        revisions.append(
+            {
+                "at": datetime.now(KST).isoformat(),
+                "before": previous,
+                "after": frozen,
+                "approval": approval,
+                "usage": usage_in(root),
+            }
+        )
+        atomic(root / "BUDGET_REVISIONS.json", revisions)
+    atomic(root / "plan.json", frozen)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--execute", action="store_true")
     p.add_argument("--resume", action="store_true")
+    p.add_argument("--budget-approval", type=Path)
     p.add_argument("--max-baselines", type=int, default=2, choices=[1, 2, 3])
     a = p.parse_args()
     plan = Plan.model_validate(yaml.safe_load(a.config.read_text()))
@@ -430,13 +459,7 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if load(root / "budget_reservations.json", {}).get("in_flight"):
             raise ValueError("Unsettled budget reservations")
-        frozen = plan.model_dump(mode="json")
-        previous = load(root / "plan.json")
-        if previous and previous != frozen:
-            raise ValueError(
-                "Budget/config change needs a recorded explicit revision, not silent resume"
-            )
-        atomic(root / "plan.json", frozen)
+        freeze_plan(root, plan, a.budget_approval)
         run(root, plan, a.max_baselines)
 
 
