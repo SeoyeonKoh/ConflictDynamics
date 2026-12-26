@@ -227,7 +227,9 @@ def _write_corpus(
             row = utterance.model_dump()
             # ConvoKit's Python API uses reply_to; its on-disk loader uses reply-to.
             row["reply-to"] = row.pop("reply_to")
-            row.update(conversation_id=conversation_id, meta={}, vectors=[])
+            source = row.pop("source_kind")
+            meta_source = {"source_kind": source} if cfg.source_grounding else {}
+            row.update(conversation_id=conversation_id, meta=meta_source, vectors=[])
             rows.append(row)
     write_jsonl(output / "utterances.jsonl", rows)
     speakers = {agent.name for agent in cfg.agents} | {row["speaker"] for row in rows}

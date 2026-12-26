@@ -25,7 +25,7 @@ from conflict_sim.intervention_trial import (
     usage_in,
 )
 from conflict_sim.llm import attach_stop, make_backend
-from conflict_sim.local_decisions import configure_v17, configure_v18, configure_v19
+from conflict_sim.local_decisions import configure_v17, configure_v18, configure_v19, configure_v20
 from conflict_sim.nightly import KST, Batch, Plan, checkpoint_module, family_budget
 from conflict_sim.nightly_design import build_condition
 
@@ -285,7 +285,12 @@ def run(root, plan, max_baselines, design="v17"):
             if not batch.allowed():
                 break
             parent = root / "baselines" / f"pilot-{index + 1}"
-            configure = {"v17": configure_v17, "v18": configure_v18, "v19": configure_v19}[design]
+            configure = {
+                "v17": configure_v17,
+                "v18": configure_v18,
+                "v19": configure_v19,
+                "v20": configure_v20,
+            }[design]
             cfg = configure(
                 build_condition("D", plan.seeds[index], plan.backend, plan.per_run_token_cap),
                 min_tick,
@@ -444,7 +449,7 @@ def main():
     p.add_argument("--execute", action="store_true")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--budget-approval", type=Path)
-    p.add_argument("--design", choices=["v17", "v18", "v19"], default="v17")
+    p.add_argument("--design", choices=["v17", "v18", "v19", "v20"], default="v17")
     p.add_argument("--max-baselines", type=int, default=2, choices=[1, 2, 3])
     a = p.parse_args()
     plan = Plan.model_validate(yaml.safe_load(a.config.read_text()))

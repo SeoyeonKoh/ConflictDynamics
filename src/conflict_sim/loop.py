@@ -672,6 +672,13 @@ class Loop:
                 scope=task.spec.description,
                 actual_work_by=dict(task.worked_by),
             )
+        if self.cfg.operational_decision_context:
+            receipt["artifact_type"] = task.spec.artifact_type
+            receipt["approval_scope"] = (
+                "proposal document only; no staffing, measurement or customer consent"
+                if task.spec.artifact_type == "proposal"
+                else "recorded task scope only"
+            )
         for name in sorted(n for n in recipients if n in self.env.org.agents):
             self.agent(name).receive_task_receipt(receipt)
         self._log(
@@ -1188,6 +1195,7 @@ class Loop:
             text=meeting.agenda,
             reply_to=None,
             timestamp=tick,
+            source_kind="agenda" if self.cfg.source_grounding else "generated_speech",
         )
         self.threads[sid] = Thread([root])
         self.sessions[sid] = _meta(sid, kind, names, meeting.place, tick, public=meeting.public) | {
@@ -1331,6 +1339,11 @@ class Loop:
     def _close(self, sid: str, tick: int) -> None:
         session = self.live.pop(sid)
         self.scheduled_end.pop(sid, None)
+        if self.cfg.source_grounding and "agenda" in self.sessions[sid]:
+            # Also support legacy checkpoints whose Utterance lacked source metadata.
+            root = session.thread.utterances[0]
+            if root.id == sid:
+                session.thread.utterances[0] = root.model_copy(update={"source_kind": "agenda"})
         outcomes = session.outcomes()
         if self.cfg.relation_appraisal == "llm":  # each looks back on the others, in parallel
             thread, names = session.thread, list(outcomes)
@@ -1343,7 +1356,11 @@ class Loop:
             for row in self.agent(name).apply_outcome(outcome, tick):
                 self._log(tick, "outcome", actor=name, target=row["b"], session=sid, payload=row)
         if session.kind == "meeting":  # what was said, for whoever acts on it (an assigner)
-            notes = [f"{u.speaker}: {u.text[:400]}" for u in session.thread.utterances]
+            notes = [
+                f"{u.speaker}: {u.text[:400]}"
+                for u in session.thread.utterances
+                if not self.cfg.source_grounding or u.source_kind == "generated_speech"
+            ]
             for participant in session.participants:
                 self.meeting_notes[participant.agent.name] = notes
         if session.kind != "message":

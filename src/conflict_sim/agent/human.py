@@ -301,7 +301,7 @@ def system(d: Directory, pid: str, head: str) -> str:
 def task_receipts(d: Directory, agent) -> list[str]:
     role = (
         ["Role and action ledger: " + d.humanize(str(workflow.role_context(agent)))]
-        if agent.config.person_attribution_context
+        if agent.config.person_attribution_context or agent.config.operational_decision_context
         else []
     )
     if not agent.config.task_receipts_enabled or not agent._task_receipts:
@@ -953,6 +953,8 @@ def thread_text(d: Directory, agent, thread: Thread, seen: int, kind: str, place
         label = f"#{i}"
         labels[label] = u.id
         who = w.ME if u.speaker == me else d.who(u.speaker)
+        if agent.config.source_grounding and u.source_kind != "generated_speech":
+            who = "Administrative agenda (context, not a person's spoken conduct)"
         new = w.C_NEW if i >= seen and u.speaker != me else ""
         L.append(f"{label} {who}: {d.humanize(u.text)}{new}")
     if target is not None:

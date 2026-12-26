@@ -149,6 +149,10 @@ def choose(loop, person, cycle):
         facts["scope_boundary"] = (
             "Choose local work/position, not readiness or a customer commitment. It is legitimate to defer but explain why the missing fact prevents this specific local action."  # noqa: E501
         )
+    if loop.cfg.operational_decision_context:
+        from .agent.workflow import role_context
+
+        facts["role_action_ledger"] = role_context(agent)
     schema = create_model(
         "LocalTeamChoice", choice=(Literal[tuple(ROLES[person])], ...), reason=(str, ...)
     )
@@ -201,6 +205,16 @@ def apply_choice(loop, person, cycle, result, tick):
         "task": duplicate.id if duplicate else own_task.id,
         "new_incremental_task": duplicate is None,
     }
+    if loop.cfg.operational_decision_context:
+        row.update(
+            action_type="local_position_or_preparation",
+            authority_owner=person,
+            already_decided_as_of=tick,
+            response_task_owner=(duplicate or own_task).owner,
+            proposed_operational_owner=None,
+            accepted_operational_owner=None,
+            operational_owner_status="not_established_by_this_local_choice",
+        )
     if loop.cfg.decision_scope_grounding:
         row["evidence_plan"] = {
             k: getattr(result, k, "") for k in ("missing_fact", "evidence_owner", "revisit_trigger")
@@ -226,6 +240,16 @@ def apply_choice(loop, person, cycle, result, tick):
             importance=7,
             valence=0,
             arousal=0,
+            subjects=[person],
+        )
+    if loop.cfg.operational_decision_context:
+        for name in ("HDS-001", "HDS-002", "HDS-003", "HDS-005", "HDS-006"):
+            loop.agent(name)._decision_records[key] = dict(row)
+        loop.agent("HDS-001").observe(
+            "Received local decision record: " + json.dumps(row),
+            tick=tick,
+            type="observation",
+            importance=7,
             subjects=[person],
         )
     loop._task_receipt(row["task"], tick)
@@ -302,11 +326,15 @@ def configure_v18(cfg, recheck_min_tick=38):
     return Config.model_validate(data)
 
 
-def configure_v19(cfg, recheck_min_tick=38):
+def configure_v19(cfg, recheck_min_tick=38, *, early_calendar=True, incremental_appraisal=True):
     cfg = configure_v18(cfg, recheck_min_tick)
     data = cfg.model_dump()
     data["scenario"]["id"] = "release_quality_v19_early_adaptation_calibrated_appraisal_en"
-    data["incremental_appraisal_calibration"] = True
+    data["incremental_appraisal_calibration"] = incremental_appraisal
+    if not early_calendar:
+        from .models import Config
+
+        return Config.model_validate(data)
     tasks = {t["id"]: t for t in data["environment"]["org"]["tasks"]}
     work_slots = [
         (0, 22, 2),
@@ -357,6 +385,38 @@ def configure_v19(cfg, recheck_min_tick=38):
                 }
             )
     data["environment"]["weekly_operations"] = data["weekly_operations"]
+    from .models import Config
+
+    return Config.model_validate(data)
+
+
+def configure_v20(
+    cfg,
+    recheck_min_tick=38,
+    *,
+    source_grounding=True,
+    appraisal_evidence=True,
+    operational_context=True,
+    early_calendar=True,
+    incremental_appraisal=True,
+):
+    """Independent provenance, measurement and authority treatments; no outcome targets."""
+    cfg = configure_v19(
+        cfg,
+        recheck_min_tick,
+        early_calendar=early_calendar,
+        incremental_appraisal=incremental_appraisal,
+    )
+    data = cfg.model_dump()
+    data["scenario"]["id"] = "release_quality_v20_evidence_authority_en"
+    data.update(
+        source_grounding=source_grounding,
+        appraisal_evidence_grounding=appraisal_evidence,
+        operational_decision_context=operational_context,
+    )
+    for task in data["environment"]["org"]["tasks"]:
+        if task["id"].startswith("X-"):
+            task["artifact_type"] = "proposal"
     from .models import Config
 
     return Config.model_validate(data)

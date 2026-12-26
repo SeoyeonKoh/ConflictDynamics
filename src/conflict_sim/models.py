@@ -73,6 +73,7 @@ class Utterance(ValidatedModel):
     text: NonEmptyText
     reply_to: str | None
     timestamp: Tick
+    source_kind: Literal["generated_speech", "agenda", "administrative_record"] = "generated_speech"
 
 
 class Decision(ValidatedModel):
@@ -197,6 +198,7 @@ class TaskSpec(ValidatedModel):
     handoff_to: list[NonEmptyText] = []
     authority_scope: NonEmptyText | None = None
     # A deliverable: the document finishing the task produces (its form) and what review checks.
+    artifact_type: Literal["proposal", "decision_record", "execution_result"] | None = None
     deliverable: NonEmptyText | None = None
     criteria: NonEmptyText | None = None
     required_document_facts: list[str] = []
@@ -476,6 +478,9 @@ class Config(ValidatedModel):
     decision_scope_grounding: bool = False
     person_attribution_context: bool = False
     incremental_appraisal_calibration: bool = False
+    source_grounding: bool = False
+    appraisal_evidence_grounding: bool = False
+    operational_decision_context: bool = False
     decision_recheck_min_tick: int = Field(default=38, ge=20, le=64)
     organizational_kpis: dict[str, list[str]] = {}
     workflow_speech_rules: list[WorkflowSpeechRule] = []
@@ -612,7 +617,7 @@ class MemoryRecord(ValidatedModel):
     self_relevance: Probability  # my stake in it
     subjects: list[NonEmptyText] = []
     session_id: str | None = None
-    evidence: list[NonEmptyText] = []  # record ids a reflection cites; the reflection tree
+    evidence: list[NonEmptyText] = []  # memory IDs for reflections; utterance IDs for appraisals
 
 
 class Insight(ValidatedModel):
@@ -754,6 +759,31 @@ class Appraisal(ValidatedModel):
     valence: Valence
     arousal: Probability
     reason: NonEmptyText
+
+
+class AppraisalTaskEvidence(ValidatedModel):
+    task_id: NonEmptyText
+    affected_worker: NonEmptyText
+    as_of_tick: Tick
+
+
+class GroundedAppraisal(Appraisal):
+    evidence_ids: list[NonEmptyText] = Field(min_length=1)
+    task_evidence: list[AppraisalTaskEvidence]
+    new_effect_type: Literal[
+        "none",
+        "new_information",
+        "promise",
+        "performed_help",
+        "pressure",
+        "acknowledgment",
+        "other",
+    ]
+    previously_credited_memory_id: NonEmptyText | None
+
+
+class GroundedAppraisals(ValidatedModel):
+    appraisals: list[GroundedAppraisal]
 
 
 class Appraisals(ValidatedModel):

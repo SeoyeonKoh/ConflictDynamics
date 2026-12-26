@@ -25,6 +25,7 @@ from ..models import (
     Config,
     DayPlan,
     Decision,
+    GroundedAppraisals,
     MemoryRecord,
     Message,
     Outcome,
@@ -38,8 +39,8 @@ from ..models import (
     View,
 )
 from ..usage_audit import audit_context, log_call, text_metric, traced
+from . import grounding, workflow
 from . import human as hm
-from . import workflow
 from .memory import MemoryStore, RecordType
 from .state import AgentState
 
@@ -248,6 +249,7 @@ class Agent:
     # the briefing, prerequisite notices, refusals and my own work (see `brief`).
     _task_receipts: dict[str, dict] = field(default_factory=dict, init=False)
     _experienced_events: dict[str, dict] = field(default_factory=dict, init=False)
+    _decision_records: dict[str, dict] = field(default_factory=dict, init=False)
     _notes: dict[str, dict] = field(default_factory=dict, init=False)
     _left: int | None = field(default=None, init=False)  # the day I went home early
     _ate: tuple[int, int] | None = field(default=None, init=False)  # (day, tick) I last ate
@@ -326,7 +328,7 @@ class Agent:
             payload["persona"] = self.persona
         # "none" still records reflections but never feeds them back into a prompt.
         payload["private_memory"] = self.memory.reflections(k)
-        if self.config.person_attribution_context:
+        if self.config.person_attribution_context or self.config.operational_decision_context:
             payload["role_action_ledger"] = workflow.role_context(self)
         if self.config.task_cost_evidence_enabled:
             payload["observed_workflow_evidence"] = workflow.evidence(self)
@@ -344,7 +346,12 @@ class Agent:
         recent_start = max(0, len(thread.utterances) - self.config.context_size)
         context_start = min(recent_start, seen)
         payload = self._base_payload() | {
-            "utterances": [u.model_dump() for u in thread.utterances[context_start:]],
+            "utterances": [
+                u.model_dump()
+                if self.config.source_grounding
+                else u.model_dump(exclude={"source_kind"})
+                for u in thread.utterances[context_start:]
+            ],
             "unread_ids": [u.id for u in thread.utterances[seen:]],
         }
         if band := self.state.stress_band():  # absent when calm, so calm prompts stay as they were
@@ -1301,6 +1308,8 @@ class Agent:
         """The session is over: judge each other speaker (one call) and remember why. The outcome
         then carries these appraisals instead of the per-post listener judgements."""
         lines = thread.utterances[-APPRAISE_LINES:]
+        if self.config.source_grounding:
+            lines = [u for u in lines if u.source_kind == "generated_speech"]
         people = sorted({u.speaker for u in lines if u.speaker != self.name})
         if not people:
             return outcome
@@ -1316,6 +1325,8 @@ class Agent:
             named = sorted(a.person for a in reply.appraisals)
             if named != people:
                 raise ValueError(f"appraise each of {people} exactly once, got {named}")
+            if self.config.appraisal_evidence_grounding:
+                grounding.validate(self, reply, lines, tick)
 
         instructions = APPRAISE_INSTRUCTIONS
         if self.config.person_attribution_context:
@@ -1356,9 +1367,14 @@ class Agent:
                 "cost alone does not establish bad intent. Your appraisal may be neutral, "
                 "positive or negative; no direction is required."
             )
-        reply = self._ask(instructions, payload, Appraisals, "appraisal", everyone_once)
+        schema = Appraisals
+        if self.config.appraisal_evidence_grounding:
+            schema = GroundedAppraisals
+            payload["evidence_contract"] = grounding.context(self, people, tick)
+            instructions += grounding.INSTRUCTIONS
+        reply = self._ask(instructions, payload, schema, "appraisal", everyone_once)
         for a in reply.appraisals:
-            self.memory.append(
+            record = self.memory.append(
                 description=f"After {outcome.session_id}, about {a.person}: {a.reason}",
                 tick=tick,
                 type="observation",
@@ -1367,7 +1383,15 @@ class Agent:
                 arousal=a.arousal,
                 subjects=[a.person, self.name],
                 session_id=outcome.session_id,
+                evidence=a.evidence_ids if self.config.appraisal_evidence_grounding else [],
             )
+            if self.config.appraisal_evidence_grounding:
+                log_call(
+                    "appraisal_grounding",
+                    session_id=outcome.session_id,
+                    memory_id=record.id,
+                    **a.model_dump(),
+                )
         received = [Received(speaker=a.person, valence=a.valence, arousal=a.arousal)
                     for a in reply.appraisals]  # fmt: skip
         return outcome.model_copy(update={"received": received})
@@ -1518,6 +1542,11 @@ class Agent:
             "notes": self._notes,
             "task_receipts": self._task_receipts,
             **(
+                {"decision_records": dict(self._decision_records)}
+                if self.config.operational_decision_context
+                else {}
+            ),
+            **(
                 {"experienced_events": self._experienced_events}
                 if self.config.experience_protocol
                 else {}
@@ -1557,6 +1586,7 @@ class Agent:
         self._recent = list(data.get("recent", []))
         self._notes = dict(data.get("notes", {}))
         self._task_receipts = dict(data.get("task_receipts", {}))
+        self._decision_records = dict(data.get("decision_records", {}))
         self._experienced_events = dict(data.get("experienced_events", {}))
         if runtime := data.get("runtime_context"):
             self._recalled = list(runtime["recalled"])

@@ -214,7 +214,7 @@ def role_context(agent):
                     "actual_revision_work_by": r.get("actual_revision_work_by", {}),
                 }
             )
-    return {
+    result = {
         "you_are": agent.name,
         "local_operational_decision_owners": {"Planning": "HDS-002", "Engineering": "HDS-005"},
         "cross_team_allocation_authority": "HDS-001",
@@ -223,6 +223,50 @@ def role_context(agent):
         "and bounded preparation are local lead decisions; they are not launch approval.",
         "received_actor_records": records[-10:],
     }
+    if agent.config.operational_decision_context:
+        result["decision_table"] = [
+            {
+                "action_type": "local_position_or_preparation",
+                "authority_owner": lead,
+                "needed_inputs": [
+                    "own queue and a bounded proposal or specific missing local fact"
+                ],
+                "owner_status": "proposed worker is not an accepted cross-team allocation",
+                "approval_scope": "does not establish launch readiness",
+            }
+            for lead in ("HDS-002", "HDS-005")
+        ] + [
+            {
+                "action_type": "cross_team_allocation",
+                "authority_owner": "HDS-001",
+                "needed_inputs": ["proposed worker", "effort", "affected current work"],
+                "owner_status": "candidate before allocation; acceptance requires a real decision",
+            },
+            {
+                "action_type": "launch_readiness",
+                "authority_owner": "HDS-001",
+                "needed_inputs": [
+                    "measured evidence",
+                    "accepted coverage",
+                    "customer agreement where required",
+                ],
+                "approval_scope": "proposal approval alone is insufficient",
+            },
+        ]
+        result["received_decisions"] = sorted(
+            agent._decision_records.values(), key=lambda r: r["tick"]
+        )
+        result["record_boundary"] = (
+            "A recorded retain/defer/offer is already a LOCAL decision as of its tick. "
+            "It may be reconsidered. A proposal is not execution; propose a worker and "
+            "displaced work without inventing their acceptance. Private queues are not inferred."
+        )
+        result["received_artifacts"] = [
+            {k: r.get(k) for k in ("task", "artifact_type", "approval_scope", "status_as_of_tick")}
+            for r in agent._task_receipts.values()
+            if r.get("artifact_type")
+        ]
+    return result
 
 
 def role_claim_error(agent, text):
