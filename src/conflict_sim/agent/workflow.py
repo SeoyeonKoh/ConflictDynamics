@@ -261,6 +261,14 @@ def role_context(agent):
             "It may be reconsidered. A proposal is not execution; propose a worker and "
             "displaced work without inventing their acceptance. Private queues are not inferred."
         )
+        if agent.config.integrated_operational_context:
+            result["execution_contract"] = (
+                "A promise or proposal does not activate operational work. Only a recorded "
+                "local choice or accepted environment action changes execution. The second "
+                "local choice is available at the recorded recheck opportunity even if its "
+                "previous response task remains open. Retaining or deferring is valid; distinguish "
+                "intended next action from the current recorded choice and actual work."
+            )
         result["received_artifacts"] = [
             {k: r.get(k) for k in ("task", "artifact_type", "approval_scope", "status_as_of_tick")}
             for r in agent._task_receipts.values()

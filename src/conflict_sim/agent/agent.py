@@ -25,7 +25,6 @@ from ..models import (
     Config,
     DayPlan,
     Decision,
-    GroundedAppraisals,
     MemoryRecord,
     Message,
     Outcome,
@@ -1369,7 +1368,7 @@ class Agent:
             )
         schema = Appraisals
         if self.config.appraisal_evidence_grounding:
-            schema = GroundedAppraisals
+            schema = grounding.reply_schema(people)
             payload["evidence_contract"] = grounding.context(self, people, tick)
             instructions += grounding.INSTRUCTIONS
         reply = self._ask(instructions, payload, schema, "appraisal", everyone_once)

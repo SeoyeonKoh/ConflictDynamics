@@ -1,6 +1,24 @@
 """Validate factual evidence identity, never the observer's sentiment or interpretation."""
 
+from typing import Literal
+
+from pydantic import create_model
+
+from ..models import GroundedAppraisal, GroundedAppraisals
+
+
+def reply_schema(people):
+    """Constrain wire identity before generation; labels never replace canonical IDs."""
+    item = create_model(
+        "GroundedAppraisal", __base__=GroundedAppraisal, person=(Literal[tuple(people)], ...)
+    )
+    return create_model(
+        "GroundedAppraisals", __base__=GroundedAppraisals, appraisals=(list[item], ...)
+    )
+
+
 INSTRUCTIONS = """
+person must be an exact canonical ID from appraise, never a display name.
 For each appraisal, evidence_ids must cite one or more supplied generated utterance IDs
 spoken by that person. Agenda and administrative text are context, never their conduct.
 Keep the assessed actor distinct from other people named in their words. task_evidence

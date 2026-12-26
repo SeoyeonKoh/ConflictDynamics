@@ -138,6 +138,21 @@ def choose(loop, person, cycle):
             and not t.done
         ],
     }
+    if loop.cfg.integrated_operational_context:
+        facts = agent._base_payload() | facts
+        facts["recent_direct_interactions"] = [
+            {"id": r.id, "tick": r.created_tick, "subjects": r.subjects, "text": r.description}
+            for r in agent.memory.records
+            if r.created_tick <= loop.tick_now
+            and r.type == "utterance"
+            and (r.description.startswith("I said:") or " said:" in r.description)
+        ][-10:]
+        facts["execution_contract"] = (
+            "This is an executable local choice; speech and document approval alone do not "
+            "activate it. Consider your received interaction and the prior recorded choice. "
+            "You may retain, change or defer; explain a change of position rather than inventing "
+            "earlier execution. The local response task is not measured validation or staffing."
+        )
     if loop.cfg.decision_scope_grounding:
         facts["action_scope"] = {
             "maintain_full_acceptance": "Keep the external acceptance requirement in place; not a readiness claim.",  # noqa: E501
@@ -267,7 +282,11 @@ def decide_local_work(loop, tick):
                 and f"1:{person}" not in loop.local_choices
             ):
                 prior = loop.local_choices[f"0:{person}"]
-                if loop.env.org.tasks[prior["task"]].done or tick >= 64:
+                if (
+                    loop.cfg.independent_decision_recheck
+                    or loop.env.org.tasks[prior["task"]].done
+                    or tick >= 64
+                ):
                     people.append((person, 1))
         choices = loop._judge([lambda p=p, c=c: choose(loop, p, c) for p, c in people])
         for (person, cycle), result in zip(people, choices):
@@ -420,3 +439,17 @@ def configure_v20(
     from .models import Config
 
     return Config.model_validate(data)
+
+
+def configure_v21(cfg, recheck_min_tick=38):
+    """Align information and decision opportunity; no change to choices, costs or sentiment."""
+    cfg = configure_v20(cfg, recheck_min_tick)
+    return cfg.model_copy(
+        update={
+            "integrated_operational_context": True,
+            "independent_decision_recheck": True,
+            "scenario": cfg.scenario.model_copy(
+                update={"id": "release_quality_v21_integrated_decisions_en"}
+            ),
+        }
+    )

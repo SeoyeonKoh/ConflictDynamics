@@ -1,0 +1,8 @@
+[
+  {
+    "response": "{\"appraisals\":[{\"person\":\"박소연\",\"valence\":0.0,\"arousal\":0.05,\"reason\":\"Soyeon said she would keep the customer path conditional and would not ask Planning to absorb the missing support commitment, accurately respecting the boundary without adding a new commitment or practical help.\",\"evidence_ids\":[\"meeting:interteam_reply_1:1:sim:2\"],\"task_evidence\":[],\"new_effect_type\":\"none\",\"previously_credited_memory_id\":\"HDS-005:93\"}]}"
+  },
+  {
+    "response": "{\"appraisals\":[{\"person\":\"박소연\",\"valence\":0.1,\"arousal\":0.1,\"reason\":\"Soyeon’s latest reply confirms the agreed bounded scope and explicitly avoids shifting the missing support commitment to Planning; this is useful, accurate coordination but adds no new help or commitment.\",\"evidence_ids\":[\"meeting:interteam_reply_1:1:sim:2\"],\"task_evidence\":[],\"new_effect_type\":\"acknowledgment\",\"previously_credited_memory_id\":\"HDS-005:93\"}]}"
+  }
+]

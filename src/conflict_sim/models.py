@@ -481,6 +481,8 @@ class Config(ValidatedModel):
     source_grounding: bool = False
     appraisal_evidence_grounding: bool = False
     operational_decision_context: bool = False
+    integrated_operational_context: bool = False
+    independent_decision_recheck: bool = False
     decision_recheck_min_tick: int = Field(default=38, ge=20, le=64)
     organizational_kpis: dict[str, list[str]] = {}
     workflow_speech_rules: list[WorkflowSpeechRule] = []
