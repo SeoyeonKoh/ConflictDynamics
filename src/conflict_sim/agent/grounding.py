@@ -57,7 +57,9 @@ def context(agent, people, tick):
 
 
 def validate(agent, reply, lines, tick):
-    utterances = {u.id: u for u in lines if u.source_kind == "generated_speech"}
+    utterances = {
+        u.id: u for u in lines if u.source_kind in {"generated_speech", "intervention_statement"}
+    }
     supplied = context(agent, [a.person for a in reply.appraisals], tick)
     prior = {r["id"]: r for r in supplied["prior_appraisals"]}
     tasks = {r["task"]: r for r in supplied["received_task_records"]}

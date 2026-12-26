@@ -202,12 +202,17 @@ def role_context(agent):
     records = []
     for r in agent._task_receipts.values():
         activation = r.get("activation") or {}
-        if activation or r.get("rejections"):
+        if activation or r.get("rejections") or r.get("allocation_history"):
             records.append(
                 {
                     "task": r["task"],
                     "as_of_tick": r.get("status_as_of_tick", r.get("tick")),
                     "operational_decision_by": activation.get("by"),
+                    **(
+                        {"allocation_history": r["allocation_history"]}
+                        if r.get("allocation_history")
+                        else {}
+                    ),
                     "assigned_worker": r.get("owner"),
                     "actual_work_by": r.get("actual_work_by", {}),
                     "correction_requested_by": [x["by"] for x in r.get("rejections", [])],

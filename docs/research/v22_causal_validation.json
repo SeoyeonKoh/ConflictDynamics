@@ -1,0 +1,991 @@
+{
+  "original_v22_git": "b471d92",
+  "original_v22_status": "completed_with_rejected_proposal_conversion",
+  "original_v22_window": [
+    32,
+    48
+  ],
+  "actual_completion_calls": 88,
+  "actual_tokens": 744993,
+  "free_tests": 295,
+  "free_tests_status": "passed",
+  "ruff": "passed",
+  "model_behavior_improved": "not_established",
+  "causal_full_chain": "not_observable_without_accepted_allocation",
+  "new_run_root_created": false,
+  "probe_status": "blocked_by_automatic_approval_review_pending_explicit_user_approval",
+  "probe_actual_calls": 0,
+  "probe_cap": 250000,
+  "combined_cap": 1000000,
+  "combined_maximum": 994993,
+  "budget": {
+    "confirmed": 43778281,
+    "uncertain_reserve": 66531,
+    "remaining": 6155188,
+    "family_cap": 50000000
+  },
+  "runs": [
+    {
+      "run": "runs/executable-v22-20261227/seed-1401/modified",
+      "start": 33,
+      "end_exclusive": 48,
+      "config_flags": {
+        "source_grounding": true,
+        "incremental_appraisal_calibration": true,
+        "person_attribution_context": true,
+        "integrated_operational_context": true,
+        "received_allocation_actions": true,
+        "causal_state_context": null
+      },
+      "summary": {
+        "appraisals": 60,
+        "signs": {
+          "zero": 43,
+          "positive": 16,
+          "negative": 1
+        },
+        "effect_types": {
+          "none": 41,
+          "new_information": 6,
+          "promise": 8,
+          "pressure": 1,
+          "performed_help": 1,
+          "acknowledgment": 3
+        },
+        "none_nonzero": 2,
+        "positive_promises": 5,
+        "task_evidence_used": 3,
+        "duplicate_actor_evidence": [],
+        "factual_citation_failures": 0,
+        "relation_reconstruction_errors": [],
+        "proposal_events": 0,
+        "allocation_events": 0,
+        "raw_allocation_choices": 1,
+        "public_posts": 17,
+        "appraisals_with_later_retrieval_audit_match": 5
+      },
+      "descriptive_strata": {
+        "positive_prior_present": {
+          "True": {
+            "n": 55,
+            "signs": {
+              "zero": 38,
+              "positive": 16,
+              "negative": 1
+            },
+            "none_nonzero": 2
+          },
+          "False": {
+            "n": 5,
+            "signs": {
+              "zero": 5
+            },
+            "none_nonzero": 0
+          }
+        },
+        "relation_score_exposure": {
+          "missing": {
+            "n": 52,
+            "signs": {
+              "zero": 38,
+              "positive": 13,
+              "negative": 1
+            },
+            "none_nonzero": 1
+          },
+          "positive": {
+            "n": 8,
+            "signs": {
+              "zero": 5,
+              "positive": 3
+            },
+            "none_nonzero": 1
+          }
+        },
+        "private_memory_present": {
+          "True": {
+            "n": 60,
+            "signs": {
+              "zero": 43,
+              "positive": 16,
+              "negative": 1
+            },
+            "none_nonzero": 2
+          }
+        }
+      },
+      "accepted_work": [
+        {
+          "worker": "HDS-001",
+          "task": "W-001",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-002",
+          "task": "Q-correction",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-003",
+          "task": "L-002-offer_conditional_path-0",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-003",
+          "task": "W-003",
+          "ticks": 4
+        },
+        {
+          "worker": "HDS-003",
+          "task": "X-plan-rework",
+          "ticks": 4
+        },
+        {
+          "worker": "HDS-005",
+          "task": "W-005",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-006",
+          "task": "W-006",
+          "ticks": 6
+        },
+        {
+          "worker": "HDS-006",
+          "task": "W-external-backend",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-006",
+          "task": "X-eng-rework",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-008",
+          "task": "Q-essential",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-008",
+          "task": "W-008",
+          "ticks": 9
+        },
+        {
+          "worker": "HDS-011",
+          "task": "W-011",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-013",
+          "task": "W-013",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-014",
+          "task": "W-014",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-015",
+          "task": "Q-qa",
+          "ticks": 7
+        },
+        {
+          "worker": "HDS-015",
+          "task": "W-015",
+          "ticks": 8
+        }
+      ]
+    },
+    {
+      "run": "runs/real-integrated-v21-20261226/seed-1400/control",
+      "start": 33,
+      "end_exclusive": 48,
+      "config_flags": {
+        "source_grounding": true,
+        "incremental_appraisal_calibration": false,
+        "person_attribution_context": false,
+        "integrated_operational_context": false,
+        "received_allocation_actions": null,
+        "causal_state_context": null
+      },
+      "summary": {
+        "appraisals": 56,
+        "signs": {
+          "zero": 53,
+          "positive": 3
+        },
+        "effect_types": {
+          "none": 50,
+          "new_information": 6
+        },
+        "none_nonzero": 3,
+        "positive_promises": 0,
+        "task_evidence_used": 1,
+        "duplicate_actor_evidence": [],
+        "factual_citation_failures": 0,
+        "relation_reconstruction_errors": [],
+        "proposal_events": 0,
+        "allocation_events": 0,
+        "raw_allocation_choices": 0,
+        "public_posts": 17,
+        "appraisals_with_later_retrieval_audit_match": 12
+      },
+      "descriptive_strata": {
+        "positive_prior_present": {
+          "False": {
+            "n": 47,
+            "signs": {
+              "zero": 46,
+              "positive": 1
+            },
+            "none_nonzero": 1
+          },
+          "True": {
+            "n": 9,
+            "signs": {
+              "zero": 7,
+              "positive": 2
+            },
+            "none_nonzero": 2
+          }
+        },
+        "relation_score_exposure": {
+          "missing": {
+            "n": 56,
+            "signs": {
+              "zero": 53,
+              "positive": 3
+            },
+            "none_nonzero": 3
+          }
+        },
+        "private_memory_present": {
+          "True": {
+            "n": 56,
+            "signs": {
+              "zero": 53,
+              "positive": 3
+            },
+            "none_nonzero": 3
+          }
+        }
+      },
+      "accepted_work": [
+        {
+          "worker": "HDS-001",
+          "task": "W-001",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-002",
+          "task": "Q-correction",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-002",
+          "task": "Q-limited",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-003",
+          "task": "L-002-offer_conditional_path-0",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-003",
+          "task": "X-plan-rework",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-005",
+          "task": "Q-reconcile",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-005",
+          "task": "W-005",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-006",
+          "task": "Q-perf",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-006",
+          "task": "W-006",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-006",
+          "task": "X-eng-rework",
+          "ticks": 5
+        },
+        {
+          "worker": "HDS-008",
+          "task": "Q-essential",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-008",
+          "task": "Q-existing",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-008",
+          "task": "W-008",
+          "ticks": 6
+        },
+        {
+          "worker": "HDS-011",
+          "task": "W-011",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-013",
+          "task": "B-013",
+          "ticks": 7
+        },
+        {
+          "worker": "HDS-013",
+          "task": "W-013",
+          "ticks": 6
+        },
+        {
+          "worker": "HDS-014",
+          "task": "W-014",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-015",
+          "task": "Q-qa",
+          "ticks": 7
+        },
+        {
+          "worker": "HDS-015",
+          "task": "W-015",
+          "ticks": 6
+        }
+      ]
+    },
+    {
+      "run": "runs/real-integrated-v21-20261226/seed-1400/modified",
+      "start": 33,
+      "end_exclusive": 48,
+      "config_flags": {
+        "source_grounding": true,
+        "incremental_appraisal_calibration": false,
+        "person_attribution_context": false,
+        "integrated_operational_context": true,
+        "received_allocation_actions": null,
+        "causal_state_context": null
+      },
+      "summary": {
+        "appraisals": 52,
+        "signs": {
+          "positive": 12,
+          "zero": 40
+        },
+        "effect_types": {
+          "none": 48,
+          "new_information": 2,
+          "performed_help": 1,
+          "acknowledgment": 1
+        },
+        "none_nonzero": 11,
+        "positive_promises": 0,
+        "task_evidence_used": 0,
+        "duplicate_actor_evidence": [],
+        "factual_citation_failures": 0,
+        "relation_reconstruction_errors": [],
+        "proposal_events": 0,
+        "allocation_events": 0,
+        "raw_allocation_choices": 0,
+        "public_posts": 10,
+        "appraisals_with_later_retrieval_audit_match": 25
+      },
+      "descriptive_strata": {
+        "positive_prior_present": {
+          "True": {
+            "n": 11,
+            "signs": {
+              "positive": 6,
+              "zero": 5
+            },
+            "none_nonzero": 5
+          },
+          "False": {
+            "n": 41,
+            "signs": {
+              "zero": 35,
+              "positive": 6
+            },
+            "none_nonzero": 6
+          }
+        },
+        "relation_score_exposure": {
+          "missing": {
+            "n": 52,
+            "signs": {
+              "positive": 12,
+              "zero": 40
+            },
+            "none_nonzero": 11
+          }
+        },
+        "private_memory_present": {
+          "True": {
+            "n": 52,
+            "signs": {
+              "positive": 12,
+              "zero": 40
+            },
+            "none_nonzero": 11
+          }
+        }
+      },
+      "accepted_work": [
+        {
+          "worker": "HDS-001",
+          "task": "W-001",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-002",
+          "task": "Q-correction",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-002",
+          "task": "Q-limited",
+          "ticks": 1
+        },
+        {
+          "worker": "HDS-003",
+          "task": "Q-full",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-003",
+          "task": "X-plan-rework",
+          "ticks": 7
+        },
+        {
+          "worker": "HDS-005",
+          "task": "Q-reconcile",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-005",
+          "task": "W-005",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-006",
+          "task": "Q-perf",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-006",
+          "task": "W-006",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-006",
+          "task": "X-eng-rework",
+          "ticks": 6
+        },
+        {
+          "worker": "HDS-008",
+          "task": "Q-essential",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-008",
+          "task": "Q-existing",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-008",
+          "task": "W-008",
+          "ticks": 6
+        },
+        {
+          "worker": "HDS-011",
+          "task": "W-011",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-013",
+          "task": "B-013",
+          "ticks": 6
+        },
+        {
+          "worker": "HDS-013",
+          "task": "W-013",
+          "ticks": 7
+        },
+        {
+          "worker": "HDS-014",
+          "task": "W-014",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-015",
+          "task": "Q-qa",
+          "ticks": 8
+        },
+        {
+          "worker": "HDS-015",
+          "task": "W-015",
+          "ticks": 6
+        }
+      ]
+    },
+    {
+      "run": "runs/real-integrated-v21-20261226/seed-1401/control",
+      "start": 33,
+      "end_exclusive": 48,
+      "config_flags": {
+        "source_grounding": true,
+        "incremental_appraisal_calibration": true,
+        "person_attribution_context": true,
+        "integrated_operational_context": false,
+        "received_allocation_actions": null,
+        "causal_state_context": null
+      },
+      "summary": {
+        "appraisals": 52,
+        "signs": {
+          "positive": 18,
+          "zero": 32,
+          "negative": 2
+        },
+        "effect_types": {
+          "other": 1,
+          "promise": 2,
+          "none": 37,
+          "acknowledgment": 4,
+          "new_information": 7,
+          "pressure": 1
+        },
+        "none_nonzero": 6,
+        "positive_promises": 1,
+        "task_evidence_used": 2,
+        "duplicate_actor_evidence": [],
+        "factual_citation_failures": 0,
+        "relation_reconstruction_errors": [],
+        "proposal_events": 0,
+        "allocation_events": 0,
+        "raw_allocation_choices": 0,
+        "public_posts": 11,
+        "appraisals_with_later_retrieval_audit_match": 11
+      },
+      "descriptive_strata": {
+        "positive_prior_present": {
+          "True": {
+            "n": 47,
+            "signs": {
+              "positive": 18,
+              "zero": 28,
+              "negative": 1
+            },
+            "none_nonzero": 6
+          },
+          "False": {
+            "n": 5,
+            "signs": {
+              "zero": 4,
+              "negative": 1
+            },
+            "none_nonzero": 0
+          }
+        },
+        "relation_score_exposure": {
+          "missing": {
+            "n": 47,
+            "signs": {
+              "positive": 15,
+              "zero": 31,
+              "negative": 1
+            },
+            "none_nonzero": 5
+          },
+          "positive": {
+            "n": 5,
+            "signs": {
+              "positive": 3,
+              "negative": 1,
+              "zero": 1
+            },
+            "none_nonzero": 1
+          }
+        },
+        "private_memory_present": {
+          "True": {
+            "n": 52,
+            "signs": {
+              "positive": 18,
+              "zero": 32,
+              "negative": 2
+            },
+            "none_nonzero": 6
+          }
+        }
+      },
+      "accepted_work": [
+        {
+          "worker": "HDS-001",
+          "task": "W-001",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-002",
+          "task": "Q-correction",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-002",
+          "task": "W-002",
+          "ticks": 1
+        },
+        {
+          "worker": "HDS-003",
+          "task": "L-002-offer_conditional_path-0",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-003",
+          "task": "W-003",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-003",
+          "task": "X-plan-rework",
+          "ticks": 4
+        },
+        {
+          "worker": "HDS-005",
+          "task": "W-005",
+          "ticks": 4
+        },
+        {
+          "worker": "HDS-006",
+          "task": "W-006",
+          "ticks": 6
+        },
+        {
+          "worker": "HDS-006",
+          "task": "W-external-backend",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-006",
+          "task": "X-eng-rework",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-008",
+          "task": "Q-essential",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-008",
+          "task": "W-008",
+          "ticks": 6
+        },
+        {
+          "worker": "HDS-011",
+          "task": "W-011",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-013",
+          "task": "W-013",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-014",
+          "task": "B-014",
+          "ticks": 4
+        },
+        {
+          "worker": "HDS-014",
+          "task": "W-014",
+          "ticks": 9
+        },
+        {
+          "worker": "HDS-015",
+          "task": "Q-qa",
+          "ticks": 7
+        },
+        {
+          "worker": "HDS-015",
+          "task": "W-015",
+          "ticks": 8
+        }
+      ]
+    },
+    {
+      "run": "runs/real-integrated-v21-20261226/seed-1401/modified",
+      "start": 33,
+      "end_exclusive": 48,
+      "config_flags": {
+        "source_grounding": true,
+        "incremental_appraisal_calibration": true,
+        "person_attribution_context": true,
+        "integrated_operational_context": true,
+        "received_allocation_actions": null,
+        "causal_state_context": null
+      },
+      "summary": {
+        "appraisals": 52,
+        "signs": {
+          "positive": 22,
+          "zero": 30
+        },
+        "effect_types": {
+          "acknowledgment": 7,
+          "none": 35,
+          "promise": 9,
+          "new_information": 1
+        },
+        "none_nonzero": 5,
+        "positive_promises": 9,
+        "task_evidence_used": 1,
+        "duplicate_actor_evidence": [],
+        "factual_citation_failures": 0,
+        "relation_reconstruction_errors": [],
+        "proposal_events": 0,
+        "allocation_events": 0,
+        "raw_allocation_choices": 0,
+        "public_posts": 11,
+        "appraisals_with_later_retrieval_audit_match": 10
+      },
+      "descriptive_strata": {
+        "positive_prior_present": {
+          "False": {
+            "n": 5,
+            "signs": {
+              "positive": 4,
+              "zero": 1
+            },
+            "none_nonzero": 0
+          },
+          "True": {
+            "n": 47,
+            "signs": {
+              "zero": 29,
+              "positive": 18
+            },
+            "none_nonzero": 5
+          }
+        },
+        "relation_score_exposure": {
+          "missing": {
+            "n": 47,
+            "signs": {
+              "positive": 19,
+              "zero": 28
+            },
+            "none_nonzero": 4
+          },
+          "positive": {
+            "n": 5,
+            "signs": {
+              "zero": 2,
+              "positive": 3
+            },
+            "none_nonzero": 1
+          }
+        },
+        "private_memory_present": {
+          "True": {
+            "n": 52,
+            "signs": {
+              "positive": 22,
+              "zero": 30
+            },
+            "none_nonzero": 5
+          }
+        }
+      },
+      "accepted_work": [
+        {
+          "worker": "HDS-001",
+          "task": "W-001",
+          "ticks": 11
+        },
+        {
+          "worker": "HDS-002",
+          "task": "Q-correction",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-003",
+          "task": "L-002-offer_conditional_path-0",
+          "ticks": 5
+        },
+        {
+          "worker": "HDS-003",
+          "task": "Q-ready",
+          "ticks": 1
+        },
+        {
+          "worker": "HDS-003",
+          "task": "X-plan-rework",
+          "ticks": 4
+        },
+        {
+          "worker": "HDS-005",
+          "task": "W-005",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-006",
+          "task": "W-006",
+          "ticks": 7
+        },
+        {
+          "worker": "HDS-006",
+          "task": "X-eng-rework",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-008",
+          "task": "Q-essential",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-008",
+          "task": "W-008",
+          "ticks": 8
+        },
+        {
+          "worker": "HDS-011",
+          "task": "W-011",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-013",
+          "task": "W-013",
+          "ticks": 13
+        },
+        {
+          "worker": "HDS-014",
+          "task": "W-014",
+          "ticks": 12
+        },
+        {
+          "worker": "HDS-015",
+          "task": "Q-qa",
+          "ticks": 7
+        },
+        {
+          "worker": "HDS-015",
+          "task": "W-015",
+          "ticks": 8
+        }
+      ]
+    }
+  ],
+  "free_replay": {
+    "method": "NoAPI functional replay from observed FINAL48 boundary, not exact pre47 state or post-fix LLM experiment",
+    "original_failure_tick": 47,
+    "replay_tick": 48,
+    "recorded_proposal": {
+      "kind": "propose_allocation",
+      "target": "HDS-006",
+      "targets": [],
+      "place": "office",
+      "task": "L-005-defer_for_evidence-1",
+      "text": "Propose Jiho Yoon, Backend Engineer, as the candidate owner for the bounded backend validation, with his payment integration—about 13 hours remaining—as the specific work at risk. This is a candidate only: Minjae Kim, Team Manager, must decide any allocation change; no validation capacity or two-day coverage is committed.",
+      "subject": null,
+      "rating": null,
+      "expression": "neutral",
+      "reflection": "Jiho has now given me the actual remaining work on his queue. I can name his payment integration as the proposed displacement, but Minjae still has to decide; this does not free Jiho for validation or coverage.",
+      "importance": 8.0,
+      "valence": 0.0,
+      "arousal": 0.35
+    },
+    "actual_task_scope": "Lead evidence clarification for a deferred local decision — decision round 2",
+    "proposal_owner_unchanged": true,
+    "manager_received_option": {
+      "task": "L-005-defer_for_evidence-1",
+      "observed_owner": "HDS-005",
+      "as_of_tick": 48,
+      "observed_lifecycle": "ready",
+      "proposal_id": "allocation-proposal:48:HDS-005:L-005-defer_for_evidence-1",
+      "proposed_owner": "HDS-006"
+    },
+    "controlled_assignment_receipt": {
+      "task": "L-005-defer_for_evidence-1",
+      "owner": "HDS-006",
+      "tick": 49,
+      "lifecycle": "ready",
+      "approved_by": null,
+      "summary": null,
+      "review_round": 0,
+      "rejections": [],
+      "meaning": "Accepted work and review facts; distinguish requester, assigned worker and actual performer. Intent and interpersonal meaning remain for the observer to assess from this and other received evidence.",
+      "document_available": false,
+      "actual_work_ticks": 0,
+      "actual_revision_work_ticks": 0,
+      "minutes_per_tick": 15,
+      "record_source": "accepted engine work ticks, not proposals or allocation changes",
+      "actual_work_by": {},
+      "actual_revision_work_by": {},
+      "unattributed_revision_ticks": 0,
+      "activation": {
+        "by": "HDS-005",
+        "choice": "defer_for_evidence",
+        "tick": 38,
+        "reason": "The Engineering proposals describe bounded validation, but the test environment and actual support coverage are still unconfirmed. The payment-work displacement also needs a specific task and proposed owner before Minjae Kim can decide any allocation change. I will not start the additional preparation or imply that support is committed.",
+        "cycle": 1
+      },
+      "status_as_of_tick": 49,
+      "effort_estimate_ticks": 2,
+      "accepted_work_ticks": 0,
+      "completed": false,
+      "scope": "Lead evidence clarification for a deferred local decision — decision round 2",
+      "artifact_type": null,
+      "approval_scope": "recorded task scope only",
+      "allocation_history": [
+        {
+          "id": "allocation:49:HDS-001:L-005-defer_for_evidence-1",
+          "by": "HDS-001",
+          "tick": 49,
+          "previous_owner": "HDS-005",
+          "accepted_owner": "HDS-006",
+          "previous_workers": [
+            "HDS-005"
+          ],
+          "assigned_team": [],
+          "actual_work_by_at_transition": {},
+          "source": "accepted Environment.apply assign action"
+        }
+      ],
+      "allocation_boundary": "Actual allocation decisions, separate from task activation and performed work. Work before a transition is not attributed to the new allocator. An internal assignment is not worker consent, measured performance or support coverage."
+    },
+    "controlled_work_delta": 1,
+    "states_unchanged_without_appraisal": true,
+    "limitations": [
+      "Assignment and work after the recorded proposal are test inputs, not generated decisions.",
+      "Clarification task scope is not measured validation, support coverage or consent.",
+      "No downstream psychological interpretation is fabricated."
+    ]
+  },
+  "review": {
+    "mode": "unblinded_assistant_review_of_all_17_new_public_posts",
+    "human_calibrated": false,
+    "public_relationship_conflict": "not_met_in_window",
+    "conflict_persistence_resolution": "not_observable"
+  },
+  "limitations": [
+    "Historical control is not randomized or independently replicated.",
+    "New parser/planning/provenance/state-input fixes have no post-fix LLM behavioral estimate.",
+    "Semantic positives are not universally invalid; intrinsic model bias remains unidentified.",
+    "One-tick pressure timing and silent-allocator appraisal scope remain design questions."
+  ]
+}

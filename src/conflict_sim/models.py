@@ -75,7 +75,9 @@ class Utterance(ValidatedModel):
     text: NonEmptyText
     reply_to: str | None
     timestamp: Tick
-    source_kind: Literal["generated_speech", "agenda", "administrative_record"] = "generated_speech"
+    source_kind: Literal[
+        "generated_speech", "agenda", "administrative_record", "intervention_statement"
+    ] = "generated_speech"
 
 
 class Decision(ValidatedModel):
@@ -487,6 +489,7 @@ class Config(ValidatedModel):
     integrated_operational_context: bool = False
     independent_decision_recheck: bool = False
     received_allocation_actions: bool = False
+    causal_state_context: bool = False  # own current state, not inferred colleague states
     allocation_authority: str = "HDS-001"
     decision_recheck_min_tick: int = Field(default=38, ge=20, le=64)
     organizational_kpis: dict[str, list[str]] = {}

@@ -561,7 +561,9 @@ def managerial_decision(loop, manager, transcript, tick, demo=False):
     permitted = [
         t.id
         for t in loop.env.org.tasks.values()
-        if not t.done and loop.env.org.can(manager, "assign", t.spec.authority_scope)
+        if not t.done
+        and loop.env.org.arrived(t)
+        and loop.env.org.can(manager, "assign", t.spec.authority_scope)
     ]
     if demo:
         decision = {"rationale": "Demo authority plumbing only", "assignments": [], "deadlines": []}

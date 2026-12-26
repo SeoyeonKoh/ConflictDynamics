@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 from test_v16_fixes import world
@@ -195,6 +196,129 @@ def test_allocation_prompt_is_reconsidered_once_per_received_proposal(tmp_path, 
         a._allocation_proposals.clear()
         a.restore(snapshot, list(a.memory.records), dict(a.memory.vectors))
         assert a._allocation_seen and a._allocation_proposals
+    finally:
+        w.close()
+        w.writer.close()
+
+
+def test_recorded_v22_single_people_candidate_survives_conversion(tmp_path):
+    w = world(tmp_path)
+    try:
+        prepare(w)
+        d = hm.Directory(w.cfg)
+        fixture = json.loads(
+            (Path(__file__).parent / "fixtures/v22_single_people_proposal.json").read_text()
+        )
+        reply = fixture["response"]
+        # The exact observed task title/ID. Conversion does not perform the proposal.
+        d.by_title[reply["task"]] = fixture["expected_task"]
+        before = w.env.snapshot()
+        converted = hm.to_action(d, reply, w._view(w.agent("HDS-005"), 47, 1, "afternoon"))
+        assert converted.kind == "propose_allocation"
+        assert converted.target == fixture["expected_target"] and converted.targets == []
+        assert converted.task == fixture["expected_task"]
+        assert converted.text == reply["say"] and converted.reflection == reply["thought"]
+        assert converted.valence == reply["valence"] and converted.arousal == reply["arousal"]
+        assert w.env.snapshot() == before
+    finally:
+        w.close()
+        w.writer.close()
+
+
+@pytest.mark.parametrize(
+    "person,people,valid",
+    [
+        ("윤지호", [], True),
+        (None, ["윤지호"], True),
+        ("윤지호", ["윤지호", "윤지호"], True),
+        (None, [], False),
+        (None, ["윤지호", "김민재"], False),
+        ("윤지호", ["김민재"], False),
+        (None, ["unknown"], False),
+        ("unknown", ["윤지호"], False),
+    ],
+)
+def test_proposal_candidate_identity_is_unambiguous(tmp_path, person, people, valid):
+    w = world(tmp_path)
+    try:
+        prepare(w)
+        d = hm.Directory(w.cfg)
+        reply = dict(
+            thought="Private deliberation",
+            kind="propose_allocation",
+            task=d.title["W-006"],
+            person=person,
+            people=people,
+            say="A candidate, not an assignment",
+        )
+        view = w._view(w.agent("HDS-006"), 2, 0, "morning")
+        if valid:
+            a = hm.to_action(d, reply, view)
+            assert a.target == "HDS-006" and not a.targets
+        else:
+            with pytest.raises(ValueError):
+                hm.to_action(d, reply, view)
+    finally:
+        w.close()
+        w.writer.close()
+
+
+def test_proposals_are_available_to_planning_and_rejudged_before_publication(tmp_path, monkeypatch):
+    w = world(tmp_path)
+    try:
+        prepare(w)
+        a = w.agent("HDS-005")
+        d = hm.Directory(w.cfg)
+        view = w._view(a, 2, 0, "morning")
+        assert "W-006" not in view.proposable_tasks
+        w._task_receipt("W-006", 2)  # supervisor learns this actual task through its receipt
+        view = w._view(a, 2, 0, "morning")
+        schema = hm.plan_schema(d, a, view, ["10:00"])
+        block = dict(
+            kind="propose_allocation",
+            task=d.title["W-006"],
+            person=None,
+            people=[d.who("HDS-008")],
+            about=None,
+            place=None,
+            until="10:00",
+            text="PRIVATE plan intention; not a public statement",
+        )
+        reply = schema.model_validate({"plan": [block]})
+        plan = hm.to_plan(d, reply.model_dump(), view, 2)
+        assert plan[0].target == "HDS-008" and plan[0].task == "W-006"
+        assert "propose_allocation" in hm.plan_head(d) and "propose_allocation" in hm.act_head(d)
+        assert "assign or transfer received work" in hm.act_head(d)
+        a.plan = plan
+        before = w.env.org.tasks["W-006"].snapshot()
+        calls = []
+        monkeypatch.setattr(a, "_recall", lambda *args: [])
+
+        def ask(*args, **kwargs):
+            calls.append(1)
+            return action(
+                kind="propose_allocation",
+                task="W-006",
+                target="HDS-008",
+                text="A newly considered public candidate proposal",
+            )
+
+        monkeypatch.setattr(a, "_ask_human", ask)
+        chosen = a._act(view, 2)
+        assert len(calls) == 1
+        assert chosen.text == "A newly considered public candidate proposal"
+        assert "PRIVATE" not in chosen.text
+        assert plan[0] in a._spent
+        a._act(view, 3)
+        assert len(calls) == 1  # the planned proposal is a single reconsideration opportunity
+        assert w.env.org.tasks["W-006"].snapshot() == before
+        legacy = w.cfg.model_copy(update={"received_allocation_actions": False})
+        a.config = legacy
+        legacy_directory = hm.Directory(legacy)
+        assert "propose_allocation" not in hm.plan_head(legacy_directory)
+        assert "propose_allocation" not in json.dumps(
+            hm.plan_schema(legacy_directory, a, view, ["10:00"]).model_json_schema()
+        )
     finally:
         w.close()
         w.writer.close()

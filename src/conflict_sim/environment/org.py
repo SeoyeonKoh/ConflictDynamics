@@ -1,5 +1,6 @@
 """Organisation state: scoped authority, task lifecycle, workload, and evaluation facts."""
 
+import copy
 import math
 from dataclasses import dataclass, field
 
@@ -34,6 +35,7 @@ class Task:
     approved_by: str | None = None
     approval_note: str | None = None
     activation: dict | None = None
+    allocation_history: list[dict] = field(default_factory=list)
     rejections: list[dict] = field(default_factory=list)  # {"by", "tick", "note"}
     summary: str | None = None  # the owner's account of what was delivered
     document: str | None = None  # the deliverable, for a task that produces one
@@ -106,6 +108,11 @@ class Task:
             fields
             | {"progress": self.progress, "status": self.status}
             | ({"activation": dict(self.activation)} if self.activation else {})
+            | (
+                {"allocation_history": copy.deepcopy(self.allocation_history)}
+                if self.allocation_history
+                else {}
+            )
         )
 
     def legacy_snapshot(self) -> dict:
@@ -126,6 +133,8 @@ class Task:
         }
 
     def restore(self, data: dict) -> None:
+        # Legacy checkpoints contain no allocation history; never carry stale history over.
+        self.allocation_history = copy.deepcopy(data.get("allocation_history", []))
         self.activation = data.get("activation")
         if self.activation:
             self.spec = self.spec.model_copy(update={"arrives": self.activation["tick"]})

@@ -329,6 +329,16 @@ class Agent:
             payload["persona"] = self.persona
         # "none" still records reflections but never feeds them back into a prompt.
         payload["private_memory"] = self.memory.reflections(k)
+        if self.config.causal_state_context:
+            payload["own_current_state"] = {
+                "observer": self.name,
+                "stress": self.state.stress,
+                "mood": self.state.mood,
+                "workload_ticks": self.state.workload,
+                "overtime_ticks": self.state.overtime_ticks,
+                "source": "own simulation state at request construction",
+                "scope": "Your current state only; not evidence of another person's motives.",
+            }
         if self.config.person_attribution_context or self.config.operational_decision_context:
             payload["role_action_ledger"] = workflow.role_context(self)
         if self.config.task_cost_evidence_enabled:
@@ -644,10 +654,17 @@ class Agent:
                 for k in ("lifecycle", "review_round", "summary", "approved_by")
             )
             or (len(previous.get("rejections", [])) != len(row.get("rejections", [])))
+            or (
+                self.config.received_allocation_actions
+                and any(previous.get(k) != row.get(k) for k in ("owner", "allocation_history"))
+            )
         )
         # Per-work updates stay available as facts; record milestone memories without spam.
         if changed:
             subjects = {row.get("owner"), *(r.get("by") for r in row.get("rejections", []))}
+            if self.config.received_allocation_actions:
+                for allocation in row.get("allocation_history", []):
+                    subjects |= {allocation.get("by"), allocation.get("previous_owner")}
             self.observe(
                 "Workflow receipt: " + json.dumps(row, ensure_ascii=False),
                 tick=row["tick"],
@@ -944,7 +961,16 @@ class Agent:
         self._offers |= offers
         item, stalled = self._stall(item, view, waiting, tick)
         allocation_context = json.dumps(
-            [view.last_meeting, self._allocation_proposals], ensure_ascii=False, sort_keys=True
+            [
+                view.last_meeting,
+                self._allocation_proposals,
+                [
+                    (o.task, o.observed_owner, o.proposed_owner, o.proposal_id)
+                    for o in view.allocation_options
+                ],
+            ],
+            ensure_ascii=False,
+            sort_keys=True,
         )
         allocation_changed = (
             self.config.received_allocation_actions
@@ -967,6 +993,7 @@ class Agent:
             # sent as planned, "웹 구현 마무리했어요" went out while the work was unfinished
             # (r10_midweek v2, 14:45 and 15:45).
             or item.kind in _SPOKEN
+            or item.kind == "propose_allocation"  # a plan is not a public candidate submission
         )
         if unexpected:
             result = self._judge(item, view, tick)
@@ -1080,7 +1107,9 @@ class Agent:
         """The view holds something the plan did not foresee: the LLM chooses the Action."""
         # An open talk block is the only thing to judge: the judgement spends the block.
         open_talk = item is not None and item.kind == "talk" and not item.targets
-        planned_line = item is not None and item.kind in _SPOKEN
+        planned_line = item is not None and (
+            item.kind in _SPOKEN or item.kind == "propose_allocation"
+        )
         news = view.inbox or view.rejected or view.unanswered
         spends = (open_talk or planned_line) and not news
         if view.inbox:
@@ -1322,7 +1351,9 @@ class Agent:
         then carries these appraisals instead of the per-post listener judgements."""
         lines = thread.utterances[-APPRAISE_LINES:]
         if self.config.source_grounding:
-            lines = [u for u in lines if u.source_kind == "generated_speech"]
+            lines = [
+                u for u in lines if u.source_kind in {"generated_speech", "intervention_statement"}
+            ]
         people = sorted({u.speaker for u in lines if u.speaker != self.name})
         if not people:
             return outcome

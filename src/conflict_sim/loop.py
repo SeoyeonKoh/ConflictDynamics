@@ -806,6 +806,14 @@ class Loop:
                 if task.spec.artifact_type == "proposal"
                 else "recorded task scope only"
             )
+        if self.cfg.received_allocation_actions and task.allocation_history:
+            receipt["allocation_history"] = json.loads(json.dumps(task.allocation_history))
+            receipt["allocation_boundary"] = (
+                "Actual allocation decisions, separate from task activation and performed work. "
+                "Work before a transition is not attributed to the new allocator. "
+                "An internal assignment is not worker consent, measured performance "
+                "or support coverage."
+            )
         for name in sorted(n for n in recipients if n in self.env.org.agents):
             self.agent(name).receive_task_receipt(receipt)
         self._log(

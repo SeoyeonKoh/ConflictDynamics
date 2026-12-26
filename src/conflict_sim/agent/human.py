@@ -33,14 +33,34 @@ def words(language: str):
     return human_ko if language == "Korean" else human_en
 
 
+def _action_kinds(d: "Directory") -> dict[str, str]:
+    kinds = dict(d.w.KIND)
+    if d.received_allocation_actions:
+        kinds["assign"] = (
+            "권한 범위 안에서 수신한 업무를 배정하거나 기존 담당자를 변경한다. "
+            "수행한 진척은 유지되며 배정만으로 인력·동의·검증 결과가 생기지 않는다."
+            if d.language == "Korean"
+            else "assign or transfer received work within your actual allocation authority; "
+            "preserve existing progress. Assignment does not create capacity, consent or results."
+        )
+        kinds["propose_allocation"] = (
+            "수신한 업무와 기존 직원 한 명을 후보로 제안한다. 실제 배분이나 동의가 아니며 "
+            "실행 시 현재 정보로 다시 판단한다."
+            if d.language == "Korean"
+            else "propose one existing staff candidate for received work; not an assignment "
+            "or consent. Reconsider the proposal from current facts when executing it."
+        )
+    return kinds
+
+
 def act_head(d: "Directory", evaluation: bool = False) -> str:
     """The act instructions; `evaluate` is a kind only in an evaluation season."""
-    kinds = {k: v for k, v in d.w.KIND.items() if evaluation or k != "evaluate"}
+    kinds = {k: v for k, v in _action_kinds(d).items() if evaluation or k != "evaluate"}
     return d.w.ACT_HEAD + "\n".join(f"- {k}: {v}" for k, v in kinds.items())
 
 
 def plan_head(d: "Directory") -> str:
-    kinds = {k: v for k, v in d.w.KIND.items() if k not in ("evaluate", "chat")}
+    kinds = {k: v for k, v in _action_kinds(d).items() if k not in ("evaluate", "chat")}
     return d.w.PLAN_HEAD + "\n".join(f"- {k}: {v}" for k, v in kinds.items())
 
 
@@ -77,6 +97,7 @@ class Directory:
     def __init__(self, config: Config):
         self.meetings = config.scenario.meetings
         self.operations = config.weekly_operations
+        self.received_allocation_actions = config.received_allocation_actions
         self.recall_days = config.conversation_recall_days
         self.recall_chars = config.conversation_recall_chars
         self.language = config.language
@@ -771,9 +792,7 @@ def act_schema(d: Directory, agent, view, evaluation: bool = False) -> type[Base
         for pid, n in d.name.items()
         if pid != agent.name or agent.config.received_allocation_actions
     ]
-    kinds = [k for k in d.w.KIND if evaluation or k != "evaluate"]
-    if agent.config.received_allocation_actions:
-        kinds.append("propose_allocation")
+    kinds = [k for k in _action_kinds(d) if evaluation or k != "evaluate"]
     places = [d.place(p) for p in view.places]
     T, P, W = (_enum(x, d.w.NONE) for x in (titles, people, places))
     return create_model(
@@ -821,7 +840,9 @@ def to_action(d: Directory, reply: dict, view) -> Action:
             targets = here
         else:  # nobody named is here: one writes to them instead
             kind, target, targets = "message", targets[0], []
-    if kind == "assign":
+    if kind == "propose_allocation":
+        target, targets = _allocation_candidate(d, reply), []
+    elif kind == "assign":
         target, targets = _team(target, targets)
     say = (reply.get("say") or "").strip() or None
     data = {
@@ -846,6 +867,17 @@ def to_action(d: Directory, reply: dict, view) -> Action:
     if kind == "eat" and not data["place"]:
         data["place"] = next((p for p in view.places if p == "cafeteria"), None)
     return Action.model_validate(data)
+
+
+def _allocation_candidate(d: Directory, reply: dict) -> str:
+    # Plans and actions expose the same two fields. Do not guess among multiple candidates.
+    named = ([reply["person"]] if reply.get("person") else []) + (reply.get("people") or [])
+    if any(name not in d.by_name for name in named):
+        raise ValueError("Allocation candidate must be a known person")
+    candidates = list(dict.fromkeys(d.by_name[name] for name in named))
+    if len(candidates) != 1:
+        raise ValueError("An allocation proposal needs exactly one candidate")
+    return candidates[0]
 
 
 def _team(owner: str | None, people: list[str]) -> tuple[str | None, list[str]]:
@@ -876,8 +908,12 @@ def remembered(d: Directory, action: Action) -> str:
 
 def plan_schema(d: Directory, agent, view, marks: list[str]) -> type[BaseModel]:
     titles = _choosable(d, view)
-    people = [n for pid, n in d.name.items() if pid != agent.name]
-    kinds = [k for k in d.w.KIND if k not in ("evaluate", "chat")]
+    people = [
+        n
+        for pid, n in d.name.items()
+        if pid != agent.name or agent.config.received_allocation_actions
+    ]
+    kinds = [k for k in _action_kinds(d) if k not in ("evaluate", "chat")]
     if agent.config.trial_safe_plans and agent.spec.reports_to is None:
         kinds = [k for k in kinds if k != "report"]
     places = [d.place(p) for p in view.places]
@@ -920,7 +956,9 @@ def to_plan(d: Directory, reply: dict, view, tick: int) -> list[PlanItem]:
             b, kind = b | {"kind": "rest", "task": None}, "rest"
         target = d.by_name.get(b.get("person") or "")
         targets = [d.by_name[n] for n in b.get("people") or [] if n in d.by_name]
-        if kind == "assign":
+        if kind == "propose_allocation":
+            target, targets = _allocation_candidate(d, b), []
+        elif kind == "assign":
             target, targets = _team(target, targets)
         place = place_of.get(b.get("place") or "")
         if kind == "eat" and not place:

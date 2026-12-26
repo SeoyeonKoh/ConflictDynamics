@@ -324,6 +324,20 @@ class Environment:
             case "assign":
                 task = self.org.tasks[action.task]
                 was_unowned = task.owner is None
+                if self.allow_owned_reassignment:
+                    task.allocation_history.append(
+                        {
+                            "id": f"allocation:{tick}:{actor}:{task.id}",
+                            "by": actor,
+                            "tick": tick,
+                            "previous_owner": task.owner,
+                            "accepted_owner": action.target,
+                            "previous_workers": list(task.workers),
+                            "assigned_team": list(action.targets),
+                            "actual_work_by_at_transition": dict(task.worked_by),
+                            "source": "accepted Environment.apply assign action",
+                        }
+                    )
                 task.owner = action.target
                 task.assigned = list(action.targets)
                 if was_unowned:

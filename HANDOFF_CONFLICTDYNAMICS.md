@@ -1,5 +1,40 @@
 # ConflictDynamics 세션 handoff
 
+## 최우선 — 승인된 관리자 개입 수준 비교
+
+`docs/research/v23_autonomous_interventions.md`, `conf/research/v23_managerial_levels.yaml`,
+`runs/autonomous-interventions-20261227`를 먼저 확인한다. 사용자는 자연 갈등 gate 없이
+C0/T1촉진/T2비구속권고/T3구속결정 각1회·20틱 실행을 명시 승인했다. T2/T3 후보는 동일.
+최대550만 토큰, completion800/embedding400/HTTP1600, 기존5천만 내에서 실행한다.
+기존 책임 인정/복구 T2와 별도32회 심리요인 실험은 실행하지 않는다.
+독립 worker의 PID/로그/HEARTBEAT/STATUS가 실제 진행의 기준이며 중복 실행하지 말 것.
+
+
+## 최신 상태 — v22 실행 후 인과 감사
+
+이 절이 아래 v19 시점의 역사적 handoff보다 최신이다. 먼저
+`docs/research/v22_causal_review.md`, `v22_causal_validation.json`,
+`v22_appraisal_factor_protocol.json`을 읽는다. 수정 전 v22는 `b471d92`에 보존했다.
+
+- 승인된 실제 v22: `runs/executable-v22-20261227`,32~47틱 완료,744,993토큰/88 completion,
+  gpt-6-luna/Flex only. 실제 proposal/allocation0이나 **47틱 raw proposal1회**가
+  people→target 변환 누락으로 거절돼 retry work로 바뀜. 모델의 제안 의도 부재로 해석하지 말 것.
+- 현재 변경: 단일 후보 변환/공통 plan-act 행동 계약, 실제 배분 actor와 전이 시점의 작업자별
+  이력, owner 변경의 중립 기억/의미 변경 재검토, 기본OFF `causal_state_context`.
+  마지막 것은 appraise/choose 공통 JSON에 현재 자신의 상태만 전달한다.
+- 무료295개 검사/Ruff 통과. 실제 실패 응답 NoAPI 재생 성공. 재생의 후속 assign/work는
+  검사자가 넣은 기능 입력이며 실제 모델 행동이 아니다. 수정 후 실제 행동 개선은 미입증.
+- v21+v22 수용 appraisal272건/요청79회/운영 선택6회를 결합. 원응답→기억 점수와
+  관계delta 재구성 불일치0. v22는 positive16/zero43/negative1, none/비영2건.
+  같은 발언 ID 중복 가점0. 의미적 반복/약속-수행 혼동은 남고 인간 타당성은 검증되지 않음.
+- 후속32회 지침×과거 해석 이력 비교는 최대250,000토큰으로 본 v22와 합994,993≤100만,
+  전체5천만 이내로 준비했으나 **자동 승인 검토가 별도 유료 API 실험이라며 거절**했다.
+  실제 호출0, `runs/v22-appraisal-factors-20261227`는 생성되지 않음. 사용자에게 별도
+  명시 승인을 요청했다. 새 명시 승인이 도착하기 전 재시도/간접 실행하지 말 것.
+- 확인 사용43,778,281 / 불확실 예비66,531 / 잔여6,155,188토큰. v17 별도26,958과
+  v19 39,573을 보존하고 새 세션에서 재계산한다. 기존 기준의 유효 baseline/개입은 미확보.
+
+
 ## 새 세션 첫 요청
 
 이 파일과 아래 핵심 문서를 먼저 읽고 기존 로컬 작업을 이어가라. 현재 사용자는 새 에이전트의 v19 원인 감사까지 완료한 상태에서 세션을 옮겼다. **v20 수정·실행은 아직 하지 않았다.** 과거 실행/설정/원문/실패 이력을 덮어쓰지 말고, 현재 프로세스·브랜치·미커밋 변경부터 확인하라.

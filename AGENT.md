@@ -129,6 +129,15 @@ Unrelated to current work — do not "fix" it as a side effect.
 
 ## Current code
 
+Latest conflict research work is on `experiment/handoff-baseline`, documented in
+`docs/research/v22_causal_review.md`. The opt-in allocation path shares plan/action kinds,
+records accepted allocation provenance and neutral receipt milestones, and preserves
+pre-transfer work. `causal_state_context` (default false) supplies only the actor's current
+state to shared JSON requests. Real v22 ran before these repairs; free replay/tests are not
+post-repair LLM behavior. The separate appraisal-factor probe remains blocked pending
+explicit approval; see its frozen protocol and the handoff for budget/authorization state.
+
+
 **Recent (2026-11-17 to 11-20): cost, batches, prompts, results, viewer.** The rules for running
 these are in `CLAUDE.md`; the code is as follows.
 
