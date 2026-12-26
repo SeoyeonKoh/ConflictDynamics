@@ -619,11 +619,38 @@ def _to_assign(d: Directory, view) -> list[str]:
     it is assigned, nobody can start it (r10_human 2026-10-08: the kickoff agreed every task, the
     manager took it as settled, assigned none, and the release path stopped)."""
     assignable = [t for t in view.tasks if t.role == "assigner"]
-    if not assignable:
+    if not assignable and not view.allocation_options and not view.proposable_tasks:
         return []
-    out = [d.w.G_HEAD + ", ".join(d.task(t.id) for t in assignable), d.w.G_RULE]
+    out = (
+        [d.w.G_HEAD + ", ".join(d.task(t.id) for t in assignable), d.w.G_RULE] if assignable else []
+    )
+    if view.allocation_options:
+        out.append(
+            "Known work within your allocation authority, from received records only. "
+            "You may explicitly assign a named task to existing staff, retain the current "
+            "queue, or ask for missing information. An assign action really transfers "
+            "responsibility; speech, a proposal or document approval alone does not. "
+            "These records may be stale; the environment checks the actual action. "
+            "Reallocation does not create capacity, prove performance or imply consent."
+        )
+        out.extend(
+            f"- {d.task(o.task)}: observed owner {d.who(o.observed_owner)}, "
+            f"{o.observed_lifecycle} as of tick {o.as_of_tick}; "
+            f"candidate {d.who(o.proposed_owner) if o.proposed_owner else 'not proposed'}; "
+            f"source {o.proposal_id or 'received task record'}."
+            for o in view.allocation_options
+        )
     out += [fill(d.w.G_ABOUT, task=d.task(t.id), x=_indent(d.humanize(t.materials), 6))
             for t in assignable if t.materials]  # fmt: skip
+    if view.proposable_tasks:
+        out.append(
+            "You may use propose_allocation with a received task and an existing staff "
+            "candidate. This submits a recorded candidate to the allocation authority; "
+            "it does not assign anyone, free time, or imply their agreement. Name the "
+            "specific work and practical displacement in say; thought stays private. Retain or ask for "
+            "information if appropriate. Proposal-eligible tasks: "
+            + ", ".join(d.task(t) for t in view.proposable_tasks)
+        )
     if view.last_meeting:
         out.append(d.w.G_MEETING + "\n".join(f"      {d.humanize(x)}" for x in view.last_meeting))
     return out
@@ -718,7 +745,14 @@ def _choosable(d: Directory, view) -> list[str]:
     """Task titles one can act on: open tasks, minus one's own finished work awaiting sign-off."""
     titles = [d.title[t.id] for t in view.tasks if t.id in d.title and t.lifecycle != "done"
               and not (t.lifecycle == "review" and not t.can_approve)]  # fmt: skip
-    return titles + [d.title.get(h.task, h.task) for h in view.help_wanted]
+    return list(
+        dict.fromkeys(
+            titles
+            + [d.title.get(h.task, h.task) for h in view.help_wanted]
+            + [d.title[o.task] for o in view.allocation_options if o.task in d.title]
+            + [d.title[t] for t in view.proposable_tasks if t in d.title]
+        )
+    )
 
 
 def _enum(values, none: str):
@@ -732,8 +766,14 @@ def act_schema(d: Directory, agent, view, evaluation: bool = False) -> type[Base
     the owner, could only name the owner again, and eleven assignments were refused); a talk to
     someone absent becomes a message (`to_action`)."""
     titles = _choosable(d, view)
-    people = [n for pid, n in d.name.items() if pid != agent.name]
+    people = [
+        n
+        for pid, n in d.name.items()
+        if pid != agent.name or agent.config.received_allocation_actions
+    ]
     kinds = [k for k in d.w.KIND if evaluation or k != "evaluate"]
+    if agent.config.received_allocation_actions:
+        kinds.append("propose_allocation")
     places = [d.place(p) for p in view.places]
     T, P, W = (_enum(x, d.w.NONE) for x in (titles, people, places))
     return create_model(
@@ -791,7 +831,7 @@ def to_action(d: Directory, reply: dict, view) -> Action:
         "targets": targets,
         "place": place_of.get(reply.get("place") or ""),
         "subject": d.by_name.get(reply.get("about") or ""),
-        "text": say if kind in _SPOKEN else None,
+        "text": say if kind in _SPOKEN or kind == "propose_allocation" else None,
         "rating": min(max(float(reply["rating"]), 0.0), 1.0)
         if reply.get("rating") is not None
         else None,

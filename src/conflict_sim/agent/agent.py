@@ -249,6 +249,8 @@ class Agent:
     _task_receipts: dict[str, dict] = field(default_factory=dict, init=False)
     _experienced_events: dict[str, dict] = field(default_factory=dict, init=False)
     _decision_records: dict[str, dict] = field(default_factory=dict, init=False)
+    _allocation_seen: str | None = field(default=None, init=False)
+    _allocation_proposals: dict[str, dict] = field(default_factory=dict, init=False)
     _notes: dict[str, dict] = field(default_factory=dict, init=False)
     _left: int | None = field(default=None, init=False)  # the day I went home early
     _ate: tuple[int, int] | None = field(default=None, init=False)  # (day, tick) I last ate
@@ -941,8 +943,17 @@ class Agent:
         offers = {h.task for h in view.help_wanted} - self._offers if not view.workable else set()
         self._offers |= offers
         item, stalled = self._stall(item, view, waiting, tick)
+        allocation_context = json.dumps(
+            [view.last_meeting, self._allocation_proposals], ensure_ascii=False, sort_keys=True
+        )
+        allocation_changed = (
+            self.config.received_allocation_actions
+            and bool(view.allocation_options and (view.last_meeting or self._allocation_proposals))
+            and self._allocation_seen != allocation_context
+        )
         unexpected = (
-            view.inbox
+            allocation_changed
+            or view.inbox
             or view.rejected
             or view.unanswered
             # lifecycle, not status: an overdue task still waits for review (C-16 deadlock)
@@ -958,7 +969,10 @@ class Agent:
             or item.kind in _SPOKEN
         )
         if unexpected:
-            return self._judge(item, view, tick)
+            result = self._judge(item, view, tick)
+            if allocation_changed:
+                self._allocation_seen = allocation_context
+            return result
         return self._follow(item, view, tick)
 
     def _block(self, view: View, waiting: set[str], tick: int) -> PlanItem | None:
@@ -1552,6 +1566,8 @@ class Agent:
             ),
             "runtime_context": {
                 "recalled": list(self._recalled),
+                "allocation_seen": self._allocation_seen,
+                "allocation_proposals": {k: dict(v) for k, v in self._allocation_proposals.items()},
                 "spent": [i.model_dump() for i in self._spent],
                 "held": [m.model_dump() for m in self._held],
                 "replied_at": self._replied_at,
@@ -1589,6 +1605,8 @@ class Agent:
         self._experienced_events = dict(data.get("experienced_events", {}))
         if runtime := data.get("runtime_context"):
             self._recalled = list(runtime["recalled"])
+            self._allocation_seen = runtime.get("allocation_seen")
+            self._allocation_proposals = dict(runtime.get("allocation_proposals", {}))
             self._spent = _plan_items.validate_python(runtime["spent"])
             self._held = [Message.model_validate(m) for m in runtime["held"]]
             self._replied_at = runtime["replied_at"]

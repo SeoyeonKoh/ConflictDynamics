@@ -39,6 +39,7 @@ class Environment:
     def __init__(self, config: EnvironmentConfig, agents: list[AgentSpec]):
         self.office = Office(config.office, [agent.name for agent in agents])
         self.org = Org(config.org, agents)
+        self.allow_owned_reassignment = config.allow_owned_reassignment
         self.chase_cooldown = config.chase_cooldown_ticks
         self.chase_counts: dict[str, int] = {}
         self.chased: dict[str, int] = {}  # "asker>owner": tick the asker last chased the owner
@@ -195,14 +196,29 @@ class Environment:
                     return f"{actor} has no manager to report to"
                 if action.target != manager:
                     return f"reports go to {manager}, not {action.target}"
+            case "propose_allocation":
+                task = org.tasks.get(action.task)
+                if not self.allow_owned_reassignment:
+                    return "operational proposals are not enabled"
+                if task is None or not org.arrived(task) or task.done or task.lifecycle == "review":
+                    return "proposal requires a received open operational task"
+                if actor not in task.workers and org.manager.get(task.owner) != actor:
+                    return "propose only your own or directly supervised work"
+                if action.target not in office.location:
+                    return "proposal must name existing staff"
             case "assign":
                 task = org.tasks.get(action.task)
                 if task is None:
                     return f"unknown task {action.task}"
                 if not org.can(actor, "assign", task.spec.authority_scope):
                     return f"{actor} may not assign {task.spec.authority_scope or task.id}"
-                if task.owner is not None:  # handed out already, maybe this very tick by another
-                    return f"{task.id} belongs to {task.owner}"
+                if task.owner is not None:
+                    if not self.allow_owned_reassignment:
+                        return f"{task.id} belongs to {task.owner}"
+                    if task.done or task.lifecycle == "review":
+                        return f"{task.id} is complete or under review; no ownership reset"
+                    if task.owner == action.target and set(task.assigned) == set(action.targets):
+                        return f"{task.id} already has that owner and team"
                 if action.target not in office.location:
                     return f"no agent named {action.target}"
                 # Team members besides the owner: real people, each once, within the task's cap.
@@ -307,9 +323,11 @@ class Environment:
                 self.org.work(self.org.tasks[action.task], tick, actor, work_rate)
             case "assign":
                 task = self.org.tasks[action.task]
+                was_unowned = task.owner is None
                 task.owner = action.target
                 task.assigned = list(action.targets)
-                task.lifecycle = "ready"
+                if was_unowned:
+                    task.lifecycle = "ready"
                 self.org._changes.append((task.id, "assigned"))
             case "request":
                 self.org.tasks[action.task].request = actor

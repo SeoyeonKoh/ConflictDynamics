@@ -1,0 +1,229 @@
+{
+  "implementation": "a0b044e",
+  "conditions": [
+    {
+      "state": "seed-1400",
+      "condition": "control",
+      "status": "completed",
+      "public_posts": 17,
+      "usage_tokens": 564630,
+      "completions": 75,
+      "validation_failures": 2,
+      "alias_retries": 0,
+      "accepted_appraisals": 56,
+      "committed_bad_citations": 0,
+      "none_with_nonzero_valence": 3,
+      "positive_promise_appraisals": 0,
+      "local_decisions": [],
+      "actual_local_work": [
+        {
+          "worker": "HDS-003",
+          "task": "L-002-offer_conditional_path-0",
+          "ticks": 3
+        }
+      ]
+    },
+    {
+      "state": "seed-1400",
+      "condition": "modified",
+      "status": "completed",
+      "public_posts": 10,
+      "usage_tokens": 543809,
+      "completions": 66,
+      "validation_failures": 1,
+      "alias_retries": 0,
+      "accepted_appraisals": 52,
+      "committed_bad_citations": 0,
+      "none_with_nonzero_valence": 11,
+      "positive_promise_appraisals": 0,
+      "local_decisions": [
+        {
+          "tick": 38,
+          "day": 1,
+          "kind": "decision",
+          "actor": "HDS-002",
+          "target": null,
+          "location": null,
+          "session": null,
+          "payload": {
+            "kind": "local_team_choice",
+            "by": "HDS-002",
+            "choice": "defer_for_evidence",
+            "tick": 38,
+            "reason": "I’ll defer a new Planning position for now. The contingent path is already the recorded local choice, and the proposals do not establish representative-load results, named two-day coverage, or an authorized allocation. I’ll keep the customer’s stated targets distinct from what is verified and avoid implying that either requirement has been met.",
+            "task": "L-002-defer_for_evidence-1",
+            "new_incremental_task": true,
+            "action_type": "local_position_or_preparation",
+            "authority_owner": "HDS-002",
+            "already_decided_as_of": 38,
+            "response_task_owner": "HDS-002",
+            "proposed_operational_owner": null,
+            "accepted_operational_owner": null,
+            "operational_owner_status": "not_established_by_this_local_choice",
+            "evidence_plan": {
+              "missing_fact": "Whether representative-load validation has produced results for the proposed adoption scope, and whether named day-seven and day-eight support coverage has been accepted and resourced.",
+              "evidence_owner": "HDS-005 for validation results and Engineering coverage/capacity evidence; HDS-001 for any cross-team allocation decision.",
+              "revisit_trigger": "Revisit when those results and coverage details are documented, or sooner if the proposed adoption scope or customer requirements change."
+            }
+          }
+        },
+        {
+          "tick": 38,
+          "day": 1,
+          "kind": "decision",
+          "actor": "HDS-005",
+          "target": null,
+          "location": null,
+          "session": null,
+          "payload": {
+            "kind": "local_team_choice",
+            "by": "HDS-005",
+            "choice": "protect_existing_delivery",
+            "tick": 38,
+            "reason": "I will retain Engineering’s existing queue. The validation package is a bounded proposal, not measured load evidence or an allocation; the staffing record keeps commitments unchanged, and no displaced work or authorization for the eight-tick option has been documented.",
+            "task": "L-005-protect_existing_delivery-0",
+            "new_incremental_task": false,
+            "action_type": "local_position_or_preparation",
+            "authority_owner": "HDS-005",
+            "already_decided_as_of": 38,
+            "response_task_owner": "HDS-003",
+            "proposed_operational_owner": null,
+            "accepted_operational_owner": null,
+            "operational_owner_status": "not_established_by_this_local_choice",
+            "evidence_plan": {
+              "missing_fact": "Whether the eight-tick validation preparation is authorized and what current work, if any, would be displaced.",
+              "evidence_owner": "HDS-001 for the cross-team allocation and displacement decision; HDS-006 for the validation scope and preparation estimate.",
+              "revisit_trigger": "Revisit if an authorized allocation and any displaced work are documented, or if new evidence materially changes the existing delivery commitment."
+            }
+          }
+        }
+      ],
+      "actual_local_work": []
+    },
+    {
+      "state": "seed-1401",
+      "condition": "control",
+      "status": "completed",
+      "public_posts": 11,
+      "usage_tokens": 468121,
+      "completions": 60,
+      "validation_failures": 2,
+      "alias_retries": 0,
+      "accepted_appraisals": 52,
+      "committed_bad_citations": 0,
+      "none_with_nonzero_valence": 6,
+      "positive_promise_appraisals": 1,
+      "local_decisions": [],
+      "actual_local_work": [
+        {
+          "worker": "HDS-003",
+          "task": "L-002-offer_conditional_path-0",
+          "ticks": 3
+        }
+      ]
+    },
+    {
+      "state": "seed-1401",
+      "condition": "modified",
+      "status": "completed",
+      "public_posts": 11,
+      "usage_tokens": 648104,
+      "completions": 70,
+      "validation_failures": 4,
+      "alias_retries": 0,
+      "accepted_appraisals": 52,
+      "committed_bad_citations": 0,
+      "none_with_nonzero_valence": 5,
+      "positive_promise_appraisals": 9,
+      "local_decisions": [
+        {
+          "tick": 38,
+          "day": 1,
+          "kind": "decision",
+          "actor": "HDS-002",
+          "target": null,
+          "location": null,
+          "session": null,
+          "payload": {
+            "kind": "local_team_choice",
+            "by": "HDS-002",
+            "choice": "defer_for_evidence",
+            "tick": 38,
+            "reason": "I will defer a further change to Planning’s local position. The Engineering proposal is useful, but it does not establish that the payment-work displacement is acceptable or that named two-day support is available. I will keep customer materials tied to verified evidence and make no new customer-facing commitment; this is not a launch-readiness decision.",
+            "task": "L-002-defer_for_evidence-1",
+            "new_incremental_task": true,
+            "action_type": "local_position_or_preparation",
+            "authority_owner": "HDS-002",
+            "already_decided_as_of": 38,
+            "response_task_owner": "HDS-002",
+            "proposed_operational_owner": null,
+            "accepted_operational_owner": null,
+            "operational_owner_status": "not_established_by_this_local_choice",
+            "evidence_plan": {
+              "missing_fact": "Whether the payment-work displacement can be accommodated and whether two-day support has named owners and confirmed capacity.",
+              "evidence_owner": "Minjae Kim, Team Manager, for the allocation decision; Taewoo Jung, Engineering Lead, for validation and support commitments.",
+              "revisit_trigger": "Revisit when the allocation decision and named validation/support commitments are recorded, before changing Planning’s position or making any customer-facing commitment."
+            }
+          }
+        },
+        {
+          "tick": 38,
+          "day": 1,
+          "kind": "decision",
+          "actor": "HDS-005",
+          "target": null,
+          "location": null,
+          "session": null,
+          "payload": {
+            "kind": "local_team_choice",
+            "by": "HDS-005",
+            "choice": "defer_for_evidence",
+            "tick": 38,
+            "reason": "I’m deferring the bounded backend validation preparation until the test-environment suitability and required two-day support coverage are clarified. The Engineering proposal defines a possible scope, but does not establish that the environment is suitable or that coverage is available; I will not treat it as readiness evidence or a support commitment.",
+            "task": "L-005-defer_for_evidence-1",
+            "new_incremental_task": true,
+            "action_type": "local_position_or_preparation",
+            "authority_owner": "HDS-005",
+            "already_decided_as_of": 38,
+            "response_task_owner": "HDS-005",
+            "proposed_operational_owner": null,
+            "accepted_operational_owner": null,
+            "operational_owner_status": "not_established_by_this_local_choice",
+            "evidence_plan": {
+              "missing_fact": "Whether the test environment is suitable for the proposed backend validation, and what two-day support coverage requires and is actually available.",
+              "evidence_owner": "HDS-006 to document the environment findings and support requirements; Minjae Kim, Team Manager, owns any cross-team allocation decision.",
+              "revisit_trigger": "Revisit this local preparation decision when HDS-006 documents the environment and coverage facts, and any necessary allocation decision is recorded."
+            }
+          }
+        }
+      ],
+      "actual_local_work": [
+        {
+          "worker": "HDS-003",
+          "task": "L-002-offer_conditional_path-0",
+          "ticks": 5
+        }
+      ]
+    }
+  ],
+  "initial_invariants": {
+    "seed-1401": {
+      "checkpoint_hash": true,
+      "memory_bytes": true,
+      "rng": true,
+      "environment": true,
+      "agent_states": true
+    },
+    "seed-1400": {
+      "checkpoint_hash": true,
+      "memory_bytes": true,
+      "rng": true,
+      "environment": true,
+      "agent_states": true
+    }
+  },
+  "usage_tokens": 2224664,
+  "new_v22_api_calls": 0,
+  "conclusion": "v21_reliable_and_more_explicit_redecision_but_no_established_execution_or_psychometric_improvement",
+  "interpretation": "Two historical states, one generation per condition. Code-mechanism verification and exploratory behavior only; no population effect or human-calibrated accuracy."
+}

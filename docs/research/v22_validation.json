@@ -1,0 +1,37 @@
+{
+  "v21_reference_git": "a0b044e",
+  "v21_real_conditions_completed": 4,
+  "v21_new_tokens": 2224664,
+  "v21_alias_retries": 0,
+  "free_tests": 222,
+  "failures": 0,
+  "errors": 0,
+  "lint": "passed",
+  "historical_hashes_verified": 35,
+  "v22_actual_status": "blocked_by_automatic_approval_review",
+  "v22_actual_calls": 0,
+  "family_confirmed_tokens": 43033288,
+  "uncertain_reserve": 66531,
+  "remaining": 6900181,
+  "psychology": {
+    "accepted_appraisals": 212,
+    "committed_bad_identity_citations": 0,
+    "none_with_nonzero_valence": 25,
+    "positive_promise_appraisals": 10,
+    "human_calibrated": false,
+    "metamorphic_calculation_tests": 7
+  },
+  "development_failures_before_final_tests": [
+    {
+      "phase": "first isolated test construction",
+      "failed": 7,
+      "cause": "Test Actions omitted required fields; repaired tests, no paid calls."
+    },
+    {
+      "phase": "new transition journal",
+      "failed": 2,
+      "cause": "Missing immutable Event.kind enum entries; repaired production IO before paid attempt."
+    }
+  ],
+  "private_thought_boundary": "Proposal forwards explicit say/text only; fixture checks private reflection absent from recipient records."
+}

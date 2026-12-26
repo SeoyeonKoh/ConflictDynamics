@@ -34,6 +34,7 @@ EXPRESSION_VALENCE: dict[Expression, float] = {
 ActionKind = Literal[
     "move", "work", "rest", "eat", "talk", "message", "chat", "gossip",
     "assign", "request", "approve", "reject", "evaluate", "report", "help", "ask_help", "leave",
+    "propose_allocation",
 ]  # fmt: skip
 Authority = Literal["assign", "approve", "reject", "evaluate"]
 SessionKind = Literal["talk", "message", "meeting", "private"]
@@ -53,6 +54,7 @@ ACTION_ARGUMENTS: dict[str, tuple[str, ...]] = {
     "gossip": ("target", "subject", "text"),
     "chat": ("target",),
     "assign": ("task", "target"),
+    "propose_allocation": ("task", "target", "text"),
     "request": ("task",),
     "approve": ("task",),
     "reject": ("task",),
@@ -304,6 +306,7 @@ class WeeklyOperations(ValidatedModel):
 
 
 class EnvironmentConfig(ValidatedModel):
+    allow_owned_reassignment: bool = False
     protected_deadlines: list[str] = []
     skill_checked_tasks: list[str] = []
     uncapped_review_tasks: list[str] = []
@@ -483,6 +486,8 @@ class Config(ValidatedModel):
     operational_decision_context: bool = False
     integrated_operational_context: bool = False
     independent_decision_recheck: bool = False
+    received_allocation_actions: bool = False
+    allocation_authority: str = "HDS-001"
     decision_recheck_min_tick: int = Field(default=38, ge=20, le=64)
     organizational_kpis: dict[str, list[str]] = {}
     workflow_speech_rules: list[WorkflowSpeechRule] = []
@@ -729,6 +734,15 @@ class Rejected(ValidatedModel):
     reason: NonEmptyText
 
 
+class AllocationOption(ValidatedModel):
+    task: NonEmptyText
+    observed_owner: NonEmptyText | None
+    as_of_tick: Tick
+    observed_lifecycle: str
+    proposal_id: str | None = None
+    proposed_owner: str | None = None
+
+
 class View(ValidatedModel):
     """Everything one agent may see this tick; the loop assembles it, the agent only reads it."""
 
@@ -744,6 +758,8 @@ class View(ValidatedModel):
     help_wanted: list[HelpWanted] = []
     workable: list[NonEmptyText] = []  # my tasks I may work on now, soonest due first
     task_board: list[str] = []  # every finished task, one line each: the official record
+    allocation_options: list[AllocationOption] = []
+    proposable_tasks: list[str] = []
     last_meeting: list[str] = []  # what was said at my last meeting, while I have work to hand out
     resources: dict[NonEmptyText, int] = {}  # free units per shared resource
     inbox: list[Message] = []
@@ -829,6 +845,8 @@ class Event(ValidatedModel):
         "intervention",
         "overtime",
         "organizational_experience",
+        "allocation_proposal",
+        "allocation",
     ]
     actor: NonEmptyText
     target: NonEmptyText | None = None

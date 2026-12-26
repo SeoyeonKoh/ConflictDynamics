@@ -29,6 +29,7 @@ from .llm import LanguageModel
 from .models import (
     LUNCH_TICKS,
     Action,
+    AllocationOption,
     Config,
     Event,
     MemoryRecord,
@@ -486,6 +487,62 @@ class Loop:
         self, agent: Agent, tick: int, day: int, phase: Phase, with_inbox: bool = True
     ) -> View:
         env = self.env.env_view(agent.name)
+        allocation_options = []
+        if self.cfg.received_allocation_actions:
+            for r in agent._task_receipts.values():
+                tid = r.get("task")
+                observed_at = r.get("status_as_of_tick", r.get("tick"))
+                task = self.env.org.tasks.get(tid)
+                if (
+                    task is not None
+                    and observed_at is not None
+                    and observed_at <= tick
+                    and not r.get("completed")
+                    and r.get("lifecycle") not in ("done", "review")
+                    and self.env.org.can(agent.name, "assign", task.spec.authority_scope)
+                ):
+                    allocation_options.append(
+                        AllocationOption(
+                            task=tid,
+                            observed_owner=r.get("owner"),
+                            as_of_tick=observed_at,
+                            observed_lifecycle=r.get("lifecycle", "unknown"),
+                        )
+                    )
+            for pid, p in agent._allocation_proposals.items():
+                task = self.env.org.tasks.get(p["task"])
+                if (
+                    not p.get("resolution")
+                    and task is not None
+                    and self.env.org.can(agent.name, "assign", task.spec.authority_scope)
+                ):
+                    allocation_options = [o for o in allocation_options if o.task != p["task"]]
+                    allocation_options.append(
+                        AllocationOption(
+                            task=p["task"],
+                            observed_owner=p["observed_owner"],
+                            as_of_tick=p["tick"],
+                            observed_lifecycle=p["observed_lifecycle"],
+                            proposal_id=pid,
+                            proposed_owner=p["proposed_owner"],
+                        )
+                    )
+        proposable_tasks = []
+        if self.cfg.received_allocation_actions:
+            proposable_tasks = [
+                t.id
+                for t in env.tasks
+                if t.role in ("owner", "contributor", "helper")
+                and t.lifecycle not in ("done", "review")
+            ]
+            proposable_tasks += [
+                r["task"]
+                for r in agent._task_receipts.values()
+                if r.get("owner")
+                and self.env.org.manager.get(r["owner"]) == agent.name
+                and not r.get("completed")
+                and r.get("lifecycle") not in ("done", "review")
+            ]
         # Shown once, the tick the silence reaches `no_reply_ticks`, like the demo's blocked rule.
         unanswered = [
             Unanswered(to=to, since_tick=since)
@@ -502,6 +559,8 @@ class Loop:
             places=env.places,
             present={other: self.agent(other).state.expression for other in env.present},
             tasks=list(env.tasks),
+            allocation_options=allocation_options,
+            proposable_tasks=list(dict.fromkeys(proposable_tasks)),
             blocked=list(env.blocked),
             help_wanted=list(env.help_wanted),
             workable=list(env.workable),
@@ -509,7 +568,7 @@ class Loop:
             # Only someone with work to hand out gets the transcript (it is long).
             last_meeting=(
                 self.meeting_notes.get(agent.name, [])
-                if any(t.role == "assigner" for t in env.tasks)
+                if any(t.role == "assigner" for t in env.tasks) or allocation_options
                 else []
             ),
             resources=env.resources,
@@ -532,6 +591,16 @@ class Loop:
             refused_agent = task.request or (task.owner if task.lifecycle == "review" else None)
             if task.request is None and task.lifecycle == "review":
                 returned = (task.id, action.text)
+        previous_workers = set()
+        previous_owner = None
+        if (
+            self.cfg.received_allocation_actions
+            and action.kind == "assign"
+            and action.task in self.env.org.tasks
+        ):
+            before = self.env.org.tasks[action.task]
+            previous_workers = set(before.workers)
+            previous_owner = before.owner
         rate = agent.work_rate()
         if action.kind == "work" and name in self.busy:  # spoken to while at it
             rate *= self.cfg.interrupted_work_rate
@@ -549,6 +618,59 @@ class Loop:
             self._notice(task_id, change, tick)
             if change in ("review", "done"):
                 self._to_summarize.append(task_id)
+        if self.cfg.received_allocation_actions and action.kind == "propose_allocation":
+            task = self.env.org.tasks[action.task]
+            pid = f"allocation-proposal:{tick}:{name}:{task.id}"
+            proposal = {
+                "id": pid,
+                "by": name,
+                "tick": tick,
+                "task": task.id,
+                "observed_owner": task.owner,
+                "observed_lifecycle": task.lifecycle,
+                "proposed_owner": action.target,
+                "reason": action.text,
+                "resolution": None,
+            }
+            receivers = {name, action.target, self.cfg.allocation_authority}
+            for receiver in receivers & self.by_name.keys():
+                self.agent(receiver)._allocation_proposals[pid] = dict(proposal)
+                self.agent(receiver).observe(
+                    "Allocation proposal; not an assignment: " + json.dumps(proposal),
+                    tick=tick,
+                    type="observation",
+                    importance=7,
+                    subjects=[name],
+                    valence=0,
+                    arousal=0,
+                )
+            self._log(
+                tick, "allocation_proposal", actor=name, target=action.target, payload=proposal
+            )
+        if self.cfg.received_allocation_actions and action.kind == "assign":
+            stakeholders = set(previous_workers)
+            linked = []
+            for observer in self.agents:
+                for pid, p in observer._allocation_proposals.items():
+                    if p["task"] == action.task and not p.get("resolution"):
+                        p["resolution"] = {"by": name, "owner": action.target, "tick": tick}
+                        stakeholders.add(observer.name)
+                        linked.append(pid)
+            self._task_receipt(action.task, tick, extra_recipients=stakeholders)
+            self._log(
+                tick,
+                "allocation",
+                actor=name,
+                target=action.target,
+                payload={
+                    "task": action.task,
+                    "previous_owner": previous_owner,
+                    "proposal_ids": sorted(set(linked)),
+                    "accepted_owner": self.env.org.tasks[action.task].owner,
+                    "proposal": action.model_dump(),
+                    "source": "accepted Environment.apply assign action; not spoken consent",
+                },
+            )
         if (
             self.cfg.task_cost_evidence_enabled
             and action.kind == "work"
@@ -602,11 +724,16 @@ class Loop:
             )
         return None
 
-    def _task_receipt(self, task_id: str, tick: int) -> None:
+    def _task_receipt(self, task_id: str, tick: int, extra_recipients=None) -> None:
         if not self.cfg.task_receipts_enabled:
             return
         task = self.env.org.tasks[task_id]
-        recipients = set(task.workers) | set(task.spec.reviewers) | set(task.spec.handoff_to)
+        recipients = (
+            set(task.workers)
+            | set(task.spec.reviewers)
+            | set(task.spec.handoff_to)
+            | set(extra_recipients or [])
+        )
         if task.owner in self.env.org.manager:
             recipients.add(self.env.org.manager[task.owner])
         recipients |= {

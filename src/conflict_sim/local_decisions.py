@@ -453,3 +453,17 @@ def configure_v21(cfg, recheck_min_tick=38):
             ),
         }
     )
+
+
+def configure_v22(cfg, recheck_min_tick=38):
+    """Executable, authority-checked proposals and reassignment; no imposed allocation."""
+    cfg = configure_v21(cfg, recheck_min_tick)
+    return cfg.model_copy(
+        update={
+            "received_allocation_actions": True,
+            "environment": cfg.environment.model_copy(update={"allow_owned_reassignment": True}),
+            "scenario": cfg.scenario.model_copy(
+                update={"id": "release_quality_v22_executable_allocation_en"}
+            ),
+        }
+    )
