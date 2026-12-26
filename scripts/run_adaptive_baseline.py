@@ -25,7 +25,7 @@ from conflict_sim.intervention_trial import (
     usage_in,
 )
 from conflict_sim.llm import attach_stop, make_backend
-from conflict_sim.local_decisions import configure_v17
+from conflict_sim.local_decisions import configure_v17, configure_v18
 from conflict_sim.nightly import KST, Batch, Plan, checkpoint_module, family_budget
 from conflict_sim.nightly_design import build_condition
 
@@ -212,7 +212,7 @@ def choose_next_min_tick(cfg, checkpoint, gate):
     )
 
 
-def run(root, plan, max_baselines):
+def run(root, plan, max_baselines, design="v17"):
     batch = Batch(root, plan)
     # Operational retry only: unchanged prompt/model/Flex, bounded and fully charged.
     batch.budget.empty_response_attempts = 4
@@ -285,7 +285,8 @@ def run(root, plan, max_baselines):
             if not batch.allowed():
                 break
             parent = root / "baselines" / f"pilot-{index + 1}"
-            cfg = configure_v17(
+            configure = configure_v18 if design == "v18" else configure_v17
+            cfg = configure(
                 build_condition("D", plan.seeds[index], plan.backend, plan.per_run_token_cap),
                 min_tick,
             )
@@ -443,6 +444,7 @@ def main():
     p.add_argument("--execute", action="store_true")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--budget-approval", type=Path)
+    p.add_argument("--design", choices=["v17", "v18"], default="v17")
     p.add_argument("--max-baselines", type=int, default=2, choices=[1, 2, 3])
     a = p.parse_args()
     plan = Plan.model_validate(yaml.safe_load(a.config.read_text()))
@@ -452,6 +454,7 @@ def main():
             json.dumps(
                 {
                     "max_baselines": a.max_baselines,
+                    "design": a.design,
                     "flex": True,
                     "fallback": False,
                     "new_cap": plan.aggregate_token_cap,
@@ -471,8 +474,13 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if load(root / "budget_reservations.json", {}).get("in_flight"):
             raise ValueError("Unsettled budget reservations")
+        previous_design = load(root / "design.json")
+        design = {"revision": a.design, "max_baselines": a.max_baselines}
+        if previous_design and previous_design != design:
+            raise ValueError("Cannot change design on resume")
+        atomic(root / "design.json", design)
         freeze_plan(root, plan, a.budget_approval)
-        run(root, plan, a.max_baselines)
+        run(root, plan, a.max_baselines, a.design)
 
 
 if __name__ == "__main__":

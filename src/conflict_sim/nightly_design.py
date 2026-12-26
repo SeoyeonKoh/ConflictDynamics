@@ -104,14 +104,23 @@ def record_experience(loop):
     if not loop.cfg.experience_protocol:
         return
     tick = loop.tick_now
-    for lead in LEADS:
+    people = (
+        sorted(set(LEADS) | set(loop.cfg.cognitive_bias))
+        if loop.cfg.person_attribution_context
+        else LEADS
+    )
+    for lead in people:
         agent = loop.agent(lead)
         team = {a.name for a in loop.agents if a.spec.department == agent.spec.department}
         for task in loop.env.org.tasks.values():
             if not loop.env.org.arrived(task):
                 continue
             team_work = sum(n for actor, n in task.worked_by.items() if actor in team)
-            relevant = task.owner in team or team_work > 0
+            if loop.cfg.person_attribution_context and lead not in LEADS:
+                team_work = task.worked_by.get(lead, 0)
+                relevant = task.owner == lead or team_work > 0
+            else:
+                relevant = task.owner in team or team_work > 0
             if not relevant:
                 continue
             events = []
@@ -153,7 +162,11 @@ def record_experience(loop):
                     "source_key": task.id,
                     "exposure_units": units,
                     "facts": facts | ({"caused_by": task.activation} if task.activation else {}),
-                    "interpretation": "Observed cost/risk only; no evidence of hostile intent.",
+                    "interpretation": (
+                        "Recorded actions and costs; motives are not determined by this record."
+                        if loop.cfg.person_attribution_context
+                        else "Observed cost/risk only; no evidence of hostile intent."
+                    ),
                 }
                 agent._experienced_events[eid] = row
                 agent.observe(

@@ -643,6 +643,12 @@ class Loop:
                 "A justified return may be legitimate; "
                 "cost alone does not imply blame or bad intent.",
             )
+        if self.cfg.person_attribution_context and task.spec.track_revision_cost:
+            receipt["meaning"] = (
+                "Accepted work and review facts; distinguish requester, assigned worker and "
+                "actual performer. Intent and interpersonal meaning remain for the observer "
+                "to assess from this and other received evidence."
+            )
         if self.cfg.cost_attribution_grounding:
             by = {}
             for rejection in task.rejections:

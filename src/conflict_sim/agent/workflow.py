@@ -10,6 +10,9 @@ def evidence(agent):
 
 
 def speech_error(agent, text):
+    if agent.config.person_attribution_context:
+        if error := role_claim_error(agent, text):
+            return error
     if agent.config.cost_attribution_grounding:
         if error := cost_claim_error(agent, text):
             return error
@@ -191,4 +194,48 @@ def current_scope_error(agent, text):
         ]
         if known and count not in totals:
             return "No received package record for that team has the claimed elapsed ticks. Name the exact task/round and use accepted_work_ticks, not an older threshold event or effort estimate. Preserve opinions."  # noqa: E501
+    return None
+
+
+def role_context(agent):
+    """Public remits and received records, without inferred motives or private queues."""
+    records = []
+    for r in agent._task_receipts.values():
+        activation = r.get("activation") or {}
+        if activation or r.get("rejections"):
+            records.append(
+                {
+                    "task": r["task"],
+                    "as_of_tick": r.get("status_as_of_tick", r.get("tick")),
+                    "operational_decision_by": activation.get("by"),
+                    "assigned_worker": r.get("owner"),
+                    "actual_work_by": r.get("actual_work_by", {}),
+                    "correction_requested_by": [x["by"] for x in r.get("rejections", [])],
+                    "actual_revision_work_by": r.get("actual_revision_work_by", {}),
+                }
+            )
+    return {
+        "you_are": agent.name,
+        "local_operational_decision_owners": {"Planning": "HDS-002", "Engineering": "HDS-005"},
+        "cross_team_allocation_authority": "HDS-001",
+        "distinction": "Choosing your next assigned task is not choosing your team's position. "
+        "A requester/reviewer is not necessarily the worker. Own-queue retention "
+        "and bounded preparation are local lead decisions; they are not launch approval.",
+        "received_actor_records": records[-10:],
+    }
+
+
+def role_claim_error(agent, text):
+    rows = [r for r in agent._task_receipts.values() if r.get("activation")]
+    if not rows:
+        return None
+    own_choices = [r for r in rows if r["activation"]["by"] == agent.name]
+    if not own_choices and re.search(
+        r"\bmy local choice\b|\bmy request created.{0,45}clarification", text, re.I
+    ):
+        return (
+            "No received operational-choice record identifies you as the decision maker. "
+            "Report the actual lead who chose, yourself as worker only where recorded, and your "
+            "own next task separately. Correct only role attribution; keep your stance and tone."
+        )
     return None

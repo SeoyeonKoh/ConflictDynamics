@@ -299,15 +299,20 @@ def system(d: Directory, pid: str, head: str) -> str:
 
 
 def task_receipts(d: Directory, agent) -> list[str]:
+    role = (
+        ["Role and action ledger: " + d.humanize(str(workflow.role_context(agent)))]
+        if agent.config.person_attribution_context
+        else []
+    )
     if not agent.config.task_receipts_enabled or not agent._task_receipts:
         bias = workflow.bias_context(agent)
-        return ["Your conditional interpretation tendencies: " + str(bias)] if bias else []
+        return role + (["Your conditional interpretation tendencies: " + str(bias)] if bias else [])
     rows = (
         workflow.evidence(agent)
         if agent.config.task_cost_evidence_enabled
         else sorted(agent._task_receipts.values(), key=lambda r: r["tick"])[-10:]
     )
-    out = [
+    out = role + [
         "Latest workflow notifications you actually received (supersede older recollections; "
         "available document does not mean operational agreement):"
     ]
@@ -317,7 +322,12 @@ def task_receipts(d: Directory, agent) -> list[str]:
             + str(agent.config.organizational_kpis.get(agent.name, []))
         )
         out.extend(
-            "Observed team cost/risk, not hostile intent: " + str(e)
+            (
+                "Observed cost/risk; motives remain for you to assess: "
+                if agent.config.person_attribution_context
+                else "Observed team cost/risk, not hostile intent: "
+            )
+            + str(e)
             for e in list(agent._experienced_events.values())[-8:]
         )
     if agent.config.decision_scope_grounding:
@@ -335,6 +345,7 @@ def task_receipts(d: Directory, agent) -> list[str]:
                             k: receipt.get(k)
                             for k in (
                                 "task",
+                                "owner",
                                 "status_as_of_tick",
                                 "scope",
                                 "effort_estimate_ticks",

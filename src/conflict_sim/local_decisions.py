@@ -189,7 +189,7 @@ def apply_choice(loop, person, cycle, result, tick):
             if t.activation
             and t.activation["by"] == person
             and t.activation["choice"] == result.choice
-            and not t.done
+            and (loop.cfg.person_attribution_context or not t.done)
         ),
         None,
     )
@@ -268,6 +268,34 @@ def configure_v17(cfg, recheck_min_tick=38):
         if a["name"] in ROLES:
             a["backstory"].append(
                 "Your local decision concerns preparation/requirements or retaining an existing queue, not certifying launch. You may retain an existing position or authorize bounded preparation without pretending unknown results or customer consent exist. Portfolio reassignment remains with Minjae Kim, Team Manager. A valid deferral must state the missing local fact and review trigger; it is not prohibited."  # noqa: E501
+            )
+    from .models import Config
+
+    return Config.model_validate(data)
+
+
+def configure_v18(cfg, recheck_min_tick=38):
+    cfg = configure_v17(cfg, recheck_min_tick)
+    data = cfg.model_dump()
+    data["person_attribution_context"] = True
+    data["scenario"]["id"] = "release_quality_v18_actor_context_en"
+    # Same experimental trait values for directly exposed workers; no increased weights.
+    for worker, lead in [("HDS-003", "HDS-002"), ("HDS-006", "HDS-005"), ("HDS-008", "HDS-005")]:
+        data["cognitive_bias"][worker] = dict(data["cognitive_bias"][lead])
+    for meeting in data["scenario"]["meetings"]:
+        if meeting["id"].startswith("interteam_reply") or meeting["id"] in {
+            "progress_check",
+            "formation_review",
+        }:
+            meeting["agenda"] = (
+                "Discuss one still-unresolved local request using received work records. "
+                "The actual lead can accept, decline, retain a position or offer an alternative "
+                "within their remit; assigned workers explain their own work "
+                "and practical effects. "
+                "Respond to the counterpart's position rather than only reciting readiness status. "
+                "If relevant, explain how the observed interaction affects future collaboration. "
+                "Your interpretation and agreement remain your own; no emotion, blame or outcome "
+                "is required. Name who decides and who performs; do not imply customer consent."
             )
     from .models import Config
 
