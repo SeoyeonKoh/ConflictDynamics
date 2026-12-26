@@ -15,7 +15,7 @@ per_run_token_cap: 9000000
 max_in_flight: 8
 parallel_runs: 4
 minimum_free_bytes: 2147483648
-stop_at_kst: '2026-12-26T09:00:00+09:00'
+stop_at_kst: '2026-12-26T15:38:39.355498+09:00'
 backend: openai
 model_decide: gpt-6-luna
 model_speak: gpt-6-luna
