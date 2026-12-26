@@ -144,3 +144,15 @@ def test_full_demo_prepares_adaptations_early_without_double_work(tmp_path, monk
         if e["kind"] == "action" and e["payload"].get("kind") == "work"
     )
     assert max(work.values()) == 1
+
+
+def test_unknown_charge_reserve_is_counted_on_resume_but_not_actual_usage(tmp_path):
+    from conflict_sim.intervention_trial import SharedBudget, uncertainty_tokens, usage_in
+
+    (tmp_path / "budget_uncertainty.json").write_text(json.dumps({"reserved_tokens": 39573}))
+    budget = SharedBudget(tmp_path, 12015948, 9000000)
+    assert budget.previous == 39573 and uncertainty_tokens(tmp_path) == 39573
+    assert usage_in(tmp_path)["total"] == 0
+    (tmp_path / "budget_uncertainty.json").write_text(json.dumps({"reserved_tokens": -1}))
+    with pytest.raises(ValueError):
+        SharedBudget(tmp_path, 12015948, 9000000)

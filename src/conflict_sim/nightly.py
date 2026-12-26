@@ -37,6 +37,7 @@ from .intervention_trial import (
     rows,
     save_boundary,
     treatment_setup,
+    uncertainty_tokens,
     usage_in,
 )
 from .llm import SharedRateGate
@@ -812,12 +813,12 @@ def family_budget(root, plan):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise RuntimeError("Budget family is in use") from None
-        used = usage_in(parent)["total"]
+        used = usage_in(parent)["total"] + uncertainty_tokens(parent)
         siblings = []
         for file in parent.parent.glob("*/plan.json"):
             other = load(file, {})
             if file.parent != root and other.get("budget_parent") == str(parent):
-                used += usage_in(file.parent)["total"]
+                used += usage_in(file.parent)["total"] + uncertainty_tokens(file.parent)
                 siblings.append(str(file.parent))
                 if load(file.parent / "budget_reservations.json", {}).get("in_flight"):
                     raise ValueError("Sibling has unsettled API reservations")

@@ -174,6 +174,14 @@ def usage_in(root):
     return result
 
 
+def uncertainty_tokens(root):
+    """Possible unreported charges remain withheld, never reported as actual usage."""
+    value = load(root / "budget_uncertainty.json", {}).get("reserved_tokens", 0)
+    if not isinstance(value, int) or value < 0:
+        raise ValueError("Invalid conservative uncertainty reserve")
+    return value
+
+
 class SharedBudget:
     """Reserve conservative UTF-8 byte bounds before calls, across threads/runs.
 
@@ -189,7 +197,7 @@ class SharedBudget:
         self.lock = threading.Lock()
         self.reservations = {}
         self.backends = []
-        self.previous = usage_in(root)["total"]
+        self.previous = usage_in(root)["total"] + uncertainty_tokens(root)
         self.prior_by_run = {}
         self.counter = 0
 
