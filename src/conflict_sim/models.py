@@ -475,6 +475,7 @@ class Config(ValidatedModel):
     local_decisions_enabled: bool = False
     decision_scope_grounding: bool = False
     person_attribution_context: bool = False
+    incremental_appraisal_calibration: bool = False
     decision_recheck_min_tick: int = Field(default=38, ge=20, le=64)
     organizational_kpis: dict[str, list[str]] = {}
     workflow_speech_rules: list[WorkflowSpeechRule] = []

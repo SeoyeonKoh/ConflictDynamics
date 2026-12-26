@@ -300,3 +300,63 @@ def configure_v18(cfg, recheck_min_tick=38):
     from .models import Config
 
     return Config.model_validate(data)
+
+
+def configure_v19(cfg, recheck_min_tick=38):
+    cfg = configure_v18(cfg, recheck_min_tick)
+    data = cfg.model_dump()
+    data["scenario"]["id"] = "release_quality_v19_early_adaptation_calibrated_appraisal_en"
+    data["incremental_appraisal_calibration"] = True
+    tasks = {t["id"]: t for t in data["environment"]["org"]["tasks"]}
+    work_slots = [
+        (0, 22, 2),
+        (0, 28, 4),
+        (1, 0, 4),
+        (1, 6, 6),
+        (1, 14, 2),
+        (1, 20, 4),
+        (1, 28, 4),
+        (2, 0, 4),
+        (2, 6, 6),
+    ]
+    review_slots = [(1, 14, 2), (1, 26, 2), (2, 14, 2), (2, 20, 2)]
+    for key in ("X-plan-rework", "X-eng-rework"):
+        task = tasks[key]
+        task["arrives"] = 22
+        task["due"] = 46
+        # Original effort, predecessors, reviewers and free review decision are unchanged.
+        for i, (day, tick, duration) in enumerate(work_slots):
+            data["weekly_operations"]["blocks"].append(
+                {
+                    "id": f"adaptation-work-{key}-{i}",
+                    "day": day,
+                    "tick": tick,
+                    "duration_ticks": duration,
+                    "participants": [task["owner"]],
+                    "kind": "preparation",
+                    "task": key,
+                    "release_when_unavailable": True,
+                    "text": "Protected response or genuine revision to the received proposal. "
+                    "This consumes existing work time and delays other work. If unavailable, "
+                    "awaiting review or complete, release to other assigned work.",
+                }
+            )
+        for i, (day, tick, duration) in enumerate(review_slots):
+            data["weekly_operations"]["blocks"].append(
+                {
+                    "id": f"adaptation-review-{key}-{i}",
+                    "day": day,
+                    "tick": tick,
+                    "duration_ticks": duration,
+                    "participants": list(task["reviewers"]),
+                    "kind": "task_review",
+                    "task": key,
+                    "release_when_unavailable": True,
+                    "text": "Review the actual received adaptation: approve, request a specific "
+                    "correction or defer. No outcome required; if not ready, release the slot.",
+                }
+            )
+    data["environment"]["weekly_operations"] = data["weekly_operations"]
+    from .models import Config
+
+    return Config.model_validate(data)
