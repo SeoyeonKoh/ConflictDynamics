@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import time
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from conflict_sim.intervention_trial import atomic, load
@@ -119,6 +121,27 @@ def analyze(root):
                 },
             )
     atomic(root / "DESCRIPTIVE_CONTRASTS.json", contrasts)
+    lines = [
+        "# 실제 업무 변화와 반응의 추적",
+        "",
+        "단일 체크포인트의 기술적·기술통계 비교다. C0는 기존 궤적이며 인과효과나 인간 심리 타당성을 확정하지 않는다.",
+        "",
+    ]
+    for arm in protocol["arms"]:
+        row = next(r for r in report["runs"] if r["arm"] == arm)
+        record = result[arm]
+        lines += [
+            f"## {arm}",
+            "",
+            f"관찰 종료: {record['observed_end_tick_exclusive']} / 첫 대상 업무 변화: {record['first_target_change_tick']}",
+            "주요 시점: " + json.dumps(row.get("primary"), ensure_ascii=False),
+            "처치 반영: "
+            + json.dumps(record["treatment"].get("implementation", {}), ensure_ascii=False),
+            "평가 기회: "
+            + json.dumps([r["context"] for r in record["appraisal_responses"]], ensure_ascii=False),
+            "",
+        ]
+    (root / "CAUSAL_READOUT.md").write_text("\n".join(lines) + "\n")
     print(
         json.dumps(
             {
@@ -137,4 +160,12 @@ def analyze(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
-    analyze(parser.parse_args().root)
+    parser.add_argument("--watch", action="store_true")
+    args = parser.parse_args()
+    if args.watch:
+        deadline = datetime.fromisoformat(
+            load(args.root / "protocol.json")["deadline_kst"]
+        ) + timedelta(minutes=20)
+        while not (args.root / "STATUS.json").exists() and datetime.now(deadline.tzinfo) < deadline:
+            time.sleep(15)
+    analyze(args.root)
