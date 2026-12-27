@@ -310,6 +310,76 @@ class SaveRefused(ValueError):
     pass
 
 
+class EditRefused(ValueError):
+    pass
+
+
+HAND_NOTE = "직접 편집: "
+HAND_NOTE_CHARS = 300
+
+
+def version_yaml(draft: dict, role: str) -> str:
+    """One stored version as the text a person edits (company and scenario, nothing derived)."""
+    if draft["versions"].get(role) is None:
+        raise EditRefused("no such version")
+    return yaml.safe_dump(draft["versions"][role], allow_unicode=True, sort_keys=False, width=100)
+
+
+def _hand_version(doc) -> dict:
+    """A hand-written version, given as an object or as YAML text. Only its shape is required:
+    like an AI edit, one the engine still rejects is kept and its errors are shown."""
+    if isinstance(doc, str):
+        try:
+            # through JSON, as the draft is stored: a bare date becomes text, a numeric key too
+            doc = json.loads(json.dumps(yaml.safe_load(doc), default=str))
+        except (yaml.YAMLError, ValueError, TypeError) as error:
+            raise EditRefused(f"the YAML cannot be read: {error}") from None
+    if (
+        not isinstance(doc, dict)
+        or set(doc) != {"company", "scenario"}
+        or not all(isinstance(part, dict) for part in doc.values())
+    ):
+        raise EditRefused("a version is a company and a scenario")
+    return doc
+
+
+def hand_edit(draft: dict, change: dict) -> dict:
+    """A person's own edit, with no model call: whole versions and draft settings put in place.
+    `updated` is the draft the edit was made on, so a stale screen cannot undo newer work."""
+    if change.get("updated") != draft["updated"]:
+        raise EditRefused("the draft has changed")
+    draft = copy.deepcopy(draft)
+    versions = change.get("versions") or {}
+    if not isinstance(versions, dict) or not set(versions) <= {"baseline", "variant"}:
+        raise EditRefused("no such version")
+    if draft["mode"] == "variant" and "baseline" in versions:
+        raise EditRefused("the baseline is locked")
+    for role, doc in versions.items():
+        # null takes back a variant that was started by hand
+        draft["versions"][role] = None if doc is None and role == "variant" else _hand_version(doc)
+    settings = change.get("settings") or {}
+    if not isinstance(settings, dict):
+        raise EditRefused("settings must be an object")
+    for key in ("factor", "experiment"):
+        if key in settings and settings[key] is None:
+            draft[key] = None
+    if refused := _take_settings(draft, settings):
+        raise EditRefused(refused[0])
+    note, last = str(change.get("note") or "")[:HAND_NOTE_CHARS], draft["messages"][-1:]
+    if note:  # a run of hand edits is one line, so the model's recent conversation keeps its room
+        if (
+            last
+            and last[0]["role"] == "check"
+            and last[0]["text"].startswith(HAND_NOTE)
+            and len(last[0]["text"]) + len(note) < HAND_NOTE_CHARS
+        ):
+            if not last[0]["text"].endswith(note):
+                last[0]["text"] += f", {note}"
+        else:
+            draft["messages"].append({"role": "check", "text": HAND_NOTE + note, "tokens": 0})
+    return draft
+
+
 SLUG_CHARS = 40
 
 

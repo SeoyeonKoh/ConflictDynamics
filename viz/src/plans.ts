@@ -1,6 +1,6 @@
 // The schedule tab: every agent's day plan as it stands at the tick on screen. "All" is one
 // row per person across the working day; picking a person lists their blocks with times.
-import { place, t } from './i18n';
+import { place, t, type Key } from './i18n';
 import { hm } from './time';
 import type { Block, World } from './world';
 
@@ -19,6 +19,7 @@ const FAMILY: Record<string, string> = {
   eat: 'eat', rest: 'rest', move: 'move', leave: 'move',
 };
 const family = (kind: string) => FAMILY[kind] ?? 'rest';
+const KEY: [string, Key][] = [['work', 'tabWork'], ['talk', 'talk'], ['lead', 'planLead'], ['eat', 'planEat'], ['rest', 'planRest']];
 
 export class PlanTab {
   /** null: everyone; else one agent's id. */
@@ -87,6 +88,9 @@ export class PlanTab {
       row.append(bar);
       grid.append(row);
     }
+    const key = el('div', 'plan-key');
+    for (const [cls, label] of KEY) key.append(el('span', cls, t(label)));
+    grid.append(key);
     return grid;
   }
 
