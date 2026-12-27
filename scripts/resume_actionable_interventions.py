@@ -135,7 +135,7 @@ def run(root):
             raise ValueError("Frozen implementation changed")
     atomic(root / "RECOVERY_PROOF.json", cases)
     original = load(root / "STATUS.json")
-    records = original["runs"]
+    records = json.loads(json.dumps(original["runs"]))
     for name in ["STATUS.json", "PID.json", "RESULTS.json"]:
         shutil.copy2(root / name, root / (name + ".before_recovery"))
     for arm in cases:
