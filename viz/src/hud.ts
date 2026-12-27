@@ -1,8 +1,9 @@
 import { closeToast, confetti, openToast, shake, skeleton, swapIcon, swapText } from './motion';
+import { ApprovalTab } from './approvals';
 import { attachThoughts, ConversationTab } from './conversations';
 import { PlanTab } from './plans';
 import { InterviewPanel } from './interview';
-import { t, type Key } from './i18n';
+import { place, t, type Key } from './i18n';
 import { BUDGET_SPENT, engineStopped, type Link } from './connection';
 import type { Control, Event, Status } from './messages';
 import { TaskViews } from './tasks';
@@ -67,7 +68,7 @@ const LINK_LABEL: Record<Link, Key> = { connecting: 'lkConnecting', open: 'lkOpe
 const PHASE_LABEL: Record<string, Key> = { arrival: 'phArrival', morning: 'phMorning', lunch: 'phLunch', afternoon: 'phAfternoon', closing: 'phClosing', overtime: 'phOvertime' };
 const CHANGE_LABEL: Record<string, Key> = {
   blocked: 'chBlocked', in_progress: 'chInProgress', summary: 'chSummary', ready: 'chReady', review: 'chReview', approved: 'chApproved',
-  assigned: 'chAssigned', done: 'chDone', unblocked: 'chUnblocked', revision: 'chRevision', started: 'chStarted',
+  assigned: 'chAssigned', done: 'chDone', unblocked: 'chUnblocked', revision: 'chRevision', started: 'chStarted', overdue: 'chOverdue',
 };
 const SESSION_LABEL: Record<string, Key> = { talk: 'sesTalk', meeting: 'sesMeeting' };
 /** An engine word shown in the UI language when it has a label; any other value as the engine wrote it. */
@@ -80,6 +81,7 @@ export class Hud {
   private dirty = false;
   private inspected = -1;
   private tasks: TaskViews;
+  private approvals: ApprovalTab;
   private conversations: ConversationTab;
   private interview: InterviewPanel;
   private plans: PlanTab;
@@ -96,6 +98,7 @@ export class Hud {
     private choose: (agent: string | null) => void,
   ) {
     this.tasks = new TaskViews(world, () => this.changed());
+    this.approvals = new ApprovalTab(world, task => this.tasks.record(task), id => this.showTask(id));
     this.conversations = new ConversationTab(world, $('conversations'));
     this.plans = new PlanTab(world, $('plans'), agent => choose(agent));
     this.interview = new InterviewPanel(() => this.runPath, agent => this.describe(agent), () => this.changed());
@@ -117,6 +120,7 @@ export class Hud {
       tab.onclick = () => {
         for (const other of document.querySelectorAll<HTMLButtonElement>('.tabs button')) {
           other.classList.toggle('on', other === tab);
+          other.setAttribute('aria-selected', String(other === tab));
           $(other.dataset.tab!).hidden = other !== tab;
         }
         this.changed();
@@ -129,9 +133,13 @@ export class Hud {
     this.changed();
   }
 
+  openTab(name: string) {
+    document.querySelector<HTMLButtonElement>(`.tabs button[data-tab="${name}"]`)?.click();
+  }
+
   showTask(id: string) {
     this.tasks.show(id);
-    this.changed();
+    this.openTab('tasks');
   }
 
   link(link: Link) {
@@ -206,6 +214,7 @@ export class Hud {
       $('error').textContent = error;
       if (error) shake($('error'));
     }
+    if (!$('approvals').hidden) this.approvals.render($('approvals'));
     if (!$('tasks').hidden) this.tasks.renderBoard($('tasks'));
     this.tasks.renderGraph($('graph'));
     this.renderRelations();
@@ -273,6 +282,8 @@ export class Hud {
       defs.append(marker);
     }
     root.append(defs);
+    // Latin names abbreviate to initials (SE, GTM); others (한글 부서명) keep their first two letters.
+    const initials = (d: string) => (/^[\x00-\x7f]*$/.test(d) ? d.split(/[\s-]+/).map(word => word[0]).join('').toUpperCase() : d.replace(/\s/g, '').slice(0, 2));
     if (departments.length > 1) {
       const step = (2 * Math.PI) / names.length, ring = r + node + 7;
       for (const d of departments) {
@@ -283,9 +294,7 @@ export class Hud {
           d: `M${p0.x},${p0.y} A${ring},${ring} 0 ${to - from > Math.PI ? 1 : 0} 1 ${p1.x},${p1.y}`, class: 'dept-arc',
         });
         const mid = point((from + to) / 2, ring + 11);
-        // Latin names abbreviate to initials (SE, GTM); others (한글 부서명) keep their first two letters.
-        const initials = /^[\x00-\x7f]*$/.test(d) ? d.split(/[\s-]+/).map(word => word[0]).join('').toUpperCase() : d.replace(/\s/g, '').slice(0, 2);
-        const label = svg('text', { x: mid.x, y: mid.y, class: 'dept-label' }, initials);
+        const label = svg('text', { x: mid.x, y: mid.y, class: 'dept-label' }, initials(d));
         label.append(svg('title', {}, d));
         root.append(arc, label);
       }
@@ -325,8 +334,8 @@ export class Hud {
       g.addEventListener('click', () => this.choose(name));
       root.append(g);
     }
-    const legend = el('p', 'legend', t('relLegend'));
-    box.replaceChildren(root, legend);
+    box.replaceChildren(root, el('p', 'legend', t('relLegend')),
+      ...(departments.length > 1 ? [el('p', 'legend', departments.map(d => `${initials(d)} ${place(d)}`).join(' · '))] : []));
   }
 
   private describe(agent: string) {

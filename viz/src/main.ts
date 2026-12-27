@@ -1,22 +1,26 @@
 import Phaser from 'phaser';
+import { drawRuler, rulerKey } from './approvals';
 import { connect } from './connection';
 import { t, translate } from './i18n';
 import { applyTheme, getSideHidden, getSideWidth, setSideHidden, setSideWidth } from './prefs';
 import { Hud } from './hud';
 import type { Control } from './messages';
 import { Replay } from './replay';
+import { runName } from './runs';
 import { OfficeScene } from './scene';
 import { notice } from './ui';
 import { World } from './world';
 
 // Live: `?ws=ws://127.0.0.1:<port>` for a run on another stream_port (default 8765).
-// Replay: `?replay=<dir under runs/>`; a bare `?replay` lists the runs that have a journal.
+// Replay: `?replay=<dir under runs/>`; a bare `?replay` opens the menu's list of runs.
 const params = new URLSearchParams(location.search);
 // The menu (index.html) picks what to view; without a choice there is nothing to show here.
 if (!params.has('ws') && !params.has('live') && !params.has('replay')) location.replace('/');
+if (params.get('replay') === '') location.replace('/#replay');
 applyTheme();
 translate();
 const run = params.get('replay');
+if (run) document.title = `${runName(run)} · Conflict Dynamics`;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const scrub = $<HTMLInputElement>('scrub');
 /** The bar's chart button: this run's summary page, which links back here. */
@@ -34,12 +38,13 @@ scene.insets = () => {
   // toward where it will end up.
   const css = getComputedStyle(document.documentElement);
   const gap = parseFloat(css.getPropertyValue('--gap')) || 16;
+  const foot = innerHeight - $('day').getBoundingClientRect().top; // the day ruler along the bottom
   const present = document.body.classList.contains('present');
   if (present || narrow.matches) { // the panel is away, or a sheet along the bottom
-    return { top: bar.bottom + 8, right: 16, bottom: !present && !sideHidden() && !phone.matches ? innerHeight * 0.44 + gap * 2 : 60, left: 16 };
+    return { top: bar.bottom + 8, right: 16, bottom: !present && !sideHidden() && !phone.matches ? foot + innerHeight * 0.4 + gap * 2 : foot + (present ? 190 : 12), left: 16 };
   }
   const width = parseFloat(css.getPropertyValue(sideHidden() ? '--side-rail' : '--side-w')) || 360;
-  return { top: bar.bottom + 8, right: side ? width + gap + 8 : 16, bottom: 56, left: 16 };
+  return { top: bar.bottom + 8, right: side ? width + gap + 8 : 16, bottom: foot + 44, left: 16 };
 };
 const narrow = matchMedia('(max-width: 1100px)'), phone = matchMedia('(max-width: 640px)'); // as in style.css
 const sideHidden = () => document.body.classList.contains('side-hidden');
@@ -63,6 +68,7 @@ new ResizeObserver(() => {
   document.documentElement.style.setProperty('--bar-b', `${scene.top}px`);
   if (scene.fitted && scene.cameras?.main) scene.fit();
 }).observe($('bar'));
+$('day-key').append(rulerKey());
 // The presentation view: the map, every name, and the line being said as a caption.
 function present(on: boolean) {
   document.body.classList.toggle('present', on);
@@ -115,7 +121,7 @@ $('zoom-in').onclick = () => scene.zoomBy(1.25);
 $('zoom-out').onclick = () => scene.zoomBy(1 / 1.25);
 $('zoom-fit').onclick = () => scene.fit();
 /** No such run: say so over an empty stage, with the way back to the list. */
-let missing = false;
+let missing = run === ''; // on its way to the list
 function gone(detail: string) {
   missing = true;
   document.body.classList.add('gone');
@@ -128,8 +134,44 @@ if (params.has('graph')) hud.openGraph();
 if (params.get('task')) hud.showTask(params.get('task')!);
 // `&tab=conversations` (or tasks, relations, timeline) opens that side tab.
 if (params.get('tab')) document.querySelector<HTMLButtonElement>(`.tabs button[data-tab="${params.get('tab')}"]`)?.click();
+let journal: Replay | null = null;
+/** How far the ruler reaches: a finished run's last tick, or a live run's last expected one. */
+const reach = (j: Replay) => (run === null ? Math.max(j.last, world.span * (world.hello?.config.max_days ?? 1) - 1) : j.last);
+function ruler() {
+  if (!journal || journal.last < 0) return;
+  const total = reach(journal);
+  drawRuler($('ruler'), journal.ledger, world.span, total);
+  scrub.style.width = `${(journal.last / Math.max(1, total)) * 100}%`; // only what is recorded can be picked
+  now();
+}
+/** The marker at the tick on screen, its clock flagged in highlighter. */
+function now() {
+  if (!journal || journal.last < 0) return;
+  const at = Number(scrub.value) / Math.max(1, reach(journal)), mark = $('now');
+  mark.hidden = false;
+  mark.style.left = `${at * 100}%`;
+  mark.dataset.side = at < 0.06 ? 'first' : at > 0.94 ? 'last' : '';
+  mark.dataset.t = world.frame ? world.at(world.frame.tick) : '';
+  // An hour the flag would half cover gives way to it.
+  const reachPx = 18 + 4 * mark.dataset.t.length, width = $('day-line').clientWidth;
+  for (const hour of $('ruler').querySelectorAll<HTMLElement>('.hour')) {
+    hour.style.visibility = Math.abs(parseFloat(hour.style.left) / 100 - at) * width < reachPx ? 'hidden' : '';
+  }
+  scene.waiting = new Set([...world.tasks.values()].filter(x => x.lifecycle === 'review' && x.owner).map(x => x.owner!));
+  scrub.setAttribute('aria-valuetext', world.frame ? world.when(world.frame.tick) : '');
+}
+scrub.onpointermove = e => {
+  if (!journal) return;
+  const box = $('day-line').getBoundingClientRect(), tip = $('day-tip');
+  const index = Math.round(((e.clientX - box.left) / box.width) * Math.max(1, reach(journal)));
+  tip.textContent = journal.ledger.describe(index, world.span);
+  tip.hidden = !tip.textContent;
+  tip.style.left = `${Math.max(90, Math.min(box.width - 90, e.clientX - box.left))}px`;
+};
+scrub.onpointerleave = () => { $('day-tip').hidden = true; };
 const shown = (tick: number) => {
   scrub.value = String(tick);
+  now();
   hud.changed();
 };
 
@@ -164,11 +206,17 @@ if (liveId !== null) {
 }
 
 if (missing) {
-  // Nothing to connect to: the notice is the page.
+  // Nothing to connect to: the notice is the page, or the list is on its way.
 } else if (run === null) {
   // Live: every message is journaled; World follows the newest tick until the viewer looks back.
-  const timeline = new Replay(world, shown);
+  const timeline = journal = new Replay(world, shown);
   let following = true;
+  let drawing = false; // a burst of messages (the history on connecting) is one redraw
+  const redraw = () => {
+    if (drawing) return;
+    drawing = true;
+    requestAnimationFrame(() => { drawing = false; ruler(); });
+  };
   const follow = (on: boolean) => {
     following = on;
     $('live').classList.toggle('on', on);
@@ -183,6 +231,7 @@ if (missing) {
     if (following) timeline.followed();
     scrub.max = String(Math.max(0, timeline.last));
     if (following) scrub.value = scrub.max;
+    redraw();
     hud.changed();
   }, link => hud.link(link));
   // Engine controls stay with the engine; while looking back, inspect reads recorded replies.
@@ -203,14 +252,6 @@ if (missing) {
   $('live').hidden = false;
   scrub.hidden = $('back').hidden = $('fwd').hidden = false;
   follow(true);
-} else if (run === '') {
-  const runs: string[] = await (await fetch('/runs')).json();
-  const list = document.createElement('div');
-  list.id = 'runs';
-  list.append(Object.assign(document.createElement('h2'), { textContent: t('runsHeading') }));
-  list.append(...runs.map(r => Object.assign(document.createElement('a'), { href: `?replay=${r}`, textContent: r })));
-  list.querySelectorAll('a').forEach(a => a.after(document.createElement('br')));
-  document.querySelector('main')!.replaceWith(list);
 } else {
   hud.link('replay');
   hud.runPath = run;
@@ -232,7 +273,10 @@ async function play(run: string, replay: Replay) {
     replay.handle({ type: 'control', cmd: 'pause' }); // pausing repaints the slider: read it first
     replay.seek(index);
   };
+  journal = replay;
   scrub.max = String(replay.last);
+  ruler();
+  if (!replay.ledger.any && !params.get('tab')) hud.openTab('tasks'); // nobody signs anything here
   scrub.oninput = () => seek(Number(scrub.value));
   $('back').onclick = () => seek(replay.tick - 1);
   $('fwd').onclick = () => seek(replay.tick + 1);
@@ -253,7 +297,7 @@ function select(agent: string | null) {
   hud.select(agent);
 }
 scene.onSelect = select;
-if (run !== '' && !missing) {
+if (!missing) {
   // Canvas labels measure their font once: wait for Pretendard so they are not sized by a fallback.
   await Promise.all(['500 11px', '600 11px', '400 10px', 'bold 8px'].map(f =>
     document.fonts.load(`${f} "Pretendard Variable"`).catch(() => []))); // offline: system font

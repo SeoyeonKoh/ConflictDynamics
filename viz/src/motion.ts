@@ -138,18 +138,6 @@ export function confetti(from: Element) {
   setTimeout(() => layer.remove(), 2300);
 }
 
-/** The card leans toward the pointer (mouse only). */
-export function tilt(el: HTMLElement) {
-  el.classList.add('tilt');
-  el.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || still()) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 9}deg`);
-    el.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 12}deg`);
-  });
-  el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
-}
-
 /** Empties a field while what was typed dissolves over it. `input` must sit in a positioned box. */
 export function dissolveClear(input: HTMLInputElement) {
   if (input.value && !still()) {

@@ -19,6 +19,7 @@ export const dayClock = (tick: number, span = DAY_SPAN) =>
 /** The same, without the day when the run has only one. A deadline past the last day's end stays
  * on that day: "17:30", never the next morning. */
 export const shortClock = (tick: number, span: number, days: number) => {
+  if (tick < 0) return t('beforeRun'); // done before a midweek scenario begins
   const day = Math.min(Math.floor(tick / span), Math.max(days, 1) - 1);
   const clock = hm(tick - day * span);
   return days > 1 ? t('dayClock', { day: day + 1, clock }) : clock;

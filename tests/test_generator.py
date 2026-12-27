@@ -4,7 +4,18 @@ import json
 import pytest
 
 from conflict_sim.company_runtime import build_company_config, load_c15_scenario
-from conflict_sim.generator import MAX_FIXES, DraftBusy, Drafts, SaveRefused, save, turn, view
+from conflict_sim.generator import (
+    MAX_FIXES,
+    DraftBusy,
+    Drafts,
+    EditRefused,
+    SaveRefused,
+    hand_edit,
+    save,
+    turn,
+    version_yaml,
+    view,
+)
 from conflict_sim.llm import LLMError
 from conflict_sim.scenario_draft import version_from_scenario
 
@@ -476,3 +487,51 @@ def test_a_draft_with_nothing_to_write_is_refused(tmp_path, tmp_conf):
     with pytest.raises(SaveRefused, match="write the variant first"):
         save(drafts.create("variant", "r10_human"), tmp_conf, accept_outside=False)
     assert _names(tmp_conf) == []
+
+
+def test_a_hand_edit_changes_the_variant_without_a_model(tmp_path):
+    d = Drafts(tmp_path).create("variant", "r10_human")
+    doc = copy.deepcopy(d["versions"]["baseline"])
+    doc["company"]["people"][2]["communication_style"] = "짧게 말한다."
+    change = {"updated": d["updated"], "versions": {"variant": doc}, "note": "이도윤",
+              "settings": {"factor": "disposition", "title": "말투"}}  # fmt: skip
+    out = hand_edit(d, change)
+    shown = view(out)
+    assert d["versions"]["variant"] is None  # the given draft is left alone
+    assert shown["checks"] == {"baseline": [], "variant": []}
+    assert [x["factor"] for x in shown["diff"]] == ["disposition"] and shown["outside"] == []
+    assert (out["title"], out["messages"][-1]["text"]) == ("말투", "직접 편집: 이도윤")
+    again = hand_edit(out, {"updated": out["updated"], "versions": {"variant": None},
+                            "note": "취소", "settings": {"factor": None}})  # fmt: skip
+    assert again["versions"]["variant"] is None and again["factor"] is None
+    assert [m["text"] for m in again["messages"]] == ["직접 편집: 이도윤, 취소"]
+
+
+def test_a_hand_edit_that_breaks_the_engine_rules_is_kept_with_its_errors(tmp_path):
+    d = Drafts(tmp_path).create("variant", "r10_human")
+    doc = copy.deepcopy(d["versions"]["baseline"])
+    doc["company"]["tasks"][0]["owner"] = "nobody"
+    out = view(hand_edit(d, {"updated": d["updated"], "versions": {"variant": doc}}))
+    assert "nobody" in out["checks"]["variant"][0]
+
+
+def test_a_version_goes_through_yaml_and_back(tmp_path):
+    d = Drafts(tmp_path).create("variant", "r10_human")
+    text = version_yaml(d, "baseline")
+    out = hand_edit(d, {"updated": d["updated"], "versions": {"variant": text}})
+    assert out["versions"]["variant"] == d["versions"]["baseline"]
+
+
+@pytest.mark.parametrize("change", [
+    {"updated": "earlier"},
+    {"versions": {"baseline": {"company": {}, "scenario": {}}}},  # an existing scenario is locked
+    {"versions": {"variant": "company: ["}},
+    {"versions": {"variant": "just text"}},
+    {"versions": {"variant": {"company": {}}}},
+    {"versions": {"third": None}},
+    {"settings": {"experiment": {"measures": "none"}}},
+])  # fmt: skip
+def test_a_hand_edit_is_refused_whole(tmp_path, change):
+    d = Drafts(tmp_path).create("variant", "r10_human")
+    with pytest.raises(EditRefused):
+        hand_edit(d, {"updated": d["updated"], **change})
