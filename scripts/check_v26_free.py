@@ -36,7 +36,7 @@ for rep in reps:
 check("every run reaches the same end", all(d["state"][-1]["tick_exclusive"] == runner.END for d in data.values()))
 for rep in reps:
     pre = {a: [json.dumps(s, sort_keys=True) for s in data[a, rep]["state"] if s["tick_exclusive"] <= v26.MEET] for a in v26.ARMS}
-    check(f"r{rep}: identical state in all arms up to tick 68", len({tuple(p) for p in pre.values()}) == 1 and len(pre["C0"]) == 5, f"{len(pre['C0'])} ticks")
+    check(f"r{rep}: identical state in all arms at the start of the meeting", len({tuple(p) for p in pre.values()}) == 1 and len(pre["C0"]) == 1, f"{len(pre['C0'])} ticks")
 
 for rep in reps:
     c0 = data["C0", rep]
@@ -85,6 +85,9 @@ gate.refused(); seq.append(gate.choose())
 clock[0] += 601; [gate.answered("flex") for _ in range(20)]; gate.refused(); seq.append(gate.choose())
 check("Flex waits an hour, then standard, back to Flex when it answers", seq == ["flex", "flex", "default", "default", "flex", "flex", "default", "flex"], str(seq))
 
+for rep in reps:
+    marks = {json.loads((ROOT / "runs" / f"{a}-r{rep:02d}" / "manifest.json").read_text())["initial_branch_state_sha256"] for a in v26.ARMS}
+    check(f"r{rep}: one shared stretch, one fingerprint for all arms", len(list((ROOT / "prefix").glob(f"pre-r{rep:02d}*"))) == 1 and len(marks) == 1)
 bad = [n for n, ok in DONE if not ok]
 (ROOT / "FREE_GATE.json").write_text(json.dumps(dict(passed=not bad, checks=len(DONE), failed=bad), indent=1))
 print(f"\n{len(DONE) - len(bad)}/{len(DONE)} passed")

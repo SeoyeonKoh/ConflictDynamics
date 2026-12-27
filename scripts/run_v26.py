@@ -275,57 +275,85 @@ def worker(root):
 
     threading.Thread(target=heartbeat, daemon=True).start()
 
-    def job(item):
-        arm, rep = item
-        name = f"{arm}-r{rep:02d}"
-        for attempt in range(1, 4):
-            if stop.is_set():
-                return
-            folder = root / "runs" / (name if attempt == 1 else f"{name}-retry{attempt}")
-            began = time.monotonic()
-            clone_start(root / "source", folder, cfg, plan["seed"] + rep)
-            status[name] = dict(state="running", attempt=attempt, folder=folder.name)
+    ready = {}  # replicate -> its shared pre-meeting state
 
-            def backend(raw, c, d):
-                if demo:
-                    return Recorder(DemoAnswers(raw, plan["seed"] + rep), folder)
-                use_tier_gate(raw, gate)
-                return Recorder(budget.wrap(raw, c, d), folder)
+    def attempt_run(name, folder, source, run_cfg, rep, arm):
+        """One technical attempt. arm None is the shared stretch before the meeting."""
+        began = time.monotonic()
+        clone_start(source, folder, run_cfg, plan["seed"] + rep)
 
-            def on_tick(loop, events, retrievals):
-                with (folder / "state_window.jsonl").open("a") as stream:
-                    stream.write(json.dumps(snapshot(loop), ensure_ascii=False) + "\n")
-                status[name]["tick"] = loop.tick_now + 1
+        def backend(raw, c, d):
+            if demo:
+                return Recorder(DemoAnswers(raw, plan["seed"] + rep), folder)
+            use_tier_gate(raw, gate)
+            return Recorder(budget.wrap(raw, c, d), folder)
 
-            def setup(loop):
-                with (folder / "state_window.jsonl").open("w") as stream:
-                    stream.write(json.dumps(snapshot(loop) | dict(tick_exclusive=loop.tick_now), ensure_ascii=False) + "\n")
+        def on_tick(loop, events, retrievals):
+            with (folder / "state_window.jsonl").open("a") as stream:
+                stream.write(json.dumps(snapshot(loop), ensure_ascii=False) + "\n")
+            status[name]["tick"] = loop.tick_now + 1
+            if arm is None and loop.tick_now + 1 == v26.MEET:
+                atomic(folder / "BOUNDARY.json", loop.checkpoint(include_live=True))
+
+        def setup(loop):
+            with (folder / "state_window.jsonl").open("w") as stream:
+                stream.write(json.dumps(snapshot(loop) | dict(tick_exclusive=loop.tick_now), ensure_ascii=False) + "\n")
+            if arm:
                 v26.install(loop, arm, folder)
 
-            try:
-                result = run_scenario(
-                    cfg.scenario.id, folder, backend=cfg.backend, resume=True, allow_repeated=True,
-                    resolved_config=cfg, max_total_tokens=plan["run_cap"], workers=cfg.workers,
-                    flex=not demo, flex_fallback=False, record_tape=False, stop=stop, rate_gate=rate,
-                    configure_backend=backend, on_tick=on_tick, configure_loop=setup)
-                state = result.get("run_status", "completed")
-                reason = result.get("reason")
-            except Exception as exc:  # a technical failure of this run only
-                state, reason = "failed", f"{type(exc).__name__}: {str(exc)[:400]}"
-            status[name].update(state=state, reason=reason, seconds=round(time.monotonic() - began), usage=usage(folder))
-            print(json.dumps({name: status[name]}, ensure_ascii=False), flush=True)
-            write()
-            if state == "completed":
-                return
+        try:
+            result = run_scenario(
+                run_cfg.scenario.id, folder, backend=run_cfg.backend, resume=True, allow_repeated=True,
+                resolved_config=run_cfg, max_total_tokens=plan["run_cap"], workers=run_cfg.workers,
+                flex=not demo, flex_fallback=False, record_tape=False, stop=stop, rate_gate=rate,
+                configure_backend=backend, on_tick=on_tick, configure_loop=setup)
+            state, reason = result.get("run_status", "completed"), result.get("reason")
+        except Exception as exc:  # a technical failure of this run only
+            state, reason = "failed", f"{type(exc).__name__}: {str(exc)[:400]}"
+        status[name].update(state=state, reason=reason, seconds=round(time.monotonic() - began), usage=usage(folder))
+        print(json.dumps({name: status[name]}, ensure_ascii=False), flush=True)
+        write()
+        if state != "completed":
             # Kept and reported: only a technical failure is repeated, whatever the outcome looked like.
-            atomic(folder / "TECHNICAL_FAILURE.json", dict(state=state, reason=reason, attempt=attempt))
-            if "budget" in str(reason).lower() or "ceiling" in str(reason).lower():
-                return
+            atomic(folder / "TECHNICAL_FAILURE.json", dict(state=state, reason=reason))
+        return state, str(reason).lower()
+
+    def tries(name, parent, source, run_cfg, rep, arm):
+        for attempt in range(1, 4):
+            if stop.is_set():
+                return None
+            folder = root / parent / (name if attempt == 1 else f"{name}-retry{attempt}")
+            status[name] = dict(state="running", attempt=attempt, folder=folder.name)
+            state, reason = attempt_run(name, folder, source, run_cfg, rep, arm)
+            if state == "completed":
+                return folder
+            if "budget" in reason or "ceiling" in reason:
+                return None
+
+    def shared(rep):
+        """Ticks 64-67 once per replicate; all four arms then start from the same moment."""
+        run_cfg = Config.model_validate(cfg.model_dump() | dict(end_tick_exclusive=v26.MEET))
+        folder = tries(f"pre-r{rep:02d}", "prefix", root / "source", run_cfg, rep, None)
+        if folder:
+            state = load(folder / "BOUNDARY.json")
+            if state["tick"] != v26.MEET:
+                raise ValueError("Shared stretch did not stop at the meeting")
+            atomic(folder / "selected_checkpoint.json", dict(scenario=cfg.scenario.id, state=state))
+        ready[rep] = folder
 
     # Whole blocks (one run of every arm) start together, so an early stop leaves a balanced set.
-    items = [(arm, rep) for rep in range(plan["first_rep"], plan["first_rep"] + plan["reps"]) for arm in plan["arms"]]
-    with ThreadPoolExecutor(plan["parallel"]) as pool:
-        list(pool.map(job, items))
+    reps = range(plan["first_rep"], plan["first_rep"] + plan["reps"])
+    with ThreadPoolExecutor(plan["parallel"]) as pool, ThreadPoolExecutor(2) as first:
+        prefixes = {rep: first.submit(shared, rep) for rep in reps}
+
+        def job(arm, rep):
+            prefixes[rep].result()
+            if ready.get(rep):
+                tries(f"{arm}-r{rep:02d}", "runs", ready[rep], cfg, rep, arm)
+
+        jobs = [pool.submit(job, arm, rep) for rep in reps for arm in plan["arms"]]
+        for j in jobs:
+            j.result()
     stop.set()
     write(final=True)
     print("BATCH FINISHED", flush=True)
