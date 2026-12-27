@@ -2,9 +2,11 @@
 """Draft analysis figures, every value read from data/*.csv or the v24 PRIMARY.json files (read-only).
 
 Run with: .venv/bin/python docs/research/final_report/scripts/make_figures.py
+Set FIG_PALETTE=kubig to write the team template's colors to figures/kubig/ instead.
 """
 
 import json
+import os
 from collections import defaultdict
 
 import matplotlib
@@ -17,6 +19,10 @@ ROOT = D.parents[3]
 OUT = D.parent / "figures"
 BLUE, ORANGE, AQUA, GRAY = "#257de0", "#f47230", "#00b894", "#b5b5b5"
 INK, INK2, GRID = "#191919", "#666666", "#e8e8e8"
+if os.environ.get("FIG_PALETTE") == "kubig":  # colors read from the team deck
+    OUT = OUT / "kubig"
+    OUT.mkdir(exist_ok=True)
+    BLUE, ORANGE, AQUA, GRAY = "#900020", "#c98a96", "#666666", "#bfbfbf"
 TH = 0.570617
 plt.rcParams.update(
     {
@@ -232,7 +238,7 @@ def f6():
         fig,
         "fig6_v24_task_timeline.png",
         "v24: 같은 정보 확인 업무(2틱 분량)의 처리 경로",
-        "주황 = QA 담당 구간. 조건별 1회 실행. C0는 v23에서 재사용한 과거 궤적이며 동시에 돌린 대조군이 아님.",
+        "색이 다른 구간 = QA 담당. 조건별 1회 실행. C0는 v23에서 재사용한 과거 궤적이며 동시에 돌린 대조군이 아님.",
         top=0.88,
     )
 

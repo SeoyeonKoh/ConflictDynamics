@@ -8,9 +8,11 @@
 | 2 | [버전별 이력과 의사결정 타임라인](02_timeline.md) | 질문 → 설계 → 결과 → 해석 → 다음 결정 |
 | 3 | [통합 데이터셋 설명](03_dataset.md) | 표 구성, 열 정의, 비교하면 안 되는 조합 |
 | 4 | [상세 분석 보고서 초안](04_report_draft.md) | 최종 보고서의 바탕 원고 |
-| 5 | [발표 스토리라인·시각화 구성안](05_storyline.md) | 발표 흐름, 장면별 근거와 그림 후보 |
+| 5 | [발표 스토리라인·시각화 구성안](05_storyline.md) | 이전 단독 발표 구성안. 예상 질문과 대표 사례 |
+| 6 | [실험 2 보고서](06_experiment2_report.md) | 팀 템플릿 순서에 맞춘 담당 부분 보고서 |
+| 7 | [발표 자료 초안 구성](07_deck_outline.md) | "04. 실험 2" 슬라이드 구성과 함께 정할 것 |
 
-처음 읽는다면 4번의 "요약"과 "해석할 때 지켜야 할 것"부터 보면 된다.
+처음 읽는다면 6번부터 보면 된다. 더 자세한 근거는 4번에 있다.
 
 ## 다시 만들기
 
@@ -34,4 +36,10 @@ python3 docs/research/final_report/scripts/analyze.py
 
 ```bash
 .venv/bin/python docs/research/final_report/scripts/make_figures.py
+```
+
+템플릿 색으로 된 그림(`figures/kubig/`)은 다음 명령으로 만든다.
+
+```bash
+FIG_PALETTE=kubig .venv/bin/python docs/research/final_report/scripts/make_figures.py
 ```
