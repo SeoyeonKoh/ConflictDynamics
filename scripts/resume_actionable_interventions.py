@@ -155,6 +155,10 @@ def run(root, alias_repair=False):
         if hashlib.sha256((study.REPO / path).read_bytes()).hexdigest() != sha:
             raise ValueError("Frozen implementation changed")
     attempt = datetime.now(KST).strftime("%H%M%S")
+    if (root / "RECOVERY_PROOF.json").exists():
+        shutil.copy2(
+            root / "RECOVERY_PROOF.json", root / ("RECOVERY_PROOF_before_" + attempt + ".json")
+        )
     atomic(root / ("RECOVERY_PROOF_" + attempt + ".json"), cases)
     atomic(root / "RECOVERY_PROOF.json", cases)
     original = load(root / "STATUS.json")
@@ -186,8 +190,14 @@ def run(root, alias_repair=False):
     budget = SharedBudget(root, study.CAP, study.CAP, empty_response_attempts=1)
     lock = threading.RLock()
     signal.signal(signal.SIGHUP, signal.SIG_IGN)
+
+    def request_stop(*args):
+        stop.set()
+        for event in active_stop:
+            event.set()
+
     for sig in [signal.SIGTERM, signal.SIGINT]:
-        signal.signal(sig, lambda *args: stop.set())
+        signal.signal(sig, request_stop)
     atomic(
         root / "PID.json",
         dict(pid=os.getpid(), ppid=os.getppid(), stage="same_sample_reservation_recovery"),
@@ -380,8 +390,15 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("--proof", action="store_true")
     p.add_argument("--alias-repair", action="store_true")
+    p.add_argument("--wait", action="store_true")
     args = p.parse_args()
     if args.proof:
         print(json.dumps(proof(args.root, args.alias_repair), ensure_ascii=False, indent=2))
     else:
+        if args.wait:
+            deadline = datetime.fromisoformat(load(args.root / "protocol.json")["deadline_kst"])
+            while load(args.root / "STATUS.json", {}).get("status") != "finished":
+                if datetime.now(KST) >= deadline:
+                    raise ValueError("Original deadline elapsed while waiting; no new API call")
+                time.sleep(5)
         run(args.root, args.alias_repair)
