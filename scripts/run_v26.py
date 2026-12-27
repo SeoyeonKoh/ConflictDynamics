@@ -75,22 +75,22 @@ def family_prior():
 
 
 class TierGate:
-    """Flex first. Standard only after an unbroken hour of capacity refusals; Flex is then tried
-    again every ten minutes and used again from its first answer."""
+    """Flex first. A shortage begins at a refusal and ends only after 20 Flex answers in a row, so
+    an occasional answer does not restart the clock. Once a shortage has lasted an hour, a refusal
+    sends requests to standard processing for ten minutes; then Flex is tried again and kept for
+    as long as it answers. The shortage clock is shared by successive batches."""
 
-    def __init__(self, path):
-        self.path, self.lock = path, threading.Lock()
-        self.down_since = None
-        self.next_probe = 0.0
-        self.counts = Counter()
+    def __init__(self, path, shared=None):
+        self.path, self.shared, self.lock = path, shared, threading.Lock()
+        self.streak, self.closed_until, self.counts = 0, 0.0, Counter()
+        old = load(shared, {}) if shared else {}
+        recent = time.time() - (old.get("last_refusal") or 0) < 1800
+        self.since = old.get("since") if recent else None
 
     def choose(self):
-        now = time.monotonic()
+        now = time.time()
         with self.lock:
-            if self.down_since is None or now - self.down_since < FLEX_PATIENCE:
-                return "flex"
-            if now >= self.next_probe:
-                self.next_probe = now + FLEX_PROBE
+            if self.since is None or now - self.since < FLEX_PATIENCE or now >= self.closed_until:
                 return "flex"
             return "default"
 
@@ -98,16 +98,29 @@ class TierGate:
         with self.lock:
             self.counts[tier] += 1
             if tier == "flex":
-                self.down_since = None
+                self.streak += 1
+                if self.streak >= 20 and self.since is not None:
+                    self.since = None
+                    self.save(None)
 
     def refused(self):
         with self.lock:
+            now = time.time()
             self.counts["flex_refused"] += 1
-            if self.down_since is None:
-                self.down_since = time.monotonic()
-            waited = time.monotonic() - self.down_since
-            atomic(self.path, dict(counts=self.counts, flex_down_seconds=waited, standard_allowed=waited >= FLEX_PATIENCE))
+            self.streak = 0
+            if self.since is None:
+                self.since = now
+            waited = now - self.since
+            if waited >= FLEX_PATIENCE:
+                self.closed_until = now + FLEX_PROBE
+            self.save(now)
             return waited
+
+    def save(self, now):
+        data = dict(since=self.since, last_refusal=now)
+        atomic(self.path, data | dict(counts=self.counts, standard_allowed=bool(self.since and time.time() - self.since >= FLEX_PATIENCE)))
+        if self.shared:
+            atomic(self.shared, data)
 
 
 def use_tier_gate(raw, gate):
@@ -241,7 +254,7 @@ def worker(root):
     for sig in (signal.SIGTERM, signal.SIGINT):
         signal.signal(sig, lambda *_: stop.set())
     signal.signal(signal.SIGHUP, signal.SIG_IGN)
-    gate = TierGate(root / "TIER.json")
+    gate = TierGate(root / "TIER.json", None if demo else root.parent / "FLEX_SHORTAGE.json")
     rate = llm_module.SharedRateGate(plan["in_flight"])
     budget = SharedBudget(root, plan["token_cap"], plan["token_cap"])
     status, lock = {}, threading.Lock()

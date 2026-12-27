@@ -75,13 +75,15 @@ check("T2 and T3 say the same except the level statement", a[0] == b[0] and a[2]
 check("no arm is told what to feel or that it is an experiment", not any(w in " ".join(sum((v26.stimuli(x) for x in v26.ARMS), [])).lower() for w in ("experiment", "treatment", "angry", "forgive", "trust me", "calm down")))
 
 clock = [1000.0]
-runner.time = type("T", (), dict(monotonic=staticmethod(lambda: clock[0])))
+runner.time = type("T", (), dict(time=staticmethod(lambda: clock[0])))
 gate = runner.TierGate(ROOT / "tier_test.json")
 seq = [gate.choose()]
-gate.refused(); clock[0] += 3500; seq.append(gate.choose()); gate.refused()
+gate.refused(); gate.answered("flex"); clock[0] += 3500; gate.refused(); seq.append(gate.choose())
 clock[0] += 200; gate.refused(); seq += [gate.choose(), gate.choose()]
 clock[0] += 601; seq.append(gate.choose()); gate.answered("flex"); seq.append(gate.choose())
-check("Flex waits an hour, then standard, then back to Flex", seq == ["flex", "flex", "flex", "default", "flex", "flex"], str(seq))
+gate.refused(); seq.append(gate.choose())
+clock[0] += 601; [gate.answered("flex") for _ in range(20)]; gate.refused(); seq.append(gate.choose())
+check("Flex waits an hour, then standard, back to Flex when it answers", seq == ["flex", "flex", "default", "default", "flex", "flex", "default", "flex"], str(seq))
 
 bad = [n for n, ok in DONE if not ok]
 (ROOT / "FREE_GATE.json").write_text(json.dumps(dict(passed=not bad, checks=len(DONE), failed=bad), indent=1))
