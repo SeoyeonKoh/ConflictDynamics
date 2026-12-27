@@ -1,3 +1,7 @@
+> Current research handoff (2026-12-27): Read `HANDOFF_CONFLICTDYNAMICS.md`
+> and `docs/research/HANDOFF_READING_GUIDE.md` before changing or running experiments.
+> v23/v24 have finished; older "next run" instructions are historical. Do not rerun them automatically.
+
 # CLAUDE.md
 
 Instructions for Claude Code in this repository.
