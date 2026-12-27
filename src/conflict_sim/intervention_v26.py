@@ -58,18 +58,17 @@ CHOICES = (
     + " Two: " + OPTIONS["maintenance_first"] + " Three: " + OPTIONS["keep_current"]
     + " The two hours are the first part of the twelve backend hours we estimated; the other ten, the two support days and readiness stay undecided. These are intended orders of work; how it actually goes, we will see. "
 )
-AUTHORITY = "Moving work across the two teams is my call as Team Manager. "
-HANDED = (
-    "On this one question I hand that call to the two of you, Soyeon and Taewoo. If you both land on the same option, that is the "
-    "recorded decision on what moves, and it needs nothing more from me; if you don't, the current queue stays as it is."
+AUTHORITY = "Moving work across the two teams is my decision to record as Team Manager, and I will record this one today with exactly what moves. "
+FOLLOW = (
+    "What I record is what the two of you choose, Soyeon and Taewoo: if you both land on the same option I record that one, "
+    "and if you don't I record the current queue as it stands."
 )
 LEVEL = {
-    "T1": AUTHORITY + HANDED + " I won't recommend one.",
-    "T2": AUTHORITY + HANDED + " I recommend the first one, validation first. " + REASON
+    "T1": AUTHORITY + FOLLOW + " I won't recommend one.",
+    "T2": AUTHORITY + FOLLOW + " I recommend the first one, validation first. " + REASON
     + " That is a recommendation; you can take it, change it or turn it down.",
-    "T3": AUTHORITY + "On this one question I make that call myself: the first one, validation first. " + REASON
-    + " That is the recorded decision on what moves, and it takes effect now. Soyeon and Taewoo, you can say where you disagree, "
-    "and it stands whether or not you both agree.",
+    "T3": AUTHORITY + "What I record is my own choice: the first one, validation first. " + REASON
+    + " It takes effect now. Soyeon and Taewoo, you can say where you disagree, and it stands whether or not you both agree.",
 }
 CLOSING = "Where does that leave each of you? Say it to one another as well as to me, including anything you still object to."
 STAGES = [
@@ -124,7 +123,7 @@ def settle(arm, positions):
 
 def implement(loop, arm, option, basis, positions, tick):
     """Activate the scenario's own dormant task. The queue order is recorded, never enforced."""
-    decider = MANAGER if arm == "T3" else ENGINEERING if option else None
+    decider = MANAGER
     started = option in ("validation_first", "maintenance_first")
     task = loop.env.org.tasks[TASK]
     if started:
@@ -135,18 +134,18 @@ def implement(loop, arm, option, basis, positions, tick):
         loop._log(tick, "task", actor=TASK, payload=dict(change="arrived", activation=task.activation))
         loop._notice(TASK, "arrived", tick)
     who = {
-        "managerial_decision": "Minjae Kim decided",
-        "agreement_of_both_leads": "Soyeon Park and Taewoo Jung, to whom Minjae Kim handed the call, agreed",
-        "no_agreement": "Soyeon Park and Taewoo Jung did not agree on one option",
+        "managerial_decision": "his own choice",
+        "agreement_of_both_leads": "what Soyeon Park and Taewoo Jung both chose",
+        "no_agreement": "the current queue, since Soyeon Park and Taewoo Jung did not choose the same option",
     }[basis]
-    text = f"Outcome of the meeting on Jiho Yoon's next work: {who}: {SHORT[option or 'keep_current']}. In effect from now."
+    text = f"Outcome of the meeting on Jiho Yoon's next work: Minjae Kim recorded {who}: {SHORT[option or 'keep_current']}. In effect from now."
     row = dict(
-        by=decider or "nobody",
+        by=decider,
         choice=option or "keep_current",
         tick=tick,
         reason=text,
         action_type="cross_team_allocation",
-        authority_owner=MANAGER if arm == "T3" else "HDS-001, handed to HDS-002 and HDS-005 for this question",
+        authority_owner="HDS-001, recording his own choice" if arm == "T3" else "HDS-001, recording what HDS-002 and HDS-005 both choose",
         already_decided_as_of=tick,
         task=TASK if started else None,
         operational_owner_status="recorded" if started else "unchanged",
@@ -238,7 +237,7 @@ def take_positions(loop, tick):
         with audit_context(agent=name, tick=tick, call_type="intervention_position"):
             return agent._ask(
                 "After the meeting, record which option you yourself prefer for Jiho Yoon's next work, and your actual reason. "
-                "It is your own position: agreeing, disagreeing and changing your mind are all fine. The meeting said who makes the call.",
+                "It is your own position: agreeing, disagreeing and changing your mind are all fine. The meeting said whose choice gets recorded.",
                 agent._base_payload() | dict(meeting=hearing, options=OPTIONS),
                 Position, "intervention position",
             ).model_dump()

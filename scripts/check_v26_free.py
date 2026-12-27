@@ -44,7 +44,7 @@ for rep in reps:
     check(f"r{rep}: C0 never sees the intervention", "next_work" not in text and v26.OPENING[:40] not in text and c0["book"]["decision"] is None)
     check(f"r{rep}: C0 leaves the dormant task dormant", c0["state"][-1]["tasks"][v26.TASK]["worked"] == 0)
 
-mark = {"T1": "I won't recommend one", "T2": "That is a recommendation; you can", "T3": "I make that call myself"}
+mark = {"T1": "I won't recommend one", "T2": "That is a recommendation; you can", "T3": "What I record is my own choice"}
 for (arm, rep), d in data.items():
     if arm == "C0":
         continue

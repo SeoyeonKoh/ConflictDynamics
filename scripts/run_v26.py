@@ -35,14 +35,13 @@ from conflict_sim.usage_audit import current_context  # noqa: E402
 
 C0_RUN = MAIN / "runs/autonomous-interventions-20261227/branches/C0"
 CONFIG = MAIN / "runs/actionable-interventions-v24-final-20261227/resolved_config.json"
-TOTAL_TOKENS, TOTAL_USD, V25_RESERVE = 100_000_000, 10.0, 4_000_000
+TOTAL_TOKENS, TOTAL_USD = 100_000_000, 10.0
 FLEX_PATIENCE, FLEX_PROBE = 3600.0, 600.0
 DISK_FLOOR = 1_500_000_000
 END = 95
-# USD per million tokens on Flex; standard costs twice as much. Input is priced at the cache-write
-# rate, so this is an upper estimate and not an invoice.
-# The audit reports even first-time prompts as cached, so cached input gets the same high rate.
-RATE = dict(input=0.125, cached=0.125, output=0.25, embedding=0.02)
+# USD per million tokens on Flex; standard costs twice as much. List prices of 2026-10-05, with
+# uncached input at the cache-write rate. An upper estimate from tokens, not an invoice.
+RATE = dict(input=0.0625, cached=0.005, output=0.25, embedding=0.02)
 
 
 def rows(path):
@@ -72,7 +71,7 @@ def family_prior():
     """Everything the project spent before this work, from the main copy's own audits."""
     parent = MAIN / "runs/factorial-night-20261224"
     roots = {parent} | {p.parent for p in (MAIN / "runs").glob("*/plan.json") if load(p, {}).get("budget_parent") == str(parent)}
-    return sum(usage(r).get("tokens", 0) for r in roots if "v25-approved" not in r.name) + V25_RESERVE
+    return sum(usage(r).get("tokens", 0) for r in roots if "v25-approved" not in r.name)
 
 
 class TierGate:
@@ -367,15 +366,16 @@ def prepare(args):
     root = args.output.resolve()
     if root.exists():
         raise FileExistsError("Never overwrite a batch")
-    data = load(CONFIG) | dict(end_tick_exclusive=END)
+    data = load(CONFIG) | dict(end_tick_exclusive=args.end)
     if args.demo:
         data |= dict(backend="demo")
     cfg = Config.model_validate(data)
     mine = [usage(p) for p in (REPO / "runs").glob("v26-*") if p != root and not load(p / "plan.json", {}).get("demo")]
+    mine.append(usage(REPO / "runs/v25-continued"))  # the copy holds all of v25, old and new
     prior = family_prior()
     spent = sum(u.get("tokens", 0) for u in mine)
     left = TOTAL_TOKENS - prior - spent
-    usd_left = TOTAL_USD - 1.0 - sum(u["usd"] for u in mine)  # one dollar is v25's own allowance
+    usd_left = TOTAL_USD - sum(u["usd"] for u in mine)
     if not args.demo and (args.token_cap > left or usd_left <= 0):
         raise ValueError(f"Over the approved cap: {left:,} tokens and ${usd_left:.2f} left")
     root.mkdir(parents=True)
@@ -386,7 +386,7 @@ def prepare(args):
         demo=args.demo, no_probes=args.no_probes, label=args.label, arms=args.arms.split(","), reps=args.reps, first_rep=args.first_rep, seed=args.seed,
         parallel=args.parallel, in_flight=args.in_flight, token_cap=args.token_cap, run_cap=3_000_000,
         usd_cap=min(usd_left, TOTAL_USD), prior_tokens=prior, prior_v26_tokens=spent, source_state=state,
-        window=[v26.START, END], stimuli={a: v26.stimuli(a) for a in v26.ARMS}, code=code,
+        window=[v26.START, args.end], stimuli={a: v26.stimuli(a) for a in v26.ARMS}, code=code,
         created=datetime.now(KST).isoformat()))
     return root
 
@@ -406,6 +406,7 @@ if __name__ == "__main__":
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--worker", action="store_true")
     p.add_argument("--demo", action="store_true")
+    p.add_argument("--end", type=int, default=END)
     p.add_argument("--no-probes", action="store_true", help="free interference test only")
     p.add_argument("--label", default="")
     p.add_argument("--arms", default="C0,T1,T2,T3")
