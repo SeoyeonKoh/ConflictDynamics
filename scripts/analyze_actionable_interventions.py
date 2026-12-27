@@ -124,7 +124,8 @@ def analyze(root):
     lines = [
         "# 실제 업무 변화와 반응의 추적",
         "",
-        "단일 체크포인트의 기술적·기술통계 비교다. C0는 기존 궤적이며 인과효과나 인간 심리 타당성을 확정하지 않는다.",
+        "단일 체크포인트의 기술적·기술통계 비교다. "
+        "C0는 기존 궤적이며 인과효과나 인간 심리 타당성을 확정하지 않는다.",
         "",
     ]
     for arm in protocol["arms"]:
@@ -133,7 +134,8 @@ def analyze(root):
         lines += [
             f"## {arm}",
             "",
-            f"관찰 종료: {record['observed_end_tick_exclusive']} / 첫 대상 업무 변화: {record['first_target_change_tick']}",
+            f"관찰 종료: {record['observed_end_tick_exclusive']} / "
+            f"첫 대상 업무 변화: {record['first_target_change_tick']}",
             "주요 시점: " + json.dumps(row.get("primary"), ensure_ascii=False),
             "처치 반영: "
             + json.dumps(record["treatment"].get("implementation", {}), ensure_ascii=False),
