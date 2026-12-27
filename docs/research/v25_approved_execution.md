@@ -24,3 +24,11 @@
 조건별 `requests.jsonl`, `llm_audit.jsonl`, `events.jsonl`, `state_window.jsonl`, `v25_state_window.jsonl`, `intervention_contract.json`, `PRIMARY.json`, `SECONDARY.json`, `corpus/`를 저장한다. 종료 후 자동으로 `CAUSAL_EVIDENCE.json`, `V24_REFERENCE.json`, `FINAL_REPORT.md`를 작성한다. 심리/관계는4인 전체, 수직6/수평6방향을 보며 평가 기회 누락을0효과와 구분한다.
 
 비용은 audit 토큰으로 공식 Flex/embedding 요율의 추정치 및 보수적 cache-write 추정치를 병기하며 실제 청구서를 확인했다고 주장하지 않는다. 과금 불확실성 예약은 실제 토큰과 별도 보존한다. 기존 C0/v24는 설계가 달라 역사적 참고이며 동시 대조 반복으로 세지 않는다.
+
+## 초기 틱 중단과 같은 표본 복구
+
+초기 worker8993은 약908초에 세 조건 모두60틱에서 일시 정지했다. 사용285,561토큰/29 completion, HTTP133, 추정$0.00426. 처치 결정까지 도달하지 않았으므로 개입 효과 결과가 아니다. 원인 기록이 없어 disk 감시/외부 signal을 확정 구분하지 못하며, 180분/토큰/호출 상한 도달은 아니다.
+
+T3의 취소 요청은 동일 actor/tick/session/type에서 마지막 완료 이후8 attempt 모두8 Flex capacity refusal이며 마지막도backoff다. 이후 수락/성공/불명 전송 오류가 없고, 정확한 입력+출력여유 예약28,947과 일치했다. `RECOVERY_PROOF.json`에 근거를 저장하고 이 예약만 해제한다. 완료29응답과 기존 embedding 캐시는 같은 틱·동일 요청에만 재사용한다. 원본 요청/응답/감사 로그는 덮어쓰지 않는다.
+
+복구는 세 조건을 순차 진행하여 메모리·디스크 부담을 줄이고 stop 발생 원인과 디스크 여유를 기록한다. 모델/프롬프트/처치/상태/관찰기간과 원래02:48경의 절대 기한은 유지한다. 이전 사용량과 호출 수를 초기화하지 않는다. 초기 중단 보고는 segments/initial-pause에 보존한다.

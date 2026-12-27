@@ -218,6 +218,35 @@ def gate(root):
     )
 
 
+class AuditedStop(threading.Event):
+    def __init__(self, root):
+        super().__init__()
+        self.root = root
+        self.reason_lock = threading.Lock()
+
+    def trigger(self, reason, **details):
+        with self.reason_lock:
+            if not self.is_set():
+                atomic(
+                    self.root / "STOP_REASON.json",
+                    dict(
+                        reason=reason,
+                        details=details,
+                        unix=time.time(),
+                        free_bytes=shutil.disk_usage(self.root).free,
+                    ),
+                )
+        super().set()
+
+    def set(self):
+        import inspect
+
+        caller = inspect.currentframe().f_back
+        self.trigger(
+            "stop_requested", caller_function=caller.f_code.co_name, caller_line=caller.f_lineno
+        )
+
+
 class WireFence:
     def __init__(self, root, stop, deadline):
         self.root, self.stop, self.deadline = root, stop, deadline
@@ -529,7 +558,7 @@ def worker(root):
     remaining_seconds = intent["deadline_unix"] - time.time()
     if remaining_seconds <= 0:
         raise ValueError("Original approved wall deadline elapsed")
-    stop = threading.Event()
+    stop = AuditedStop(root)
     deadline = start + remaining_seconds
     rate = SharedRateGate(8)
     fence = WireFence(root, stop, deadline)
@@ -540,7 +569,7 @@ def worker(root):
     records = load(root / "STATUS.json", {}).get("runs", {a: dict(status="queued") for a in ARMS})
     lock = threading.RLock()
     for sig in (signal.SIGTERM, signal.SIGINT):
-        signal.signal(sig, lambda *args: stop.set())
+        signal.signal(sig, lambda signum, frame: stop.trigger("signal", signal=signum))
     signal.signal(signal.SIGHUP, signal.SIG_IGN)
     atomic(
         root / "PID.json",
@@ -551,14 +580,14 @@ def worker(root):
             deadline_kst=(datetime.now(KST) + timedelta(seconds=WALL)).isoformat(),
         ),
     )
-    timer = threading.Timer(remaining_seconds, stop.set)
+    timer = threading.Timer(remaining_seconds, lambda: stop.trigger("wall_deadline"))
     timer.daemon = True
     timer.start()
 
     def heartbeat():
         while not stop.wait(15):
             if shutil.disk_usage(root).free < 1073741824:
-                stop.set()
+                stop.trigger("disk_floor", threshold=1073741824)
             with lock:
                 collect(root, records)
                 atomic(
@@ -689,6 +718,9 @@ def worker(root):
         with lock:
             records[arm] = record
             collect(root, records)
+        import gc
+
+        gc.collect()
         return record
 
     family = SimpleNamespace(
@@ -699,7 +731,7 @@ def worker(root):
     )
     try:
         with family_budget(root, family):
-            records.update(base.independent_map(ARMS, job, workers=3))
+            records.update(base.independent_map(ARMS, job, workers=1))
     except Exception as exc:
         atomic(root / "FAILURE.json", dict(error_type=type(exc).__name__, error=str(exc)[:600]))
     finally:
@@ -712,6 +744,149 @@ def worker(root):
         collect(root, records, finished=True)
         print(json.dumps(dict(stage="finished", usage=base.usage_in(root))), flush=True)
         ownership.close()
+
+
+def proven_capacity_recovery(root):
+    """Specific proof: no committed ticks, all accepted responses saved, refusals settled."""
+    status = load(root / "STATUS.json")
+    if status.get("status") != "finished" or any(
+        v.get("status") != "paused" for v in status["runs"].values()
+    ):
+        raise ValueError("This recovery is for the paused initial tick only")
+    if time.time() >= load(root / "LAUNCH_INTENT.json")["deadline_unix"]:
+        raise ValueError("Original deadline elapsed")
+    failed = []
+    for arm in ARMS:
+        folder = root / "branches" / arm
+        cp = load(folder / "checkpoints/day-999999.json")
+        if cp["tick"] != 60 or load(folder / "RECOVERY.json"):
+            raise ValueError("Unexpected committed state")
+        requests = list(base.safe_rows(folder / "requests.jsonl"))
+        audit = list(base.safe_rows(folder / "llm_audit.jsonl"))
+        if sum(r.get("event") == "completion" for r in audit) != sum(
+            bool(q.get("response")) for q in requests
+        ):
+            raise ValueError("Incomplete accepted-response journal")
+        for q in requests:
+            if not q.get("error_type"):
+                continue
+            if q["error_type"] != "CallStopped":
+                raise ValueError("Not a proven capacity-wait cancellation")
+            context = q["context"]
+            matched = [
+                e
+                for e in audit
+                if all(
+                    e.get(k) == context.get(k) for k in ("agent", "tick", "call_type", "session_id")
+                )
+            ]
+            last = max(
+                (i for i, e in enumerate(matched) if e.get("event") == "completion"), default=-1
+            )
+            tail = matched[last + 1 :]
+            attempts = [e for e in tail if e.get("event") == "transport_attempt"]
+            refusals = [
+                e
+                for e in tail
+                if e.get("event") == "transport_backoff" and e.get("reason") == "flex_capacity"
+            ]
+            if (
+                not tail
+                or tail[-1].get("event") != "transport_backoff"
+                or len(attempts) != len(refusals)
+                or not attempts
+            ):
+                raise ValueError("A request might still have been accepted")
+            if any(
+                e.get("event") in ("transport_response", "transport_error", "completion")
+                for e in tail
+            ):
+                raise ValueError("Ambiguous acceptance")
+            cfg = load(folder / "resolved_config.json")
+            bound = (
+                len((q["system"] + q["prompt"]).encode())
+                + max(cfg["max_tokens_decide"], cfg["max_tokens_speak"])
+                + 4096
+            )
+            failed.append(
+                dict(
+                    arm=arm,
+                    context=context,
+                    refusals=len(refusals),
+                    bound=bound,
+                    exact_request_sha256=digest([q["system"], q["prompt"]]),
+                )
+            )
+    held = load(root / "budget_reservations.json")["in_flight"]
+    if len(failed) != 1 or list(held.values()) != [failed[0]["bound"]]:
+        raise ValueError("Unexplained held reservations")
+    return dict(
+        proven=True,
+        failed=failed,
+        released_tokens=sum(held.values()),
+        accepted_completions=base.usage_in(root)["calls"],
+        original_deadline_unchanged=True,
+        shared_usage_and_calls_unchanged=True,
+        changed_only="Stop provenance and sequential independent-arm transport; same model/prompts/state/procedure/horizon",
+    )
+
+
+def recover(root):
+    if os.environ.get("ALLOW_PAID_API_EXPERIMENTS") != "1":
+        raise PermissionError("Explicit paid guard missing")
+    proof = proven_capacity_recovery(root)
+    archive = root / "segments" / "initial-pause"
+    archive.mkdir(parents=True, exist_ok=False)
+    for name in (
+        "STATUS.json",
+        "RESULTS.json",
+        "FINAL_REPORT.md",
+        "CAUSAL_EVIDENCE.json",
+        "TEMPORAL_AUDIT.json",
+        "MECHANISM_COMPARISON.md",
+        "implementation_hashes.json",
+        "budget_reservations.json",
+        "budget_uncertainty.json",
+        "PID.json",
+        "HEARTBEAT.json",
+        "POSTPROCESS_STATUS.json",
+    ):
+        if (root / name).exists():
+            shutil.copy2(root / name, archive / name)
+    atomic(root / "RECOVERY_PROOF.json", proof)
+    atomic(
+        root / "implementation_hashes.json",
+        {str(p.relative_to(REPO)): sha(p) for p in code_files()},
+    )
+    atomic(root / "budget_reservations.json", dict(in_flight={}, aggregate_token_cap=CAP))
+    atomic(root / "budget_uncertainty.json", dict(reserved_tokens=0))
+    old = load(root / "STATUS.json")
+    atomic(
+        root / "STATUS.json",
+        old | dict(status="recovering", runs={a: dict(status="queued_recovery") for a in ARMS}),
+    )
+    with (root / "worker.log").open("ab", buffering=0) as stream:
+        child = subprocess.Popen(
+            [
+                "/usr/bin/caffeinate",
+                "-i",
+                str(REPO / ".venv/bin/python"),
+                "-u",
+                str(Path(__file__).resolve()),
+                "--worker",
+                "--output",
+                str(root),
+            ],
+            cwd=REPO,
+            env=os.environ.copy(),
+            stdin=subprocess.DEVNULL,
+            stdout=stream,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+            close_fds=True,
+        )
+    atomic(root / "RECOVERY_LAUNCH.json", dict(pid=child.pid, proof=proof, parallel_runs=1))
+    print(json.dumps(dict(recovery_pid=child.pid, proof=proof)))
 
 
 def launch(root):
@@ -761,6 +936,7 @@ if __name__ == "__main__":
     parser.add_argument("--launch", action="store_true")
     parser.add_argument("--worker", action="store_true")
     parser.add_argument("--analyze", action="store_true")
+    parser.add_argument("--recover", action="store_true")
     args = parser.parse_args()
     root = args.output.resolve()
     if args.prepare:
@@ -771,5 +947,7 @@ if __name__ == "__main__":
         worker(root)
     elif args.analyze:
         analyze(root)
+    elif args.recover:
+        recover(root)
     else:
         gate(root)

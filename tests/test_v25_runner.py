@@ -172,3 +172,13 @@ def test_recovery_retention_keeps_two_complete_generations(runner, tmp_path):
     assert (tmp_path / "recovery/next-61/checkpoint.json").exists()
     assert (tmp_path / "recovery/next-62/memory.sqlite").exists()
     assert (tmp_path / "recovery/next-63/memory.sqlite").exists()
+
+
+def test_stop_provenance_preserves_first_cause(runner, tmp_path):
+    stop = runner.AuditedStop(tmp_path)
+    stop.trigger("disk_floor", threshold=1073741824)
+    stop.trigger("batch_finished")
+    record = json.loads((tmp_path / "STOP_REASON.json").read_text())
+    assert record["reason"] == "disk_floor"
+    assert record["details"]["threshold"] == 1073741824
+    assert stop.is_set()
