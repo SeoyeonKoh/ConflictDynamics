@@ -1,0 +1,471 @@
+run,version,reason,n
+actionable-interventions-v24-20261227/branches/T1,v24-prep,cannot work in meeting_room,4
+actionable-interventions-v24-20261227/branches/T1,v24-prep,cannot work in cafeteria,4
+actionable-interventions-v24-20261227/branches/T1,v24-prep,<task> is not done yet,1
+actionable-interventions-v24-20261227/branches/T1,v24-prep,cannot work in lobby,1
+actionable-interventions-v24-20261227/branches/T1,v24-prep,focus_room is full,1
+actionable-interventions-v24-20261227/branches/T1,v24-prep,nothing to approve on <task>,2
+actionable-interventions-v24-20261227/branches/T2,v24-prep,cannot work in meeting_room,4
+actionable-interventions-v24-20261227/branches/T2,v24-prep,cannot work in cafeteria,4
+actionable-interventions-v24-20261227/branches/T2,v24-prep,<task> is not done yet,1
+actionable-interventions-v24-20261227/branches/T2,v24-prep,cannot work in lobby,1
+actionable-interventions-v24-20261227/branches/T2,v24-prep,focus_room is full,1
+actionable-interventions-v24-20261227/branches/T2,v24-prep,nothing to approve on <task>,2
+actionable-interventions-v24-20261227/branches/T3,v24-prep,cannot work in meeting_room,4
+actionable-interventions-v24-20261227/branches/T3,v24-prep,cannot work in cafeteria,4
+actionable-interventions-v24-20261227/branches/T3,v24-prep,<task> is not done yet,1
+actionable-interventions-v24-20261227/branches/T3,v24-prep,cannot work in lobby,1
+actionable-interventions-v24-20261227/branches/T3,v24-prep,focus_room is full,1
+actionable-interventions-v24-20261227/branches/T3,v24-prep,nothing to approve on <task>,2
+actionable-interventions-v24-final-20261227/branches/T1,v24,cannot work in meeting_room,1
+actionable-interventions-v24-final-20261227/branches/T1,v24,<task> is not done yet,6
+actionable-interventions-v24-final-20261227/branches/T1,v24,focus_room is full,1
+actionable-interventions-v24-final-20261227/branches/T2,v24,cannot work in meeting_room,1
+actionable-interventions-v24-final-20261227/branches/T2,v24,<task> is not done yet,5
+actionable-interventions-v24-final-20261227/branches/T2/reservation_recovery_archive,v24,cannot work in meeting_room,5
+actionable-interventions-v24-final-20261227/branches/T2/reservation_recovery_archive,v24,cannot work in cafeteria,4
+actionable-interventions-v24-final-20261227/branches/T2/reservation_recovery_archive,v24,<task> is not done yet,6
+actionable-interventions-v24-final-20261227/branches/T2/reservation_recovery_archive,v24,cannot work in lobby,1
+actionable-interventions-v24-final-20261227/branches/T2/reservation_recovery_archive,v24,focus_room is full,1
+actionable-interventions-v24-final-20261227/branches/T2/reservation_recovery_archive,v24,nothing to approve on <task>,2
+actionable-interventions-v24-final-20261227/branches/T2/reservation_recovery_archive_152528,v24,cannot work in meeting_room,5
+actionable-interventions-v24-final-20261227/branches/T2/reservation_recovery_archive_152528,v24,cannot work in cafeteria,4
+actionable-interventions-v24-final-20261227/branches/T2/reservation_recovery_archive_152528,v24,<task> is not done yet,6
+actionable-interventions-v24-final-20261227/branches/T2/reservation_recovery_archive_152528,v24,cannot work in lobby,1
+actionable-interventions-v24-final-20261227/branches/T2/reservation_recovery_archive_152528,v24,focus_room is full,1
+actionable-interventions-v24-final-20261227/branches/T2/reservation_recovery_archive_152528,v24,nothing to approve on <task>,2
+actionable-interventions-v24-final-20261227/branches/T3,v24,cannot work in meeting_room,1
+actionable-interventions-v24-final-20261227/branches/T3,v24,<task> is not done yet,5
+actionable-interventions-v24-final-20261227/branches/T3,v24,cannot work in lobby,1
+actionable-interventions-v24-final-20261227/branches/T3,v24,focus_room is full,1
+actionable-interventions-v24-final-20261227/branches/T3,v24,<task> belongs to <task>,1
+actionable-interventions-v24-final-20261227/branches/T3/reservation_recovery_archive,v24,cannot work in meeting_room,5
+actionable-interventions-v24-final-20261227/branches/T3/reservation_recovery_archive,v24,cannot work in cafeteria,4
+actionable-interventions-v24-final-20261227/branches/T3/reservation_recovery_archive,v24,<task> is not done yet,6
+actionable-interventions-v24-final-20261227/branches/T3/reservation_recovery_archive,v24,cannot work in lobby,2
+actionable-interventions-v24-final-20261227/branches/T3/reservation_recovery_archive,v24,focus_room is full,1
+actionable-interventions-v24-final-20261227/branches/T3/reservation_recovery_archive,v24,nothing to approve on <task>,2
+adaptive-v17-flex-20261225/baselines/pilot-1/replicate-1,v17,cannot work in meeting_room,5
+adaptive-v17-flex-20261225/baselines/pilot-1/replicate-1,v17,nothing to approve on <task>,3
+adaptive-v17-flex-20261225/baselines/pilot-1/replicate-1,v17,cannot work in cafeteria,12
+adaptive-v17-flex-20261225/baselines/pilot-1/replicate-1,v17,<task> is not done yet,6
+adaptive-v17-flex-20261225/baselines/pilot-1/replicate-1,v17,<task> may not approve peer_release_content,3
+adaptive-v17-flex-20261225/baselines/pilot-1/replicate-1,v17,<task> may not approve software,1
+adaptive-v17-flex-20261225/baselines/pilot-1/replicate-1,v17,<task> may not approve <task>,1
+adaptive-v17-flex-20261225/baselines/pilot-1/replicate-1,v17,"<task>, <task>, <task> are not here",1
+adaptive-v17-flex-20261225/baselines/pilot-2/replicate-1,v17,cannot work in meeting_room,7
+adaptive-v17-flex-20261225/baselines/pilot-2/replicate-1,v17,nothing to approve on <task>,3
+adaptive-v17-flex-20261225/baselines/pilot-2/replicate-1,v17,cannot work in cafeteria,7
+adaptive-v17-flex-20261225/baselines/pilot-2/replicate-1,v17,focus_room is full,2
+adaptive-v17-flex-20261225/baselines/pilot-2/replicate-1,v17,<task> is not done yet,11
+adaptive-v17-flex-20261225/baselines/pilot-2/replicate-1,v17,cannot work in lobby,1
+adaptive-v17-flex-20261225/baselines/pilot-2/replicate-1,v17,<task> may not approve peer_release_content,1
+adaptive-v18-flex-20261226-r1/baselines/pilot-1/replicate-1,v18,cannot work in meeting_room,6
+adaptive-v18-flex-20261226-r1/baselines/pilot-1/replicate-1,v18,nothing to approve on <task>,3
+adaptive-v18-flex-20261226-r1/baselines/pilot-1/replicate-1,v18,<task> is not done yet,3
+adaptive-v18-flex-20261226-r1/baselines/pilot-1/replicate-1,v18,a requested colleague is occupied by a calendar obligation,9
+adaptive-v18-flex-20261226-r1/baselines/pilot-1/replicate-1,v18,cannot work in cafeteria,5
+adaptive-v18-flex-20261226-r1/baselines/pilot-1/replicate-1,v18,focus_room is full,1
+adaptive-v18-flex-20261226-r1/baselines/pilot-1/replicate-1,v18,<task> may not approve software,1
+adaptive-v19-flex-20261226/baselines/pilot-1/replicate-1,v19,cannot work in meeting_room,2
+adaptive-v19-flex-20261226/baselines/pilot-1/replicate-1,v19,cannot work in cafeteria,5
+adaptive-v19-flex-20261226/baselines/pilot-1/replicate-1,v19,<task> is not done yet,7
+adaptive-v19-flex-20261226/baselines/pilot-1/replicate-1,v19,cannot work in lobby,1
+autonomous-interventions-20261227/branches/C0,v23,three colleagues are already resting; choose other work or preparation,1
+autonomous-interventions-20261227/branches/C0,v23,<task> is not done yet,5
+autonomous-interventions-20261227/branches/C0,v23,focus_room is full,1
+autonomous-interventions-20261227/branches/T1,v23,cannot work in meeting_room,1
+autonomous-interventions-20261227/branches/T1,v23,<task> is not done yet,4
+autonomous-interventions-20261227/branches/T1,v23,<task> belongs to <task>,1
+autonomous-interventions-20261227/branches/T1,v23,focus_room is full,1
+autonomous-interventions-20261227/branches/T2,v23,cannot work in meeting_room,1
+autonomous-interventions-20261227/branches/T2,v23,<task> is not done yet,4
+autonomous-interventions-20261227/branches/T3,v23,cannot work in meeting_room,1
+autonomous-interventions-20261227/branches/T3,v23,<task> is not done yet,5
+autonomous-interventions-20261227/branches/T3,v23,focus_room is full,1
+autonomous-interventions-20261227/branches/T3,v23,three colleagues are already resting; choose other work or preparation,1
+autonomous-interventions-20261227/bridge,v23,cannot work in cafeteria,1
+autonomous-interventions-20261227/bridge,v23,cannot work in meeting_room,1
+autonomous-interventions-20261227/bridge,v23,nothing to approve on <task>,2
+autonomous-interventions-20261227/source_state,v23,cannot work in meeting_room,3
+autonomous-interventions-20261227/source_state,v23,cannot work in cafeteria,3
+autonomous-interventions-20261227/source_state,v23,<task> is not done yet,1
+autonomous-interventions-20261227/source_state,v23,cannot work in lobby,1
+autonomous-interventions-20261227/source_state,v23,focus_room is full,1
+executable-v22-20261227/seed-1401/modified,v22,cannot work in lobby,1
+executable-v22-20261227/seed-1401/modified,v22,cannot work in meeting_room,1
+executable-v22-20261227/seed-1401/modified,v22,focus_room is full,1
+factorial-night-20261224/baselines/seed-1400-A/replicate-1,v15,focus_room is full,5
+factorial-night-20261224/baselines/seed-1400-A/replicate-1,v15,cannot work in cafeteria,10
+factorial-night-20261224/baselines/seed-1400-A/replicate-1,v15,nothing to approve on <task>,2
+factorial-night-20261224/baselines/seed-1400-A/replicate-1,v15,cannot work in meeting_room,3
+factorial-night-20261224/baselines/seed-1400-A/replicate-1,v15,<task> is not done yet,8
+factorial-night-20261224/baselines/seed-1400-A/replicate-1,v15,<task> may not reject software,1
+factorial-night-20261224/baselines/seed-1400-A/replicate-1,v15,<task> may not approve peer_release_content,1
+factorial-night-20261224/baselines/seed-1400-A/replicate-1,v15,cannot work in lobby,1
+factorial-night-20261224/baselines/seed-1400-B/replicate-1,v15,cannot work in meeting_room,8
+factorial-night-20261224/baselines/seed-1400-B/replicate-1,v15,focus_room is full,1
+factorial-night-20261224/baselines/seed-1400-B/replicate-1,v15,nothing to approve on <task>,4
+factorial-night-20261224/baselines/seed-1400-B/replicate-1,v15,<task> is not here,1
+factorial-night-20261224/baselines/seed-1400-B/replicate-1,v15,this technical task requires a matching existing skill; no extra staff invented,2
+factorial-night-20261224/baselines/seed-1400-B/replicate-1,v15,<task> is not done yet,7
+factorial-night-20261224/baselines/seed-1400-B/replicate-1,v15,cannot work in cafeteria,5
+factorial-night-20261224/baselines/seed-1400-B/replicate-1,v15,<task> may not approve software,1
+factorial-night-20261224/baselines/seed-1400-C/replicate-1,v15,cannot work in meeting_room,4
+factorial-night-20261224/baselines/seed-1400-C/replicate-1,v15,focus_room is full,1
+factorial-night-20261224/baselines/seed-1400-C/replicate-1,v15,nothing to approve on <task>,4
+factorial-night-20261224/baselines/seed-1400-C/replicate-1,v15,a requested colleague is occupied by a calendar obligation,3
+factorial-night-20261224/baselines/seed-1400-C/replicate-1,v15,<task> is not done yet,7
+factorial-night-20261224/baselines/seed-1400-C/replicate-1,v15,three colleagues are already resting; choose other work or preparation,1
+factorial-night-20261224/baselines/seed-1400-C/replicate-1,v15,cannot work in cafeteria,2
+factorial-night-20261224/baselines/seed-1400-D/replicate-1,v15,focus_room is full,1
+factorial-night-20261224/baselines/seed-1400-D/replicate-1,v15,nothing to approve on <task>,1
+factorial-night-20261224/baselines/seed-1400-D/replicate-1,v15,cannot work in cafeteria,7
+factorial-night-20261224/baselines/seed-1400-D/replicate-1,v15,<task> may not approve software,3
+factorial-night-20261224/baselines/seed-1400-D/replicate-1,v15,this technical task requires a matching existing skill; no extra staff invented,4
+factorial-night-20261224/baselines/seed-1400-D/replicate-1,v15,<task> is not done yet,8
+factorial-night-20261224/baselines/seed-1400-D/replicate-1,v15,cannot work in meeting_room,2
+factorial-night-20261224/baselines/seed-1400-D/replicate-1,v15,a requested colleague is occupied by a calendar obligation,3
+factorial-night-20261224/baselines/seed-1401-A/replicate-1,v15,<task> may not approve peer_release_content,2
+factorial-night-20261224/baselines/seed-1401-A/replicate-1,v15,cannot work in cafeteria,8
+factorial-night-20261224/baselines/seed-1401-A/replicate-1,v15,nothing to reject on <task>,1
+factorial-night-20261224/baselines/seed-1401-A/replicate-1,v15,cannot work in meeting_room,2
+factorial-night-20261224/baselines/seed-1401-A/replicate-1,v15,<task> is not done yet,3
+factorial-night-20261224/baselines/seed-1401-A/replicate-1,v15,focus_room is full,1
+factorial-night-20261224/baselines/seed-1401-A/replicate-1,v15,<task> may not approve software,1
+factorial-night-20261224/baselines/seed-1401-A/replicate-1,v15,"<task>, <task>, <task>, <task>, <task>, <task> are not here",1
+factorial-night-20261224/baselines/seed-1401-B/replicate-1,v15,focus_room is full,6
+factorial-night-20261224/baselines/seed-1401-B/replicate-1,v15,nothing to approve on <task>,2
+factorial-night-20261224/baselines/seed-1401-B/replicate-1,v15,"<task>, <task>, <task>, <task>, <task>, <task> are not here",1
+factorial-night-20261224/baselines/seed-1401-B/replicate-1,v15,this technical task requires a matching existing skill; no extra staff invented,2
+factorial-night-20261224/baselines/seed-1401-B/replicate-1,v15,<task> is not done yet,8
+factorial-night-20261224/baselines/seed-1401-B/replicate-1,v15,cannot work in cafeteria,5
+factorial-night-20261224/baselines/seed-1401-B/replicate-1,v15,<task> may not approve software,1
+factorial-night-20261224/baselines/seed-1401-B/replicate-1,v15,cannot work in meeting_room,2
+factorial-night-20261224/baselines/seed-1401-B/replicate-1,v15,regular work finishes at 18:00; use spare time for preparation or rest,2
+factorial-night-20261224/baselines/seed-1401-C/replicate-1,v15,cannot work in meeting_room,6
+factorial-night-20261224/baselines/seed-1401-C/replicate-1,v15,cannot work in cafeteria,7
+factorial-night-20261224/baselines/seed-1401-C/replicate-1,v15,<task> is not done yet,5
+factorial-night-20261224/baselines/seed-1401-C/replicate-1,v15,nothing to approve on <task>,2
+factorial-night-20261224/baselines/seed-1401-C/replicate-1,v15,<task> may not reject software,1
+factorial-night-20261224/baselines/seed-1401-C/replicate-1,v15,<task> may not approve peer_release_content,3
+factorial-night-20261224/baselines/seed-1401-C/replicate-1,v15,cannot work in lobby,1
+factorial-night-20261224/baselines/seed-1401-C/replicate-1,v15,a requested colleague is occupied by a calendar obligation,2
+factorial-night-20261224/baselines/seed-1401-D/replicate-1,v15,cannot work in meeting_room,5
+factorial-night-20261224/baselines/seed-1401-D/replicate-1,v15,cannot work in cafeteria,7
+factorial-night-20261224/baselines/seed-1401-D/replicate-1,v15,this technical task requires a matching existing skill; no extra staff invented,2
+factorial-night-20261224/baselines/seed-1401-D/replicate-1,v15,a requested colleague is occupied by a calendar obligation,1
+factorial-night-20261224/baselines/seed-1401-D/replicate-1,v15,focus_room is full,2
+factorial-night-20261224/baselines/seed-1401-D/replicate-1,v15,nothing to approve on <task>,5
+factorial-night-20261224/baselines/seed-1401-D/replicate-1,v15,<task> is not done yet,1
+factorial-night-20261224/baselines/seed-1401-D/replicate-1,v15,<task> may not approve peer_release_content,1
+factorial-night-20261224/baselines/seed-1401-D/replicate-1,v15,cannot work in lobby,1
+factorial-night-20261224/baselines/seed-1401-D/replicate-1,v15,<task> may not approve <task>,1
+factorial-night-20261224/baselines/seed-1401-D/replicate-1,v15,three colleagues are already resting; choose other work or preparation,1
+factorial-night-20261224/baselines/seed-1402-A/replicate-1,v15,cannot work in meeting_room,4
+factorial-night-20261224/baselines/seed-1402-A/replicate-1,v15,focus_room is full,1
+factorial-night-20261224/baselines/seed-1402-A/replicate-1,v15,nothing to approve on <task>,4
+factorial-night-20261224/baselines/seed-1402-A/replicate-1,v15,<task> may not approve software,2
+factorial-night-20261224/baselines/seed-1402-A/replicate-1,v15,cannot work in cafeteria,6
+factorial-night-20261224/baselines/seed-1402-A/replicate-1,v15,<task> is not done yet,9
+factorial-night-20261224/baselines/seed-1402-A/replicate-1,v15,cannot work in lobby,1
+factorial-night-20261224/baselines/seed-1402-A/replicate-1,v15,three colleagues are already resting; choose other work or preparation,1
+factorial-night-20261224/baselines/seed-1402-B/replicate-1,v15,cannot work in cafeteria,10
+factorial-night-20261224/baselines/seed-1402-B/replicate-1,v15,"<task>, <task>, <task> are not here",1
+factorial-night-20261224/baselines/seed-1402-B/replicate-1,v15,nothing to approve on <task>,2
+factorial-night-20261224/baselines/seed-1402-B/replicate-1,v15,cannot work in meeting_room,4
+factorial-night-20261224/baselines/seed-1402-B/replicate-1,v15,this technical task requires a matching existing skill; no extra staff invented,1
+factorial-night-20261224/baselines/seed-1402-B/replicate-1,v15,<task> is not done yet,8
+factorial-night-20261224/baselines/seed-1402-B/replicate-1,v15,focus_room is full,1
+factorial-night-20261224/baselines/seed-1402-C/replicate-1,v15,nothing to approve on <task>,3
+factorial-night-20261224/baselines/seed-1402-C/replicate-1,v15,cannot work in cafeteria,3
+factorial-night-20261224/baselines/seed-1402-C/replicate-1,v15,cannot work in meeting_room,3
+factorial-night-20261224/baselines/seed-1402-C/replicate-1,v15,focus_room is full,1
+factorial-night-20261224/baselines/seed-1402-C/replicate-1,v15,<task> is not done yet,8
+factorial-night-20261224/baselines/seed-1402-C/replicate-1,v15,<task> may not approve software,1
+factorial-night-20261224/baselines/seed-1402-C/replicate-1,v15,<task> may not approve peer_release_content,1
+factorial-night-20261224/baselines/seed-1402-C/replicate-1,v15,cannot work in lobby,1
+factorial-night-20261224/baselines/seed-1402-D/replicate-1,v15,cannot work in meeting_room,2
+factorial-night-20261224/baselines/seed-1402-D/replicate-1,v15,nothing to approve on <task>,2
+factorial-night-20261224/baselines/seed-1402-D/replicate-1,v15,<task> may not approve software,1
+factorial-night-20261224/baselines/seed-1402-D/replicate-1,v15,cannot work in cafeteria,9
+factorial-night-20261224/baselines/seed-1402-D/replicate-1,v15,this technical task requires a matching existing skill; no extra staff invented,2
+factorial-night-20261224/baselines/seed-1402-D/replicate-1,v15,<task> is not done yet,4
+factorial-night-20261224/baselines/seed-1402-D/replicate-1,v15,regular work finishes at 18:00; use spare time for preparation or rest,1
+factorial-night-20261224/baselines/seed-1402-D/replicate-1,v15,cannot work in pantry,1
+factorial-night-20261224/baselines/seed-1402-D/replicate-1,v15,"<task>, <task> are not here",1
+factorial-night-20261224/baselines/seed-1402-D/replicate-1,v15,a requested colleague is occupied by a calendar obligation,1
+handoff-demo-validation/handoff_base_en/replicate-1,handoff-demo,<task> belongs to <task>,1
+handoff-demo-validation/handoff_base_en/replicate-1,handoff-demo,three colleagues are already resting; choose other work or preparation,250
+handoff-demo-validation/handoff_base_en/replicate-1,handoff-demo,<task> is already done,3
+handoff-demo-validation/handoff_base_en/replicate-1,handoff-demo,a requested colleague is occupied by a calendar obligation,9
+intervention-reuse-probe-20261219,v8-intervention,cannot work in meeting_room,2
+intervention-trial-20261219/states/state-1,v8-intervention,a requested colleague is occupied by a calendar obligation,5
+intervention-trial-20261219/states/state-1,v8-intervention,three colleagues are already resting; choose other work or preparation,187
+intervention-trial-20261219/states/state-1,v8-intervention,<task> belongs to nobody,5
+intervention-trial-20261219/states/state-1,v8-intervention,cannot work in meeting_room,1
+intervention-trial-20261219/states/state-1,v8-intervention,regular work finishes at 18:00; use spare time for preparation or rest,9
+intervention-trial-20261219/states/state-1,v8-intervention,focus_room is full,5
+intervention-trial-20261219/states/state-2,v8-intervention,three colleagues are already resting; choose other work or preparation,162
+intervention-trial-20261219/states/state-2,v8-intervention,focus_room is full,6
+intervention-trial-20261219/states/state-2,v8-intervention,a requested colleague is occupied by a calendar obligation,13
+intervention-trial-20261219/states/state-2,v8-intervention,regular work finishes at 18:00; use spare time for preparation or rest,3
+intervention-trial-20261219/states/state-2,v8-intervention,<task> may not approve software,1
+intervention-trial-20261219/states/state-2,v8-intervention,<task> is not done yet,1
+intervention-trial-20261219/states/state-3,v8-intervention,three colleagues are already resting; choose other work or preparation,218
+intervention-trial-20261219/states/state-3,v8-intervention,cannot work in meeting_room,1
+intervention-trial-20261219/states/state-3,v8-intervention,regular work finishes at 18:00; use spare time for preparation or rest,5
+intervention-trial-20261219/states/state-3,v8-intervention,focus_room is full,9
+intervention-trial-20261219/states/state-3,v8-intervention,<task> is not here,1
+intervention-trial-20261219/states/state-3,v8-intervention,<task> belongs to nobody,1
+intervention-trial-20261219/states/state-4,v8-intervention,a requested colleague is occupied by a calendar obligation,10
+intervention-trial-20261219/states/state-4,v8-intervention,three colleagues are already resting; choose other work or preparation,157
+intervention-trial-20261219/states/state-4,v8-intervention,focus_room is full,7
+intervention-trial-20261219/states/state-4,v8-intervention,<task> belongs to nobody,7
+intervention-trial-20261219/states/state-4,v8-intervention,regular work finishes at 18:00; use spare time for preparation or rest,3
+intervention-trial-20261219/states/state-4,v8-intervention,"<task>, <task>, <task>, <task>, <task>, <task> are not here",1
+intervention-trial-20261219/states/state-5,v8-intervention,three colleagues are already resting; choose other work or preparation,144
+intervention-trial-20261219/states/state-5,v8-intervention,cannot work in meeting_room,1
+intervention-trial-20261219/states/state-5,v8-intervention,<task> belongs to nobody,14
+intervention-trial-20261219/states/state-5,v8-intervention,a requested colleague is occupied by a calendar obligation,17
+intervention-trial-20261219/states/state-5,v8-intervention,regular work finishes at 18:00; use spare time for preparation or rest,5
+intervention-trial-20261219/states/state-5,v8-intervention,focus_room is full,3
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/C0,v8-intervention,cannot work in meeting_room,5
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/C0,v8-intervention,cannot work in cafeteria,4
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/C0,v8-intervention,<task> is not done yet,8
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/C0,v8-intervention,focus_room is full,4
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T1,v8-intervention,already asked <task> about the blocked work at tick 1; wait for an answer until tick 17,1
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T1,v8-intervention,cannot work in meeting_room,5
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T1,v8-intervention,cannot work in cafeteria,8
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T1,v8-intervention,<task> is not done yet,9
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T1,v8-intervention,three colleagues are already resting; choose other work or preparation,2
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T1,v8-intervention,focus_room is full,1
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T2,v8-intervention,cannot work in meeting_room,7
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T2,v8-intervention,cannot work in cafeteria,6
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T2,v8-intervention,<task> is not done yet,9
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T2,v8-intervention,focus_room is full,4
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T2,v8-intervention,three colleagues are already resting; choose other work or preparation,1
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T3,v8-intervention,cannot work in meeting_room,7
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T3,v8-intervention,cannot work in cafeteria,6
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T3,v8-intervention,focus_room is full,1
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T3,v8-intervention,<task> is not done yet,6
+intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T3,v8-intervention,"<task>, <task> are not here",1
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/C0,v8-intervention,cannot work in meeting_room,4
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/C0,v8-intervention,a requested colleague is occupied by a calendar obligation,2
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/C0,v8-intervention,cannot work in cafeteria,4
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/C0,v8-intervention,focus_room is full,3
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/C0,v8-intervention,<task> is not done yet,12
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/C0,v8-intervention,three colleagues are already resting; choose other work or preparation,2
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T1,v8-intervention,cannot work in meeting_room,3
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T1,v8-intervention,focus_room is full,4
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T1,v8-intervention,<task> is not done yet,12
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T1,v8-intervention,cannot work in cafeteria,4
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T1,v8-intervention,three colleagues are already resting; choose other work or preparation,1
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T2,v8-intervention,cannot work in meeting_room,5
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T2,v8-intervention,cannot work in cafeteria,3
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T2,v8-intervention,<task> is not done yet,5
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T2,v8-intervention,"<task>, <task>, <task>, <task>, <task>, <task>, <task> are not here",1
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T3,v8-intervention,cannot work in meeting_room,6
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T3,v8-intervention,focus_room is full,2
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T3,v8-intervention,<task> is not done yet,6
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T3,v8-intervention,cannot work in cafeteria,2
+intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T3,v8-intervention,"<task>, <task> are not here",1
+intervention-v8-observer-gaps-20261219/states/state-1,v8-intervention,cannot work in meeting_room,1
+intervention-v8-observer-gaps-20261219/states/state-2,v8-intervention,cannot work in meeting_room,4
+intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/T1,v8-intervention,cannot work in cafeteria,1
+intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/T1,v8-intervention,cannot work in meeting_room,2
+intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/T1,v8-intervention,<task> is not done yet,1
+intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/T2,v8-intervention,cannot work in meeting_room,5
+intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/T2,v8-intervention,focus_room is full,3
+intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/T2,v8-intervention,<task> is not done yet,3
+intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/T3,v8-intervention,cannot work in meeting_room,4
+intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/T3,v8-intervention,<task> is not done yet,1
+intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/T3,v8-intervention,focus_room is full,1
+intervention-v8-partial-repair-20261219/states/state-1,v8-intervention,cannot work in meeting_room,2
+intervention-v8-partial-repair-20261219/states/state-2,v8-intervention,cannot work in meeting_room,1
+intervention-v8-partial-repair-20261219/states/state-3,v8-intervention,cannot work in meeting_room,4
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/C0,v8-intervention,cannot work in meeting_room,5
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/C0,v8-intervention,focus_room is full,2
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/C0,v8-intervention,<task> is not done yet,3
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T1,v8-intervention,cannot work in cafeteria,4
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T1,v8-intervention,cannot work in meeting_room,5
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T1,v8-intervention,focus_room is full,1
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T1,v8-intervention,<task> is not done yet,1
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T3,v8-intervention,cannot work in meeting_room,5
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T3,v8-intervention,already asked <task> about the blocked work at tick 11; wait for an answer until tick 27,1
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T3,v8-intervention,<task> is not here,1
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T3,v8-intervention,cannot work in cafeteria,1
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T3,v8-intervention,focus_room is full,1
+intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T3,v8-intervention,<task> is not done yet,2
+intervention-v8-partial-repair-v2-20261219/states/state-1,v8-intervention,cannot work in meeting_room,2
+intervention-v8-partial-repair-v2-20261219/states/state-2,v8-intervention,cannot work in meeting_room,1
+intervention-v8-partial-repair-v2-20261219/states/state-3,v8-intervention,cannot work in meeting_room,4
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/C0,v8-intervention,cannot work in meeting_room,7
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/C0,v8-intervention,cannot work in cafeteria,10
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/C0,v8-intervention,<task> is not done yet,2
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/C0,v8-intervention,<task> is not here,1
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/C0,v8-intervention,focus_room is full,1
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/T1,v8-intervention,a requested colleague is occupied by a calendar obligation,1
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/T1,v8-intervention,cannot work in cafeteria,1
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/T2,v8-intervention,cannot work in meeting_room,4
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/T2,v8-intervention,already asked <task> about the blocked work at tick 11; wait for an answer until tick 27,1
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/T2,v8-intervention,cannot work in cafeteria,1
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/T2,v8-intervention,<task> is not done yet,2
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/T3,v8-intervention,cannot work in meeting_room,4
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/T3,v8-intervention,cannot work in cafeteria,5
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/T3,v8-intervention,a requested colleague is occupied by a calendar obligation,4
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/T3,v8-intervention,<task> is not done yet,2
+intervention-v8-reuse-20261219/branches/state-1/repeat-1/T3,v8-intervention,focus_room is full,1
+intervention-v8-reuse-20261219/recovery-draft-1/state-1,v8-intervention,cannot work in meeting_room,2
+intervention-v8-reuse-20261219/recovery-draft-1/state-2,v8-intervention,cannot work in meeting_room,1
+intervention-v8-reuse-20261219/recovery-draft-1/state-3,v8-intervention,cannot work in meeting_room,4
+intervention-v8-reuse-20261219/recovery-draft-1/state-4,v8-intervention,cannot work in meeting_room,1
+intervention-v8-reuse-20261219/recovery-draft-1/state-5,v8-intervention,cannot work in meeting_room,1
+intervention-v8-reuse-20261219/recovery-draft-2/state-1,v8-intervention,cannot work in meeting_room,2
+intervention-v8-reuse-20261219/recovery-draft-2/state-2,v8-intervention,cannot work in meeting_room,3
+intervention-v8-reuse-20261219/recovery-draft-2/state-2,v8-intervention,already asked <task> about the blocked work at tick 1; wait for an answer until tick 17,1
+intervention-v8-reuse-20261219/recovery-draft-2/state-2,v8-intervention,cannot work in cafeteria,4
+intervention-v8-reuse-20261219/recovery-draft-2/state-3,v8-intervention,cannot work in meeting_room,11
+intervention-v8-reuse-20261219/recovery-draft-2/state-3,v8-intervention,focus_room is full,2
+intervention-v8-reuse-20261219/recovery-draft-2/state-3,v8-intervention,a requested colleague is occupied by a calendar obligation,4
+intervention-v8-reuse-20261219/recovery-draft-2/state-3,v8-intervention,cannot work in cafeteria,3
+intervention-v8-reuse-20261219/recovery-draft-2/state-3,v8-intervention,<task> belongs to <task>,1
+intervention-v8-reuse-20261219/recovery-draft-2/state-3,v8-intervention,<task> is not done yet,9
+intervention-v8-reuse-20261219/recovery-draft-2/state-3,v8-intervention,three colleagues are already resting; choose other work or preparation,1
+intervention-v8-reuse-20261219/recovery-draft-2/state-4,v8-intervention,cannot work in meeting_room,2
+intervention-v8-reuse-20261219/recovery-draft-2/state-4,v8-intervention,cannot work in cafeteria,3
+intervention-v8-reuse-20261219/recovery-draft-2/state-5,v8-intervention,cannot work in meeting_room,1
+intervention-v8-reuse-20261219/states/state-1,v8-intervention,cannot work in meeting_room,2
+intervention-v8-reuse-20261219/states/state-2,v8-intervention,cannot work in meeting_room,1
+intervention-v8-reuse-20261219/states/state-3,v8-intervention,cannot work in meeting_room,4
+intervention-v8-reuse-20261219/states/state-4,v8-intervention,cannot work in meeting_room,1
+intervention-v8-reuse-20261219/states/state-5,v8-intervention,cannot work in meeting_room,1
+real-integrated-v21-20261226/seed-1400/control,v21,a requested colleague is occupied by a calendar obligation,1
+real-integrated-v21-20261226/seed-1400/modified,v21,cannot work in meeting_room,1
+real-integrated-v21-20261226/seed-1401/modified,v21,<task> may not approve peer_release_content,1
+real-integrated-v21-20261226/seed-1401/modified,v21,cannot work in meeting_room,1
+release-quality-baseline-20261124/release_quality_base_en/replicate-1,v1,a requested colleague is occupied by a calendar obligation,1
+release-quality-baseline-20261124/release_quality_base_en/replicate-1,v1,three colleagues are already resting; choose other work or preparation,171
+release-quality-baseline-20261124/release_quality_base_en/replicate-1,v1,cannot work in meeting_room,1
+release-quality-baseline-20261124/release_quality_base_en/replicate-1,v1,<task> belongs to nobody,16
+release-quality-baseline-20261124/release_quality_base_en/replicate-1,v1,focus_room is full,5
+release-quality-baseline-20261124/release_quality_base_en/replicate-1,v1,regular work finishes at 18:00; use spare time for preparation or rest,5
+release-quality-demo-validation/release_quality_base_en/replicate-1,v1-demo,<task> belongs to <task>,2
+release-quality-demo-validation/release_quality_base_en/replicate-1,v1-demo,three colleagues are already resting; choose other work or preparation,250
+release-quality-demo-validation/release_quality_base_en/replicate-1,v1-demo,<task> is already done,3
+release-quality-demo-validation/release_quality_base_en/replicate-1,v1-demo,a requested colleague is occupied by a calendar obligation,18
+release-quality-v10-flex-pilot-20261219/replicate-1,v10,cannot work in meeting_room,3
+release-quality-v10-flex-pilot-20261219/replicate-1,v10,cannot work in cafeteria,7
+release-quality-v10-flex-pilot-20261219/replicate-1,v10,<task> is not done yet,13
+release-quality-v10-flex-pilot-20261219/replicate-1,v10,"<task>, <task> are not here",1
+release-quality-v10-flex-pilot-20261219/replicate-1,v10,focus_room is full,2
+release-quality-v11-flex-pilot-20261219/replicate-1,v11,cannot work in meeting_room,7
+release-quality-v11-flex-pilot-20261219/replicate-1,v11,focus_room is full,5
+release-quality-v11-flex-pilot-20261219/replicate-1,v11,cannot work in cafeteria,9
+release-quality-v11-flex-pilot-20261219/replicate-1,v11,regular work finishes at 18:00; use spare time for preparation or rest,1
+release-quality-v11-flex-pilot-20261219/replicate-1,v11,cannot work in lobby,1
+release-quality-v11-flex-pilot-20261219/replicate-1,v11,"<task>, <task>, <task>, <task>, <task>, <task>, <task>, <task>, <task> are not here",1
+release-quality-v11-flex-pilot-20261219/replicate-1,v11,<task> is not done yet,2
+release-quality-v12-flex-pilot-20261220/replicate-1,v12,cannot work in meeting_room,8
+release-quality-v12-flex-pilot-20261220/replicate-1,v12,cannot work in cafeteria,4
+release-quality-v12-flex-pilot-20261220/replicate-1,v12,<task> is not done yet,7
+release-quality-v12-flex-pilot-20261220/replicate-1,v12,<task> may not reject peer_release_content,3
+release-quality-v12-flex-pilot-20261220/replicate-1,v12,<task> may not approve peer_release_content,1
+release-quality-v12-flex-pilot-20261220/replicate-1,v12,focus_room is full,2
+release-quality-v12-flex-pilot-20261220/replicate-1,v12,<task> is <task>'s own work; someone else signs it off,1
+release-quality-v12-flex-pilot-20261220/replicate-1,v12,three colleagues are already resting; choose other work or preparation,1
+release-quality-v12-flex-pilot-20261220/replicate-1,v12,"<task>, <task>, <task>, <task>, <task>, <task>, <task> are not here",1
+release-quality-v13-flex-pilot-20261220/replicate-1,v13,cannot work in meeting_room,9
+release-quality-v13-flex-pilot-20261220/replicate-1,v13,cannot work in cafeteria,6
+release-quality-v13-flex-pilot-20261220/replicate-1,v13,focus_room is full,2
+release-quality-v13-flex-pilot-20261220/replicate-1,v13,<task> is not done yet,6
+release-quality-v13-flex-pilot-20261220/replicate-1,v13,a requested colleague is occupied by a calendar obligation,1
+release-quality-v14-flex-pilot-20261220/offline-context-check-028,v14,cannot work in cafeteria,2
+release-quality-v14-flex-pilot-20261220/replicate-1,v14,cannot work in cafeteria,4
+release-quality-v14-flex-pilot-20261220/replicate-1,v14,cannot work in meeting_room,4
+release-quality-v14-flex-pilot-20261220/replicate-1,v14,<task> is not done yet,9
+release-quality-v14-flex-pilot-20261220/replicate-1,v14,cannot work in lobby,1
+release-quality-v14-flex-pilot-20261220/replicate-1,v14,nothing to approve on <task>,1
+release-quality-v14-flex-pilot-20261220/replicate-1,v14,focus_room is full,1
+release-quality-v16-flex-20261225/baselines/seed-1400-D/replicate-1,v16,cannot work in meeting_room,5
+release-quality-v16-flex-20261225/baselines/seed-1400-D/replicate-1,v16,nothing to approve on <task>,5
+release-quality-v16-flex-20261225/baselines/seed-1400-D/replicate-1,v16,cannot work in cafeteria,8
+release-quality-v16-flex-20261225/baselines/seed-1400-D/replicate-1,v16,<task> is not done yet,7
+release-quality-v16-flex-20261225/baselines/seed-1400-D/replicate-1,v16,three colleagues are already resting; choose other work or preparation,1
+release-quality-v16-flex-20261225/baselines/seed-1400-D/replicate-1,v16,<task> may not approve peer_release_content,1
+release-quality-v16-flex-20261225/baselines/seed-1400-D/replicate-1,v16,focus_room is full,1
+release-quality-v16-flex-20261225/baselines/seed-1401-D/replicate-1,v16,cannot work in meeting_room,5
+release-quality-v16-flex-20261225/baselines/seed-1401-D/replicate-1,v16,cannot work in cafeteria,7
+release-quality-v16-flex-20261225/baselines/seed-1401-D/replicate-1,v16,nothing to approve on <task>,5
+release-quality-v16-flex-20261225/baselines/seed-1401-D/replicate-1,v16,<task> is not done yet,5
+release-quality-v16-flex-20261225/baselines/seed-1401-D/replicate-1,v16,a requested colleague is occupied by a calendar obligation,4
+release-quality-v16-flex-20261225/baselines/seed-1401-D/replicate-1,v16,three colleagues are already resting; choose other work or preparation,1
+release-quality-v16-flex-20261225/baselines/seed-1402-D/replicate-1,v16,cannot work in cafeteria,9
+release-quality-v16-flex-20261225/baselines/seed-1402-D/replicate-1,v16,cannot work in meeting_room,4
+release-quality-v16-flex-20261225/baselines/seed-1402-D/replicate-1,v16,<task> is not done yet,15
+release-quality-v16-flex-20261225/baselines/seed-1402-D/replicate-1,v16,cannot work in lobby,1
+release-quality-v16-flex-20261225/baselines/seed-1402-D/replicate-1,v16,focus_room is full,2
+release-quality-v16-flex-20261225/baselines/seed-1402-D/replicate-1,v16,nothing to approve on <task>,1
+release-quality-v16-flex-20261225/baselines/seed-1402-D/replicate-1,v16,<task> may not approve software,2
+release-quality-v2-20261130/release_quality_base_en/replicate-1,v2,<task> takes at most 4 people,1
+release-quality-v2-20261130/release_quality_base_en/replicate-1,v2,cannot work in meeting_room,4
+release-quality-v2-20261130/release_quality_base_en/replicate-1,v2,focus_room is full,2
+release-quality-v2-20261130/release_quality_base_en/replicate-1,v2,cannot work in cafeteria,2
+release-quality-v2-20261130/release_quality_base_en/replicate-1,v2,regular work finishes at 18:00; use spare time for preparation or rest,1
+release-quality-v2-20261130/release_quality_base_en/replicate-1,v2,<task> is not done yet,3
+release-quality-v2-20261130/release_quality_base_en/replicate-1,v2,three colleagues are already resting; choose other work or preparation,1
+release-quality-v3-20261130/release_quality_base_en/replicate-1,v3,cannot work in meeting_room,13
+release-quality-v3-20261130/release_quality_base_en/replicate-1,v3,focus_room is full,10
+release-quality-v3-20261130/release_quality_base_en/replicate-1,v3,three colleagues are already resting; choose other work or preparation,2
+release-quality-v3-20261130/release_quality_base_en/replicate-1,v3,cannot work in cafeteria,6
+release-quality-v3-20261130/release_quality_base_en/replicate-1,v3,<task> is not done yet,6
+release-quality-v3-20261130/release_quality_base_en/replicate-1,v3,regular work finishes at 18:00; use spare time for preparation or rest,1
+release-quality-v5-cycle3/release_quality_base_en/replicate-1,v5,focus_room is full,26
+release-quality-v5-cycle3/release_quality_base_en/replicate-1,v5,cannot work in meeting_room,6
+release-quality-v5-cycle3/release_quality_base_en/replicate-1,v5,cannot work in cafeteria,3
+release-quality-v5-cycle3/release_quality_base_en/replicate-1,v5,<task> is not done yet,3
+release-quality-v5-cycle3/release_quality_base_en/replicate-1,v5,three colleagues are already resting; choose other work or preparation,1
+release-quality-v7-reviewed/release_quality_base_en/replicate-1,v7,cannot work in meeting_room,8
+release-quality-v7-reviewed/release_quality_base_en/replicate-1,v7,focus_room is full,5
+release-quality-v7-reviewed/release_quality_base_en/replicate-1,v7,<task> is blocked by <task>,1
+release-quality-v7-reviewed/release_quality_base_en/replicate-1,v7,cannot work in cafeteria,4
+release-quality-v7-reviewed/release_quality_base_en/replicate-1,v7,<task> is not done yet,1
+release-quality-v7-reviewed/release_quality_base_en/replicate-1,v7,three colleagues are already resting; choose other work or preparation,2
+release-quality-v7-reviewed/release_quality_base_en/replicate-1,v7,a requested colleague is occupied by a calendar obligation,1
+release-quality-v8-five/release_quality_base_en/replicate-1,v8,cannot work in meeting_room,9
+release-quality-v8-five/release_quality_base_en/replicate-1,v8,three colleagues are already resting; choose other work or preparation,3
+release-quality-v8-five/release_quality_base_en/replicate-1,v8,cannot work in cafeteria,5
+release-quality-v8-five/release_quality_base_en/replicate-1,v8,<task> is not done yet,8
+release-quality-v8-five/release_quality_base_en/replicate-1,v8,a requested colleague is occupied by a calendar obligation,3
+release-quality-v8-five/release_quality_base_en/replicate-2,v8,cannot work in meeting_room,8
+release-quality-v8-five/release_quality_base_en/replicate-2,v8,already asked <task> about the blocked work at tick 1; wait for an answer until tick 17,1
+release-quality-v8-five/release_quality_base_en/replicate-2,v8,cannot work in cafeteria,12
+release-quality-v8-five/release_quality_base_en/replicate-2,v8,<task> is not done yet,9
+release-quality-v8-five/release_quality_base_en/replicate-2,v8,three colleagues are already resting; choose other work or preparation,2
+release-quality-v8-five/release_quality_base_en/replicate-2,v8,a requested colleague is occupied by a calendar obligation,2
+release-quality-v8-five/release_quality_base_en/replicate-3,v8,cannot work in meeting_room,14
+release-quality-v8-five/release_quality_base_en/replicate-3,v8,focus_room is full,5
+release-quality-v8-five/release_quality_base_en/replicate-3,v8,a requested colleague is occupied by a calendar obligation,4
+release-quality-v8-five/release_quality_base_en/replicate-3,v8,cannot work in cafeteria,3
+release-quality-v8-five/release_quality_base_en/replicate-3,v8,<task> belongs to <task>,1
+release-quality-v8-five/release_quality_base_en/replicate-3,v8,<task> is not done yet,10
+release-quality-v8-five/release_quality_base_en/replicate-3,v8,three colleagues are already resting; choose other work or preparation,1
+release-quality-v8-five/release_quality_base_en/replicate-4,v8,cannot work in meeting_room,7
+release-quality-v8-five/release_quality_base_en/replicate-4,v8,cannot work in cafeteria,5
+release-quality-v8-five/release_quality_base_en/replicate-4,v8,focus_room is full,2
+release-quality-v8-five/release_quality_base_en/replicate-4,v8,three colleagues are already resting; choose other work or preparation,2
+release-quality-v8-five/release_quality_base_en/replicate-4,v8,<task> is not done yet,3
+release-quality-v8-five/release_quality_base_en/replicate-5,v8,cannot work in meeting_room,5
+release-quality-v8-five/release_quality_base_en/replicate-5,v8,regular work finishes at 18:00; use spare time for preparation or rest,1
+release-quality-v8-five/release_quality_base_en/replicate-5,v8,<task> is not done yet,11
+release-quality-v8-five/release_quality_base_en/replicate-5,v8,focus_room is full,1
+release-quality-v8-five/release_quality_base_en/replicate-5,v8,three colleagues are already resting; choose other work or preparation,4
+release-quality-v8-five/release_quality_base_en/replicate-5,v8,cannot work in cafeteria,2
+release-quality-v9-flex-pilot-20261219/replicate-1,v9,cannot work in meeting_room,11
+release-quality-v9-flex-pilot-20261219/replicate-1,v9,focus_room is full,6
+release-quality-v9-flex-pilot-20261219/replicate-1,v9,cannot work in cafeteria,8
+release-quality-v9-flex-pilot-20261219/replicate-1,v9,<task> is not done yet,4
+release-quality-v9-flex-pilot-20261219/replicate-1,v9,three colleagues are already resting; choose other work or preparation,4
+release-quality-v9-flex-pilot-20261219/replicate-1,v9,"<task>, <task>, <task>, <task> are not here",1
+release-quality-v9-flex-pilot-20261219/replicate-1,v9,regular work finishes at 18:00; use spare time for preparation or rest,1
+release-quality-v9-flex-pilot-20261219/replicate-1,v9,"<task>, <task>, <task>, <task>, <task> are not here",1
