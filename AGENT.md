@@ -129,7 +129,15 @@ Unrelated to current work — do not "fix" it as a side effect.
 
 ## Current code
 
-Latest conflict research work is on `experiment/handoff-baseline`, documented in
+Latest completed research: v23 (four20-tick arms) and v24 (new T1/T2/T3 for16 ticks,
+a historical C0 prefix,12-tick primary endpoint) have finished. Read
+`HANDOFF_CONFLICTDYNAMICS.md` and `docs/research/HANDOFF_READING_GUIDE.md` first.
+Actual work/deadline changes, resistance and managerial reversal were observed;
+intervention superiority and post-work psychological causality remain unproven.
+The opt-in follow-up below was free-tested only and was not applied to those runs.
+
+
+Earlier v22 causal repair work on `experiment/handoff-baseline` is documented in
 `docs/research/v22_causal_review.md`. The opt-in allocation path shares plan/action kinds,
 records accepted allocation provenance and neutral receipt milestones, and preserves
 pre-transfer work. `causal_state_context` (default false) supplies only the actor's current
