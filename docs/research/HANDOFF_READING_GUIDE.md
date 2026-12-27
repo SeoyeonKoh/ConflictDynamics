@@ -1,4 +1,6 @@
-# 새 에이전트 인수인계 읽기 안내 — 2026-12-27 v24 완료
+# 새 에이전트 인수인계 읽기 안내 — v25 승인 실행
+
+> **현재 v25:** [승인된 독립 실행](v25_approved_execution.md). 전체55M/v25 4M/$1/180분 및 호출 상한을 사용자 승인했다. 실제 진행/종료는 runs/interventions-v25-approved의 PID/STATUS/RESULTS로 확인한다. 아래 preflight의 승인 대기 상태는 역사적 기록이다.
 
 > **v25 최종 preflight:** [검증·실행 계획](v25_final_preflight.md). 무료112건 통과, API0. 잔여778,432토큰과 embedding의 비Flex 경로 때문에 본실험 NO-GO/승인 대기. 유료 worker 미시작.
 

@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict
 from .intervention_levels import Solution, apply_solution
 from .intervention_trial import atomic, digest, load
 from .models import MeetingSpec, Utterance
+from .usage_audit import audit_context, current_context
 
 MANAGER = "HDS-001"
 VOTERS = ("HDS-002", "HDS-005", "HDS-014")
@@ -370,8 +371,8 @@ class Contract:
         contract = self
 
         class ReceivedRecord:
-            def __init__(self, backend):
-                self.backend = backend
+            def __init__(self, backend, pid):
+                self.backend, self.pid = backend, pid
 
             def __getattr__(self, key):
                 return getattr(self.backend, key)
@@ -390,11 +391,17 @@ class Contract:
                         "\nReceived formal intervention record (administrative): "
                         + json.dumps(packet, ensure_ascii=False)
                     )
-                return self.backend.complete(**kwargs)
+                context = current_context()
+                with audit_context(
+                    agent=self.pid,
+                    tick=contract.loop.tick_now,
+                    call_type=context.get("call_type") or "intervention_choice",
+                ):
+                    return self.backend.complete(**kwargs)
 
         for pid in PARTICIPANTS:
             agent = self.loop.agent(pid)
-            agent.llm = ReceivedRecord(agent.llm)
+            agent.llm = ReceivedRecord(agent.llm, pid)
 
     def open_meeting(self, tick):
         initial = tick == 60
