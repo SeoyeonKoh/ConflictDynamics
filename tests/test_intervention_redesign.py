@@ -193,26 +193,35 @@ def test_same_meeting_opportunities_but_different_manager_authority(world, arm):
     assert ("HDS-014", 69) in called
 
 
-def test_formal_record_is_in_actual_human_and_json_request_paths(world):
+def test_formal_record_reaches_completion_boundary_including_direct_speech(world):
+    from types import SimpleNamespace
+
     w, f, catalog = world
     c = Contract(w, "T3", f, catalog, "bounded_HDS-014")
     c.decide({p: choice() for p in VOTERS}, 62)
     captured = []
-
-    def capture(*args):
-        captured.append(args[1])
-        return "No API"
-
-    w.agent(MANAGER)._ask_human = capture
+    for pid in PARTICIPANTS:
+        w.agent(pid).llm = SimpleNamespace(complete=lambda **kw: captured.append(kw) or "No API")
     c.expose_to_judgments()
-    assert w.agent(MANAGER)._ask_human("S", "T", None, {}, lambda x: x, "action") == "No API"
-    assert "manager_after_hearing" in captured[-1] and "HDS-014" in captured[-1]
-    assert "binding_managerial_decision" in captured[-1]
-    assert "received_intervention_record" in w.agent(MANAGER)._base_payload()
+    for pid in PARTICIPANTS:
+        for text in ["Human action", '{"kind":"appraisal"}', "Direct speech"]:
+            w.agent(pid).llm.complete(system="S", prompt=text, model="unused", schema=None)
+            assert "binding_managerial_decision" in captured[-1]["prompt"]
+            assert "HDS-014" in captured[-1]["prompt"]
+            assert captured[-1]["prompt"].count("Received formal intervention record") == 1
+    with pytest.raises(ValueError, match="newer"):
+        Contract(w, "T3", f, catalog, "bounded_HDS-014")
+    w.tick_now = 63  # checkpoint is next tick; decision62 is now committed
     restored = Contract(w, "T3", f, catalog, "bounded_HDS-014")
     assert restored.view() == c.view()
-    w.tick_now = 60
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="another"):
+        Contract(w, "T2", f, catalog, "bounded_HDS-014")
+
+
+def test_missing_ledger_cannot_silently_resume_past_decision(world):
+    w, f, catalog = world
+    w.tick_now = 63
+    with pytest.raises(ValueError, match="matching"):
         Contract(w, "T3", f, catalog, "bounded_HDS-014")
 
 
@@ -297,12 +306,13 @@ def test_initial_and_scheduled_revision_hook_with_declining_checker_choices(worl
 
 def test_completed_work_review_does_not_invent_new_assignment_judgment(world):
     w, f, catalog = world
+    c = install(w, "T3", f, catalog, "bounded_HDS-014")
+    c.decide({p: choice() for p in VOTERS}, 62)
     w.tick_now = 69
     w.env.org.tasks[TASK].done_tick = 66
-    c = install(w, "T3", f, catalog, "bounded_HDS-014")
     w.before_tick()  # NoAPI would fail if an unnecessary model judgment were attempted.
     assert c.history[-1]["kind"] == "review_closed"
-    assert w.env.org.tasks[TASK].owner == "HDS-005"
+    assert w.env.org.tasks[TASK].owner == "HDS-014"
 
 
 def test_duplicate_conflicting_operations_are_not_last_write_wins(world):
@@ -315,3 +325,203 @@ def test_duplicate_conflicting_operations_are_not_last_write_wins(world):
     )
     assert preflight(w, p, 62)["rejected"][0]["reason"] == "duplicate_or_conflicting_operations"
     assert w.env.org.tasks[TASK].owner == "HDS-005"
+
+
+def test_recovery_bundle_contains_matching_engine_ledger_and_memory(world, data, tmp_path):
+    import hashlib
+    import shutil
+
+    w, f, catalog = world
+    c = Contract(w, "T3", f, catalog, "bounded_HDS-014")
+    c.decide({p: choice() for p in VOTERS}, 62)
+    import sqlite3
+
+    # Real runs clone this source DB before opening the writer. Seed the checker likewise.
+    audit, validation, cfg, _ = data
+    with sqlite3.connect(f"file:{validation.SOURCE / 'memory.sqlite'}?mode=ro", uri=True) as db:
+        db.backup(w.writer.db)
+        expected_records = db.execute("select count(*) from records").fetchone()[0]
+    bundle = c.save_recovery_bundle()
+    with sqlite3.connect(bundle / "memory.sqlite") as db:
+        assert db.execute("select count(*) from records").fetchone()[0] == expected_records
+    assert expected_records > 0
+    manifest = json.loads((bundle / "manifest.json").read_text())
+    for name, sha in manifest["sha256"].items():
+        assert hashlib.sha256((bundle / name).read_bytes()).hexdigest() == sha
+    state = json.loads((bundle / "checkpoint.json").read_text())
+    assert state["tick"] == 63
+    folder = tmp_path / "resumed"
+    folder.mkdir()
+    shutil.copy2(bundle / "intervention_contract.json", folder / "intervention_contract.json")
+    audit, validation, cfg, _ = data
+    resumed = audit.build_loop(bundle, folder, cfg, state)
+    try:
+        restored = install(resumed, "T3", folder, catalog, "bounded_HDS-014")
+        assert restored.history == c.history
+        assert resumed.env.org.tasks[TASK].owner == "HDS-014"
+        assert restored.initial_work == c.initial_work
+    finally:
+        resumed.close()
+        resumed.writer.close()
+
+
+def test_recurrent_deviation_and_return_are_all_recorded(world):
+    w, f, catalog = world
+    c = Contract(w, "T3", f, catalog, "bounded_HDS-014")
+    c.decide({p: choice() for p in VOTERS}, 62)
+    task = w.env.org.tasks[TASK]
+    for tick, owner in [(63, "HDS-005"), (64, "HDS-014"), (65, "HDS-005")]:
+        task.owner = owner  # instrumentation adversary, not an experimental action
+        c.monitor(tick)
+    assert len([r for r in c.history if r["kind"] == "unregistered_change"]) == 3
+
+
+@pytest.mark.parametrize("tier,allowed", [("flex", True), ("default", False), (None, False)])
+def test_real_sdk_mock_transport_confirms_flex_and_zero_sdk_retries(tier, allowed):
+    import httpx
+    from openai import OpenAI
+
+    from conflict_sim.intervention_redesign import install_flex_wire_guard
+    from conflict_sim.llm import OpenAIBackend
+
+    seen = []
+
+    def handler(request):
+        seen.append(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={
+                "id": "offline",
+                "object": "chat.completion",
+                "created": 0,
+                "model": "gpt-6-luna",
+                "service_tier": tier,
+                "choices": [
+                    {
+                        "index": 0,
+                        "finish_reason": "stop",
+                        "message": {"role": "assistant", "content": "offline"},
+                    }
+                ],
+                "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2},
+            },
+        )
+
+    client = OpenAI(
+        api_key="offline-not-a-key",
+        max_retries=0,
+        http_client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+    backend = OpenAIBackend(client, flex=True, flex_fallback=False)
+    install_flex_wire_guard(backend)
+    try:
+        if allowed:
+            assert (
+                backend.complete(
+                    system="S", prompt="P", model="gpt-6-luna", temperature=0, json_mode=False
+                )
+                == "offline"
+            )
+        else:
+            with pytest.raises(Exception):
+                backend.complete(
+                    system="S", prompt="P", model="gpt-6-luna", temperature=0, json_mode=False
+                )
+        assert len(seen) == 1
+        assert seen[0]["service_tier"] == "flex"
+        assert backend._flex_client.max_retries == 0
+    finally:
+        client.close()
+
+
+def test_embedding_is_not_misrepresented_as_flex_and_requires_separate_permission():
+    from types import SimpleNamespace
+
+    import httpx
+
+    from conflict_sim.intervention_redesign import install_flex_wire_guard
+
+    client = httpx.Client()
+    backend = SimpleNamespace(
+        flex=True, flex_fallback=False, client=SimpleNamespace(_client=client)
+    )
+    request, _ = install_flex_wire_guard(backend)
+    try:
+        with pytest.raises(RuntimeError, match="Embedding"):
+            request(
+                httpx.Request("POST", "https://api.openai.com/v1/embeddings", json={"input": ["x"]})
+            )
+        with pytest.raises(RuntimeError, match="Non-Flex"):
+            request(
+                httpx.Request(
+                    "POST",
+                    "https://api.openai.com/v1/chat/completions",
+                    json={"service_tier": "default"},
+                )
+            )
+    finally:
+        client.close()
+
+
+def test_live_hearing_resume_preserves_manager_script_and_cursor(world, data, tmp_path):
+    import shutil
+
+    from conflict_sim.intervention_redesign import validate_recovery_bundle
+
+    w, f, catalog = world
+    w.tick_now = 60
+    c = install(w, "T2", f, catalog, "bounded_HDS-014")
+    sid = c.open_meeting(60)
+    session = w.live[sid]
+    session.turn_cursor = 8  # native checkpoint after two complete stages
+    bundle = c.save_recovery_bundle()
+    state = validate_recovery_bundle(bundle)
+    audit, _, cfg, _ = data
+    dest = tmp_path / "hearing-resume"
+    dest.mkdir()
+    shutil.copy2(bundle / "intervention_contract.json", dest / "intervention_contract.json")
+    resumed = audit.build_loop(bundle, dest, cfg, state)
+    try:
+        install(resumed, "T2", dest, catalog, "bounded_HDS-014")
+        live = resumed.live[sid]
+        assert live.turn_cursor == 8
+        live._facilitated_turn(61)
+        assert "nonbinding proposal" in live.thread.utterances[-1].text
+        assert live.turn_cursor == 9
+    finally:
+        resumed.close()
+        resumed.writer.close()
+    (bundle / "intervention_contract.json").write_text("{}")
+    with pytest.raises(ValueError, match="checksum"):
+        validate_recovery_bundle(bundle)
+
+
+def test_final_tick_observer_records_all_affected_people_and_recovery(world):
+    w, f, catalog = world
+    c = install(w, "T3", f, catalog, "bounded_HDS-014")
+    c.decide({p: choice() for p in VOTERS}, 62)
+    w.tick_now = 75
+    w.env.org.tasks[TASK].owner = "HDS-005"
+    w.on_tick(w, [], [])
+    row = json.loads((f / "v25_state_window.jsonl").read_text())
+    assert row["tick_exclusive"] == 76
+    assert set(row["agents"]) == set(PARTICIPANTS)
+    assert row["tasks"][TASK]["owner"] == "HDS-005"
+    assert c.history[-1]["kind"] == "unregistered_change"
+    assert (f / "recovery/next-76/manifest.json").exists()
+
+
+def test_offline_validation_uses_independent_state_and_correct_source_digest(tmp_path):
+    import sys
+    from copy import deepcopy
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import validate_intervention_redesign as validation
+
+    state = json.loads((validation.SOURCE / "FINAL.json").read_text())
+    expected = digest(deepcopy(state))
+    output = tmp_path / "validation"
+    validation.validate(output)
+    protocol = json.loads((output / "PROTOCOL.json").read_text())
+    assert protocol["source_checkpoint_sha256"] == expected
+    assert json.loads((output / "FREE_VALIDATION.json").read_text())["frozen_inputs_unchanged"]

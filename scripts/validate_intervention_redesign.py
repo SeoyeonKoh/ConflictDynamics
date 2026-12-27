@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import tempfile
+from copy import deepcopy
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -169,7 +170,7 @@ def validate(output):
             for mode in ["accept", "decline"]:
                 folder = Path(tmp) / (arm + mode)
                 folder.mkdir()
-                w = build_loop(SOURCE, folder, cfg, state)
+                w = build_loop(SOURCE, folder, cfg, deepcopy(state))
                 try:
                     w.tick_now = 62
                     w.env.org.now = 62
@@ -194,7 +195,7 @@ def validate(output):
                     w.writer.close()
         folder = Path(tmp) / "reversal"
         folder.mkdir()
-        w = build_loop(SOURCE, folder, cfg, state)
+        w = build_loop(SOURCE, folder, cfg, deepcopy(state))
         try:
             w.tick_now = 62
             w.env.org.now = 62
@@ -239,7 +240,7 @@ def validate(output):
             w.writer.close()
         folder = Path(tmp) / "worst-rate"
         folder.mkdir()
-        w = build_loop(SOURCE, folder, cfg, state)
+        w = build_loop(SOURCE, folder, cfg, deepcopy(state))
         try:
             w.tick_now = 62
             w.env.org.now = 62

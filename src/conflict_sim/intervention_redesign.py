@@ -1,7 +1,11 @@
 # ruff: noqa: E501  (explicit experimental protocol text)
 """Opt-in intervention contracts. No baseline changes and no API execution entrypoint."""
 
+import json
 import math
+import os
+import shutil
+import sqlite3
 from copy import deepcopy
 from types import SimpleNamespace
 from typing import Literal
@@ -192,7 +196,13 @@ class Contract:
             "initial_work", {tid: dict(t.worked_by) for tid, t in loop.env.org.tasks.items()}
         )
         self.initial_tick = saved.get("initial_tick", loop.tick_now)
-        if self.history and self.history[-1]["tick"] > loop.tick_now:
+        if saved and saved.get("identity") != digest(
+            dict(arm=arm, catalog=catalog, common_id=common_id)
+        ):
+            raise ValueError("Decision ledger belongs to another protocol or condition")
+        if not saved and loop.tick_now > 62:
+            raise ValueError("Resume requires the matching decision ledger")
+        if self.history and self.history[-1]["tick"] >= loop.tick_now:
             raise ValueError("External decision ledger is newer than the restored checkpoint")
 
     def view(self):
@@ -235,12 +245,42 @@ class Contract:
         atomic(
             self.path,
             dict(
+                identity=digest(dict(arm=self.arm, catalog=self.catalog, common_id=self.common_id)),
                 history=self.history,
                 initial_tick=self.initial_tick,
                 initial_work=self.initial_work,
                 latest_received_record=self.view(),
             ),
         )
+
+    def save_recovery_bundle(self):
+        """Call only after native end-of-tick memory flush; publish a complete generation."""
+        self.monitor(self.loop.tick_now)
+        self.save()
+        checkpoint = self.loop.checkpoint(include_live=True)
+        generation = self.folder / "recovery" / f"next-{checkpoint['tick']}"
+        pending = generation.with_name(generation.name + ".pending")
+        pending.mkdir(parents=True, exist_ok=False)
+        atomic(pending / "checkpoint.json", checkpoint)
+        shutil.copy2(self.path, pending / "intervention_contract.json")
+        with sqlite3.connect(pending / "memory.sqlite") as db:
+            self.loop.writer.db.backup(db)
+        files = ("checkpoint.json", "intervention_contract.json", "memory.sqlite")
+        import hashlib
+
+        atomic(
+            pending / "manifest.json",
+            dict(
+                next_tick=checkpoint["tick"],
+                sha256={
+                    name: hashlib.sha256((pending / name).read_bytes()).hexdigest()
+                    for name in files
+                },
+            ),
+        )
+        os.rename(pending, generation)
+        atomic(self.folder / "RECOVERY.json", dict(generation=str(generation)))
+        return generation
 
     def publish(self):
         receipt = "Recorded intervention state (administrative, not generated speech): " + str(
@@ -295,6 +335,7 @@ class Contract:
             after=operational_state(self.loop, tick),
         )
         self.history.append(record)
+        self.loop._log(tick, "intervention", actor=MANAGER, payload=record)
         self.publish()
         return record
 
@@ -311,7 +352,7 @@ class Contract:
         }
         signature = digest(changed)
         seen = [r for r in self.history if r.get("kind") == "unregistered_change"]
-        if changed and (not seen or seen[-1]["signature"] != signature):
+        if (changed or seen) and (not seen or seen[-1]["signature"] != signature):
             self.history.append(
                 dict(
                     kind="unregistered_change",
@@ -325,27 +366,35 @@ class Contract:
             self.publish()
 
     def expose_to_judgments(self):
-        """Intervention-local prompt component, rather than hoping a memory is retrieved."""
+        """Attach at the final participant completion boundary, including direct speech."""
+        contract = self
+
+        class ReceivedRecord:
+            def __init__(self, backend):
+                self.backend = backend
+
+            def __getattr__(self, key):
+                return getattr(self.backend, key)
+
+            def complete(self, **kwargs):
+                if contract.history:
+                    packet = contract.view()
+                    latest = packet.get("latest_recorded_decision")
+                    if latest:
+                        # Actual state is already at packet.actual. Keep public reasons and
+                        # operations but avoid repeating the whole before/after state twice.
+                        packet["latest_recorded_decision"] = {
+                            k: v for k, v in latest.items() if k not in ("before", "after")
+                        }
+                    kwargs["prompt"] += (
+                        "\nReceived formal intervention record (administrative): "
+                        + json.dumps(packet, ensure_ascii=False)
+                    )
+                return self.backend.complete(**kwargs)
+
         for pid in PARTICIPANTS:
             agent = self.loop.agent(pid)
-            original_payload, original_human = agent._base_payload, agent._ask_human
-
-            def payload(original=original_payload):
-                result = original()
-                return (
-                    result | {"received_intervention_record": self.view()}
-                    if self.history
-                    else result
-                )
-
-            def human(
-                system, text, schema, payload, convert, what, check=None, original=original_human
-            ):
-                if self.history:
-                    text += "\nReceived formal intervention record: " + str(self.view())
-                return original(system, text, schema, payload, convert, what, check)
-
-            agent._base_payload, agent._ask_human = payload, human
+            agent.llm = ReceivedRecord(agent.llm)
 
     def open_meeting(self, tick):
         initial = tick == 60
@@ -457,6 +506,17 @@ def install(loop, arm, folder, catalog, common_id):
         return None  # no wrapping, meetings, receipts, files, configuration or state changes
     contract = Contract(loop, arm, folder, catalog, common_id)
     contract.expose_to_judgments()
+    # Session fields survive engine checkpoints, Python method overrides do not.
+    for start in (60, *REVIEWS):
+        sid = f"meeting:contract_{start}:{start // loop.day_span}"
+        if sid in loop.live:
+            session = loop.live[sid]
+            original = session._facilitated_turn
+            session._facilitated_turn = (
+                lambda tick, session=session, original=original, initial=start == 60: (
+                    contract.manager_turn(session, original, tick, initial)
+                )
+            )
     previous = loop.before_tick
 
     def before():
@@ -557,4 +617,81 @@ def install(loop, arm, folder, catalog, common_id):
             contract.save()
 
     loop.before_tick = before
+    previous_after = loop.on_tick
+
+    def after(current, events, retrievals):
+        # Native tick has flushed its memories. Capture the final tick as well.
+        contract.monitor(current.tick_now)
+        snapshot = dict(
+            tick_exclusive=current.tick_now + 1,
+            agents={p: current.agent(p).state.snapshot() for p in PARTICIPANTS},
+            tasks={
+                tid: dict(
+                    owner=t.owner,
+                    due=t.due,
+                    worked=t.worked,
+                    worked_by=dict(t.worked_by),
+                    done_tick=t.done_tick,
+                    allocation_history=t.allocation_history,
+                )
+                for tid, t in current.env.org.tasks.items()
+            },
+            contract=contract.view(),
+        )
+        with (folder / "v25_state_window.jsonl").open("a") as stream:
+            stream.write(json.dumps(snapshot, ensure_ascii=False) + "\n")
+        if previous_after:
+            previous_after(current, events, retrievals)
+        contract.save_recovery_bundle()
+
+    loop.on_tick = after
     return contract
+
+
+def install_flex_wire_guard(backend, *, allow_standard_embeddings=False):
+    """Opt-in transport fence; never silently interpret embeddings as Flex requests."""
+    if not backend.flex or backend.flex_fallback:
+        raise ValueError("Flex must be enabled and fallback disabled")
+    client = backend.client._client
+
+    def request(req):
+        if req.url.host != "api.openai.com":
+            raise RuntimeError("Unapproved API destination")
+        payload = json.loads(req.content)
+        if req.url.path.endswith("/chat/completions"):
+            if payload.get("service_tier") != "flex":
+                raise RuntimeError("Non-Flex completion blocked before dispatch")
+        elif req.url.path.endswith("/embeddings"):
+            if not allow_standard_embeddings:
+                raise RuntimeError(
+                    "Embedding cache miss requires explicit standard-embedding approval"
+                )
+        else:
+            raise RuntimeError("Unapproved API route")
+
+    def response(resp):
+        if resp.request.url.path.endswith("/chat/completions") and resp.status_code < 400:
+            resp.read()
+            if resp.json().get("service_tier") != "flex":
+                raise RuntimeError("Provider did not confirm Flex; stop without fallback")
+
+    client.event_hooks.setdefault("request", []).append(request)
+    client.event_hooks.setdefault("response", []).append(response)
+    return request, response
+
+
+def validate_recovery_bundle(generation):
+    """Fail closed before opening a writer; callers restore this generation's memory too."""
+    import hashlib
+
+    manifest = load(generation / "manifest.json")
+    for name in ("checkpoint.json", "intervention_contract.json", "memory.sqlite"):
+        if hashlib.sha256((generation / name).read_bytes()).hexdigest() != manifest["sha256"][name]:
+            raise ValueError("Recovery generation checksum mismatch")
+    checkpoint = load(generation / "checkpoint.json")
+    ledger = load(generation / "intervention_contract.json")
+    if checkpoint["tick"] != manifest["next_tick"]:
+        raise ValueError("Recovery generation tick mismatch")
+    if any(r["tick"] >= checkpoint["tick"] for r in ledger["history"]):
+        raise ValueError("Recovery ledger contains an uncommitted tick")
+    return checkpoint
