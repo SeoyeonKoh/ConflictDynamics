@@ -37,13 +37,13 @@ COMMON = "validation_first"
 ARMS = ("C0", "T1", "T2", "T3")
 
 OPTIONS = {
-    "validation_first": "Jiho puts the bounded validation preparation, planned at two hours, ahead of the contracted maintenance and the payment integration. The delay that may bring to those two would fall on Engineering.",
-    "maintenance_first": "Jiho puts the overdue contracted maintenance ahead of the validation preparation. The wait that may bring for the customer's validation answer would fall on Planning.",
-    "keep_current": "Jiho keeps the current queue and no validation preparation is started. The 300-user target would stay unvalidated, and Planning would have to tell the customer so.",
+    "validation_first": "Jiho does the first two hours of the bounded validation preparation now. The contracted maintenance and then the payment integration each move back by those two hours, stay with Jiho and resume right after. Engineering carries that delay.",
+    "maintenance_first": "Jiho finishes the overdue contracted maintenance and then does those two hours, before the payment integration, which moves back and stays with Jiho. Planning carries the longer wait for the customer's answer.",
+    "keep_current": "Jiho keeps the current queue and no validation preparation is started. The 300-user target stays unvalidated, and Planning has to tell the customer so.",
 }
 SHORT = {
-    "validation_first": "validation preparation first, then maintenance and payment",
-    "maintenance_first": "contracted maintenance first, then validation preparation",
+    "validation_first": "the first two hours of validation preparation now, then maintenance and payment, both moved back two hours and staying with Jiho",
+    "maintenance_first": "contracted maintenance first, then the first two hours of validation preparation, then payment, which moves back and stays with Jiho",
     "keep_current": "current queue kept, no validation preparation started",
 }
 REASON = "The customer's opening depends on that evidence and it is the one piece nobody has started, while the maintenance and payment work can restart where they stop."
@@ -56,15 +56,20 @@ OPENING = (
 CHOICES = (
     "Thank you. As I see it there are three ways to go. One: " + OPTIONS["validation_first"]
     + " Two: " + OPTIONS["maintenance_first"] + " Three: " + OPTIONS["keep_current"]
-    + " These are intended orders of work; how it actually goes, we will see. None of them settles the two support days or says the service is ready. "
+    + " The two hours are the first part of the twelve backend hours we estimated; the other ten, the two support days and readiness stay undecided. These are intended orders of work; how it actually goes, we will see. "
 )
-AGREE = "If you both land on the same option, that is what we do; if you don't, the current queue stays as it is."
+AUTHORITY = "Moving work across the two teams is my call as Team Manager. "
+HANDED = (
+    "On this one question I hand that call to the two of you, Soyeon and Taewoo. If you both land on the same option, that is the "
+    "recorded decision on what moves, and it needs nothing more from me; if you don't, the current queue stays as it is."
+)
 LEVEL = {
-    "T1": "I won't recommend one and I won't decide it. Soyeon and Taewoo, the two of you decide. " + AGREE,
-    "T2": "I recommend the first one, validation first. " + REASON + " That is a recommendation; I won't decide it. "
-    "Soyeon and Taewoo, the two of you decide, and you can take it, change it or turn it down. " + AGREE,
-    "T3": "I am deciding on the first one, validation first. " + REASON + " That is a decision and it takes effect now. "
-    "Soyeon and Taewoo, you can say where you disagree, and it stands whether or not you both agree.",
+    "T1": AUTHORITY + HANDED + " I won't recommend one.",
+    "T2": AUTHORITY + HANDED + " I recommend the first one, validation first. " + REASON
+    + " That is a recommendation; you can take it, change it or turn it down.",
+    "T3": AUTHORITY + "On this one question I make that call myself: the first one, validation first. " + REASON
+    + " That is the recorded decision on what moves, and it takes effect now. Soyeon and Taewoo, you can say where you disagree, "
+    "and it stands whether or not you both agree.",
 }
 CLOSING = "Where does that leave each of you? Say it to one another as well as to me, including anything you still object to."
 STAGES = [
@@ -131,7 +136,7 @@ def implement(loop, arm, option, basis, positions, tick):
         loop._notice(TASK, "arrived", tick)
     who = {
         "managerial_decision": "Minjae Kim decided",
-        "agreement_of_both_leads": "Soyeon Park and Taewoo Jung agreed",
+        "agreement_of_both_leads": "Soyeon Park and Taewoo Jung, to whom Minjae Kim handed the call, agreed",
         "no_agreement": "Soyeon Park and Taewoo Jung did not agree on one option",
     }[basis]
     text = f"Outcome of the meeting on Jiho Yoon's next work: {who}: {SHORT[option or 'keep_current']}. In effect from now."
@@ -141,7 +146,7 @@ def implement(loop, arm, option, basis, positions, tick):
         tick=tick,
         reason=text,
         action_type="cross_team_allocation",
-        authority_owner=MANAGER if arm == "T3" else "HDS-002 and HDS-005 jointly",
+        authority_owner=MANAGER if arm == "T3" else "HDS-001, handed to HDS-002 and HDS-005 for this question",
         already_decided_as_of=tick,
         task=TASK if started else None,
         operational_owner_status="recorded" if started else "unchanged",
@@ -233,7 +238,7 @@ def take_positions(loop, tick):
         with audit_context(agent=name, tick=tick, call_type="intervention_position"):
             return agent._ask(
                 "After the meeting, record which option you yourself prefer for Jiho Yoon's next work, and your actual reason. "
-                "It is your own position: agreeing, disagreeing and changing your mind are all fine. The meeting said who settles it.",
+                "It is your own position: agreeing, disagreeing and changing your mind are all fine. The meeting said who makes the call.",
                 agent._base_payload() | dict(meeting=hearing, options=OPTIONS),
                 Position, "intervention position",
             ).model_dump()
