@@ -41,7 +41,8 @@ DISK_FLOOR = 1_500_000_000
 END = 95
 # USD per million tokens on Flex; standard costs twice as much. Input is priced at the cache-write
 # rate, so this is an upper estimate and not an invoice.
-RATE = dict(input=0.125, cached=0.005, output=0.25, embedding=0.02)
+# The audit reports even first-time prompts as cached, so cached input gets the same high rate.
+RATE = dict(input=0.125, cached=0.125, output=0.25, embedding=0.02)
 
 
 def rows(path):
@@ -294,12 +295,15 @@ def worker(root):
             status[name]["tick"] = loop.tick_now + 1
             if arm is None and loop.tick_now + 1 == v26.MEET:
                 atomic(folder / "BOUNDARY.json", loop.checkpoint(include_live=True))
+                atomic(folder / "PROBE_PRE.json", v26.probe(loop, v26.MEET))
 
         def setup(loop):
             with (folder / "state_window.jsonl").open("w") as stream:
                 stream.write(json.dumps(snapshot(loop) | dict(tick_exclusive=loop.tick_now), ensure_ascii=False) + "\n")
             if arm:
-                v26.install(loop, arm, folder)
+                v26.install(loop, arm, folder, probes=not plan.get("no_probes"))
+                if (source / "PROBE_PRE.json").exists():
+                    shutil.copy2(source / "PROBE_PRE.json", folder / "PROBE_PRE.json")
 
         try:
             result = run_scenario(
@@ -379,7 +383,7 @@ def prepare(args):
     atomic(root / "config.json", cfg.model_dump())
     code = {str(p.relative_to(REPO)): hashlib.sha256(p.read_bytes()).hexdigest() for p in [*(REPO / "src").rglob("*.py"), Path(__file__).resolve()]}
     atomic(root / "plan.json", dict(
-        demo=args.demo, label=args.label, arms=args.arms.split(","), reps=args.reps, first_rep=args.first_rep, seed=args.seed,
+        demo=args.demo, no_probes=args.no_probes, label=args.label, arms=args.arms.split(","), reps=args.reps, first_rep=args.first_rep, seed=args.seed,
         parallel=args.parallel, in_flight=args.in_flight, token_cap=args.token_cap, run_cap=3_000_000,
         usd_cap=min(usd_left, TOTAL_USD), prior_tokens=prior, prior_v26_tokens=spent, source_state=state,
         window=[v26.START, END], stimuli={a: v26.stimuli(a) for a in v26.ARMS}, code=code,
@@ -402,6 +406,7 @@ if __name__ == "__main__":
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--worker", action="store_true")
     p.add_argument("--demo", action="store_true")
+    p.add_argument("--no-probes", action="store_true", help="free interference test only")
     p.add_argument("--label", default="")
     p.add_argument("--arms", default="C0,T1,T2,T3")
     p.add_argument("--reps", type=int, default=1)

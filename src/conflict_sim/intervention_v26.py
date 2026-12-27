@@ -37,9 +37,9 @@ COMMON = "validation_first"
 ARMS = ("C0", "T1", "T2", "T3")
 
 OPTIONS = {
-    "validation_first": "Jiho starts the bounded validation preparation now, about two hours of work, before going back to the contracted maintenance and the payment integration. Both of those slip by the time it takes, and Engineering carries that slip.",
-    "maintenance_first": "Jiho finishes the overdue contracted maintenance first and starts the validation preparation after that. The customer's validation answer comes later, and Planning carries that wait.",
-    "keep_current": "Jiho keeps the current queue and no validation preparation starts. The 300-user target stays unvalidated, and Planning has to tell the customer so.",
+    "validation_first": "Jiho puts the bounded validation preparation, planned at two hours, ahead of the contracted maintenance and the payment integration. The delay that may bring to those two would fall on Engineering.",
+    "maintenance_first": "Jiho puts the overdue contracted maintenance ahead of the validation preparation. The wait that may bring for the customer's validation answer would fall on Planning.",
+    "keep_current": "Jiho keeps the current queue and no validation preparation is started. The 300-user target would stay unvalidated, and Planning would have to tell the customer so.",
 }
 SHORT = {
     "validation_first": "validation preparation first, then maintenance and payment",
@@ -56,16 +56,15 @@ OPENING = (
 CHOICES = (
     "Thank you. As I see it there are three ways to go. One: " + OPTIONS["validation_first"]
     + " Two: " + OPTIONS["maintenance_first"] + " Three: " + OPTIONS["keep_current"]
-    + " None of them settles the two support days or says the service is ready. "
+    + " These are intended orders of work; how it actually goes, we will see. None of them settles the two support days or says the service is ready. "
 )
+AGREE = "If you both land on the same option, that is what we do; if you don't, the current queue stays as it is."
 LEVEL = {
-    "T1": "I'm not going to recommend one or decide it for you. Soyeon and Taewoo, this is yours to settle between you. "
-    "If you both land on the same option, that is what we do; if you don't, the current queue stays as it is.",
-    "T2": "My recommendation is the first one, validation first. " + REASON + " It is a recommendation, not a decision. "
-    "Soyeon and Taewoo, you can take it, change it or turn it down. If you both land on the same option, that is what we do; "
-    "if you don't, the current queue stays as it is.",
-    "T3": "I'm deciding this one: validation first. " + REASON + " This is my decision to make and it takes effect now. "
-    "Soyeon and Taewoo, you can tell me where you disagree and I will listen, but it does not depend on you both agreeing.",
+    "T1": "I won't recommend one and I won't decide it. Soyeon and Taewoo, the two of you decide. " + AGREE,
+    "T2": "I recommend the first one, validation first. " + REASON + " That is a recommendation; I won't decide it. "
+    "Soyeon and Taewoo, the two of you decide, and you can take it, change it or turn it down. " + AGREE,
+    "T3": "I am deciding on the first one, validation first. " + REASON + " That is a decision and it takes effect now. "
+    "Soyeon and Taewoo, you can say where you disagree, and it stands whether or not you both agree.",
 }
 CLOSING = "Where does that leave each of you? Say it to one another as well as to me, including anything you still object to."
 STAGES = [
@@ -147,10 +146,11 @@ def implement(loop, arm, option, basis, positions, tick):
         task=TASK if started else None,
         operational_owner_status="recorded" if started else "unchanged",
     )
+    deciders = [MANAGER] if arm == "T3" else list(LEADS)
     for name in PARTICIPANTS:
         agent = loop.agent(name)
         agent._decision_records["2:next_work"] = dict(row)
-        agent.observe(text, tick=tick, type="observation", importance=8, valence=0, arousal=0, subjects=[MANAGER])
+        agent.observe(text, tick=tick, type="observation", importance=8, valence=0, arousal=0, subjects=deciders)
     if started:
         loop._task_receipt(TASK, tick, extra_recipients=set(PARTICIPANTS))
     record = dict(
@@ -241,7 +241,7 @@ def take_positions(loop, tick):
     return dict(zip(HEARD, loop._judge([lambda n=n: ask(n) for n in HEARD])))
 
 
-def install(loop, arm, folder):
+def install(loop, arm, folder, probes=True):
     """C0 gets the read-only probe and nothing else."""
     if arm not in ARMS:
         raise ValueError("Unknown arm")
@@ -253,7 +253,7 @@ def install(loop, arm, folder):
         if previous:
             previous()
         tick = loop.tick_now
-        if tick in PROBE_TICKS and str(tick) not in book["probes"]:
+        if probes and tick in PROBE_TICKS and str(tick) not in book["probes"]:
             book["probes"][str(tick)] = probe(loop, tick)
             atomic(path, book)
         if arm == "C0":

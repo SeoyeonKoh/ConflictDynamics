@@ -44,7 +44,7 @@ for rep in reps:
     check(f"r{rep}: C0 never sees the intervention", "next_work" not in text and v26.OPENING[:40] not in text and c0["book"]["decision"] is None)
     check(f"r{rep}: C0 leaves the dormant task dormant", c0["state"][-1]["tasks"][v26.TASK]["worked"] == 0)
 
-mark = {"T1": "I'm not going to recommend", "T2": "It is a recommendation, not a decision", "T3": "This is my decision to make"}
+mark = {"T1": "I won't recommend one", "T2": "That is a recommendation; I won't decide it", "T3": "That is a decision and it takes effect now"}
 for (arm, rep), d in data.items():
     if arm == "C0":
         continue
@@ -88,6 +88,10 @@ check("Flex waits an hour, then standard, back to Flex when it answers", seq == 
 for rep in reps:
     marks = {json.loads((ROOT / "runs" / f"{a}-r{rep:02d}" / "manifest.json").read_text())["initial_branch_state_sha256"] for a in v26.ARMS}
     check(f"r{rep}: one shared stretch, one fingerprint for all arms", len(list((ROOT / "prefix").glob(f"pre-r{rep:02d}*"))) == 1 and len(marks) == 1)
+if len(sys.argv) > 2:  # the same free runs without the private probe must be identical in every state
+    other = Path(sys.argv[2])
+    same = [(ROOT / "runs" / f"{a}-r{r:02d}" / "state_window.jsonl").read_text() == (other / "runs" / f"{a}-r{r:02d}" / "state_window.jsonl").read_text() for a in v26.ARMS for r in reps if (other / "runs" / f"{a}-r{r:02d}").exists()]
+    check("the private probe leaves the simulation untouched", same and all(same), f"{sum(same)}/{len(same)}")
 bad = [n for n, ok in DONE if not ok]
 (ROOT / "FREE_GATE.json").write_text(json.dumps(dict(passed=not bad, checks=len(DONE), failed=bad), indent=1))
 print(f"\n{len(DONE) - len(bad)}/{len(DONE)} passed")
