@@ -1031,7 +1031,12 @@ def thread_text(d: Directory, agent, thread: Thread, seen: int, kind: str, place
         label = f"#{i}"
         labels[label] = u.id
         who = w.ME if u.speaker == me else d.who(u.speaker)
-        if agent.config.source_grounding and u.source_kind != "generated_speech":
+        # A manager's precommitted statement was said aloud in the meeting: it is that person's
+        # speech to everyone present (v23-v25 showed it as an administrative agenda line).
+        if agent.config.source_grounding and u.source_kind not in (
+            "generated_speech",
+            "intervention_statement",
+        ):
             who = "Administrative agenda (context, not a person's spoken conduct)"
         new = w.C_NEW if i >= seen and u.speaker != me else ""
         L.append(f"{label} {who}: {d.humanize(u.text)}{new}")
