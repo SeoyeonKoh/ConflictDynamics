@@ -259,6 +259,8 @@ class Agent:
     _planned_tick: int = field(default=-REPLAN_COOLDOWN, init=False)  # when I last planned
     _afternoon_day: int = field(default=-1, init=False)  # the day I last re-planned after lunch
     _basis: dict[str, tuple] | None = field(default=None, init=False)  # my tasks when I planned
+    # Tasks this plan gave enough slots to finish: task -> the tick its last block ends before.
+    _finish_by: dict[str, int] = field(default_factory=dict, init=False)
     _day_start: int = field(default=0, init=False)
     _morning: dict[str, float] = field(default_factory=dict, init=False)  # task progress at plan
     _place: str | None = field(default=None, init=False)  # where I last stood, for conversations
@@ -592,6 +594,8 @@ class Agent:
             )
         self._spent = []
         self._planned_tick, self._basis = tick, _basis(self._known(view))
+        if self.config.remaining_work_replan:
+            self._finish_by = _finish_by(self.plan, view, tick)
         if view.phase == "afternoon":
             self._afternoon_day = view.day
         if reason:  # the day review compares against everything I meant to do today
@@ -637,6 +641,14 @@ class Agent:
                  and not before[i][1]]  # fmt: skip
         changes = [f"{', '.join(new)} newly mine"] if new else []
         changes += [f"{', '.join(freed)} can be worked on now"] if freed else []
+        if self.config.remaining_work_replan:
+            # A slot does less than a tick of effort under stress or interruption, so a block that
+            # covered the task on paper can end short of it (v24 T1: 1.94 of 2, never resumed).
+            # The new plan replaces _finish_by, so one shortfall asks once.
+            short = [i for i, until in self._finish_by.items()
+                     if tick >= until and i in view.workable]  # fmt: skip
+            if short:
+                changes.append(f"{', '.join(short)} still unfinished after its planned time")
         return "; ".join(changes) or None
 
     def _current_block(self, tick: int) -> PlanItem | None:
@@ -1611,6 +1623,11 @@ class Agent:
                 "planned_tick": self._planned_tick,
                 "afternoon_day": self._afternoon_day,
                 "basis": self._basis,
+                **(
+                    {"finish_by": dict(self._finish_by)}
+                    if self.config.remaining_work_replan
+                    else {}
+                ),
                 "day_start": self._day_start,
                 "morning": dict(self._morning),
                 "place": self._place,
@@ -1654,6 +1671,7 @@ class Agent:
                 if runtime["basis"] is not None
                 else None
             )
+            self._finish_by = dict(runtime.get("finish_by", {}))
             self._day_start = runtime["day_start"]
             self._morning = dict(runtime["morning"])
             self._place = runtime["place"]
@@ -1681,6 +1699,19 @@ def _basis(view: View) -> dict[str, tuple]:
         for t in view.tasks
         if t.role in ("owner", "contributor", "helper")
     }
+
+
+def _finish_by(plan: list[PlanItem], view: View, tick: int) -> dict[str, int]:
+    """Tasks whose planned work slots cover the effort left, and when the last block ends. Long
+    work given only part of its time today is not here: leaving some of it is the plan."""
+    slots, ends, start = {}, {}, tick
+    for item in plan:
+        if item.kind == "work" and item.task and item.until > start:
+            slots[item.task] = slots.get(item.task, 0) + item.until - start
+            ends[item.task] = item.until
+        start = max(start, item.until)
+    left = {t.id: t.remaining_ticks for t in view.tasks if t.lifecycle != "done"}
+    return {i: ends[i] for i, n in slots.items() if n >= left.get(i, n + 1) > 0}
 
 
 def _same(action: Action, item: PlanItem) -> bool:

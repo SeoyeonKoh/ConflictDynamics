@@ -171,6 +171,67 @@ def apply_solution(loop, solution, tick, basis):
     return record
 
 
+def labelled_dossier(context):
+    """The public dossier with each due date marked as recorded, proposed or implemented.
+
+    v24 disclosed `previous_due` and `operational_due` side by side as facts, and a party called
+    the proposed date "the recorded deadline" before anything was decided. The input is unchanged.
+    """
+    facts = dict(context["common_facts"])
+    recorded, proposed = facts.pop("previous_due"), facts.pop("operational_due")
+    facts["deadline_status"] = {
+        "recorded_now": {"due_tick": recorded, "as_of_tick": facts["as_of_tick"]},
+        "proposed": (
+            {"due_tick": proposed, "meaning": "Part of some candidates only; not in effect."}
+            if proposed != recorded
+            else None
+        ),
+        "implemented": None,
+    }
+    candidates = [
+        c
+        | {
+            "status": (
+                "proposal, not in effect"
+                if c["solution"]["assignments"] or c["solution"]["deadlines"]
+                else "current recorded state"
+            )
+        }
+        for c in context["candidates"]
+    ]
+    return {"common_facts": facts, "candidates": candidates}
+
+
+def deadline_outcome(facts, task, effect, tick):
+    """What the session changed about the due date, from the applied operations only."""
+    change = next(
+        (
+            r
+            for r in effect["applied"]
+            if r["kind"] == "internal_deadline" and r["task"] == facts["task"]
+        ),
+        None,
+    )
+    proposed = facts["operational_due"]
+    return {
+        "task": facts["task"],
+        "owner_now": task.owner,
+        "deadline_status": {
+            "recorded_now": {"due_tick": task.due, "as_of_tick": tick},
+            "proposed": (
+                {"due_tick": proposed, "meaning": "Proposed earlier; not in effect."}
+                if task.due != proposed != facts["previous_due"]
+                else None
+            ),
+            "implemented": (
+                {"due_tick": change["due"], "previous_due_tick": change["before"]}
+                if change
+                else None
+            ),
+        },
+    }
+
+
 def manager_statement(arm, common):
     candidate = "Candidate A (same precommitted content): " + json.dumps(common, sort_keys=True)
     stance = {
@@ -233,8 +294,14 @@ def fixed_manager_turn(session, original, arm, common, tick, candidate_context=N
     return True
 
 
-def level_setup(arm, start, directory, common, demo=False, candidate_context=None):
+def level_setup(
+    arm, start, directory, common, demo=False, candidate_context=None, label_deadlines=False
+):
+    """`label_deadlines` is off by default, which keeps the v24 inputs as they were."""
+
     def setup(loop):
+        labelled = label_deadlines and candidate_context is not None and arm != "C0"
+        disclosed = labelled_dossier(candidate_context) if labelled else candidate_context
         saved = load(directory / "treatment.json", {})
         prior = loop.before_tick
 
@@ -260,9 +327,7 @@ def level_setup(arm, start, directory, common, demo=False, candidate_context=Non
                         "available. No solution is privileged before hearing the parties. "
                         "Voluntary responsibility and repair are possible in every arm."
                     )
-                    public_context = {
-                        k: candidate_context[k] for k in ("common_facts", "candidates")
-                    }
+                    public_context = {k: disclosed[k] for k in ("common_facts", "candidates")}
                     # These are disclosed operational facts, never other people's private states.
                     agenda += (
                         "\nShared received operational dossier and candidate alternatives: "
@@ -395,7 +460,7 @@ def level_setup(arm, start, directory, common, demo=False, candidate_context=Non
                                             {"id": c["id"], "solution": c["solution"]}
                                             for c in candidate_context["candidates"]
                                         ],
-                                        "bounded_resources": candidate_context["common_facts"],
+                                        "bounded_resources": disclosed["common_facts"],
                                     }
                                     if candidate_context is not None
                                     else {}
@@ -428,6 +493,21 @@ def level_setup(arm, start, directory, common, demo=False, candidate_context=Non
                         basis="no_joint_agreement",
                     )
                 )
+                if labelled:
+                    # Every arm hears the outcome, also when nothing was agreed or applied.
+                    facts = candidate_context["common_facts"]
+                    task = loop.env.org.tasks[facts["task"]]
+                    outcome = deadline_outcome(facts, task, effect, tick)
+                    for person in sorted({MANAGER, *PARTIES, task.owner}):
+                        loop.agent(person).observe(
+                            "Recorded state after the session: " + json.dumps(outcome),
+                            tick=tick,
+                            importance=6,
+                            subjects=[MANAGER],
+                            valence=0,
+                            arousal=0,
+                        )
+                    saved["deadline_outcome"] = outcome
                 if candidate_context is not None and effect.get("applied"):
                     facts = candidate_context["common_facts"]
                     task = loop.env.org.tasks[facts["task"]]

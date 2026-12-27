@@ -133,7 +133,10 @@ Latest conflict research work is on `experiment/handoff-baseline`, documented in
 `docs/research/v22_causal_review.md`. The opt-in allocation path shares plan/action kinds,
 records accepted allocation provenance and neutral receipt milestones, and preserves
 pre-transfer work. `causal_state_context` (default false) supplies only the actor's current
-state to shared JSON requests. Real v22 ran before these repairs; free replay/tests are not
+state to shared JSON requests. `remaining_work_replan` (default false) asks for one new
+plan when the slots planned to finish a task ran out and work is left; `level_setup(...,
+label_deadlines=True)` marks each due date as recorded, proposed or implemented. Both are
+free-checked only: `docs/research/v24_followup_deadline_and_replan.md`. Real v22 ran before these repairs; free replay/tests are not
 post-repair LLM behavior. The separate appraisal-factor probe remains blocked pending
 explicit approval; see its frozen protocol and the handoff for budget/authorization state.
 

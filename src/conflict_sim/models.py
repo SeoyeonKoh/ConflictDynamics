@@ -490,6 +490,7 @@ class Config(ValidatedModel):
     independent_decision_recheck: bool = False
     received_allocation_actions: bool = False
     causal_state_context: bool = False  # own current state, not inferred colleague states
+    remaining_work_replan: bool = False  # re-plan when time planned to finish a task fell short
     allocation_authority: str = "HDS-001"
     decision_recheck_min_tick: int = Field(default=38, ge=20, le=64)
     organizational_kpis: dict[str, list[str]] = {}
