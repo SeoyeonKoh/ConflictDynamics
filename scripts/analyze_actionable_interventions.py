@@ -1,0 +1,140 @@
+"""Free event/state comparison; no model calls and no inferred psychological labels."""
+
+import argparse
+import json
+from pathlib import Path
+
+from conflict_sim.intervention_trial import atomic, load
+
+
+def rows(path):
+    if not path.exists():
+        return []
+    return [json.loads(s) for s in path.read_text().splitlines() if s.strip()]
+
+
+def analyze(root):
+    protocol = load(root / "protocol.json")
+    context = load(root / "candidate_context.json")
+    target = context["common_facts"]["task"]
+    old = Path(protocol["control_reuse"])
+    initial = load(Path(protocol["source"]) / "FINAL.json")
+    focus = {"HDS-001", "HDS-002", "HDS-005", "HDS-014"}
+    result = {}
+    for arm in protocol["arms"]:
+        folder = old if arm == "C0" else root / "branches" / arm
+        events = [e for e in rows(folder / "events.jsonl") if 60 <= e.get("tick", -1) < 76]
+        states = [s for s in rows(folder / "state_window.jsonl") if 60 < s["tick_exclusive"] <= 76]
+        previous = initial["env"]["org"]["tasks"][target]
+        history = []
+        for state in states:
+            task = state["tasks"][target]
+            changes = {
+                k: {"before": previous.get(k), "after": task.get(k)}
+                for k in ("owner", "due", "worked", "worked_by", "done_tick")
+                if task.get(k) != previous.get(k)
+            }
+            if changes:
+                tick = state["tick_exclusive"] - 1
+                history.append(
+                    dict(
+                        tick=tick,
+                        changes=changes,
+                        same_tick_actions=[
+                            e
+                            for e in events
+                            if e["tick"] == tick
+                            and e["kind"] == "action"
+                            and e["payload"].get("task") == target
+                        ],
+                    )
+                )
+            previous = task
+        requests = rows(folder / "requests.jsonl")
+        summaries = [
+            dict(context=r.get("context"), response=r.get("response"))
+            for r in requests
+            if r.get("context", {}).get("call_type") == "task_summary"
+            and r.get("context", {}).get("tick", -1) >= 60
+        ]
+        appraisals = [
+            dict(context=r.get("context"), response=r.get("response"))
+            for r in requests
+            if r.get("context", {}).get("call_type") in ("appraise", "appraisal")
+            and r.get("context", {}).get("tick", -1) >= 60
+        ]
+        conversations = []
+        for file in folder.rglob("utterances.jsonl"):
+            conversations.extend(
+                u
+                for u in rows(file)
+                if 60 <= u.get("timestamp", -1) < 76
+                and (u.get("speaker") in focus or target in u.get("text", ""))
+            )
+        result[arm] = dict(
+            target_state_transitions=history,
+            first_target_change_tick=history[0]["tick"] if history else None,
+            relevant_actions=[
+                e
+                for e in events
+                if e["kind"]
+                in ("action", "rejected", "organizational_experience", "outcome", "intervention")
+                and (e.get("actor") in focus or target in json.dumps(e))
+            ],
+            actual_dialogue=conversations,
+            appraisal_responses=appraisals,
+            task_completion_accounts=summaries,
+            treatment=load(root / "branches" / arm / "treatment.json", {}),
+            observed_end_tick_exclusive=max((s["tick_exclusive"] for s in states), default=60),
+        )
+    atomic(root / "CAUSAL_TRACES.json", result)
+    report = load(root / "RESULTS.json")
+    control = next(r for r in report["runs"] if r["arm"] == "C0")
+    contrasts = {}
+    for run in report["runs"]:
+        if run["arm"] == "C0":
+            continue
+        contrasts[run["arm"]] = {}
+        for horizon in ("primary", "secondary"):
+            a, b = run.get(horizon), control.get(horizon)
+            if not a or not b:
+                contrasts[run["arm"]][horizon] = None
+                continue
+            contrasts[run["arm"]][horizon] = dict(
+                descriptive_only=True,
+                target=a["target_task"],
+                relation_mean_delta_vs_historical_control=a["relation_mean_change"]
+                - b["relation_mean_change"],
+                stress_change_vs_historical_control={
+                    p: a["stress_change_by_person"][p] - b["stress_change_by_person"][p]
+                    for p in a["stress_change_by_person"]
+                },
+                work_tick_shift_vs_historical_control={
+                    p: a["actual_worker_ticks"][p] - b["actual_worker_ticks"][p]
+                    for p in a["actual_worker_ticks"]
+                },
+                other_task_work_ticks={
+                    p: sum(n for t, n in a["queue_work_by_actor"][p].items() if t != target)
+                    for p in a["queue_work_by_actor"]
+                },
+            )
+    atomic(root / "DESCRIPTIVE_CONTRASTS.json", contrasts)
+    print(
+        json.dumps(
+            {
+                a: dict(
+                    first_change=r["first_target_change_tick"],
+                    end=r["observed_end_tick_exclusive"],
+                    target_changes=len(r["target_state_transitions"]),
+                )
+                for a, r in result.items()
+            },
+            ensure_ascii=False,
+        )
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    analyze(parser.parse_args().root)
