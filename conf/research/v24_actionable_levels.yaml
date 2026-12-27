@@ -1,0 +1,19 @@
+# Frozen by scripts/run_actionable_interventions.py before API dispatch.
+source: runs/autonomous-interventions-20261227/bridge
+start_tick: 60
+implementation_tick: 62
+primary_end_exclusive: 72
+secondary_end_exclusive: 76
+replicates: 1
+conditions:
+  C0: historical_unchanged_control_prefix
+  T1: facilitation_parties_choose_from_same_candidates
+  T2: nonbinding_common_recommendation_parties_may_decline_or_modify
+  T3: same_common_solution_binding_subject_to_native_constraints
+selection: pre_intervention_feasibility_then_conservative_completion_then_existing_queue_then_id
+additional_token_cap: 2300000
+family_token_cap: 50000000
+call_limits: {completion: 300, embedding: 150, http: 600}
+flex: true
+flex_fallback: false
+# No fabricated capacity, validation result, agreement, or psychological direction.

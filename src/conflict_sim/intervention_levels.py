@@ -45,6 +45,47 @@ class Position(BaseModel):
     modified_solution: Solution | None
 
 
+class CandidatePosition(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    choice: Literal["status_quo", "candidate", "alternative", "modify"]
+    candidate_id: str | None
+    reason: str
+    modified_solution: Solution | None
+
+
+def operational_signature(solution):
+    return dict(
+        ruling=solution["ruling"],
+        assignments=sorted(solution["assignments"], key=lambda r: (r["task"], r["target"])),
+        deadlines=sorted(solution["deadlines"], key=lambda r: (r["task"], r["due"])),
+    )
+
+
+def candidate_agreement(positions, common, context):
+    if set(positions) != set(PARTIES):
+        return None
+    options = {c["id"]: c["solution"] for c in context["candidates"]}
+    selected = []
+    for person in PARTIES:
+        position = positions[person]
+        if position["choice"] == "candidate":
+            plan = options.get(position.get("candidate_id"))
+        elif position["choice"] == "status_quo":
+            plan = options["status_quo"]
+        elif position["choice"] == "alternative":
+            plan = options.get(position.get("candidate_id"))
+        else:
+            plan = position.get("modified_solution")
+        if plan is None:
+            return None
+        selected.append(plan)
+    if operational_signature(selected[0]) != operational_signature(selected[1]):
+        return None
+    if operational_signature(selected[0]) == operational_signature(common):
+        return common
+    return selected[0]
+
+
 def selected_agreement(positions, common):
     if set(positions) != set(PARTIES):
         return None
@@ -140,7 +181,7 @@ def manager_statement(arm, common):
     return stance + " " + candidate
 
 
-def fixed_manager_turn(session, original, arm, common, tick):
+def fixed_manager_turn(session, original, arm, common, tick, candidate_context=None):
     index = session.turn_cursor
     participant = session.participants[index % len(session.participants)]
     stage = min(index // len(session.participants), len(session.facilitation_stages) - 1)
@@ -153,7 +194,11 @@ def fixed_manager_turn(session, original, arm, common, tick):
             id=uid,
             speaker=MANAGER,
             text=(
-                manager_statement(arm, common)
+                (
+                    "I facilitate fact checking and discussion and prescribe no solution. The parties choose freely among the same supplied status quo and concrete alternatives."
+                    if candidate_context is not None and arm == "T1"
+                    else manager_statement(arm, common)
+                )
                 if stage == 2
                 else {
                     0: "Please state each side's position, current obligations and capacity constraints.",
@@ -188,7 +233,7 @@ def fixed_manager_turn(session, original, arm, common, tick):
     return True
 
 
-def level_setup(arm, start, directory, common, demo=False):
+def level_setup(arm, start, directory, common, demo=False, candidate_context=None):
     def setup(loop):
         saved = load(directory / "treatment.json", {})
         prior = loop.before_tick
@@ -208,6 +253,31 @@ def level_setup(arm, start, directory, common, demo=False):
                     "are alternatives. Voluntary responsibility and repair are possible in every arm. "
                     + json.dumps(common, sort_keys=True)
                 )
+                if candidate_context is not None:
+                    agenda = (
+                        "Clarify the unresolved work trade-off using the same received facts and "
+                        "candidate alternatives. Status quo and party-proposed modifications are "
+                        "available. No solution is privileged before hearing the parties. "
+                        "Voluntary responsibility and repair are possible in every arm."
+                    )
+                    public_context = {
+                        k: candidate_context[k] for k in ("common_facts", "candidates")
+                    }
+                    # These are disclosed operational facts, never other people's private states.
+                    agenda += (
+                        "\nShared received operational dossier and candidate alternatives: "
+                        + json.dumps(public_context)
+                    )
+                    for person in [MANAGER, *PARTIES]:
+                        loop.agent(person).observe(
+                            "Received pre-intervention operational dossier: "
+                            + json.dumps(public_context),
+                            tick=tick,
+                            importance=5,
+                            subjects=[],
+                            valence=0,
+                            arousal=0,
+                        )
                 meeting = MeetingSpec(
                     id="controlled_managerial_session",
                     day=tick // loop.day_span,
@@ -238,7 +308,7 @@ def level_setup(arm, start, directory, common, demo=False):
                 )
                 original = session._facilitated_turn
                 session._facilitated_turn = lambda t: fixed_manager_turn(
-                    session, original, arm, common, t
+                    session, original, arm, common, t, candidate_context
                 )
                 saved.update(
                     arm=arm,
@@ -252,6 +322,11 @@ def level_setup(arm, start, directory, common, demo=False):
                     manager_stance=arm,
                     opportunities_per_person=4,
                     common_procedure=session.facilitation_stages,
+                    **(
+                        {"candidate_catalog_sha256": digest(candidate_context)}
+                        if candidate_context is not None
+                        else {}
+                    ),
                 )
                 atomic(directory / "treatment.json", saved)
             if tick == start + 2 and not saved.get("decision_attempted"):
@@ -264,29 +339,80 @@ def level_setup(arm, start, directory, common, demo=False):
                             choice="status_quo", reason="Demo plumbing only", modified_solution=None
                         )
                     else:
+
+                        def valid_position(reply):
+                            if candidate_context is None:
+                                return
+                            ids = {c["id"] for c in candidate_context["candidates"]}
+                            if (
+                                reply.choice in ("candidate", "alternative")
+                                and reply.candidate_id not in ids
+                            ):
+                                raise ValueError(
+                                    "Select one supplied candidate_id without guessing"
+                                )
+                            if reply.choice == "modify" and reply.modified_solution is None:
+                                raise ValueError(
+                                    "A modification needs its actual proposed operations"
+                                )
+
                         position = agent._ask(
                             "State your own operational choice after this session. Choose candidate, "
-                            "status_quo, or modify with a complete modified_solution. No agreement, "
-                            "apology or emotional response is required. Expressing agreement is not "
-                            "proof that any work or allocation has occurred.",
+                            "status_quo, or modify with a complete modified_solution. "
+                            + (
+                                "You may also choose alternative with a supplied candidate_id. "
+                                if candidate_context is not None
+                                else ""
+                            )
+                            + "No agreement, apology or emotional response is required. Expressing agreement is not "
+                            "proof that any work or allocation has occurred."
+                            + (
+                                " Preserve actor identities: a colleague's queue or the manager's personal work is not automatically yours."
+                                if candidate_context is not None
+                                else ""
+                            ),
                             agent._base_payload()
                             | dict(
                                 session=transcript,
-                                common_candidate=common,
+                                common_candidate=common if candidate_context is None else None,
                                 managerial_stance={
                                     "T1": "facilitation",
                                     "T2": "nonbinding_advice",
                                     "T3": "binding_decision",
                                 }[arm],
-                                choices=["candidate", "status_quo", "modify"],
+                                choices=["candidate", "status_quo", "modify"]
+                                + (["alternative"] if candidate_context is not None else []),
                                 binding_decision=arm == "T3",
                                 tick=tick,
+                                **(
+                                    {
+                                        "manager_selected_candidate_id": candidate_context[
+                                            "selected_id"
+                                        ]
+                                        if arm in ("T2", "T3")
+                                        else None,
+                                        "candidate_options": [
+                                            {"id": c["id"], "solution": c["solution"]}
+                                            for c in candidate_context["candidates"]
+                                        ],
+                                        "bounded_resources": candidate_context["common_facts"],
+                                    }
+                                    if candidate_context is not None
+                                    else {}
+                                ),
                             ),
-                            Position,
+                            CandidatePosition if candidate_context is not None else Position,
                             "intervention position",
+                            valid_position if candidate_context is not None else None,
                         )
                     positions[person] = position.model_dump()
-                selected = common if arm == "T3" else selected_agreement(positions, common)
+                selected = (
+                    common
+                    if arm == "T3"
+                    else candidate_agreement(positions, common, candidate_context)
+                    if candidate_context is not None
+                    else selected_agreement(positions, common)
+                )
                 effect = (
                     apply_solution(
                         loop,
@@ -302,6 +428,28 @@ def level_setup(arm, start, directory, common, demo=False):
                         basis="no_joint_agreement",
                     )
                 )
+                if candidate_context is not None and effect.get("applied"):
+                    facts = candidate_context["common_facts"]
+                    task = loop.env.org.tasks[facts["task"]]
+                    brief = {
+                        "task": task.id,
+                        "actual_owner": task.owner,
+                        "actual_due": task.due,
+                        "remaining_effort": task.spec.effort_ticks - task.worked,
+                        "max_estimated_work_slots": facts["required_work_slots_upper_bound"],
+                        "scope": "Coordinate missing environment/validation and coverage facts with existing sources. Report UNKNOWN unless actually observed. This task does not create validation results, staffing consent or new capacity.",
+                        "displacement": "Uses your existing work time and may delay your current queue; assignment is not your consent or completed work.",
+                    }
+                    for person in {MANAGER, *PARTIES, task.owner}:
+                        loop.agent(person).observe(
+                            "Accepted bounded work brief: " + json.dumps(brief),
+                            tick=tick,
+                            importance=6,
+                            subjects=[MANAGER],
+                            valence=0,
+                            arousal=0,
+                        )
+                    saved["bounded_work_brief"] = brief
                 invitations = [
                     e["payload"]
                     for e in rows(directory / "events.jsonl")
