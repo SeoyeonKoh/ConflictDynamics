@@ -1,4 +1,5 @@
 import { Ledger } from './approvals';
+import { startingRelations } from './happenings';
 import type { Control, Hello, Inspect, ServerMessage } from './messages';
 import { OVERTIME } from './time';
 import type { World } from './world';
@@ -13,7 +14,7 @@ const lines = (text: string) => text.split('\n').filter(line => line.trim()).map
  */
 export class Replay {
   tick = -1; // the recorded tick World shows
-  /** Approvals asked for, given and returned, over every recorded tick. */
+  /** Approvals, conflicts, interventions and shocks, over every recorded tick. */
   readonly ledger = new Ledger();
   private hello: Hello | null = null;
   private ticks: ServerMessage[][] = []; // per tick: its frame, then that tick's events
@@ -40,6 +41,7 @@ export class Replay {
     const replay = new Replay(world, changed);
     // A resumed run's journal continues after its checkpoint; only the first hello starts it.
     const journal: ServerMessage[] = lines(frames);
+    if (journal[0]?.type === 'hello') journal[0].relations ??= startingRelations(inspect);
     journal.filter((m, i) => m.type !== 'hello' || i === 0).forEach(m => replay.record(m));
     lines(inspect).forEach(m => replay.record(m));
     if (!replay.hello) throw new Error('frames.jsonl does not start with hello');

@@ -40,6 +40,8 @@ export interface Hello {
     display_name?: string; title?: string | null }[];
   config: { ticks_per_day: number; max_days: number };
   tasks: Task[]; resources: Resource[];
+  /** How each agent saw the others at the start (absent in journals before 2026-12-27). */
+  relations?: Record<string, Record<string, number>>;
 }
 export interface Frame {
   type: "frame"; tick: number; day: number; phase: string;
@@ -59,7 +61,7 @@ export interface Frame {
 }
 export interface Event {
   type: "event"; tick: number;
-  kind: "task" | "rejected" | "outcome" | "shock" | "session";
+  kind: "task" | "rejected" | "outcome" | "shock" | "intervention" | "session";
   actors: string[]; text: string; session: string | null; payload: Record<string, unknown>;
 }
 export interface Inspect {

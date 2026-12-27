@@ -77,6 +77,11 @@ class Frames:
             "config": {"ticks_per_day": self.cfg.ticks_per_day, "max_days": self.cfg.max_days},
             "tasks": snapshot["tasks"],
             "resources": snapshot["resources"],
+            # Outcomes send only changes: the viewer adds them up from here to see a conflict start.
+            "relations": {
+                a["id"]: {to: r["relation"] for to, r in a["state"]["relations"].items()}
+                for a in snapshot["agents"]
+            },
         }
 
     def capture(self, snapshot, events, retrievals):
@@ -151,7 +156,7 @@ class Frames:
         self.previous_resources = {r["id"]: r for r in resources}
         messages = [frame]
         for e in events:
-            if e.kind in ("task", "rejected", "outcome", "shock", "session"):
+            if e.kind in ("task", "rejected", "outcome", "shock", "intervention", "session"):
                 messages.append(
                     {
                         "type": "event",

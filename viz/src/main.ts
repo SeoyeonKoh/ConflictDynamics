@@ -164,7 +164,7 @@ scrub.onpointermove = e => {
   if (!journal) return;
   const box = $('day-line').getBoundingClientRect(), tip = $('day-tip');
   const index = Math.round(((e.clientX - box.left) / box.width) * Math.max(1, reach(journal)));
-  tip.textContent = journal.ledger.describe(index, world.span);
+  tip.textContent = journal.ledger.describe(index, world.span, id => world.who(id));
   tip.hidden = !tip.textContent;
   tip.style.left = `${Math.max(90, Math.min(box.width - 90, e.clientX - box.left))}px`;
 };
@@ -210,6 +210,7 @@ if (missing) {
 } else if (run === null) {
   // Live: every message is journaled; World follows the newest tick until the viewer looks back.
   const timeline = journal = new Replay(world, shown);
+  hud.ledger = timeline.ledger;
   let following = true;
   let drawing = false; // a burst of messages (the history on connecting) is one redraw
   const redraw = () => {
@@ -274,6 +275,7 @@ async function play(run: string, replay: Replay) {
     replay.seek(index);
   };
   journal = replay;
+  hud.ledger = replay.ledger;
   scrub.max = String(replay.last);
   ruler();
   if (!replay.ledger.any && !params.get('tab')) hud.openTab('tasks'); // nobody signs anything here

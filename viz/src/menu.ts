@@ -2,6 +2,7 @@
 // Mockups: docs/superpowers/specs/2026-11-03-viz-main-menu/*.html
 import { t, translate, type Key } from './i18n';
 import { drawRuler, rulerKey } from './approvals';
+import { startingRelations } from './happenings';
 import type { ServerMessage } from './messages';
 import { burst, popNumber, shake, skeleton, successCheck, swapText } from './motion';
 import { applyTheme, getLang, getLiked, getPrice, getTheme, setLang, setLiked, setPrice, setTheme, type Lang, type Theme } from './prefs';
@@ -201,8 +202,12 @@ async function lastRun(box: HTMLElement, r: RunRow, sums: Map<string, Promise<Su
     if (!response.ok) throw new Error(String(response.status));
     const lines = (await response.text()).split('\n');
     if (r.live) lines.pop(); // the line being written
-    lines.filter(Boolean).map(line => JSON.parse(line) as ServerMessage)
-      .filter((m, i) => m.type !== 'hello' || i === 0) // a resumed run says hello again
+    const messages = lines.filter(Boolean).map(line => JSON.parse(line) as ServerMessage);
+    if (messages[0]?.type === 'hello' && !messages[0].relations) {
+      const panels = await fetch(`/runs/${runPath(r.run)}/inspect.jsonl`);
+      if (panels.ok) messages[0].relations = startingRelations(await panels.text());
+    }
+    messages.filter((m, i) => m.type !== 'hello' || i === 0) // a resumed run says hello again
       .forEach(m => journal.record(m));
   } catch {
     return nothing();

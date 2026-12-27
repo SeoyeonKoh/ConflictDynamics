@@ -173,7 +173,6 @@ def test_frames_preserve_outcome_direction_and_inspection_without_engine_mutatio
     )
     try:
         frames = Frames(cfg, "test")
-        before = loop.checkpoint()
         events = [
             Event(
                 tick=0,
@@ -184,6 +183,9 @@ def test_frames_preserve_outcome_direction_and_inspection_without_engine_mutatio
                 payload={"a": "Alex", "b": "Erin", "relation_delta": -0.2},
             )
         ]
+        loop.agent("Alex").state.relation("Erin").relation = 0.05
+        assert frames.hello(loop.viewer_snapshot())["relations"]["Alex"]["Erin"] == 0.05
+        before = loop.checkpoint()
         messages, inspections = frames.capture(
             loop.viewer_snapshot(), events, [{"agent_id": "Alex", "ids": ["memory-1"]}]
         )
@@ -191,6 +193,9 @@ def test_frames_preserve_outcome_direction_and_inspection_without_engine_mutatio
         assert messages[-1]["payload"]["relation_delta"] == -0.2
         assert inspections["Alex"]["retrieved"] == ["memory-1"]
         assert loop.checkpoint() == before
+        step = Event(tick=0, day=0, kind="intervention", actor="Alex", payload={"kind": "x"})
+        messages, _ = frames.capture(loop.viewer_snapshot(), [step], [])
+        assert messages[-1]["kind"] == "intervention" and messages[-1]["actors"] == ["Alex"]
         again, _ = frames.capture(loop.viewer_snapshot(), [], [])
         assert again[0]["tasks"] == [] and again[0]["resources"] == []
     finally:

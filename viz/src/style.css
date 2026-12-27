@@ -64,7 +64,7 @@
   --side-w: 380px;
   --ctl: 32px;              /* every control's height */
   --ctl-sm: 26px;           /* chips and compact buttons */
-  --day-h: 96px;            /* the day ruler along the viewer's bottom */
+  --day-h: 114px;           /* the day ruler along the viewer's bottom */
   --r-xs: 3px;
   --r-sm: 5px;
   --r-md: 6px;
@@ -544,8 +544,9 @@ body.side-hidden #zoom { right: var(--gap); }
 .event .tick { color: var(--ash); font-variant-numeric: tabular-nums; }
 .event .kind { color: var(--signal-ink); font-weight: 600; }
 .event.outcome .kind { color: var(--warn); }
+.event.intervention .kind { color: var(--good); }
 .event.line .kind { color: var(--ash); }
-.event.rejected .kind, .event.shock .kind { color: var(--bad); }
+.event.rejected .kind, .event.shock .kind, .event.conflict .kind { color: var(--bad); }
 
 /* ---- Conversations tab (spec 5.5) ---- */
 #conversations { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0; min-height: 0; height: 100%; }
@@ -678,7 +679,7 @@ body.side-hidden #zoom { right: var(--gap); }
 }
 #panes { display: none; }
 @media (max-width: 640px) { /* one at a time: the map or the panel (main.ts `phone`) */
-  :root { --gap: 10px; --ctl-sm: 36px; --day-h: 106px; --foot: calc(var(--gap) * 3 + var(--day-h) + 42px); }
+  :root { --gap: 10px; --ctl-sm: 36px; --day-h: 130px; --foot: calc(var(--gap) * 3 + var(--day-h) + 42px); }
   #panes { display: inline-flex; position: fixed; z-index: 12; bottom: var(--gap); left: 50%; transform: translateX(-50%); background: var(--glass-strong); }
   #panes button { height: 36px; padding: 0 22px; }
   #side { height: auto; top: calc(var(--bar-b) + var(--gap)); bottom: var(--foot); }

@@ -53,21 +53,27 @@
 .k-seal { width: 9px; height: 9px; border-radius: 50%; background: var(--seal); }
 .k-back { width: 9px; height: 9px; border: 2px solid var(--signal); }
 .k-wait { width: 16px; height: 9px; background: repeating-linear-gradient(135deg, var(--seal) 0 2px, color-mix(in srgb, var(--seal) 22%, transparent) 2px 5px); }
-#day-line { position: relative; height: 62px; margin-top: -4px; }
-#ruler, .ruler { position: relative; height: 62px; }
+.k-conflict { width: 11px; height: 11px; background: linear-gradient(45deg, transparent 42%, var(--bad) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--bad) 42% 58%, transparent 58%); }
+.k-step { width: 8px; height: 8px; background: var(--good); transform: rotate(45deg); }
+.k-shock { width: 11px; height: 10px; background: var(--ink); clip-path: polygon(50% 0, 100% 100%, 0 100%, 50% 0, 50% 38%, 24% 83%, 76% 83%, 50% 38%); }
+#day-line { position: relative; height: 80px; margin-top: -4px; }
+#ruler, .ruler { position: relative; height: 80px; }
 :is(#ruler, .ruler) svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .hatch-bg { fill: color-mix(in srgb, var(--seal) 16%, transparent); } .hatch-line { fill: color-mix(in srgb, var(--seal) 75%, transparent); }
 .seal-dot { fill: var(--seal); stroke: var(--paper); stroke-width: 1; }
+.mk-conflict { fill: none; stroke: var(--bad); stroke-width: 2.5; stroke-linecap: round; }
+.mk-step { fill: var(--good); } .mk-shock { fill: var(--paper); stroke: var(--ink); stroke-width: 1.75; stroke-linejoin: round; }
+.mk-n { fill: var(--ink); font: 700 10px var(--sans); }
 .back-dot { fill: var(--paper); stroke: var(--signal); stroke-width: 2; }
 .base { stroke: var(--ink); stroke-width: 1.5; opacity: .75; }
 .hour { position: absolute; bottom: -3px; transform: translateX(-50%); font-size: 11px; line-height: 14px; color: var(--ash); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hour.from { transform: none; } .hour.to { transform: translateX(-100%); }
-#now { position: absolute; top: 5px; height: 41px; border-left: 2px solid var(--ink); margin-left: -1px; pointer-events: none; }
+#now { position: absolute; top: 5px; height: 59px; border-left: 2px solid var(--ink); margin-left: -1px; pointer-events: none; }
 /* The flag stands on the hours, which it repeats: above, it would cover the stamps. */
 #now::before { content: attr(data-t); position: absolute; top: 100%; left: -1px; transform: translateX(-50%); padding: 0 6px; background: var(--hl); color: var(--on-hl); font: 700 12px/18px var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
 #now[data-side=first]::before { transform: none; } #now[data-side=last]::before { transform: translateX(-100%); }
 #scrub { position: absolute; inset: 0 auto 0 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; appearance: none; -webkit-appearance: none; }
-#scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 62px; }
+#scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 80px; }
 #scrub::-moz-range-thumb { width: 1px; border: 0; }
 #day-line:has(#scrub:focus-visible) { outline: 2px solid var(--signal); outline-offset: 2px; }
 #day-tip { position: absolute; bottom: calc(100% + 12px); transform: translateX(-50%); z-index: 3; max-width: 300px; width: max-content; padding: 7px 10px; pointer-events: none;
@@ -76,4 +82,4 @@
 .chip .ring::before { margin: 0 5px 0 0; border-color: var(--seal); }
 #tags .tag.name.speaking { color: #1e2a30; background: #ffe45c; }
 @media (max-width: 1100px) { .hour.odd { display: none; } }
-@media (max-width: 640px) { #day { bottom: calc(var(--gap) * 2 + 42px); padding: 4px 16px; } .day-top { height: 36px; margin: 0 -8px; } .day-top button { height: 36px; } .day-top button.icon { width: 40px; } .ap-title { padding: 8px 0; margin: -8px 0; } .ruler-key { gap: 9px; font-size: 11px; } }
+@media (max-width: 640px) { #day-line { margin-top: 2px; } #day { bottom: calc(var(--gap) * 2 + 42px); padding: 4px 16px; } .day-top { height: 36px; margin: 0 -8px; } .day-top button { height: 36px; } .day-top button.icon { width: 40px; } .ap-title { padding: 8px 0; margin: -8px 0; } .ruler-key { gap: 1px 9px; font-size: 11px; flex-wrap: wrap; justify-content: flex-end; } }

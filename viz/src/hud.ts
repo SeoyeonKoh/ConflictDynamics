@@ -1,7 +1,8 @@
 import { closeToast, confetti, openToast, shake, skeleton, swapIcon, swapText } from './motion';
-import { ApprovalTab } from './approvals';
+import { ApprovalTab, type Ledger } from './approvals';
 import { attachThoughts, ConversationTab } from './conversations';
 import { PlanTab } from './plans';
+import { conflictText, happeningText } from './happenings';
 import { InterviewPanel } from './interview';
 import { place, t, type Key } from './i18n';
 import { BUDGET_SPENT, engineStopped, type Link } from './connection';
@@ -59,6 +60,7 @@ function describe(e: Event, who: (id: string) => string): string {
     case 'session':
       return t(p.start ? 'dOpened' : 'dClosed', { who: who(e.actors[0] ?? ''), kind: p.kind ? word(SESSION_LABEL, p.kind) : t('kSession') }) +
         (Array.isArray(p.participants) ? ` (${p.participants.map(x => who(String(x))).join(', ')})` : '');
+    case 'shock': case 'intervention': return happeningText(e, who);
     default: return e.text;
   }
 }
@@ -73,7 +75,8 @@ const CHANGE_LABEL: Record<string, Key> = {
 const SESSION_LABEL: Record<string, Key> = { talk: 'sesTalk', meeting: 'sesMeeting' };
 /** An engine word shown in the UI language when it has a label; any other value as the engine wrote it. */
 const word = (labels: Record<string, Key>, value: unknown) => (typeof value === 'string' && labels[value] ? t(labels[value]) : String(value ?? ''));
-const KIND_LABEL: Record<string, Key> = { task: 'kTask', rejected: 'kRejected', says: 'kSays', '✉ says': 'kDm', outcome: 'kOutcome', session: 'kSession' };
+const KIND_LABEL: Record<string, Key> = { task: 'kTask', rejected: 'kRejected', says: 'kSays', '✉ says': 'kDm', outcome: 'kOutcome', session: 'kSession',
+  conflict: 'mkConflict', intervention: 'mkIntervention', shock: 'mkShock' };
 const STATE_LABEL: Record<string, Key> = { connecting: 'stConnecting', running: 'stRunning', paused: 'stPaused', replaying: 'stReplaying', completed: 'stCompleted', failed: 'stFailed' };
 
 export class Hud {
@@ -91,6 +94,8 @@ export class Hud {
   private lastState = '';
   /** The run under runs/ this viewer shows: a replay's path or a server run's; null for ?ws=. */
   runPath: string | null = null;
+  /** The journal's ledger, for the conflicts in the event list. */
+  ledger: Ledger | null = null;
 
   constructor(
     private world: World,
@@ -401,6 +406,8 @@ export class Hud {
       ...this.world.lines.map((l, i) => ({
         tick: l.tick, rank: 1, i, kind: l.session.startsWith('dm:') ? '✉ says' : 'says', text: `${this.world.who(l.speaker)}: ${l.text}`,
       })),
+      ...(this.ledger?.marks ?? []).filter(m => m.tick <= (this.world.frame?.tick ?? -1)).flatMap(m => m.conflicts)
+        .map((c, i) => ({ tick: c.tick, rank: 3, i, kind: 'conflict', text: conflictText(c, id => this.world.who(id)) })), // after the outcome that tipped it
     ].sort((x, y) => x.tick - y.tick || x.rank - y.rank || x.i - y.i);
     const rows = items.slice(-200).reverse().map(item => {
       const row = el('li', `event ${item.kind === 'says' || item.kind === '✉ says' ? 'line' : item.kind}`);
