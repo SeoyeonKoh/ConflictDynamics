@@ -73,7 +73,32 @@ def analyze(root):
                 if 60 <= u.get("timestamp", -1) < 76
                 and (u.get("speaker") in focus or target in u.get("text", ""))
             )
+        snapshots = {s["tick_exclusive"]: s["agents"] for s in states}
+        snapshots[60] = {p: a["state"] for p, a in initial["agents"].items()}
+        stages = {}
+        pairs = [(a, b) for a in focus for b in focus if a != b]
+        for name, first, last in [
+            ("meeting_before_work_change", 60, 62),
+            ("after_work_change_primary", 62, 72),
+            ("after_work_change_secondary", 62, 76),
+        ]:
+            if first not in snapshots or last not in snapshots:
+                stages[name] = None
+                continue
+            before, after = snapshots[first], snapshots[last]
+
+            def relation(s, a, b):
+                return s[a].get("relations", {}).get(b, {}).get("relation", 0)
+
+            stages[name] = dict(
+                ticks=[first, last],
+                stress_change={p: after[p]["stress"] - before[p]["stress"] for p in sorted(focus)},
+                directed_relation_change={
+                    a + "->" + b: relation(after, a, b) - relation(before, a, b) for a, b in pairs
+                },
+            )
         result[arm] = dict(
+            temporal_stages=stages,
             target_state_transitions=history,
             first_target_change_tick=history[0]["tick"] if history else None,
             relevant_actions=[
