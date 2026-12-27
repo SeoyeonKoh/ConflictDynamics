@@ -18,6 +18,7 @@ import run_actionable_interventions as study
 import run_autonomous_interventions as base
 from resume_autonomous_T3 import PartialTickReplay, request_key
 from run_executable_allocation_window import RecordingGuard
+from utterance_alias_repair import normalize
 
 from conflict_sim.experiment import run_scenario
 from conflict_sim.intervention_levels import level_setup
@@ -36,11 +37,15 @@ class SameTickReplay(PartialTickReplay):
             if q.get("context", {}).get("tick") == tick and q.get("response"):
                 key = request_key(q)
                 self.saved[key].append((index, q["response"]))
-                self.identities[key] = (q["context"].get("agent"), tick)
+                self.identities[key] = (
+                    q["context"].get("agent"),
+                    tick,
+                    q["context"].get("call_type"),
+                )
 
     def complete(self, **kw):
         ctx = current_context()
-        identity = (ctx.get("agent"), ctx.get("tick"))
+        identity = (ctx.get("agent"), ctx.get("tick"), ctx.get("call_type"))
         q = dict(
             context=ctx,
             system=kw["system"],
@@ -59,7 +64,7 @@ class SameTickReplay(PartialTickReplay):
         return super().complete(**kw)
 
 
-def proof(root):
+def proof(root, alias_repair=False):
     status = load(root / "STATUS.json")
     if status.get("status") != "finished":
         raise ValueError("Wait for the independent original batch to finish")
@@ -71,6 +76,22 @@ def proof(root):
         if status["runs"][arm]["status"] != "paused":
             continue
         paused = load(folder / "paused.json")
+        if alias_repair and paused.get("reason", "").startswith("Invalid appraisal"):
+            changes = []
+            for q in base.safe_rows(folder / "requests.jsonl"):
+                if q.get("context", {}).get("tick") == paused["tick"]:
+                    _, fixed = normalize(q)
+                    changes.extend(fixed)
+            if not changes:
+                raise ValueError("No uniquely recoverable evidence alias")
+            cases[arm] = dict(
+                tick=paused["tick"],
+                alias_repairs=changes,
+                repair_only_evidence_identity=True,
+                scores_and_reasons_unchanged=True,
+                aggregate_cap=study.CAP,
+            )
+            continue
         if paused.get("reason") != "Reserved token ceiling reached; no new API call":
             continue
         if load(folder / "budget_reservations.json").get("in_flight"):
@@ -120,27 +141,29 @@ def proof(root):
     return cases
 
 
-def run(root):
+def run(root, alias_repair=False):
     if os.environ.get("ALLOW_PAID_API_EXPERIMENTS") != "1":
         raise PermissionError("Paid guard required")
     pr = load(root / "protocol.json")
     deadline = datetime.fromisoformat(pr["deadline_kst"])
     if datetime.now(KST) >= deadline:
         raise ValueError("Original frozen deadline elapsed")
-    cases = proof(root)
+    cases = proof(root, alias_repair)
     if not cases:
         raise ValueError("No proven recoverable concurrency-only pause")
     for path, sha in load(root / "implementation_hashes.json").items():
         if hashlib.sha256((study.REPO / path).read_bytes()).hexdigest() != sha:
             raise ValueError("Frozen implementation changed")
+    attempt = datetime.now(KST).strftime("%H%M%S")
+    atomic(root / ("RECOVERY_PROOF_" + attempt + ".json"), cases)
     atomic(root / "RECOVERY_PROOF.json", cases)
     original = load(root / "STATUS.json")
     records = json.loads(json.dumps(original["runs"]))
     for name in ["STATUS.json", "PID.json", "RESULTS.json"]:
-        shutil.copy2(root / name, root / (name + ".before_recovery"))
+        shutil.copy2(root / name, root / (name + ".before_recovery_" + attempt))
     for arm in cases:
         folder = root / "branches" / arm
-        archive = folder / "reservation_recovery_archive"
+        archive = folder / ("reservation_recovery_archive_" + attempt)
         archive.mkdir()
         backup_memory(folder / "memory.sqlite", archive / "memory.sqlite")
         for name in [
@@ -204,6 +227,16 @@ def run(root):
         folder = root / "branches" / arm
         cfg = Config.model_validate(load(folder / "resolved_config.json"))
         saved = list(base.safe_rows(folder / "requests.jsonl"))
+        if alias_repair:
+            normalized = []
+            fixes = []
+            for q in saved:
+                if q.get("context", {}).get("tick") == load(folder / "paused.json")["tick"]:
+                    q, changes = normalize(q)
+                    fixes.extend(changes)
+                normalized.append(q)
+            saved = normalized
+            atomic(folder / ("EVIDENCE_ALIAS_REPAIR_" + attempt + ".json"), fixes)
         caches = []
 
         def backend(raw, c, d):
@@ -346,8 +379,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
     p.add_argument("--proof", action="store_true")
+    p.add_argument("--alias-repair", action="store_true")
     args = p.parse_args()
     if args.proof:
-        print(json.dumps(proof(args.root), ensure_ascii=False, indent=2))
+        print(json.dumps(proof(args.root, args.alias_repair), ensure_ascii=False, indent=2))
     else:
-        run(args.root)
+        run(args.root, args.alias_repair)
