@@ -12,6 +12,7 @@ Definitions
   tokens             llm_audit.jsonl event == 'completion' rows with tick in window
   flex refusals      llm_audit.jsonl event == 'transport_backoff', reason == 'flex_capacity'
 """
+
 import collections
 import csv
 import json
@@ -78,14 +79,18 @@ def measure(d, start, length, targets=("L-005-defer_for_evidence-1",), checkpoin
         rows = [e for e in outcomes if e["actor"] == a and e["payload"]["b"] == b]
         key = f"{SHORT(a)}>{SHORT(b)}"
         for src, keep in (("app", lambda e: not rule(e)), ("rule", rule)):
-            m[f"rel_{key}_{src}"] = round(sum(e["payload"]["relation_delta"] for e in rows if keep(e)), 4)
+            m[f"rel_{key}_{src}"] = round(
+                sum(e["payload"]["relation_delta"] for e in rows if keep(e)), 4
+            )
         m[f"rel_{key}"] = round(m[f"rel_{key}_app"] + m[f"rel_{key}_rule"], 4)
     for src, keep in (("app", lambda e: not rule(e)), ("rule", rule)):
         rows = [e for e in outcomes if keep(e)]
         m[f"n_{src}_rows"] = len(rows)
         m[f"n_{src}_nonzero"] = sum(abs(e["payload"]["relation_delta"]) > 1e-9 for e in rows)
         m[f"sum_{src}_delta_all"] = round(sum(e["payload"]["relation_delta"] for e in rows), 4)
-        m[f"sum_{src}_absdelta_all"] = round(sum(abs(e["payload"]["relation_delta"]) for e in rows), 4)
+        m[f"sum_{src}_absdelta_all"] = round(
+            sum(abs(e["payload"]["relation_delta"]) for e in rows), 4
+        )
 
     people = sorted({r["agent"] for r in inspect if r.get("agent")})
     deltas = {}
@@ -176,11 +181,16 @@ def runs():
 
 COLS = [
     ("win", lambda m: f"{m['start']}+{m['observed_ticks']}"),
-    ("002>005", "rel_002>005"), ("005>002", "rel_005>002"),
-    ("002>001", "rel_002>001"), ("005>001", "rel_005>001"),
-    ("001>002", "rel_001>002"), ("001>005", "rel_001>005"),
-    ("002>014", "rel_002>014"), ("014>002", "rel_014>002"),
-    ("005>014", "rel_005>014"), ("014>005", "rel_014>005"),
+    ("002>005", "rel_002>005"),
+    ("005>002", "rel_005>002"),
+    ("002>001", "rel_002>001"),
+    ("005>001", "rel_005>001"),
+    ("001>002", "rel_001>002"),
+    ("001>005", "rel_001>005"),
+    ("002>014", "rel_002>014"),
+    ("014>002", "rel_014>002"),
+    ("005>014", "rel_005>014"),
+    ("014>005", "rel_014>005"),
 ]
 COLS2 = [
     ("appr calls", "appraise_calls"), ("appr rows", "n_app_rows"), ("appr nonzero", "n_app_nonzero"),
@@ -224,7 +234,9 @@ def main(length):
             m[f"full_tok_{k}"] = sum(r.get(f"{k}_tokens") or 0 for r in comp)
         m["full_completion_calls"] = len(comp)
         m["wall_seconds"] = None if wall is None else round(wall)
-        m["call_seconds"] = round(sum(r.get("seconds_including_wait_retry", 0) for r in jl(d + "/request_times.jsonl")))
+        m["call_seconds"] = round(
+            sum(r.get("seconds_including_wait_retry", 0) for r in jl(d + "/request_times.jsonl"))
+        )
         rows.append({"study": study, "arm": arm, "unit": unit, "dir": d.replace(R + "/", ""), **m})
     tag = f"w{length}"
     with open(f"{HERE}/uniform_runs_{tag}.csv", "w", newline="") as fh:

@@ -93,9 +93,12 @@ def test_clones_are_identical_and_do_not_copy_paid_usage(tmp_path):
     (source / "llm_audit.jsonl").write_text('{"event":"completion","total_tokens":10}\n')
     for name in ("frames.jsonl", "inspect.jsonl"):
         (source / name).write_text(
-            json.dumps({"tick": cp["tick"] - 1, "type": "frame"}) + "\n" +
-            json.dumps({"tick": cp["tick"] + 2, "type": "frame"}) + "\n" +
-            json.dumps({"type": "status", "state": "completed"}) + "\n"
+            json.dumps({"tick": cp["tick"] - 1, "type": "frame"})
+            + "\n"
+            + json.dumps({"tick": cp["tick"] + 2, "type": "frame"})
+            + "\n"
+            + json.dumps({"type": "status", "state": "completed"})
+            + "\n"
         )
     hashes = [clone_start(source, tmp_path / arm, loop.cfg, 4242) for arm in ARMS]
     for arm in ARMS:

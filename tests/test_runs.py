@@ -44,8 +44,7 @@ def test_the_catalog_leads_with_the_recent_scenarios(tmp_path):
 
 def test_the_listing_does_not_need_the_dashboard():
     code = (
-        "import sys, conflict_sim.runs\n"
-        "print('pandas' in sys.modules, 'streamlit' in sys.modules)"
+        "import sys, conflict_sim.runs\nprint('pandas' in sys.modules, 'streamlit' in sys.modules)"
     )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "False False"

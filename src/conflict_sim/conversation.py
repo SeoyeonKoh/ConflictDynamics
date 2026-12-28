@@ -330,25 +330,37 @@ class Session:
         self.turn_cursor += 1
         participant = self.participants[index % len(self.participants)]
         stage = min(index // len(self.participants), len(self.facilitation_stages) - 1)
-        invitation = (self.facilitation_stages[stage] if self.facilitation_stages else
-                      "State your position and constraints, or explicitly decline.")
-        extra = ("\nYou have an explicit speaking invitation in this facilitated session. "
-                 "This is not a test of whether a new post spontaneously catches your attention. "
-                 "You may decline; do not invent agreement, wrongdoing, or feelings. "
-                 "Current round: "
-                 + invitation)
+        invitation = (
+            self.facilitation_stages[stage]
+            if self.facilitation_stages
+            else "State your position and constraints, or explicitly decline."
+        )
+        extra = (
+            "\nYou have an explicit speaking invitation in this facilitated session. "
+            "This is not a test of whether a new post spontaneously catches your attention. "
+            "You may decline; do not invent agreement, wrongdoing, or feelings. "
+            "Current round: " + invitation
+        )
         original = self.instructions
         self.instructions = Instructions(
-            decide=original.decide + extra, speak=original.speak + extra)
-        event = {"tick": tick, "session": self.id, "agent": participant.agent.name,
-                 "posted": False, "facilitated_invitation": True, "stage": stage}
+            decide=original.decide + extra, speak=original.speak + extra
+        )
+        event = {
+            "tick": tick,
+            "session": self.id,
+            "agent": participant.agent.name,
+            "posted": False,
+            "facilitated_invitation": True,
+            "stage": stage,
+        }
         self.decisions.append(event)
         try:
             if participant.agent.availability == 0:
                 event["reason"] = "unavailable"
                 return False
-            decision = participant.agent.decide(self.thread, self.instructions.decide,
-                seen=participant.last_seen, tick=tick)
+            decision = participant.agent.decide(
+                self.thread, self.instructions.decide, seen=participant.last_seen, tick=tick
+            )
             event.update(decision.model_dump())
             if decision.urge == 0:
                 event["reason"] = "declined_invitation"
@@ -387,13 +399,17 @@ class Session:
         except LLMError as exc:
             cfg = getattr(agent, "config", None)
             empty = getattr(cfg, "trial_allow_speech_gaps", False) and "empty content" in str(exc)
-            refused = (getattr(cfg, "trial_allow_provider_refusal_gaps", False)
-                       and '"code": "pc_blocked"' in str(exc))
+            refused = getattr(
+                cfg, "trial_allow_provider_refusal_gaps", False
+            ) and '"code": "pc_blocked"' in str(exc)
             if not (empty or refused):
                 raise
-            event.update(posted=False, reason=("provider_refused_speech" if refused else
-                         "technical_empty_speech"), missing_observation=True,
-                         not_voluntary_silence=True)
+            event.update(
+                posted=False,
+                reason=("provider_refused_speech" if refused else "technical_empty_speech"),
+                missing_observation=True,
+                not_voluntary_silence=True,
+            )
             participant.last_seen = len(thread.utterances)
             return False
         thread.add(

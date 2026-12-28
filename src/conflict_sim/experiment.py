@@ -64,6 +64,7 @@ SCENARIOS = (
     "r10_auth_cross",  # approval delegation variant M (multi/cross-delegated leads)
 )
 
+
 def all_scenarios() -> tuple[str, ...]:
     """The fixed scenarios, then the generated ones saved under conf/."""
     from . import company_runtime
@@ -166,8 +167,13 @@ def run_scenario(
         cfg = cfg.model_copy(update={"max_total_tokens": max_total_tokens or None})
     if embed_backend == "openai" and model_embed is None:  # not the local model's name
         model_embed = OPENAI_EMBED_MODEL
-    models = {"model_decide": model_decide, "model_speak": model_speak, "model_embed": model_embed,
-              "embed_backend": embed_backend, "claude_max_concurrent": claude_max_concurrent}
+    models = {
+        "model_decide": model_decide,
+        "model_speak": model_speak,
+        "model_embed": model_embed,
+        "embed_backend": embed_backend,
+        "claude_max_concurrent": claude_max_concurrent,
+    }
     if any(v is not None for v in models.values()):
         cfg = Config.model_validate(cfg.model_dump() | {k: v for k, v in models.items() if v})
     if workers is not None:
@@ -195,8 +201,10 @@ def run_scenario(
     elif resume and embed_backend is None:  # stored vectors compare only with their own model
         saved = json.loads((run_dir / "resolved_config.json").read_text(encoding="utf-8"))
         if saved.get("embed_backend"):
-            cfg = Config.model_validate(cfg.model_dump() | {
-                "embed_backend": saved["embed_backend"], "model_embed": saved["model_embed"]})
+            cfg = Config.model_validate(
+                cfg.model_dump()
+                | {"embed_backend": saved["embed_backend"], "model_embed": saved["model_embed"]}
+            )
     # Decided on the final config (a resume runs on the saved one), before anything is moved.
     if is_paid(backend, cfg.embed_backend) and os.getenv("ALLOW_PAID_API_EXPERIMENTS") != "1":
         raise PermissionError("BLOCKED: user cost approval (ALLOW_PAID_API_EXPERIMENTS=1)")
@@ -292,7 +300,7 @@ def run_scenario(
                 on_tick(world, events, retrievals)
             if stream.state != "running":  # a running status: a paused one reads as stopped
                 return
-            for warning in getattr(raw, "warnings", [])[len(said):]:
+            for warning in getattr(raw, "warnings", [])[len(said) :]:
                 said.append(warning)
                 stream.status("running", warning, usage)
 
@@ -509,12 +517,24 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Run or dry-run C-16 company experiments")
     names = (*all_scenarios(), "s0_smoke")
     parser.add_argument("scenario", nargs="?", choices=names)
-    parser.add_argument("--scenarios", nargs="+", choices=names, metavar="SCENARIO",
-                        help="several scenarios in one process (see --parallel-runs)")
-    parser.add_argument("--parallel-runs", type=int, default=1,
-                        help="runs at once in this process (with --scenarios or --replicates)")
-    parser.add_argument("--max-in-flight", type=int,
-                        help="API calls at once across all runs here; a 429 holds them all off")
+    parser.add_argument(
+        "--scenarios",
+        nargs="+",
+        choices=names,
+        metavar="SCENARIO",
+        help="several scenarios in one process (see --parallel-runs)",
+    )
+    parser.add_argument(
+        "--parallel-runs",
+        type=int,
+        default=1,
+        help="runs at once in this process (with --scenarios or --replicates)",
+    )
+    parser.add_argument(
+        "--max-in-flight",
+        type=int,
+        help="API calls at once across all runs here; a 429 holds them all off",
+    )
     parser.add_argument("--output-root", type=Path, default=Path("runs/c16"))
     parser.add_argument("--backend", choices=("demo", "openai", "claude"), default="demo")
     parser.add_argument("--replicates", type=int, default=1)
@@ -529,20 +549,31 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--model-decide", help="judgement model (OpenAI)")
     parser.add_argument("--model-speak", help="speech model (OpenAI)")
     parser.add_argument("--model-embed", help="embedding model (OpenAI or local)")
-    parser.add_argument("--embed-backend", choices=("openai", "local"),
-                        help="where a claude run's embeddings come from")
-    parser.add_argument("--claude-max-concurrent", type=int,
-                        help="Claude CLI processes at once (claude backend)")
-    parser.add_argument("--tick-delay", type=float,
-                        help="seconds between live ticks (default 1 for a live demo, else 0)")
+    parser.add_argument(
+        "--embed-backend",
+        choices=("openai", "local"),
+        help="where a claude run's embeddings come from",
+    )
+    parser.add_argument(
+        "--claude-max-concurrent", type=int, help="Claude CLI processes at once (claude backend)"
+    )
+    parser.add_argument(
+        "--tick-delay",
+        type=float,
+        help="seconds between live ticks (default 1 for a live demo, else 0)",
+    )
     parser.add_argument("--workers", type=int, help="parallel LLM judgements per tick")
     parser.add_argument("--days", type=int, help="run this many days instead of the scenario's")
     parser.add_argument("--live-port", type=int, help="serve the live viewer on this port")
     parser.add_argument(
         "--no-retrieval-cache", action="store_true", help="disable exact query reuse"
     )
-    parser.add_argument("--flex", type=int, choices=(0, 1),
-                        help="OpenAI Flex processing at half price (default 1); 0 turns it off")
+    parser.add_argument(
+        "--flex",
+        type=int,
+        choices=(0, 1),
+        help="OpenAI Flex processing at half price (default 1); 0 turns it off",
+    )
     parser.add_argument("--no-flex", dest="flex", action="store_const", const=0,
                         help="the same as --flex 0")  # fmt: skip
     parser.add_argument("--flex-fallback", type=int, choices=(0, 1),
@@ -569,6 +600,7 @@ def main(argv: list[str] | None = None) -> None:
         )
         return
     stop = threading.Event()
+
     def on_term(*_):
         stop.set()
         getattr(stop, "wake", lambda: None)()
@@ -599,9 +631,9 @@ def main(argv: list[str] | None = None) -> None:
             flex=None if args.flex is None else bool(args.flex),
             flex_fallback=None if args.flex_fallback is None else bool(args.flex_fallback),
             stop=stop,
-            tick_delay=args.tick_delay if args.tick_delay is not None else (
-                1.0 if args.live_port is not None and args.backend == "demo" else 0
-            ),
+            tick_delay=args.tick_delay
+            if args.tick_delay is not None
+            else (1.0 if args.live_port is not None and args.backend == "demo" else 0),
         )
         print(json.dumps({"run": str(run_dir), "summary": summary}, ensure_ascii=False))
 

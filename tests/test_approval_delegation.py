@@ -1,16 +1,16 @@
-"""Manipulation-check and ceteris-paribus tests for the approval delegation experiment (S / D / M)."""
+"""Manipulation-check and ceteris-paribus tests for the approval experiment (S / D / M)."""
 
 from __future__ import annotations
 
 import copy
 import json
+
 import pytest
 
 from conflict_sim.company import load_company_preset
 from conflict_sim.company_runtime import build_company_config
 from conflict_sim.environment.org import Org, Task
 from conflict_sim.experiment import run_scenario
-
 
 SCENARIOS = ("r10_auth_single", "r10_auth_scoped", "r10_auth_cross")
 PRESETS = (

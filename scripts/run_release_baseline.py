@@ -2,6 +2,7 @@
 
 Run from the repository root. Credentials stay in .env; outputs stay under runs/.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -27,11 +28,15 @@ def capture_fork(root, loop, events, retrievals):
     with gzip.open(temp, "wb") as stream:
         stream.write(body)
     temp.replace(path)
-    atomic(root / "latest_fork.json", {
-        "completed_tick": loop.tick_now, "next_tick": state["tick"],
-        "sha256": hashlib.sha256(body).hexdigest(),
-        "checkpoint": str(path.relative_to(root)),
-    })
+    atomic(
+        root / "latest_fork.json",
+        {
+            "completed_tick": loop.tick_now,
+            "next_tick": state["tick"],
+            "sha256": hashlib.sha256(body).hexdigest(),
+            "checkpoint": str(path.relative_to(root)),
+        },
+    )
 
 
 def main(argv=None):
@@ -39,20 +44,38 @@ def main(argv=None):
     parser.add_argument("--scenario", default="release_quality_v12_reciprocal_decisions_en")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--resume", action="store_true")
-    parser.add_argument("--execute", action="store_true", help="Paid pilot; otherwise config preview only")
+    parser.add_argument(
+        "--execute", action="store_true", help="Paid pilot; otherwise config preview only"
+    )
     parser.add_argument("--token-cap", type=int, default=9_000_000)
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args(argv)
     if args.token_cap <= 0 or args.workers <= 0:
         parser.error("--token-cap and --workers must be positive")
     root = args.output.absolute()
-    cfg = build_company_config(args.scenario, backend="openai").model_copy(update={
-        "flex": True, "flex_fallback": False, "max_total_tokens": args.token_cap,
-        "workers": args.workers, "trial_safe_plans": True,
-    })
-    print(json.dumps({"scenario": args.scenario, "days": cfg.max_days,
-                      "flex": True, "fallback": False, "token_cap": args.token_cap,
-                      "output": str(root), "execute": args.execute}, indent=2))
+    cfg = build_company_config(args.scenario, backend="openai").model_copy(
+        update={
+            "flex": True,
+            "flex_fallback": False,
+            "max_total_tokens": args.token_cap,
+            "workers": args.workers,
+            "trial_safe_plans": True,
+        }
+    )
+    print(
+        json.dumps(
+            {
+                "scenario": args.scenario,
+                "days": cfg.max_days,
+                "flex": True,
+                "fallback": False,
+                "token_cap": args.token_cap,
+                "output": str(root),
+                "execute": args.execute,
+            },
+            indent=2,
+        )
+    )
     if not args.execute:
         return 0
     root.mkdir(parents=True, exist_ok=True)
@@ -64,11 +87,19 @@ def main(argv=None):
         signal.signal(sig, lambda signum, frame: stop.set())
     try:
         result = run_scenario(
-            args.scenario, root / "replicate-1", backend="openai", pilot=True,
-            resume=args.resume, resolved_config=cfg, flex=True, flex_fallback=False,
-            max_total_tokens=args.token_cap, workers=args.workers,
+            args.scenario,
+            root / "replicate-1",
+            backend="openai",
+            pilot=True,
+            resume=args.resume,
+            resolved_config=cfg,
+            flex=True,
+            flex_fallback=False,
+            max_total_tokens=args.token_cap,
+            workers=args.workers,
             on_tick=lambda loop, events, retrievals: capture_fork(root, loop, events, retrievals),
-            configure_backend=budget.wrap, stop=stop,
+            configure_backend=budget.wrap,
+            stop=stop,
         )
     finally:
         for sig, handler in previous_handlers.items():

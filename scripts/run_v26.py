@@ -22,13 +22,25 @@ from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-MAIN = Path(os.environ.get("CONFLICT_MAIN", Path.home() / ".codex/visualizations/2026/11/06/01a1b1bc-4538-7d61-af9f-427433c38b59/ConflictDynamics"))
+MAIN = Path(
+    os.environ.get(
+        "CONFLICT_MAIN",
+        Path.home()
+        / ".codex/visualizations/2026/11/06/01a1b1bc-4538-7d61-af9f-427433c38b59/ConflictDynamics",
+    )
+)
 sys.path.insert(0, str(REPO / "src"))
 
 from conflict_sim import intervention_v26 as v26  # noqa: E402
 from conflict_sim import llm as llm_module  # noqa: E402
 from conflict_sim.experiment import run_scenario  # noqa: E402
-from conflict_sim.intervention_trial import SharedBudget, atomic, clone_start, digest, load  # noqa: E402
+from conflict_sim.intervention_trial import (  # noqa: E402
+    SharedBudget,
+    atomic,
+    clone_start,
+    digest,
+    load,
+)
 from conflict_sim.models import Config  # noqa: E402
 from conflict_sim.nightly import KST  # noqa: E402
 from conflict_sim.usage_audit import current_context  # noqa: E402
@@ -56,10 +68,16 @@ def usage(root):
     for path in root.rglob("llm_audit.jsonl"):
         for r in rows(path):
             if r.get("event") == "completion":
-                i, c, o = (r.get(k) or 0 for k in ("input_tokens", "cached_tokens", "output_tokens"))
+                i, c, o = (
+                    r.get(k) or 0 for k in ("input_tokens", "cached_tokens", "output_tokens")
+                )
                 factor = 1 if r.get("service_tier") == "flex" else 2
-                out.update(calls=1, input=i, cached=c, output=o, tokens=i + o, standard_calls=factor - 1)
-                out["micro_usd"] += factor * ((i - c) * RATE["input"] + c * RATE["cached"] + o * RATE["output"])
+                out.update(
+                    calls=1, input=i, cached=c, output=o, tokens=i + o, standard_calls=factor - 1
+                )
+                out["micro_usd"] += factor * (
+                    (i - c) * RATE["input"] + c * RATE["cached"] + o * RATE["output"]
+                )
             elif r.get("event") == "embedding":
                 n = r.get("total_tokens") or r.get("input_tokens") or 0
                 out.update(embedding=n, tokens=n)
@@ -70,7 +88,11 @@ def usage(root):
 def family_prior():
     """Everything the project spent before this work, from the main copy's own audits."""
     parent = MAIN / "runs/factorial-night-20261224"
-    roots = {parent} | {p.parent for p in (MAIN / "runs").glob("*/plan.json") if load(p, {}).get("budget_parent") == str(parent)}
+    roots = {parent} | {
+        p.parent
+        for p in (MAIN / "runs").glob("*/plan.json")
+        if load(p, {}).get("budget_parent") == str(parent)
+    }
     return sum(usage(r).get("tokens", 0) for r in roots if "v25-approved" not in r.name)
 
 
@@ -118,7 +140,14 @@ class TierGate:
 
     def save(self, now):
         data = dict(since=self.since, last_refusal=now)
-        atomic(self.path, data | dict(counts=self.counts, standard_allowed=bool(self.since and time.time() - self.since >= FLEX_PATIENCE)))
+        atomic(
+            self.path,
+            data
+            | dict(
+                counts=self.counts,
+                standard_allowed=bool(self.since and time.time() - self.since >= FLEX_PATIENCE),
+            ),
+        )
         if self.shared:
             atomic(self.shared, data)
 
@@ -178,16 +207,38 @@ class DemoAnswers:
         schema = kw.get("schema")
         name = getattr(schema, "__name__", "")
         if name == "Position":
-            return json.dumps(dict(preferred_option=list(v26.OPTIONS)[self.pick(kw["prompt"], 3)], reason="demo"))
+            return json.dumps(
+                dict(preferred_option=list(v26.OPTIONS)[self.pick(kw["prompt"], 3)], reason="demo")
+            )
         if name == "Probe":
-            return json.dumps({k: 1 + self.pick(kw["prompt"] + k, 7) for k in v26.Probe.model_fields if k != "note"} | dict(note="demo"))
+            return json.dumps(
+                {
+                    k: 1 + self.pick(kw["prompt"] + k, 7)
+                    for k in v26.Probe.model_fields
+                    if k != "note"
+                }
+                | dict(note="demo")
+            )
         if name == "GroundedAppraisals":
             data = json.loads(kw["prompt"])
             said = {u["speaker"]: u["id"] for u in data["conversation"]}
-            return json.dumps(dict(appraisals=[
-                dict(person=p, valence=(self.pick(kw["prompt"] + p, 21) - 10) / 20, arousal=0.2, reason="demo",
-                     evidence_ids=[said[p]], task_evidence=[], new_effect_type="none", previously_credited_memory_id=None)
-                for p in data["appraise"]]))
+            return json.dumps(
+                dict(
+                    appraisals=[
+                        dict(
+                            person=p,
+                            valence=(self.pick(kw["prompt"] + p, 21) - 10) / 20,
+                            arousal=0.2,
+                            reason="demo",
+                            evidence_ids=[said[p]],
+                            task_evidence=[],
+                            new_effect_type="none",
+                            previously_credited_memory_id=None,
+                        )
+                        for p in data["appraise"]
+                    ]
+                )
+            )
         return self.demo.complete(**kw)
 
     def embed(self, texts):
@@ -202,23 +253,37 @@ class Recorder:
     """Raw material: every request and reply of a run, outside the simulated agents."""
 
     def __init__(self, backend, folder):
-        self.backend, self.path, self.systems = backend, folder / "requests.jsonl", folder / "systems.jsonl"
+        self.backend, self.path, self.systems = (
+            backend,
+            folder / "requests.jsonl",
+            folder / "systems.jsonl",
+        )
         self.lock, self.seen = threading.Lock(), set()
 
     def __getattr__(self, key):
         return getattr(self.backend, key)
 
     def complete(self, **kw):
-        context = {k: current_context().get(k) for k in ("agent", "tick", "call_type", "session_id")}
+        context = {
+            k: current_context().get(k) for k in ("agent", "tick", "call_type", "session_id")
+        }
         reply = self.backend.complete(**kw)
         key = hashlib.sha256(kw["system"].encode()).hexdigest()[:16]
         with self.lock:
             if key not in self.seen:
                 self.seen.add(key)
                 with self.systems.open("a") as stream:
-                    stream.write(json.dumps(dict(sha=key, system=kw["system"]), ensure_ascii=False) + "\n")
+                    stream.write(
+                        json.dumps(dict(sha=key, system=kw["system"]), ensure_ascii=False) + "\n"
+                    )
             with self.path.open("a") as stream:
-                stream.write(json.dumps(context | dict(system_sha=key, prompt=kw["prompt"], response=reply), ensure_ascii=False) + "\n")
+                stream.write(
+                    json.dumps(
+                        context | dict(system_sha=key, prompt=kw["prompt"], response=reply),
+                        ensure_ascii=False,
+                    )
+                    + "\n"
+                )
         return reply
 
     def embed(self, texts):
@@ -261,16 +326,28 @@ def worker(root):
 
     def write(final=False):
         with lock:
-            atomic(root / "STATUS.json", dict(
-                finished=final, pid=os.getpid(), updated=datetime.now(KST).isoformat(), runs=status,
-                usage=usage(root), tiers=dict(gate.counts), stopped=stop.is_set()))
+            atomic(
+                root / "STATUS.json",
+                dict(
+                    finished=final,
+                    pid=os.getpid(),
+                    updated=datetime.now(KST).isoformat(),
+                    runs=status,
+                    usage=usage(root),
+                    tiers=dict(gate.counts),
+                    stopped=stop.is_set(),
+                ),
+            )
 
     def heartbeat():
         while not stop.wait(20):
             write()
             spent = usage(root)
             if spent["usd"] >= plan["usd_cap"] or shutil.disk_usage(root).free < DISK_FLOOR:
-                atomic(root / "STOP_REASON.json", dict(usd=spent["usd"], free=shutil.disk_usage(root).free))
+                atomic(
+                    root / "STOP_REASON.json",
+                    dict(usd=spent["usd"], free=shutil.disk_usage(root).free),
+                )
                 stop.set()
 
     threading.Thread(target=heartbeat, daemon=True).start()
@@ -298,7 +375,12 @@ def worker(root):
 
         def setup(loop):
             with (folder / "state_window.jsonl").open("w") as stream:
-                stream.write(json.dumps(snapshot(loop) | dict(tick_exclusive=loop.tick_now), ensure_ascii=False) + "\n")
+                stream.write(
+                    json.dumps(
+                        snapshot(loop) | dict(tick_exclusive=loop.tick_now), ensure_ascii=False
+                    )
+                    + "\n"
+                )
             if arm:
                 v26.install(loop, arm, folder, probes=not plan.get("no_probes"))
                 if (source / "PROBE_PRE.json").exists():
@@ -306,14 +388,29 @@ def worker(root):
 
         try:
             result = run_scenario(
-                run_cfg.scenario.id, folder, backend=run_cfg.backend, resume=True, allow_repeated=True,
-                resolved_config=run_cfg, max_total_tokens=plan["run_cap"], workers=run_cfg.workers,
-                flex=not demo, flex_fallback=False, record_tape=False, stop=stop, rate_gate=rate,
-                configure_backend=backend, on_tick=on_tick, configure_loop=setup)
+                run_cfg.scenario.id,
+                folder,
+                backend=run_cfg.backend,
+                resume=True,
+                allow_repeated=True,
+                resolved_config=run_cfg,
+                max_total_tokens=plan["run_cap"],
+                workers=run_cfg.workers,
+                flex=not demo,
+                flex_fallback=False,
+                record_tape=False,
+                stop=stop,
+                rate_gate=rate,
+                configure_backend=backend,
+                on_tick=on_tick,
+                configure_loop=setup,
+            )
             state, reason = result.get("run_status", "completed"), result.get("reason")
         except Exception as exc:  # a technical failure of this run only
             state, reason = "failed", f"{type(exc).__name__}: {str(exc)[:400]}"
-        status[name].update(state=state, reason=reason, seconds=round(time.monotonic() - began), usage=usage(folder))
+        status[name].update(
+            state=state, reason=reason, seconds=round(time.monotonic() - began), usage=usage(folder)
+        )
         print(json.dumps({name: status[name]}, ensure_ascii=False), flush=True)
         write()
         if state != "completed":
@@ -375,7 +472,11 @@ def prepare(args):
     if args.demo:
         data |= dict(backend="demo")
     cfg = Config.model_validate(data)
-    mine = [usage(p) for p in (REPO / "runs").glob("v26-*") if p != root and not load(p / "plan.json", {}).get("demo")]
+    mine = [
+        usage(p)
+        for p in (REPO / "runs").glob("v26-*")
+        if p != root and not load(p / "plan.json", {}).get("demo")
+    ]
     mine.append(usage(REPO / "runs/v25-continued"))  # the copy holds all of v25, old and new
     prior = family_prior()
     spent = sum(u.get("tokens", 0) for u in mine)
@@ -386,13 +487,35 @@ def prepare(args):
     root.mkdir(parents=True)
     _, state = make_source(root, cfg)
     atomic(root / "config.json", cfg.model_dump())
-    code = {str(p.relative_to(REPO)): hashlib.sha256(p.read_bytes()).hexdigest() for p in [*(REPO / "src").rglob("*.py"), Path(__file__).resolve()]}
-    atomic(root / "plan.json", dict(
-        demo=args.demo, no_probes=args.no_probes, label=args.label, arms=args.arms.split(","), reps=args.reps, first_rep=args.first_rep, seed=args.seed,
-        parallel=args.parallel, in_flight=args.in_flight, token_cap=args.token_cap, run_cap=3_000_000,
-        usd_cap=min(usd_left, TOTAL_USD), prior_tokens=prior, prior_v26_tokens=spent, source_state=state,
-        window=[v26.START, args.end], prefix_from=args.prefix_from and str(args.prefix_from.resolve()), stimuli={a: v26.stimuli(a) for a in args.arms.split(",")}, code=code,
-        created=datetime.now(KST).isoformat()))
+    code = {
+        str(p.relative_to(REPO)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in [*(REPO / "src").rglob("*.py"), Path(__file__).resolve()]
+    }
+    atomic(
+        root / "plan.json",
+        dict(
+            demo=args.demo,
+            no_probes=args.no_probes,
+            label=args.label,
+            arms=args.arms.split(","),
+            reps=args.reps,
+            first_rep=args.first_rep,
+            seed=args.seed,
+            parallel=args.parallel,
+            in_flight=args.in_flight,
+            token_cap=args.token_cap,
+            run_cap=3_000_000,
+            usd_cap=min(usd_left, TOTAL_USD),
+            prior_tokens=prior,
+            prior_v26_tokens=spent,
+            source_state=state,
+            window=[v26.START, args.end],
+            prefix_from=args.prefix_from and str(args.prefix_from.resolve()),
+            stimuli={a: v26.stimuli(a) for a in args.arms.split(",")},
+            code=code,
+            created=datetime.now(KST).isoformat(),
+        ),
+    )
     return root
 
 
@@ -400,8 +523,23 @@ def launch(root):
     env = os.environ | dict(PYTHONPATH=str(REPO / "src"), ALLOW_PAID_API_EXPERIMENTS="1")
     with (root / "worker.log").open("ab", buffering=0) as log:
         child = subprocess.Popen(
-            ["/usr/bin/caffeinate", "-i", sys.executable, "-u", str(Path(__file__).resolve()), "--worker", "--output", str(root)],
-            cwd=REPO, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            [
+                "/usr/bin/caffeinate",
+                "-i",
+                sys.executable,
+                "-u",
+                str(Path(__file__).resolve()),
+                "--worker",
+                "--output",
+                str(root),
+            ],
+            cwd=REPO,
+            env=env,
+            stdin=subprocess.DEVNULL,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
     atomic(root / "LAUNCH.json", dict(pid=child.pid, at=datetime.now(KST).isoformat()))
     print("launched", child.pid, root)
 
@@ -414,7 +552,9 @@ if __name__ == "__main__":
     p.add_argument("--end", type=int, default=END)
     p.add_argument("--no-probes", action="store_true", help="free interference test only")
     p.add_argument("--label", default="")
-    p.add_argument("--prefix-from", type=Path, help="reuse the saved tick-68 states of an earlier batch")
+    p.add_argument(
+        "--prefix-from", type=Path, help="reuse the saved tick-68 states of an earlier batch"
+    )
     p.add_argument("--arms", default="C0,T1,T2,T3")
     p.add_argument("--reps", type=int, default=1)
     p.add_argument("--first-rep", type=int, default=1)

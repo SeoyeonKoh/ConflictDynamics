@@ -10,8 +10,8 @@ from pydantic import Field, model_validator
 from .company import CompanyPreset, load_company_preset
 from .models import (
     AgentSpec,
-    Config,
     CognitiveBiasSpec,
+    Config,
     EnvironmentConfig,
     MemoryConfig,
     NonEmptyText,
@@ -306,12 +306,16 @@ def build_config(
     ]
     # Apply task-specific document rules to extra tasks as well as preset tasks.
     tasks = [
-        t.model_copy(update={
-            "deliverable": scenario.deliverables[t.id].format,
-            "criteria": scenario.deliverables[t.id].criteria,
-            "required_document_facts": scenario.deliverables[t.id].required_facts,
-            "forbidden_document_patterns": scenario.deliverables[t.id].forbidden_patterns,
-        }) if t.id in scenario.deliverables else t
+        t.model_copy(
+            update={
+                "deliverable": scenario.deliverables[t.id].format,
+                "criteria": scenario.deliverables[t.id].criteria,
+                "required_document_facts": scenario.deliverables[t.id].required_facts,
+                "forbidden_document_patterns": scenario.deliverables[t.id].forbidden_patterns,
+            }
+        )
+        if t.id in scenario.deliverables
+        else t
         for t in tasks
     ]
     if (default := scenario.default_deliverable) is not None:
@@ -569,8 +573,11 @@ def _validate_weekly_calendar(scenario, agents, tasks):
                 occupied.add(key)
         task_id = getattr(block, "task", None)
         if getattr(block, "kind", None) == "task_review":
-            if (task_id not in task_map or len(block.participants) != 1
-                    or block.participants[0] not in task_map[task_id].reviewers):
+            if (
+                task_id not in task_map
+                or len(block.participants) != 1
+                or block.participants[0] not in task_map[task_id].reviewers
+            ):
                 raise ValueError(f"Invalid calendar peer review: {task_id}")
         elif task_id and (
             task_id not in task_map or task_map[task_id].owner not in block.participants

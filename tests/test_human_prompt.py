@@ -390,7 +390,9 @@ def test_every_call_opens_with_one_shared_prefix_across_agents_ticks_and_kinds(s
 
 def test_cross_day_recall_retains_observed_cost_and_excludes_future_and_other_people():
     _, loop, _ = world(ticks=1)
-    cfg = loop.cfg.model_copy(update={"conversation_recall_days": 3, "conversation_recall_chars": 300})
+    cfg = loop.cfg.model_copy(
+        update={"conversation_recall_days": 3, "conversation_recall_chars": 300}
+    )
     d = hm.Directory(cfg)
     agent = loop.agent("HDS-008")
     detail = "Measured workload still displaces the committed delivery. " * 3

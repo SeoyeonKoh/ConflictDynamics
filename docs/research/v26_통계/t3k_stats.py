@@ -3,7 +3,10 @@
 
 python3 t3k_stats.py <T3K 묶음 폴더>  ->  통계_원인분리.json   (계획: analysis_plan_t3k.json)
 """
-import itertools, json, sys
+
+import itertools
+import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -31,31 +34,63 @@ def item(folder, key):
 
 
 def main(batch):
-    done = {k: v for k, v in json.loads((batch / "STATUS.json").read_text())["runs"].items() if v["state"] == "completed"}
+    done = {
+        k: v
+        for k, v in json.loads((batch / "STATUS.json").read_text())["runs"].items()
+        if v["state"] == "completed"
+    }
     reps = sorted(int(k.split("-r")[1]) for k in done if k.startswith("T3K-"))
+
     def values(arm, f):
         root = batch if arm == "T3K" else BASE
-        folder = lambda r: root / "runs" / (done[f"T3K-r{r}"]["folder"] if arm == "T3K" else f"{arm}-r{r}")
+        folder = lambda r: (
+            root / "runs" / (done[f"T3K-r{r}"]["folder"] if arm == "T3K" else f"{arm}-r{r}")
+        )
         return [f(folder(r)) for r in reps]
-    tests = [("주 분석", "정태우의 관리자 관계", "T1", lambda f: relation(f, TAEWOO)),
-             ("보조", "정태우의 관리자 관계", "T3", lambda f: relation(f, TAEWOO)),
-             ("보조", "박소연의 관리자 관계", "T1", lambda f: relation(f, SOYEON)),
-             ("보조", "박소연의 관리자 관계", "T3", lambda f: relation(f, SOYEON)),
-             ("보조", "'내 부담이 공정하다' 72틱", "T1", lambda f: item(f, "burden_fair")),
-             ("보조", "'또 맡기겠다' 72틱", "T1", lambda f: item(f, "trust_manager"))]
+
+    tests = [
+        ("주 분석", "정태우의 관리자 관계", "T1", lambda f: relation(f, TAEWOO)),
+        ("보조", "정태우의 관리자 관계", "T3", lambda f: relation(f, TAEWOO)),
+        ("보조", "박소연의 관리자 관계", "T1", lambda f: relation(f, SOYEON)),
+        ("보조", "박소연의 관리자 관계", "T3", lambda f: relation(f, SOYEON)),
+        ("보조", "'내 부담이 공정하다' 72틱", "T1", lambda f: item(f, "burden_fair")),
+        ("보조", "'또 맡기겠다' 72틱", "T1", lambda f: item(f, "trust_manager")),
+    ]
     out = []
     for role, label, arm, f in tests:
         a, b = values(arm, f), values("T3K", f)
         d = [y - x for x, y in zip(a, b)]
-        out.append(dict(role=role, label=label, contrast=f"T3K-{arm}", other=a, T3K=b, mean_other=sum(a) / len(a), mean_T3K=sum(b) / len(b), diff=sum(d) / len(d), p=paired(d)))
+        out.append(
+            dict(
+                role=role,
+                label=label,
+                contrast=f"T3K-{arm}",
+                other=a,
+                T3K=b,
+                mean_other=sum(a) / len(a),
+                mean_T3K=sum(b) / len(b),
+                diff=sum(d) / len(d),
+                p=paired(d),
+            )
+        )
     second = sorted((x for x in out if x["role"] == "보조"), key=lambda x: x["p"])
     top = 0
     for i, x in enumerate(second):
         top = max(top, min(1, x["p"] * (len(second) - i)))
         x["p_holm"] = top
-    (HERE / "통계_원인분리.json").write_text(json.dumps(dict(reps=reps, tests=out), ensure_ascii=False, indent=1))
+    (HERE / "통계_원인분리.json").write_text(
+        json.dumps(dict(reps=reps, tests=out), ensure_ascii=False, indent=1)
+    )
     for x in out:
-        print(x["role"], x["label"], x["contrast"], [round(v, 4) for v in x["other"]], [round(v, 4) for v in x["T3K"]], f"차이 {x['diff']:+.4f} p={x['p']:.3f}", f"Holm={x['p_holm']:.3f}" if "p_holm" in x else "")
+        print(
+            x["role"],
+            x["label"],
+            x["contrast"],
+            [round(v, 4) for v in x["other"]],
+            [round(v, 4) for v in x["T3K"]],
+            f"차이 {x['diff']:+.4f} p={x['p']:.3f}",
+            f"Holm={x['p_holm']:.3f}" if "p_holm" in x else "",
+        )
 
 
 if __name__ == "__main__":
