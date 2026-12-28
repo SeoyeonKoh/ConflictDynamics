@@ -5,7 +5,7 @@ import type { EngineEvent, Event, Frame, Hello, Inspect, PlanItem, Resource, Ser
 /** A plan block with the tick it starts at (the end of the block before it). */
 export interface Block extends PlanItem { start: number }
 
-/** Client state rebuilt from protocol messages. Live and replay (B-11) feed the same reducer. */
+/** Client state rebuilt from protocol messages. Live and replay feed the same reducer. */
 export class World {
   hello: Hello | null = null;
   frame: Frame | null = null;

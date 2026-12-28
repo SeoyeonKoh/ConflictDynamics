@@ -69,11 +69,11 @@
         <p class="kicker"><span lang="ko">LLM 에이전트 사무실 시뮬레이션</span><span lang="en">LLM agent office simulation</span></p>
         <h1>Conflict Dynamics</h1>
         <p class="lead">
-          <span lang="ko">LLM 에이전트 열 명이 한 사무실에서 하루를 보냅니다. 일하고, 말하고, 기억하고, 서로를 다시 봅니다. 아래 사무실은 실제로 돌린 하루의 기록입니다.</span>
-          <span lang="en">Ten LLM agents spend a workday in one office. They work, talk, remember, and change how they see each other. The office below is a recording of a day that really ran.</span>
+          <span lang="ko">LLM 에이전트 10명이 가상 회사에서 하루 동안 업무, 대화, 결재를 수행합니다. 에이전트의 기억, 업무 압박, 관계값은 상호작용에 따라 변합니다. 아래 사무실은 실행 기록을 재생한 화면입니다.</span>
+          <span lang="en">Ten LLM agents work, talk and approve work for one day in a virtual company. Memory, stress and relations change with their interactions. The office below replays a recorded run.</span>
         </p>
         <button class="primary-btn cta" data-go="next">
-          <span lang="ko">하루 넘겨 보기</span><span lang="en">Step through the day</span>
+          <span lang="ko">하루 기록 보기</span><span lang="en">Step through the day</span>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg>
         </button>
       </div>
@@ -83,21 +83,21 @@
     <!-- 09:30 · what the experiments change -->
     <section class="slide" id="conditions" data-lay="left" data-tick="2" data-focus="30,60,460,300">
       <div class="card">
-        <h2><span lang="ko">아무도 싸우라는 지시를 받지 않습니다</span><span lang="en">Nobody is told to fight</span></h2>
+        <h2><span lang="ko">실험 조건</span><span lang="en">Experimental conditions</span></h2>
         <p>
-          <span lang="ko">페르소나에는 역할과 말투만 있습니다. 유능함, 공격성, 갈등 성향은 정해 두지 않습니다. 실험은 일하는 조건을 한 번에 하나씩 바꿉니다.</span>
-          <span lang="en">A persona holds a role and a way of speaking. Competence, aggression and proneness to conflict are left unset. Each experiment changes one working condition at a time.</span>
+          <span lang="ko">이 실행의 페르소나는 역할과 말투를 지정하며, 유능함, 공격성, 갈등 성향은 지정하지 않습니다. 시나리오는 업무 조건을 한 번에 하나씩 바꿉니다.</span>
+          <span lang="en">In this run a persona holds a role and a way of speaking; competence, aggression and proneness to conflict are not set. Each scenario changes one working condition at a time.</span>
         </p>
         <div class="levers" id="levers">
-          <button class="lever" data-lever="0"><b><span lang="ko">앞 단계가 막힌다</span><span lang="en">An upstream step stalls</span></b><code>s1_dependency_failure</code><i></i></button>
-          <button class="lever" data-lever="1"><b><span lang="ko">마감이 당겨진다</span><span lang="en">The deadline moves up</span></b><code>s2_deadline_pressure</code><i></i></button>
-          <button class="lever" data-lever="2"><b><span lang="ko">회의실이 사라진다</span><span lang="en">The meeting room goes away</span></b><code>s3_resource_competition</code><i></i></button>
-          <button class="lever" data-lever="3"><b><span lang="ko">승진 자리가 모자란다</span><span lang="en">Promotion slots run short</span></b><code>s4_evaluation_season</code><i></i></button>
+          <button class="lever" data-lever="0"><b><span lang="ko">선행 업무 실패</span><span lang="en">Prerequisite failure</span></b><code>s1_dependency_failure</code><i></i></button>
+          <button class="lever" data-lever="1"><b><span lang="ko">마감 단축</span><span lang="en">Earlier deadline</span></b><code>s2_deadline_pressure</code><i></i></button>
+          <button class="lever" data-lever="2"><b><span lang="ko">회의실 사용 불가</span><span lang="en">Meeting room unavailable</span></b><code>s3_resource_competition</code><i></i></button>
+          <button class="lever" data-lever="3"><b><span lang="ko">승진 자리 부족</span><span lang="en">Scarce promotion slots</span></b><code>s4_evaluation_season</code><i></i></button>
         </div>
         <p class="ask" id="ask" aria-live="polite"></p>
         <p class="fine">
-          <span lang="ko">그 뒤에는 개입 조건이 이어집니다: 매니저의 명확화, 마감 조정, 비공개 중재.</span>
-          <span lang="en">Interventions come next: a manager's clarification, a deadline adjustment, a private mediation.</span>
+          <span lang="ko">개입 실험은 결재 권한 배치를 바꾸는 구조적 개입과 관리자의 회의 진행 방식을 바꾸는 개인적 개입으로 나뉩니다.</span>
+          <span lang="en">The intervention experiments change the allocation of approval authority (structural) or how the manager runs a meeting (personal).</span>
         </p>
       </div>
       <div class="hole"></div>
@@ -107,15 +107,15 @@
     <section class="slide" id="office" data-lay="right" data-tick="5" data-focus="0,0,1536,960">
       <div class="hole"></div>
       <div class="card">
-        <h2><span lang="ko">사무실 하나, 열 명, 15분짜리 틱 32개</span><span lang="en">One office, ten people, 32 ticks of 15 minutes</span></h2>
+        <h2><span lang="ko">사무실 구성과 시간 단위</span><span lang="en">Office layout and time unit</span></h2>
         <p>
-          <span lang="ko">가상의 회사 한빛디지털시스템이 ‘커넥티드 홈 에너지 인사이트 v1’을 출시하려 합니다. 네 팀이 9시에 출근해, 선행 관계로 묶인 업무를 나눠 맡습니다.</span>
-          <span lang="en">Hanbit Digital Systems, a made-up company, is shipping Connected Home Energy Insight v1. Four teams arrive at 9:00 and share out work chained by prerequisites.</span>
+          <span lang="ko">가상 회사 한빛디지털시스템은 ‘커넥티드 홈 에너지 인사이트 v1’의 출시를 준비합니다. 에이전트 10명은 9시에 출근하여 선행 관계로 연결된 업무를 나눠 수행합니다. 1틱은 15분입니다.</span>
+          <span lang="en">Hanbit Digital Systems, a fictional company, prepares the release of Connected Home Energy Insight v1. Ten agents arrive at 9:00 and share work linked by prerequisites. One tick is 15 minutes.</span>
         </p>
         <div class="cast" id="cast"></div>
         <div class="chips" id="places"></div>
         <p class="fine">
-          <span lang="ko">일은 사무실과 집중실에서만 됩니다. 탕비실, 구내식당, 로비에서 쉬면 스트레스가 내려갑니다.</span>
+          <span lang="ko">업무는 사무실과 집중실에서만 수행할 수 있습니다. 탕비실, 구내식당, 로비에서 쉬면 스트레스가 더 많이 회복됩니다.</span>
           <span lang="en">Work only counts in the Office and the Focus Room. Resting in the Pantry, Cafeteria or Lobby brings stress down.</span>
         </p>
       </div>
@@ -124,18 +124,18 @@
     <!-- 11:15 · one tick of one agent -->
     <section class="slide" id="tick" data-lay="left" data-tick="9" data-focus="0,0,720,960">
       <div class="card">
-        <h2><span lang="ko">한 틱에 한 번, 고르고 판정받습니다</span><span lang="en">Once a tick: choose, then get judged</span></h2>
+        <h2><span lang="ko">틱마다 반복되는 행동 결정</span><span lang="en">One decision per tick</span></h2>
         <p>
-          <span lang="ko">에이전트는 자기 자리에서 보이는 것만 봅니다. LLM이 행동 하나를 고르면 환경이 권한, 장소, 정원을 따져 받아들이거나 거절합니다. 거절되면 이유를 보고 두 번까지 다시 고릅니다.</span>
-          <span lang="en">An agent sees only what its seat allows. The LLM picks one action, and the environment checks authority, place and capacity before accepting or rejecting it. After a rejection the agent reads the reason and may choose again, twice at most.</span>
+          <span lang="ko">에이전트는 현재 위치에서 관찰할 수 있는 정보만 받습니다. LLM이 행동 하나를 선택하면 환경이 권한, 장소, 정원을 확인하여 허용하거나 거부합니다. 거부되면 사유를 받고 최대 두 번 다시 선택합니다.</span>
+          <span lang="en">An agent receives only what it can observe from its location. The LLM picks one action, and the environment checks authority, place and capacity before accepting or rejecting it. After a rejection the agent reads the reason and may choose again, twice at most.</span>
         </p>
         <ol class="loop" id="loop">
           <li><b>View</b><span lang="ko">같은 방 사람, 내 업무, 받은 메시지</span><span lang="en">Who is here, my tasks, my inbox</span></li>
-          <li><b>Action</b><span lang="ko">LLM이 하나 고른다</span><span lang="en">The LLM picks one</span></li>
-          <li><b>apply()</b><span lang="ko">환경이 판정한다</span><span lang="en">The environment judges it</span></li>
-          <li><b>events.jsonl</b><span lang="ko">결과가 기록된다</span><span lang="en">The result is recorded</span></li>
+          <li><b>Action</b><span lang="ko">LLM이 하나를 선택</span><span lang="en">The LLM picks one</span></li>
+          <li><b>apply()</b><span lang="ko">환경이 유효성을 확인</span><span lang="en">The environment validates it</span></li>
+          <li><b>events.jsonl</b><span lang="ko">결과를 기록</span><span lang="en">The result is recorded</span></li>
         </ol>
-        <p class="label"><span lang="ko">오유진에게 행동을 시켜 보세요</span><span lang="en">Give Oh Yujin an action</span></p>
+        <p class="label"><span lang="ko">오유진의 행동 선택 예시</span><span lang="en">Choose an action for Oh Yujin</span></p>
         <div class="chips" id="acts">
           <button data-act="work"><span lang="ko">업무</span><span lang="en">work</span></button>
           <button data-act="rest"><span lang="ko">휴식</span><span lang="en">rest</span></button>
@@ -152,10 +152,10 @@
     <section class="slide" id="talk" data-lay="right" data-tick="20" data-focus="832,520,560,300">
       <div class="hole"></div>
       <div class="card">
-        <h2><span lang="ko">대화가 끝나면 서로를 다시 평가합니다</span><span lang="en">Every talk ends in an appraisal</span></h2>
+        <h2><span lang="ko">대화 이후의 관계 변화</span><span lang="en">Relation change after a talk</span></h2>
         <p>
-          <span lang="ko">대화가 닫히면 참여자마다 상대의 말을 평가합니다. 그 값이 ‘내가 보는 상대’와 스트레스에 쌓이고, 이유는 기억으로 남습니다. 아래는 이 실행에서 관계가 하루 동안 움직인 기록입니다.</span>
-          <span lang="en">When a talk closes, each participant appraises what the other said. The value adds to how they see that person and to their stress, and the reason stays in memory. Below is how relations moved over the day in this run.</span>
+          <span lang="ko">대화가 종료되면 각 참여자가 상대의 발언을 평가합니다. 평가값은 관계값과 스트레스에 반영되고 이유는 기억에 저장됩니다. 아래는 이 실행에서 하루 동안 기록된 관계 변화입니다.</span>
+          <span lang="en">When a talk closes, each participant appraises what the other said. The value updates the relation and the stress, and the reason is stored in memory. Below are the relation changes recorded over the day in this run.</span>
         </p>
         <div class="rel" id="rel"><svg viewBox="0 0 320 320" aria-hidden="true"></svg></div>
         <div class="rel-ctl">
@@ -168,8 +168,8 @@
         </div>
         <p class="rel-log" id="rel-log" aria-live="off"></p>
         <p class="fine">
-          <span lang="ko">A → B는 A가 보는 B입니다. 초록은 +, 빨강은 −, 굵을수록 강합니다. 이날 관계를 가장 크게 깎은 것은 무시된 메시지와 거절된 요청이었습니다(각 −0.15).</span>
-          <span lang="en">A → B is how A sees B: green is +, red is −, thicker is stronger. That day, ignored messages and refused requests cut relations the most (−0.15 each).</span>
+          <span lang="ko">A → B는 A가 보는 B입니다. 초록은 +, 빨강은 −, 굵을수록 강합니다. 이 실행에서 관계값이 가장 크게 감소한 사건은 답을 받지 못한 메시지와 거절된 요청입니다(각 −0.15, 엔진 규칙).</span>
+          <span lang="en">A → B is how A sees B: green is +, red is −, thicker is stronger. In this run the largest drops came from ignored messages and refused requests (−0.15 each, an engine rule).</span>
         </p>
       </div>
     </section>
@@ -178,19 +178,19 @@
     <section class="slide" id="viewer" data-lay="wide" data-tick="22" data-focus="0,0,1536,960" data-veil>
       <div class="card wide">
         <div class="text">
-          <h2><span lang="ko">실시간으로 보고, 멈추고, 되감습니다</span><span lang="en">Watch it live, pause it, rewind it</span></h2>
+          <h2><span lang="ko">뷰어: 실시간 관찰과 재생</span><span lang="en">Viewer: live observation and replay</span></h2>
           <div class="cap" id="viewer-cap">
-            <p data-cap="tasks"><span lang="ko">프로젝트별 업무와 진행 상태가 옆에 놓입니다. 지도에서는 말풍선과 표정이 그 틱에 일어난 일을 보여 줍니다.</span><span lang="en">Tasks sit beside the map, grouped by project with their state. On the map, bubbles and faces show what happened that tick.</span></p>
-            <p data-cap="relations" hidden><span lang="ko">사람을 고르면 스트레스, 기분, 관계, 회고가 열립니다. 원 위의 화살표는 A가 B를 어떻게 보는지입니다.</span><span lang="en">Pick a person to open their stress, mood, relationships and reflection. Arrows on the circle are how A sees B.</span></p>
-            <p data-cap="events" hidden><span lang="ko">업무 전환, 거절된 행동, 관계 변화가 틱 순서로 쌓입니다.</span><span lang="en">Task changes, rejected actions and relation shifts pile up in tick order.</span></p>
-            <p data-cap="talk" hidden><span lang="ko">대화마다 처음부터 끝까지 읽고, 대사마다 속마음을 펼쳐 봅니다.</span><span lang="en">Read each conversation whole, and open the thought behind any line.</span></p>
-            <p data-cap="plans" hidden><span lang="ko">아침에 세운 하루 계획과 지금 시각입니다. 점심 뒤와 일이 바뀔 때 계획을 다시 세웁니다.</span><span lang="en">The plan each agent made in the morning, against the clock. Plans are remade after lunch and when someone's work changes.</span></p>
+            <p data-cap="tasks"><span lang="ko">프로젝트별 업무와 진행 상태를 표시합니다. 지도의 말풍선과 표정은 해당 틱의 사건을 나타냅니다.</span><span lang="en">Tasks sit beside the map, grouped by project with their state. On the map, bubbles and faces show what happened that tick.</span></p>
+            <p data-cap="relations" hidden><span lang="ko">에이전트를 선택하면 스트레스, 기분, 관계, 성찰이 표시됩니다. 원 위의 화살표는 A가 B를 어떻게 보는지입니다.</span><span lang="en">Pick a person to open their stress, mood, relationships and reflection. Arrows on the circle are how A sees B.</span></p>
+            <p data-cap="events" hidden><span lang="ko">업무 전환, 거절된 행동, 관계 변화를 틱 순서로 표시합니다.</span><span lang="en">Task changes, rejected actions and relation changes, in tick order.</span></p>
+            <p data-cap="talk" hidden><span lang="ko">대화 전문과 발언별 속마음 기록을 확인할 수 있습니다.</span><span lang="en">Read each conversation whole, and open the thought behind any line.</span></p>
+            <p data-cap="plans" hidden><span lang="ko">출근 시 세운 하루 계획과 현재 시각을 표시합니다. 계획은 점심 이후와 업무가 변경될 때 다시 작성됩니다.</span><span lang="en">The plan each agent made in the morning, against the clock. Plans are remade after lunch and when someone's work changes.</span></p>
           </div>
           <div class="shot-actions">
             <button id="viewer-zoom"><span lang="ko">크게 보기</span><span lang="en">Enlarge</span></button>
-            <button id="viewer-live" class="primary" hidden><span lang="ko">실제 뷰어 열기</span><span lang="en">Open the real viewer</span></button>
+            <button id="viewer-live" class="primary" hidden><span lang="ko">뷰어 열기</span><span lang="en">Open the viewer</span></button>
           </div>
-          <p class="fine"><span lang="ko">아래는 앱의 실제 화면입니다.</span><span lang="en">These are the app's real screens.</span></p>
+          <p class="fine"><span lang="ko">아래는 뷰어 화면입니다.</span><span lang="en">These are screens of the viewer.</span></p>
         </div>
         <figure class="shot">
           <div class="tabs" id="viewer-tabs" role="tablist">
@@ -209,9 +209,9 @@
     <section class="slide" id="tasks" data-lay="wide" data-tick="23" data-focus="0,0,1536,960" data-veil>
       <div class="card wide">
         <div class="text">
-          <h2><span lang="ko">누가 무엇을 기다리는지 한눈에</span><span lang="en">See who is waiting on what</span></h2>
+          <h2><span lang="ko">업무 의존 관계</span><span lang="en">Task dependencies</span></h2>
           <p>
-            <span lang="ko">업무는 선행 관계로 이어집니다. 그래프에서 업무를 누르면 기다리는 일과 기다리게 하는 일이 강조되고, 남은 근거가 열립니다.</span>
+            <span lang="ko">업무는 선행 관계로 연결됩니다. 그래프에서 업무를 선택하면 선행 업무와 후속 업무가 강조되고, 작업 기록이 표시됩니다.</span>
             <span lang="en">Tasks are chained by prerequisites. Click one in the graph to highlight what it waits on and what waits on it, and to open the evidence on file.</span>
           </p>
           <ol class="spots" id="spots">
@@ -235,16 +235,16 @@
     <section class="slide" id="interview" data-lay="right" data-tick="24" data-focus="30,60,420,300">
       <div class="hole"></div>
       <div class="card">
-        <h2><span lang="ko">끝난 뒤에 당사자에게 묻습니다</span><span lang="en">Afterwards, ask the person</span></h2>
+        <h2><span lang="ko">사후 인터뷰</span><span lang="en">Post-run interview</span></h2>
         <p>
-          <span lang="ko">뷰어에서 사람을 고르고 인터뷰를 열면, 그 에이전트가 화면에 보이는 시점까지의 기억만으로 답합니다. 인터뷰는 실행 기록을 바꾸지 않고 실행 폴더에 저장됩니다.</span>
+          <span lang="ko">뷰어에서 에이전트를 선택하고 인터뷰를 열면, 화면에 표시된 시점까지의 기억만으로 응답합니다. 인터뷰는 실행 기록을 바꾸지 않고 실행 폴더에 저장됩니다.</span>
           <span lang="en">Pick someone in the viewer and open an interview. The agent answers with only the memories it had at the moment on screen. Interviews leave the run untouched and are saved in its folder.</span>
         </p>
         <div class="chat" id="chat">
           <div class="chat-head">
             <span class="ava" id="chat-ava"></span>
             <div><b id="chat-name"></b> <small id="chat-role"></small></div>
-            <span class="iv-tag"><span lang="ko">1일차 15:00까지의 기억으로 답해요</span><span lang="en">Answers from memories up to day 1 15:00</span></span>
+            <span class="iv-tag"><span lang="ko">1일차 15:00까지의 기억으로 답합니다</span><span lang="en">Answers from memories up to day 1 15:00</span></span>
           </div>
           <div class="chat-body">
             <p class="q" id="chat-q"></p>
@@ -255,7 +255,7 @@
         </div>
         <div class="row">
           <button id="chat-replay"><span lang="ko">다시 재생</span><span lang="en">Play again</span></button>
-          <button data-zoom-shot="interview"><span lang="ko">앱의 실제 화면</span><span lang="en">The real screen</span></button>
+          <button data-zoom-shot="interview"><span lang="ko">뷰어 화면</span><span lang="en">Viewer screen</span></button>
           <span class="fine"><span lang="ko">이 실행에 저장된 인터뷰 · gpt-6-luna</span><span lang="en">An interview saved in this run · gpt-6-luna</span></span>
         </div>
       </div>
@@ -265,9 +265,9 @@
     <section class="slide" id="create" data-lay="wide" data-tick="28" data-focus="0,0,1536,960" data-veil>
       <div class="card wide">
         <div class="text">
-          <h2><span lang="ko">말로 설명하면 시나리오가 됩니다</span><span lang="en">Describe it and it becomes a scenario</span></h2>
+          <h2><span lang="ko">시나리오 생성</span><span lang="en">Scenario generation</span></h2>
           <p>
-            <span lang="ko">회사와 실험 의도를 대화로 설명하면 초안을 만들고, 자동 검사를 통과할 때까지 고칩니다. 기존 시나리오를 baseline으로 두고 한 요인만 바꾼 비교군도 만듭니다.</span>
+            <span lang="ko">회사와 실험 의도를 입력하면 시나리오 초안을 작성하고 자동 검사를 통과할 때까지 수정합니다. 기존 시나리오를 baseline으로 두고 한 요인만 바꾼 비교군도 생성합니다.</span>
             <span lang="en">Describe the company and what you want to test. It drafts the scenario and revises it until the checks pass. It can also keep a scenario as the baseline and make a variant that differs in one factor.</span>
           </p>
           <ol class="flow" id="flow">
@@ -279,7 +279,7 @@
             <li class="sep" aria-hidden="true">→</li>
             <li><span lang="ko">수정</span><span lang="en">Edits</span></li>
           </ol>
-          <p class="label"><span lang="ko">비교 요인은 하나만</span><span lang="en">One factor per comparison</span></p>
+          <p class="label"><span lang="ko">비교당 한 요인</span><span lang="en">One factor per comparison</span></p>
           <div class="factors">
             <span><span lang="ko">조직 구조</span><span lang="en">structure</span></span>
             <span><span lang="ko">업무</span><span lang="en">work</span></span>
@@ -300,7 +300,7 @@
     <!-- 17:15 · everyone leaves through the lobby -->
     <section class="slide" id="leave" data-lay="left" data-tick="33" data-focus="704,32,320,440" data-quiet>
       <div class="card">
-        <h2><span lang="ko">퇴근합니다. 다음 하루는 직접 돌려 보세요</span><span lang="en">They head home. Run the next day yourself</span></h2>
+        <h2><span lang="ko">실행 방법</span><span lang="en">Running the simulator</span></h2>
         <div class="provs">
           <div class="prov"><b>Demo</b><small><span lang="ko">무료 · 규칙 응답</span><span lang="en">Free · scripted replies</span></small></div>
           <div class="prov"><b>OpenAI</b><small><span lang="ko">실제 API</span><span lang="en">Real API</span></small></div>
@@ -308,7 +308,7 @@
         </div>
         <div class="cmd">
           <code>scripts/app.sh</code>
-          <small><span lang="ko">앱 열기: 백엔드와 화면을 함께 띄웁니다</span><span lang="en">Open the app: backend and screens together</span></small>
+          <small><span lang="ko">백엔드와 뷰어를 함께 실행합니다</span><span lang="en">Starts the backend and the viewer together</span></small>
           <button data-copy="scripts/app.sh"><span lang="ko">복사</span><span lang="en">Copy</span></button>
         </div>
         <div class="cmd">
@@ -317,7 +317,7 @@
           <button data-copy="uv run conflict-sim --config-name company"><span lang="ko">복사</span><span lang="en">Copy</span></button>
         </div>
         <p class="fine">
-          <span lang="ko">실행할 때마다 events.jsonl, memory.sqlite, frames.jsonl, tape.sqlite가 남습니다. 그래서 언제든 되감고, 멈춘 곳에서 이어서 실행할 수 있습니다.</span>
+          <span lang="ko">실행할 때마다 events.jsonl, memory.sqlite, frames.jsonl, tape.sqlite가 남습니다. 이 기록으로 실행을 재생하거나 중단한 지점부터 이어서 실행할 수 있습니다.</span>
           <span lang="en">Every run leaves events.jsonl, memory.sqlite, frames.jsonl and tape.sqlite, so you can rewind it or resume it from where it stopped.</span>
         </p>
         <div class="goes" id="goes" hidden>
@@ -335,7 +335,7 @@
 
   <div id="hint" class="glass">
     <span class="talk">● <span lang="ko">대화</span><span lang="en">talk</span></span><span class="note">┄ ✉ <span lang="ko">메시지</span><span lang="en">message</span></span>
-    <span><span lang="ko">스크롤하거나 ↑ ↓ 키로 하루를 넘깁니다 · 지도의 사람을 눌러 보세요</span><span lang="en">scroll or press ↑ ↓ to move through the day · click anyone on the map</span></span>
+    <span><span lang="ko">스크롤하거나 ↑ ↓ 키로 하루를 넘깁니다 · 지도의 에이전트를 누르면 정보가 표시됩니다</span><span lang="en">scroll or press ↑ ↓ to move through the day · click anyone on the map</span></span>
   </div>
   <div id="prefs" class="glass pill">
     <div class="seg" role="group" aria-label="Language">
@@ -349,7 +349,7 @@
   <dialog id="zoom" aria-label="Screenshot"><img alt=""></dialog>
   <dialog id="live" aria-label="Viewer">
     <div class="live-head">
-      <strong><span lang="ko">실제 뷰어 · 이 기록의 리플레이</span><span lang="en">The real viewer · this recording's replay</span></strong>
+      <strong><span lang="ko">뷰어 · 이 기록의 리플레이</span><span lang="en">Viewer · this recording's replay</span></strong>
       <a id="live-tab" href="../view.html" target="_blank" rel="noopener"><span lang="ko">새 탭에서 열기</span><span lang="en">Open in a new tab</span></a>
       <button id="live-close"><span lang="ko">닫기</span><span lang="en">Close</span></button>
     </div>

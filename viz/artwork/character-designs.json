@@ -1,6 +1,6 @@
 {
   "generator": "built-in image_gen",
-  "reference": "../office-v1/characters-chibi-v2.png",
+  "reference": "characters-chibi-v2.png (first design sheet, in the git history)",
   "prompts": [
     {
       "id": "agent-0",

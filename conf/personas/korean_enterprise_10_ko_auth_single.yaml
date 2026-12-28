@@ -1,5 +1,5 @@
 # Approval-delegation experiment, condition S (single approver), 2026-11-19
-# (docs/research/approval_delegation_experiment_design.md §2.3). korean_enterprise_10_ko with
+# (docs/research/structural_intervention/design.md §2.3). korean_enterprise_10_ko with
 # only the authorities changed: HDS-001 alone approves and rejects every task scope
 # (cross_function); the leads keep the baseline's assign scopes and hold no approve/reject.
 # Everything else (people, reports_to, DISC, texts) is the baseline's.

@@ -1,4 +1,4 @@
-"""Repeatable C-16 runner for C-14 company presets and C-15 scenarios."""
+"""Repeatable runner for company presets and scenarios: dry runs, batches and resume."""
 
 import argparse
 import json
@@ -514,7 +514,7 @@ def _git_commit() -> str | None:
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Run or dry-run C-16 company experiments")
+    parser = argparse.ArgumentParser(description="Run or dry-run company experiments")
     names = (*all_scenarios(), "s0_smoke")
     parser.add_argument("scenario", nargs="?", choices=names)
     parser.add_argument(

@@ -1,4 +1,4 @@
-"""Bridge the locked C-14 company preset into the executable company-world engine."""
+"""Translate a validated company preset into the executable company-world engine."""
 
 import json
 from pathlib import Path
@@ -29,9 +29,9 @@ from .models import (
 from .usage_audit import traced
 
 CONF_DIR = Path(__file__).resolve().parents[2] / "conf"
-COMPANY_MAP = Path(__file__).parent / "maps" / "company_office.json"  # the C-14 office
+COMPANY_MAP = Path(__file__).parent / "maps" / "company_office.json"  # the company office
 
-# Derived from the locked C-14 Job/Authority table. A missing entry means the task completes
+# Derived from the preset's job and authority table. A missing entry means the task completes
 # without an authority gate; named reviewers still remain interaction and evidence dependencies.
 TASK_AUTHORITY_SCOPE = {
     "T03": "requirements",
@@ -217,7 +217,7 @@ def build_company_config(
     *,
     backend: Literal["demo", "openai", "claude"] = "demo",
 ) -> Config:
-    """Compose C-14 once, then add only C-15 runtime/scenario assumptions."""
+    """Compose the company preset, then add only the scenario and runtime settings."""
     scenario = load_c15_scenario(scenario_name)
     return build_config(scenario, load_company_preset(scenario.preset), backend=backend)
 
@@ -381,8 +381,8 @@ def build_config(
         random_seed=scenario.seed,
         workers=4,
         relation_appraisal=scenario.relation_appraisal,
-        # Twenty people in one office observe each other constantly: at the default 150 the
-        # C-16 run reflected 487 times (4 calls x 100 records each), most of its input tokens.
+        # Twenty people in one office observe each other constantly: at the default 150 a
+        # 20-agent run reflected 487 times (4 calls x 100 records each), most of its input tokens.
         stall_recheck_ticks=4,
         break_recovery=0.06,  # three times the passive decay: a break is worth taking
         memory=MemoryConfig(reflect_threshold=400, reflect_questions=2, reflect_window=50),
@@ -442,7 +442,7 @@ def _project_tasks(agents, projects: list[Project]) -> list[TaskSpec]:
 
 
 def apply_initial_relationships(agents) -> None:
-    """Load the symmetric C-14 baseline; no pair starts hostile or aggrieved. A smaller
+    """Load the symmetric initial relationships; no pair starts hostile or aggrieved. A smaller
     preset keeps the pairs among its agents."""
     path = CONF_DIR / "relations" / "hds_initial.yaml"
     with path.open(encoding="utf-8") as handle:

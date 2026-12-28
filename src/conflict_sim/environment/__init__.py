@@ -124,7 +124,7 @@ class Environment:
                         return "cross-team help requires a matching task skill; contact both leads"
         if action.task in org.tasks and not org.arrived(org.tasks[action.task]):
             return f"unknown task {action.task}"  # work nobody knows of yet
-        # A place on any kind means "go there first"; moving costs no tick (plan §1-1).
+        # A place on any kind means "go there first"; moving costs no tick.
         if action.place is not None:
             if action.place not in office.places:
                 return f"unknown place {action.place}"

@@ -378,20 +378,20 @@
   // ---- 09:30 conditions: each lever is a scenario; the pin marks where it would bite ----
   const LEVERS = [
     { box: [30, 60, 460, 300], pin: [216, 150],
-      pinKo: 'T06 API 계약이 늦어지면 T08 웹·모바일 구현이 기다립니다', pinEn: 'When T06 API contract slips, T08 Web & mobile build waits',
-      ko: '선행 업무가 실패한 것이 모두에게 보일 때, 뒤 단계의 조율은 어떻게 달라지는가?',
+      pinKo: 'T06 API 계약이 지연되면 T08 웹·모바일 구현을 시작할 수 없습니다', pinEn: 'When T06 API contract slips, T08 Web & mobile build waits',
+      ko: '연구 질문: 선행 업무 실패가 모두에게 공개될 때 후속 단계의 조율 변화',
       en: 'How does a transparent prerequisite failure alter downstream coordination?' },
     { box: [32, 32, 640, 416], pin: [352, 262],
       pinKo: '출시 마감이 앞당겨집니다', pinEn: 'The release deadline moves earlier',
-      ko: '출시 마감이 앞당겨지면 업무량과 조율은 어떻게 달라지는가?',
+      ko: '연구 질문: 출시 마감 단축에 따른 업무량과 조율의 변화',
       en: 'How does an earlier release deadline alter workload and coordination?' },
     { box: [1056, 32, 448, 416], pin: [1280, 180], hatch: 2,
       pinKo: '회의실을 한동안 쓸 수 없습니다', pinEn: 'The meeting room is unavailable for a while',
-      ko: '회의실을 잠시 쓸 수 없게 되면 팀 사이 조율은 어떻게 달라지는가?',
+      ko: '연구 질문: 회의실 사용 중단에 따른 부서 간 조율의 변화',
       en: 'How does a temporary meeting-room loss alter cross-functional coordination?' },
     { box: [1030, 80, 320, 240], pin: [1176, 150],
       pinKo: '평가 권한은 김민재에게 있고, 승진 자리는 부족합니다', pinEn: 'Kim Minjae holds the evaluations, and promotion slots are scarce',
-      ko: '승진 자리가 부족하면 근거와 공로를 둘러싼 대화는 어떻게 달라지는가?',
+      ko: '연구 질문: 승진 자리 부족에 따른 근거·공로 관련 대화의 변화',
       en: 'How does promotion scarcity alter evidence and credit interactions?' },
   ];
   let leverAt = 0;
@@ -477,16 +477,16 @@
   const FOCUS = R.places.findIndex(p => p[0] === 'focus_room');
   const spotOf = (t, i) => ({ x: R.frames[t][1][i][0], y: R.frames[t][1][i][1] });
   const VERDICT = {
-    idle: ['', '행동을 고르면 여기에 환경의 판정이 나옵니다.', 'Pick an action and the environment\'s verdict appears here.'],
-    work: ['ok', '<code>work</code> → T08 웹·모바일 구현. 사무실은 일할 수 있는 곳이라 받아들여집니다.',
+    idle: ['', '행동을 선택하면 환경의 검사 결과가 표시됩니다.', 'Pick an action and the environment\'s verdict appears here.'],
+    work: ['ok', '<code>work</code> → T08 웹·모바일 구현. 사무실은 업무 가능 장소이므로 허용됩니다.',
       '<code>work</code> → T08 Web & mobile build. The Office is a place for work, so it is accepted.'],
-    rest: ['ok', '<code>rest</code> @ pantry. 쉬는 곳에서 쉬면 스트레스가 더 내려갑니다.',
+    rest: ['ok', '<code>rest</code> @ pantry. 휴게 장소에서는 스트레스가 더 많이 회복됩니다.',
       '<code>rest</code> @ pantry. Resting in a break place brings stress down further.'],
-    focus: ['no', '거절: <code>focus_room is full</code>. 집중실은 2/2입니다. 이유를 읽고 다시 고릅니다.',
+    focus: ['no', '거부: <code>focus_room is full</code>. 집중실은 2/2입니다. 사유를 확인하고 다시 선택합니다.',
       'Rejected: <code>focus_room is full</code>. The Focus Room is at 2/2. She reads the reason and chooses again.'],
     talk: ['ok', '<code>talk</code> → 이도윤. 대화는 같은 방에 있는 사람과만 열립니다.',
       '<code>talk</code> → Lee Doyun. A talk opens only with someone in the same room.'],
-    message: ['ok', '<code>message</code> → 윤지호. 메시지는 어디서든 보내고, 받는 사람의 다음 View에 들어갑니다.',
+    message: ['ok', '<code>message</code> → 윤지호. 메시지는 장소와 관계없이 전달되며 수신자의 다음 View에 포함됩니다.',
       '<code>message</code> → Yoon Jiho. A message goes from anywhere and lands in the recipient\'s next View.'],
   };
   let acted = 'idle';

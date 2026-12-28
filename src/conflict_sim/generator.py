@@ -43,7 +43,7 @@ TRIM_MARK = "…(trimmed "
 BASELINE_ALONE = "baseline만 바뀌었어요 — 비교군과 다른 점에 나타나요"
 
 WRITING_GUIDE = (
-    Path(__file__).resolve().parents[2] / "docs" / "scenario-writing-guide.md"
+    Path(__file__).resolve().parents[2] / "docs" / "scenario_writing_guide.md"
 ).read_text("utf-8")
 with (CONF_DIR / "environment" / "office" / f"{OFFICE}.yaml").open(encoding="utf-8") as _handle:
     OFFICE_PLACES = [place["id"] for place in yaml.safe_load(_handle)["places"]]
@@ -405,7 +405,7 @@ def _check_measures(version: Version, experiment: Experiment) -> None:
 
 
 def _link(draft: dict, role: str, experiment_id: str, baseline: str) -> Experiment:
-    """The experiment block a saved scenario carries, which links it to its pair (spec §6)."""
+    """The experiment block a saved scenario carries, which links it to its pair."""
     try:
         return Experiment.model_validate({
             **(draft["experiment"] or {}),

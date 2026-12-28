@@ -310,7 +310,7 @@ class Session:
 
     def _take_turn(self, tick: int) -> bool:
         """Everyone speaks once, in order, with no judgement whether to (a meeting
-        where each lead must report; the C-16 meeting with a gate had no contribution at all)."""
+        where each lead must report; a meeting with a gate had no contribution at all)."""
         if self.turn_cursor >= len(self.participants):
             return False
         participant = self.participants[self.turn_cursor]
@@ -427,7 +427,7 @@ class Session:
         return True
 
     def outcomes(self) -> dict[str, Outcome]:
-        """Session facts per participant, rule-based (plan §1-7): every generated post aimed at
+        """Session facts per participant, rule-based: every generated post aimed at
         them, weighed by their own appraisal of it — the valence and arousal of the first judgement
         they made after it. (The author's own valence used to stand in, so an anxious Blake lowered
         Erin's view of Blake.) A post they never judged afterwards counts for nothing. Refusals,

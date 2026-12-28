@@ -2,7 +2,7 @@
 version: intervention_only_redesign_v25_offline
 baseline_config_sha256: 6380fc251b7564e26a7e3cdcf7ffae4eeb33dc5fc7f9c38de7d901a4bd8c8fbd
 source_checkpoint_sha256: 709cc3097b5c9647cbd105d4963c10e6c5839d248830a68ead389d341e9d4b56
-source_checkpoint: /Users/user/.codex/visualizations/2026/11/06/01a1b1bc-4538-7d61-af9f-427433c38b59/ConflictDynamics/runs/autonomous-interventions-20261227/bridge/FINAL.json
+source_checkpoint: runs/autonomous-interventions-20261227/bridge/FINAL.json
 start_tick: 60
 end_tick_exclusive: 76
 primary_end_exclusive: 72

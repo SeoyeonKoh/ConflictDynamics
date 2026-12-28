@@ -332,7 +332,7 @@ def test_embed_without_a_model_fails_before_any_call():
     assert requests == []
 
 
-# --- embedding cache (B-8) ---
+# --- embedding cache ---
 
 
 class CountingEmbeds:

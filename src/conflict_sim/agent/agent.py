@@ -49,7 +49,7 @@ ASKED_KEPT = 12  # recent questions shown back as "asked_before"
 REPLAN_COOLDOWN = 4  # ticks between event-driven re-plans: a burst of changes re-plans once
 OWN_ROLES = ("owner", "contributor", "helper")  # the tasks I work on myself
 RECENT_KEPT = 6  # my last actions shown back as "recent_actions"; a repeated one counts once
-# C-16 day 1 (2026-10-02): HDS-006 planned lunch t49-53 for t50-53 twice and paused the run.
+# In a 20-agent run an agent planned lunch t49-53 for t50-53 twice, which paused the run.
 LUNCH_SNAP_TICKS = 2
 
 # One line per kind, in every plan and act prompt. The first real-API day (2026-09-21) put task
@@ -213,7 +213,7 @@ _SPOKEN = {"talk", "message", "gossip", "report", "evaluate"}
 # t37-t47 and moved every tick).
 _ONCE = _SPOKEN | {"move"}
 # A refusal or public rebuttal is a social event, not a glance: weightier than an observation
-# (importance 3) and as negative as an `annoyed` face. Not in plan §2-6; fixed here.
+# (importance 3) and as negative as an `annoyed` face. A fixed value.
 GRIEVANCE_IMPORTANCE = 5
 # A refusal is remembered above routine records, so it is recalled beside the decision it undid:
 # a probe found "I chose to work P1-client. Its prerequisites are in" recalled, the refusal not.
@@ -224,7 +224,7 @@ GRIEVANCE_VALENCE = -0.5
 RETURNED_IMPORTANCE = 7
 # While working a task that is free, messages wait: the inbox wakes the LLM at most once per this
 # many ticks (real-day9: Alex answered Erin's checkpoint demands every tick and spec sat at 1/3).
-# Not in plan §2-6; fixed here.
+# A fixed value.
 FOCUS_REPLY_TICKS = 4
 
 
@@ -308,7 +308,7 @@ class Agent:
 
     def _system(self, instructions: str) -> str:
         # Layered for OpenAI's prompt cache, which reuses a byte-identical prefix of 1,024+
-        # tokens (the C-16 run had under 1% cached): what every agent shares (the office
+        # tokens (under 1% was cached without this): what every agent shares (the office
         # norms), then this kind of call's instructions, then who I am. All that changes tick
         # to tick goes in the user message (`_base_payload` puts its fixed fields first).
         parts = [self._shared_system()] if self._shared_system() else []
@@ -620,7 +620,7 @@ class Agent:
     def replan_reason(self, view: View, tick: int) -> str | None:
         """Why to re-plan the rest of today now, or None: once after lunch, and when my work has
         changed since I planned (a new task, one I can now work on, one returned to me), at most
-        every REPLAN_COOLDOWN ticks. The morning plan went stale by the afternoon (C-16)."""
+        every REPLAN_COOLDOWN ticks. A morning plan is out of date by the afternoon."""
         if view.phase not in ("morning", "afternoon") or self._left == view.day:
             return None
         if view.phase == "afternoon" and self._afternoon_day != view.day:
@@ -689,7 +689,7 @@ class Agent:
     def perceive(self, view: View, tick: int) -> list[MemoryRecord]:
         """Record what is in front of me — faces and messages — at the fixed observation cost.
 
-        A neutral face shows nothing (plan §1-16), so it leaves no record; otherwise six people in
+        A neutral face shows nothing, so it leaves no record; otherwise six people in
         one office would pile up importance every tick and trip reflections over nothing.
         """
         importance = self.config.memory.observation_importance
@@ -940,7 +940,7 @@ class Agent:
                     break
 
     def _note_question(self, action: Action, view: View, tick: int) -> None:
-        """Remember who I asked about which tasks (C-16: the same evidence asked for 300 times)."""
+        """Remember who I asked about which tasks (or the same question repeats)."""
         if action.kind not in ("message", "talk", "chat") or not action.text:
             return
         ids = {t.id for t in view.tasks} | {b.waiting_on for b in view.blocked}
@@ -994,7 +994,7 @@ class Agent:
             or view.inbox
             or view.rejected
             or view.unanswered
-            # lifecycle, not status: an overdue task still waits for review (C-16 deadlock)
+            # lifecycle, not status: an overdue task still waits for review (otherwise a deadlock)
             or any(task.lifecycle == "review" and task.can_approve for task in view.tasks)
             or any(task.role == "assigner" for task in view.tasks)  # nobody owns it: hand it out
             or offers
@@ -1041,7 +1041,7 @@ class Agent:
         if item is not None and any(item is s for s in self._spent) and view.workable:
             # What a spoken block leaves over goes to free work before rest. Only tasks the
             # environment would let me work on: a reviewer's "Back to T03" was refused 18 times
-            # (C-16).
+            # in one run.
             task = view.workable[0]
             item = PlanItem(kind="work", task=task, until=item.until, text=f"Back to {task}.")
         return item
@@ -1062,7 +1062,7 @@ class Agent:
         self, item: PlanItem | None, view: View, waiting: set[str], tick: int
     ) -> tuple[PlanItem | None, bool]:
         """A block whose task waits on a prerequisite is judged every `stall_recheck_ticks`; in
-        between, free work or rest fills it (C-16: 234 judged rests while blocked). Returns the
+        between, free work or rest fills it (one run judged 234 such rests). Returns the
         block to follow and whether it is to be judged now."""
         if item is None or item.task is None or item.task not in waiting:
             return item, False

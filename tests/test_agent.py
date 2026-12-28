@@ -669,7 +669,7 @@ def test_a_plan_that_eats_outside_lunch_is_asked_for_again():
 
 
 def test_an_eat_block_a_tick_off_lunch_is_snapped_onto_it_without_asking_again():
-    """C-16 day 1: lunch t49-53 for t50-53, twice, paused a 20-agent run."""
+    """Regression: lunch t49-53 for t50-53, twice, paused a 20-agent run."""
     early = {
         "plan": [
             {"kind": "work", "task": "api", "until": 15, "text": "Build."},
@@ -802,7 +802,7 @@ def test_a_conversation_nobody_else_spoke_in_needs_no_appraisal():
 
 
 def test_an_overdue_task_waiting_for_my_review_still_asks_for_a_judgement():
-    """C-16: T03 went overdue in review; status "overdue" hid it and nobody ever approved."""
+    """Regression: T03 went overdue in review; status "overdue" hid it and nobody ever approved."""
     llm = FakeLLM(action_json(kind="approve", task="spec"))
     agent = make_agent(llm)
     agent.plan = [PlanItem(kind="work", task="api", until=20, text="Build.")]
@@ -816,7 +816,7 @@ def test_an_overdue_task_waiting_for_my_review_still_asks_for_a_judgement():
 
 
 def test_spare_ticks_go_to_my_own_work_never_to_a_task_i_only_review():
-    """C-16: a reviewer's "Back to T03" was refused 18 times, and it then believed it did T03."""
+    """Regression: "Back to T03" by a reviewer was refused 18 times and then believed done."""
     agent = make_agent(FakeLLM(action_json()))
     agent.plan = [PlanItem(kind="talk", targets=["A"], until=20, text="Sync.")]
     agent._spent = [agent.plan[0]]
@@ -839,7 +839,7 @@ def test_a_request_for_help_is_judged_once_by_someone_with_nothing_to_do():
 
 
 def test_a_blocked_plan_block_is_judged_only_every_stall_recheck_ticks():
-    """C-16: 234 judged rests while plan blocks waited on prerequisites."""
+    """Regression: 234 judged rests while plan blocks waited on prerequisites."""
     llm = FakeLLM(action_json())
     agent = make_agent(llm, stall_recheck_ticks=4)
     agent.plan = [PlanItem(kind="work", task="api", until=20, text="Build.")]
@@ -849,7 +849,7 @@ def test_a_blocked_plan_block_is_judged_only_every_stall_recheck_ticks():
 
 
 def test_a_question_is_remembered_with_its_reply_and_shown_back():
-    """C-16: finished work was questioned ~300 times; asked_before shows what was already asked."""
+    """Regression: finished work was questioned ~300 times; asked_before shows past questions."""
     llm = FakeLLM(action_json(kind="message", target="A", text="Any evidence for api?"))
     agent = make_agent(llm)
     agent.plan = []

@@ -5,7 +5,7 @@ import { place } from './i18n';
 import { props, Walkways, type Point, type TiledObject } from './walkways';
 
 const ASSETS = '/assets/';
-// Emoji text until the Twemoji sheet (plan §1-13); the engine sends labels, never glyphs.
+// Emoji text; the engine sends labels, never glyphs.
 const FACE: Record<string, string> = {
   neutral: '😐', pleased: '🙂', amused: '😄', surprised: '😮',
   tired: '😩', anxious: '😰', annoyed: '😒', angry: '😠',

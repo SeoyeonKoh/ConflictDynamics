@@ -1,4 +1,4 @@
-"""Durable overnight orchestration over the existing company and checkpoint runners."""
+"""Resumable orchestration of unattended batches over the company and checkpoint runners."""
 
 from __future__ import annotations
 

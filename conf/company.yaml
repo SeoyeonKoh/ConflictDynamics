@@ -21,7 +21,7 @@ relation_appraisal: llm  # session end: llm = each participant appraises the oth
 memory:
   alpha_mood: 0  # The one experimental variable; the rest keep their models.py defaults.
 
-# OpenAI 실행 시 사용할 모델. demo 모드에서는 호출하지 않습니다.
+# OpenAI 실행 시 사용할 모델. demo 모드에서는 호출하지 않는다.
 model_decide: gpt-6-luna
 model_speak: gpt-6-luna
 model_embed: text-embedding-3-small

@@ -473,7 +473,7 @@ conflict_events:
   - rationale_and_repair
 engine_handoff:
   current_config_compatible: true
-  reason: C-13 now translates this locked research preset into the executable company-world Config.
+  reason: The company adapter translates this preset into the executable company-world Config.
   required_capabilities:
   - twenty_agent_registry_or_active_subset_sampling
   - scoped_authority_actions

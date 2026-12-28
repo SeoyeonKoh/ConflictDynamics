@@ -1,4 +1,4 @@
-/* The menu page and its dialogs (docs/superpowers/specs/2026-11-03-viz-main-menu/*.html).
+/* The menu page and its dialogs (docs/archive/feature_design/specs/2026-11-03-viz-main-menu/*.html).
    Tokens, glass, buttons, fields, segmented controls and chips come from style.css. */
 body.menu-page { overflow-x: hidden; overflow-y: auto; min-height: 100%; background: var(--parchment); }
 .home { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 18px 0 64px; }

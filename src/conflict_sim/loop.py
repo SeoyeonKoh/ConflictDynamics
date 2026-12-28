@@ -1,4 +1,4 @@
-"""The tick loop (plan §1-17): phases, views, actions, sessions, embeddings, end-of-tick writes.
+"""The tick loop: phases, views, actions, sessions, embeddings, end-of-tick writes.
 
 The loop is the only place that touches both `environment/` and `agent/`, the only thing that
 creates or ends sessions, and the only writer of events and memory rows — it streams them to the
@@ -124,14 +124,14 @@ class Loop:
         self.env.org.evaluation_season = self.cfg.scenario.evaluation_season
         self.env.org.promotion_slots = self.cfg.scenario.promotion_slots
         # Judgements are independent per agent and run in parallel; applying them is sequential,
-        # in config order, so a run is reproducible whatever the thread timing (plan §1-10).
+        # in config order, so a run is reproducible whatever the thread timing.
         self.pool = ThreadPoolExecutor(self.cfg.workers) if self.cfg.workers > 1 else None
 
     def _judge(self, jobs: list[Callable[[], T]], *, warm: bool = False) -> list[T]:
         """The jobs' results in order; in parallel when there is a pool. `warm` runs the first
         job alone before the rest: everyone's prompt opens with the same long prefix, and the
         provider caches it only once a call has finished, so a burst of parallel calls on a cold
-        cache all pay full price (the morning plans: 32 of 48 uncached in the C-16 pilot)."""
+        cache all pay full price (the morning plans: 32 of 48 uncached in one pilot)."""
         if self.pool is None:
             return [job() for job in jobs]
         first = [copy_context().run(jobs[0])] if warm and len(jobs) > 1 else []
@@ -1365,7 +1365,7 @@ class Loop:
             self._send(agent, note, tick, day)  # the rest is said in writing
             return None
         if action.kind == "chat":
-            # Plan §1-7 would answer a busy partner asynchronously; a `chat` carries no text, so
+            # A busy partner cannot answer asynchronously: a `chat` carries no text, so
             # the loop refuses it and the agent can `message` next tick instead.
             target = action.target
             sid = self._dm_id(name, target, day)

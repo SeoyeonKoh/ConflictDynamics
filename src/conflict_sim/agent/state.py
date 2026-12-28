@@ -1,6 +1,6 @@
 """Mutable internal state: stress, mood, the face shown, and one Relationship per other agent.
 
-The numeric rules of plan §1-7 live here; sessions only report facts (`Outcome`) and the loop
+The numeric rules live here; sessions only report facts (`Outcome`) and the loop
 calls `end_tick`. Nothing outside `agent/` writes these fields.
 """
 
@@ -87,8 +87,8 @@ class AgentState:
     ) -> None:
         """Apply observable work and evaluation pressure, otherwise recover, then update mood.
 
-        The pressure coefficients come from the locked company-world plan. Overtime is recorded
-        even when its intentionally undecided coefficient is left as ``None``.
+        The pressure coefficients come from docs/archive/company_world_design.md. Overtime is
+        recorded even when its intentionally undecided coefficient is left as ``None``.
         """
         self.workload = workload
         if evaluation_season:

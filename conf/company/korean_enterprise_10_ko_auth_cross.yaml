@@ -1,6 +1,6 @@
 # @package _global_
 # Approval-delegation experiment, condition M (multiple, crossed approvers), 2026-11-19
-# (docs/research/approval_delegation_experiment_design.md §2.3). korean_enterprise_10_ko with
+# (docs/research/structural_intervention/design.md §2.3). korean_enterprise_10_ko with
 # only the authorities changed: every scope has two or more lead approvers, and the baseline's
 # gaps (deployment_checklist, launch_plan, project) are filled, so no lead's own work climbs to
 # HDS-001; HDS-001 keeps release and evaluate. Assign scopes as in the baseline.

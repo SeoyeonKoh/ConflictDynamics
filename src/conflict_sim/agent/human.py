@@ -6,7 +6,7 @@ The engine runs on ids. This layer turns an agent's view into narrative with peo
 task titles, lets the model choose from those names and titles, and maps the choice back to ids.
 Only what the person has seen, been told or done is rendered: no one else's task state or
 progress, no draft still in review. Probes against the engine's JSON prompts are in
-`docs/agent-context-research.md` (2026-10-08).
+`docs/research/literature/agent_context.md` (2026-10-08).
 
 The words are the company's language (`language` in the scenario): human_ko.py for Korean,
 human_en.py for any other, which also asks for speech in that language. This module is the logic

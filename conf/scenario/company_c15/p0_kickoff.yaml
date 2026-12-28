@@ -1,6 +1,6 @@
-# Temporary (2026-10-03): a kickoff-driven project to try meetings that matter. Personas,
-# organization, authority, office and the task DAG stay C-14's; five first-wave tasks start with
-# no owner, and scheduled meetings make every lead speak in turn. To be discussed with the team.
+# A kickoff-driven project for testing meetings that assign work. Personas, organization,
+# authority, office and the task DAG are those of the 20-agent preset; five first-wave tasks start with
+# no owner, and scheduled meetings make every lead speak in turn.
 extends: s0_baseline
 id: p0_kickoff
 research_question: Do meetings that hand out work and share results change coordination and conflict?

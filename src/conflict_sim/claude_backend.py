@@ -3,8 +3,8 @@
 Each `complete` is one `query()`: one CLI process with no tools, no settings, no MCP servers, no
 skills or saved session, in an empty temporary directory. The SDK has no embeddings; an embedding
 function is injected instead (`local_embed.LocalEmbedder` or an OpenAI backend's `embed`).
-Findings behind the choices here: docs/superpowers/specs/2026-11-10-claude-subscription-route/
-spike-results.md.
+The measurements behind these choices are in
+docs/archive/feature_design/specs/2026-11-10-claude-subscription-route/spike-results.md.
 """
 
 import asyncio

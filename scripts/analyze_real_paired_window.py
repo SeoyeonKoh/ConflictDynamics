@@ -171,7 +171,7 @@ output = {
     ),
 }
 (root / "COMPARISON.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")
-(r / "docs/research/v20_real_llm_comparison.json").write_text(
+(r / "docs/research/baseline/v20_results.json").write_text(
     json.dumps(output, ensure_ascii=False, indent=2) + "\n"
 )
 lines = []

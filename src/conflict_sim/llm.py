@@ -53,7 +53,7 @@ def _sleep(seconds: float, stop: "threading.Event | None") -> None:
         raise CallStopped()
 
 
-# C-16 (2026-10-02): 20 agents ran over the 200k tokens/minute limit for minutes at a time.
+# Twenty agents can exceed a 200k tokens/minute limit for minutes at a time.
 RATE_LIMIT_WAITS = 12  # attempts after the SDK's own retries, about ten minutes in all
 RATE_LIMIT_SECONDS = 30.0  # when the response names no reset time
 # Flex processing (service_tier="flex", half price) answers more slowly and now and then with
@@ -518,7 +518,7 @@ def _lock_for(path: Path) -> threading.Lock:
 class EmbedCache:
     """`embed` answered from an on-disk table when the model and text were seen before.
 
-    Only embeddings are cached (plan §1-10): a `temperature 0.8` completion cached across runs
+    Only embeddings are cached: a `temperature 0.8` completion cached across runs
     would turn "3 runs per condition" into one run.
     """
 

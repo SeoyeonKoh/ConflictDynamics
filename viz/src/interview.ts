@@ -1,5 +1,5 @@
 // Post-run interview: ask one agent, at the tick on screen, what it knew then
-// (spec docs/superpowers/specs/2026-11-03-agent-interview-design.md, mockup interview.html).
+// (spec docs/archive/feature_design/specs/2026-11-03-agent-interview-design.md, mockup interview.html).
 import { t } from './i18n';
 import { paidTag } from './ui';
 

@@ -25,7 +25,7 @@ for (const record of records) {
   args.push('-filter', 'point', '-resize', '200%', resolve(directory, record.id + '.png'));
   execFileSync('magick', args);
 }
-const designs = JSON.parse(readFileSync(resolve(root, 'public/assets/characters-v3/prompts.json')));
+const designs = JSON.parse(readFileSync(resolve(root, 'artwork/character-designs.json')));
 designs.generator = 'built-in image generation tool; no imagegen skill';
 designs.version = 4;
 designs.export = '2x nearest-neighbor; native generated originals in viz/artwork/pixel-v4';

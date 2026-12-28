@@ -222,7 +222,7 @@ class CompanyPreset(ValidatedModel):
                     f"A generated company has at most {MAX_GENERATED_DEPARTMENTS} departments"
                 )
         elif len(agents) not in (20, 10):  # 10: a cut of the 20 for repeated tests
-            raise ValueError("A company preset has 20 agents (C-14), or 10 cut from them")
+            raise ValueError("A company preset has 20 agents, or 10 cut from them")
         if len(id_set) != len(ids):
             raise ValueError("Agent IDs must be unique")
         if len({agent.name.casefold() for agent in agents}) != len(agents):
@@ -234,7 +234,7 @@ class CompanyPreset(ValidatedModel):
         locked = {"D": 5, "i": 5, "S": 5, "C": 5}
         counts = self.personas.disc_policy.target_counts
         if not self.generated and len(agents) == 20 and counts != locked:
-            raise ValueError("The locked C-14 baseline requires DISC D/i/S/C = 5/5/5/5")
+            raise ValueError("The company preset requires DISC D/i/S/C = 5/5/5/5")
         if self.personas.project != org.project.name:
             raise ValueError("Persona and organization project names must match")
         if "samsung" in org.organization.name.casefold():
@@ -301,7 +301,7 @@ class CompanyPreset(ValidatedModel):
             if not tasks:
                 raise ValueError("A generated company needs at least one workflow task")
         elif len(tasks) != 15:
-            raise ValueError("C-14 requires exactly 15 workflow tasks")
+            raise ValueError("A company preset requires exactly 15 workflow tasks")
         task_ids = [task.id for task in tasks]
         if len(task_ids) != len(set(task_ids)):
             raise ValueError("Task IDs must be unique")
@@ -345,9 +345,9 @@ class CompanyPreset(ValidatedModel):
                 raise ValueError("Conflict event IDs must be unique")
         else:
             if len(event_ids) != 10 or len(set(event_ids)) != 10:
-                raise ValueError("C-14 requires ten unique conflict event definitions")
+                raise ValueError("A company preset requires ten unique conflict event definitions")
             if event_types != EXPECTED_CONFLICT_EVENTS:
-                raise ValueError("Conflict events do not match the locked C-14 taxonomy")
+                raise ValueError("Conflict events do not match the conflict event taxonomy")
         if len({place.id for place in self.environment.office.places}) != len(
             self.environment.office.places
         ):
@@ -365,7 +365,7 @@ def load_company_preset(name: str = "large_korean_enterprise_20") -> CompanyPres
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Validate a composed C-14 company preset")
+    parser = argparse.ArgumentParser(description="Validate a composed company preset")
     parser.add_argument("preset", nargs="?", default="large_korean_enterprise_20")
     args = parser.parse_args()
     preset = load_company_preset(args.preset)

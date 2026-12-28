@@ -1,21 +1,17 @@
-# Company viewer protocol — B-9
+# Company viewer
 
-Animated character assets: [20-character gallery](public/assets/characters-v3/preview.html),
-[manifest and Phaser integration](public/assets/characters-v3/README.md). Each appearance has
-idle, walk, sit and talk clips. These are front-facing animations; engine action-to-clip wiring
-remains part of the B-10 viewer.
-
-B-9 provides the Python transport and TypeScript message declarations. B-10 is the live Phaser
-viewer below; replay is B-11.
+A Phaser viewer for live and recorded company runs, and the message protocol between the Python
+engine and the viewer. The character sheets (`characters-v5`) have idle, walk, sit and talk clips
+per character; the office is drawn from `office-v3`.
 
 ```bash
 uv run conflict-server                 # the viewer's API (runs, scenarios, settings, live runs)
-cd viz && npm install && npm run dev   # http://localhost:5173 — the menu; /view.html is the viewer
+cd viz && npm install && npm run dev   # http://localhost:5173: the menu; /view.html is the viewer
 uv run conflict-sim --config-name company live=true stream_paused=true   # a CLI live run:
                                        # /view.html?ws=ws://127.0.0.1:8765
 ```
 
-Pages (2026-11): `index.html` is the menu (`src/menu.ts`: live setup, replay picker, settings;
+Pages: `index.html` is the menu (`src/menu.ts`: live setup, replay picker, settings;
 `#settings`, `#replay`, `#live` open a dialog), `view.html` the viewer. `?live=<id>` attaches to a
 run `conflict-server` started; `&tab=conversations` opens the conversation tab. UI words come from
 `src/i18n.ts` (ko/en), theme from `src/prefs.ts` (light/dark/system, per browser).
@@ -29,7 +25,7 @@ each slide names its tick (`data-tick`) and what the camera frames (`data-focus`
 preferences, also opens straight from `file://`, and when the app serves it, links into the menu
 and opens the real viewer on that run.
 
-Interview (`src/interview.ts`): the inspect panel's "💬 Interview" opens a chat sheet over the side
+Interview (`src/interview.ts`): the inspect panel's "Interview" opens a chat sheet over the side
 panel; the agent answers from what it knew at the frame on screen. API: `GET/POST
 /api/runs/<run>/interviews`, `GET …/interviews/<id>`, `POST …/interviews/<id>/ask`
 (src/conflict_sim/interview.py, server.py). `&interview=<agent>` opens one on a replay.
@@ -42,12 +38,12 @@ tick, so only agents inspected live have panels.
 The side panel's Relations tab draws everyone's directed relations (A → B, how A sees B; green
 positive, red negative, thicker is stronger) at the tick on screen. They are rebuilt from outcome
 events, adding each `relation_delta` and clamping to [-1, 1], which reproduces the engine's values
-exactly (checked against real-day10's final inspect panels); clicking a person inspects them.
+exactly (checked against the final inspect panels of a recorded run); clicking a person inspects them.
 
 The Tasks tab groups tasks by department project (the core release first) with a filter
-(open · review · blocked · overdue · done). Clicking a task shows the evidence on file — the
+(open · review · blocked · overdue · done). Clicking a task shows the evidence on file (the
 engine's `Org.record` sent as `task.record`: who worked how many ticks, started → review → done,
-approver and note, returns, the owner's summary — and its prerequisites. A task that produces a
+approver and note, returns, the owner's summary) and its prerequisites. A task that produces a
 document shows it open, under its expected form and review criteria (`deliverable`, `criteria`);
 its row carries a `doc` tag (filled once written) and the `docs` filter lists them all. "Dependency graph" opens a full-window DAG: one lane per project, columns by
 longest prerequisite chain, colour by state, a progress bar per task; clicking a task highlights
@@ -57,19 +53,19 @@ tick on screen from the run's `events.jsonl`: accepted work, review/approved/rev
 the approve/reject note, summaries and documents. URL parameters: `&graph` opens the graph,
 `&task=<id>` a task's evidence, `&tick=<n>` starts a replay at that tick.
 
-Replay (B-11): the menu's replay picker lists every run under `runs/`; `/view.html?replay=real-day8`
-plays one. `conflict-server` serves only `.jsonl` files from `runs/` (`GET /runs/<path>`). `src/replay.ts` answers the same controls as the socket — pause,
-resume, step, speed (ticks per second), inspect — so HUD and scene have no replay branch; the
+Replay: the menu's replay picker lists every run under `runs/`; `/view.html?replay=<run>`
+plays one. `conflict-server` serves only `.jsonl` files from `runs/` (`GET /runs/<path>`). `src/replay.ts` answers the same controls as the socket (pause,
+resume, step, speed in ticks per second, inspect), so HUD and scene have no replay branch; the
 slider in the bar scrubs. Stepping forward applies one tick and walks; a jump rebuilds World from
 hello and snaps. Inspect uses `inspect.jsonl` (last line per agent with `tick <= t`). Journals
 recorded before one-tick sessions entered frames show no talk rings.
 
 The viewer draws the office from hello's `map_data`: each place's `floor` property picks a floor
-texture and the `furniture` object layer places `office-v1/furniture` frames (Tiled rectangles,
+texture and the `furniture` object layer places `office-v3` furniture frames (Tiled rectangles,
 depth-sorted by bottom edge). The `seats` layer holds points with a `seat` property naming a place:
 `frames.py` gives each occupant the first free seat from its own index, so seats stay put while
 others come and go, and anyone left over stands in a grid. Desk seats sit behind the desk (head and
-shoulders show); cafeteria and lobby seats sit on chairs and the sofa. Characters load only the `characters-v3` sheets the run uses.
+shoulders show); cafeteria and lobby seats sit on chairs and the sofa. Characters load only the `characters-v5` sheets the run uses.
 Action → clip: `move` walk, `work`/`eat` sit, speech acts talk, otherwise idle.
 
 Talk and message look different. A talk's members leave their seats and stand in a ring around
@@ -134,7 +130,7 @@ holds one `inspect` message per agent whenever that agent's panel changed, start
 initial state. Replay rule: an agent's panel at tick `t` is its last line with `tick <= t`, in file
 order. Replay inspect therefore needs neither `events.jsonl` nor `memory.sqlite`.
 
-Names serve as existing engine IDs. Sprite names are placeholders for B-10 artwork.
+Names serve as existing engine IDs. Sprite names map to the character sheets.
 Resource `holders` means current occupants, not a reservation; the current engine does not
 have reservation expiry timestamps.
 
@@ -149,5 +145,4 @@ replay loads a whole journal (a real day is ~110 KB); day-wise loading waits for
 
 Verification: `uv run pytest -q tests/test_stream.py` covers a real demo day over WebSocket,
 initial pause, step/resume, inspect, reconnect/history, journal deltas, the inspect journal,
-invalid controls, directed outcomes and rollback at resume. The full suite passed (416 passed,
-1 skipped).
+invalid controls, directed outcomes and rollback at resume.

@@ -1,5 +1,5 @@
 // The menu page: live run, replay, scenario creation and settings.
-// Mockups: docs/superpowers/specs/2026-11-03-viz-main-menu/*.html
+// Mockups: docs/archive/feature_design/specs/2026-11-03-viz-main-menu/*.html
 import { t, translate, type Key } from './i18n';
 import { drawRuler, rulerKey } from './approvals';
 import { startingRelations } from './happenings';

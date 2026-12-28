@@ -1,6 +1,6 @@
 # r10_documents_ko with the human prompt style (2026-10-08): agents get what they know, told in
 # Korean with names and task titles, and choose by name; the engine is unchanged
-# (docs/agent-context-research.md). The one manipulation is prompt_style; the agendas say the
+# (docs/research/literature/agent_context.md). The one manipulation is prompt_style; the agendas say the
 # same things without task or employee ids, since people now hear names, not codes.
 extends: r10_documents_ko
 id: r10_human

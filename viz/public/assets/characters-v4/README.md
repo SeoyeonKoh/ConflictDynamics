@@ -10,7 +10,7 @@ large heads, compact bodies, dot eyes, dark outlines and outfit palettes.
 - Atlas generation measures visible alpha and shares one logical canvas per character.
 - `preview.html` provides animation playback, individual clips and zoom controls.
 - Exact production prompts are in `prompts.json`; generation used the built-in image tool directly.
-- Previous `characters-v3` files remain available.
+- The viewer uses the `characters-v5` sheets.
 
 Rebuild metadata: `python3 viz/public/assets/characters-v4/build_metadata.py`.
 The viewer uses nearest-neighbor texture filtering for crisp pixel boundaries.

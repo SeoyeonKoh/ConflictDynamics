@@ -10,7 +10,7 @@ Generated originals are saved unchanged under `viz/artwork/pixel-v4`. Furniture 
 are 1254 × 1254; their point-sampled 2× runtime exports are 2508 × 2508. The rear desk is cropped to
 its transparent bounds before the 2× export. Higher export dimensions do not imply added native detail.
 Floor repetition is generated rather than mathematically certified seamless; inspect repeated patterns
-at the intended game scale. Old office-v1 assets are preserved.
+at the intended game scale. The viewer uses the `office-v3` frames.
 
 Open `preview.html` for individual object previews. Rebuild metadata with
 `python3 viz/public/assets/office-v2/build_metadata.py`.

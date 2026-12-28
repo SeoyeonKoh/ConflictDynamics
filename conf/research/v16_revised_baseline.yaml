@@ -35,4 +35,4 @@ criteria:
   review_required: true
   intervention_followup_ticks: 96
 revision: v16
-budget_parent: /Users/user/.codex/visualizations/2026/11/06/01a1b1bc-4538-7d61-af9f-427433c38b59/ConflictDynamics/runs/factorial-night-20261224
+budget_parent: runs/factorial-night-20261224

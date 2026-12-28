@@ -26,7 +26,7 @@ CORPUS_FILES = (
     "index.json",
     "run.json",
 )
-# The wiki wrapper also keeps its seed and decision log beside the corpus (plan §1-11).
+# The wiki wrapper also keeps its seed and decision log beside the corpus.
 WIKI_CORPUS_FILES = CORPUS_FILES + ("decisions.jsonl", "seed.json")
 
 
@@ -196,7 +196,7 @@ def completed_corpus(run_dir: Path) -> Path:
 
 
 def session_metrics(series: list[dict], sessions: dict[str, list[str]], threshold: float) -> dict:
-    """Per-session metrics (plan §3-2) plus a run summary; `series` is in corpus order."""
+    """Per-session metrics plus a run summary; `series` is in corpus order."""
     by_id = {row["id"]: row for row in series}
     per_session = {
         sid: derive_metrics([by_id[i] for i in ids], threshold) for sid, ids in sessions.items()

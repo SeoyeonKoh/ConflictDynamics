@@ -277,7 +277,7 @@ def test_a_stop_ends_a_shared_cooldown_and_a_queue_for_a_slot():
 
 
 def test_a_cooldown_set_while_queued_for_a_slot_is_still_waited_out():
-    """M1: a caller that passed the cooldown check and then queued for the slot must not fire
+    """a caller that passed the cooldown check and then queued for the slot must not fire
     the moment the slot frees if a 429 arrived meanwhile."""
     gate, entered = SharedRateGate(1), []
     with gate.slot():
@@ -292,7 +292,7 @@ def test_a_cooldown_set_while_queued_for_a_slot_is_still_waited_out():
 
 
 def test_a_stop_keeps_queued_runs_from_starting(tmp_path, monkeypatch):
-    """M2: more runs than slots; a stop pauses the running one and the queued ones never start."""
+    """more runs than slots; a stop pauses the running one and the queued ones never start."""
     started = []
 
     def fake_run(name, run_dir, *, stop, **_):
@@ -335,7 +335,7 @@ def test_one_failing_run_leaves_the_others_and_the_batch_exits_nonzero(tmp_path,
     (["--scenarios", "r10_human", "r10_human"], "twice"),
 ])  # fmt: skip
 def test_the_batch_cli_refuses_bad_limits_and_duplicate_scenarios(argv, message):
-    """M3: no silent 'unlimited' for --max-in-flight 0, and no two runs in one directory."""
+    """no silent 'unlimited' for --max-in-flight 0, and no two runs in one directory."""
     base = [] if "--scenarios" in argv else ["--scenarios", "r10_human", "s0_smoke"]
     with pytest.raises(SystemExit, match=message):
         experiment.main([*base, *argv, "--dry-run"])
@@ -350,7 +350,7 @@ def test_paid_batches_fail_before_any_run_starts_without_approval(tmp_path, monk
 
 
 def test_a_batch_dry_run_shows_the_overrides_the_runs_would_use(capsys):
-    """M4: --dry-run with --scenarios prints what each run would really use."""
+    """--dry-run with --scenarios prints what each run would really use."""
     experiment.main(["--scenarios", "r10_human", "s0_smoke", "--dry-run", "--no-flex-fallback",
                      "--flex", "1", "--workers", "3", "--days", "2", "--max-total-tokens", "0",
                      "--claude-max-concurrent", "2"])  # fmt: skip
@@ -374,7 +374,7 @@ def test_replay_config_takes_claude_concurrency_and_validates():
 
 
 def test_runs_sharing_one_embedding_cache_file_write_at_once(tmp_path):
-    """M5: two runs' caches on one file (cfg.embed_cache), many threads writing: no 'database
+    """two runs' caches on one file (cfg.embed_cache), many threads writing: no 'database
     is locked', and every vector written is read back."""
     from conflict_sim.llm import EmbedCache
 
@@ -408,7 +408,7 @@ def test_runs_sharing_one_embedding_cache_file_write_at_once(tmp_path):
 
 
 def test_a_claude_run_gives_its_gate_and_stop_to_its_openai_embedder(monkeypatch):
-    """m4: Claude's OpenAI embeddings go through the batch's gate and stop with the run."""
+    """Claude's OpenAI embeddings go through the batch's gate and stop with the run."""
     from conflict_sim import llm
 
     monkeypatch.setattr(llm, "create_openai_client", lambda env: object())

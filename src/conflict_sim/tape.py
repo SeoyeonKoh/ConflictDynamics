@@ -2,7 +2,7 @@
 
 The engine is deterministic given its seed and its replies, so this tape stands in for a state
 saved at every tick: resuming re-runs the run from tick 0 with the tape answering, then goes on
-with the real backend (docs/superpowers/specs/2026-11-03-viz-main-menu-design.md, 5.3).
+with the real backend (docs/archive/feature_design/specs/2026-11-03-viz-main-menu-design.md, 5.3).
 """
 
 import hashlib

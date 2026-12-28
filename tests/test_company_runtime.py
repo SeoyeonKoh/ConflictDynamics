@@ -503,7 +503,7 @@ def test_an_everyone_meeting_gives_each_participant_one_turn_without_a_judgement
 
 
 def test_a_finished_task_carries_its_record_and_the_owners_summary():
-    """C-16: finished work was questioned ~300 times because nothing was on file."""
+    """Regression: finished work was questioned ~300 times because nothing was on file."""
     _, loop = runtime("s0_baseline")
     for tick in range(12):
         loop.tick(tick)

@@ -2,7 +2,7 @@
 outlives the browser and the server. `server-run.json` in the run directory says where it streams
 (not `live.json`: older wiki runs already use that name for their transcript).
 
-Spec: docs/superpowers/specs/2026-11-03-viz-main-menu-design.md, sections 5.1-5.2.
+Spec: docs/archive/feature_design/specs/2026-11-03-viz-main-menu-design.md, sections 5.1-5.2.
 """
 
 import json

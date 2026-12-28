@@ -66,7 +66,8 @@ line-length = 100
 select = ["E", "F", "I", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
-# One-off analysis and art scripts, kept as they ran. Real errors (F) are still checked.
-"docs/research/v26_통계/*" = ["E501", "E731"]
-"docs/research/보강분석_20261228/**" = ["E402", "E501", "E731", "E741"]
+# Analysis and artwork scripts, kept in the form that produced the published files. Real errors (F) are still checked.
+"docs/research/personal_intervention/*" = ["E501", "E731"]
+"docs/research/structural_intervention/reanalysis/**" = ["E402", "E501", "E731", "E741"]
+"docs/research/personal_intervention/reanalysis/**" = ["E402", "E501", "E731", "E741"]
 "viz/public/assets/**" = ["E501"]

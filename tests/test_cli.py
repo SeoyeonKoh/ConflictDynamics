@@ -284,7 +284,7 @@ def test_persona_placement_is_wired_through_the_cli_and_saved(tmp_path):
     assert meta["prompt_version"] == "21"
 
 
-# --- milestone A (plan §6 task 7): the demo backend runs a company day end to end ---
+# --- the demo backend runs a company day end to end ---
 
 
 def test_company_demo_day_writes_corpus_events_memory_and_scores(tmp_path, monkeypatch):
@@ -336,7 +336,7 @@ def test_company_demo_day_writes_corpus_events_memory_and_scores(tmp_path, monke
     assert (output / "scores.json").is_file()
 
 
-# --- checkpoint / resume (B-8) ---
+# --- checkpoint / resume ---
 
 
 class BudgetTrips:

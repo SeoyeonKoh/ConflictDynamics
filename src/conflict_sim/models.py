@@ -246,7 +246,7 @@ class OfficeConfig(ValidatedModel):
 class OrgConfig(ValidatedModel):
     departments: list[NonEmptyText] = Field(min_length=1)
     titles: dict[NonEmptyText, list[Authority]] = Field(min_length=1)
-    tasks: list[TaskSpec] = []  # Static in A; a manager LLM generates them in C (plan §6 row 13).
+    tasks: list[TaskSpec] = []  # fixed by the preset
     # Most people on one task: owner, contributors and helpers who joined it (0: no helping).
     max_task_workers: int = Field(default=0, ge=0)
     # Unowned tasks appear (role "assigner") to whoever may assign them: a kickoff hands them out.
@@ -384,7 +384,7 @@ class ScenarioConfig(ValidatedModel):
 
 
 class MemoryConfig(ValidatedModel):
-    """Retrieval and reflection parameters (plan §2-6). `alpha_mood` is the one free variable."""
+    """Retrieval and reflection parameters. `alpha_mood` weighs mood congruence."""
 
     alpha_mood: Probability = 0
     top_k: int = Field(default=10, ge=0)
@@ -471,7 +471,8 @@ class Config(ValidatedModel):
     weekly_operations: WeeklyOperations | None = None
     start_weekday: int = Field(default=0, ge=0, le=4)  # the run's first day: 0 Monday .. 4 Friday
     # "engine": JSON views and engine field names (the default). "human": what the person knows,
-    # told in Korean with names and task titles (agent/human.py, docs/agent-context-research.md).
+    # told in Korean with names and task titles (agent/human.py,
+    # docs/research/literature/agent_context.md).
     prompt_style: Literal["engine", "human"] = "engine"
     task_receipts_enabled: bool = False
     task_cost_evidence_enabled: bool = False
@@ -498,7 +499,7 @@ class Config(ValidatedModel):
     conversation_recall_days: int = Field(default=1, ge=1, le=7)
     conversation_recall_chars: int = Field(default=70, ge=70, le=500)
 
-    # Company world (plan §1-1, §1-7, §2-6). None environment means a wiki run.
+    # Company world: None for environment means a wiki run.
     environment: EnvironmentConfig | None = None
     resume: bool = False  # continue a paused run from its last checkpoint (same run dir)
     workers: int = Field(default=1, ge=1)  # threads for LLM judgements; applying stays sequential

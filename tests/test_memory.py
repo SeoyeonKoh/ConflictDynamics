@@ -242,7 +242,7 @@ def test_the_day_review_looks_back_on_today_against_the_plan_in_one_call():
 
 def test_memory_prompts_send_korean_as_written_not_as_escapes():
     """`json.dumps` escapes non-ASCII by default: a Korean record went out as \\uXXXX, 2.36x the
-    tokens (C-16 pilot, 2026-11-20), and the model read codes instead of words."""
+    tokens (measured in a 20-agent pilot), and the model read codes instead of words."""
     insight = {"text": "오늘 API를 못 했다.", "evidence": [], "importance": 7,
                "valence": -0.6, "arousal": 0.5, "subjects": []}  # fmt: skip
     llm = FakeLLM([json.dumps({"insights": [insight]})])

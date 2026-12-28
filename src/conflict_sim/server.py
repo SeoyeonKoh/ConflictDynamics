@@ -1,7 +1,7 @@
 """`conflict-server`: the viewer's backend. Lists runs and scenarios, serves run journals and the
 built viewer, keeps settings, and (live.py) starts and stops runs. Local use only: 127.0.0.1.
 
-Spec: docs/superpowers/specs/2026-11-03-viz-main-menu-design.md, section 5.1.
+Spec: docs/archive/feature_design/specs/2026-11-03-viz-main-menu-design.md, section 5.1.
 """
 
 import argparse

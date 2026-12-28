@@ -191,7 +191,7 @@ def save_company_run(
 ) -> None:
     """Publish a company run: every session is one conversation, ordered by id.
 
-    Decisions live in `events.jsonl` next to the corpus, not in a `decisions.jsonl` (plan §1-11).
+    Decisions live in `events.jsonl` next to the corpus, not in a `decisions.jsonl`.
     """
     conversations = [(sid, threads[sid], sessions[sid]) for sid in sorted(threads)]
     meta = {

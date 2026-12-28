@@ -19,13 +19,13 @@ if [[ -x .venv/bin/conflict-server ]]; then
 else
   SERVER=(uv run conflict-server)
 fi
-command -v npm >/dev/null || { echo "npm이 필요해요 (Node.js 설치)."; exit 1; }
+command -v npm >/dev/null || { echo "npm이 필요합니다 (Node.js 설치)."; exit 1; }
 [[ -d viz/node_modules ]] || (cd viz && npm install)
 
 port_busy() { lsof -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1; }
 for port in "$API_PORT" $([[ $MODE == dev ]] && echo "$WEB_PORT"); do
   if port_busy "$port"; then
-    echo "포트 $port 이(가) 이미 쓰이고 있어요. 앞서 띄운 앱을 닫거나 CD_API_PORT/CD_WEB_PORT를 바꿔 주세요."
+    echo "포트 $port 이(가) 이미 사용 중입니다. 실행 중인 앱을 종료하거나 CD_API_PORT/CD_WEB_PORT를 변경하세요."
     exit 1
   fi
 done
@@ -36,7 +36,7 @@ cleanup() {
   for pid in "${PIDS[@]}"; do kill "$pid" 2>/dev/null || true; done
   wait 2>/dev/null || true
   echo
-  echo "앱을 닫았어요. (진행 중이던 라이브 run은 계속 돌아요. 다시 열면 메인 화면에서 이어서 볼 수 있어요.)"
+  echo "앱을 종료했습니다. (진행 중인 라이브 run은 계속 실행됩니다. 앱을 다시 열면 메인 화면에서 확인할 수 있습니다.)"
 }
 trap cleanup INT TERM EXIT
 
@@ -44,7 +44,7 @@ LOGS="$ROOT/.conflict-sim/logs"
 mkdir -p "$LOGS"
 
 if [[ $MODE == build ]]; then
-  echo "뷰어를 빌드하는 중…"
+  echo "뷰어 빌드 중…"
   (cd viz && npm run build >"$LOGS/build.log" 2>&1) || { tail -20 "$LOGS/build.log"; exit 1; }
   "${SERVER[@]}" --port "$API_PORT" >"$LOGS/server.log" 2>&1 &
   PIDS+=($!)
@@ -61,7 +61,7 @@ fi
 for _ in $(seq 60); do
   if curl -fs -o /dev/null "${URL}api/settings"; then break; fi
   for pid in "${PIDS[@]}"; do
-    kill -0 "$pid" 2>/dev/null || { echo "앱을 띄우지 못했어요. 로그: $LOGS"; tail -20 "$LOGS"/*.log; exit 1; }
+    kill -0 "$pid" 2>/dev/null || { echo "앱을 실행하지 못했습니다. 로그: $LOGS"; tail -20 "$LOGS"/*.log; exit 1; }
   done
   sleep 0.5
 done
@@ -69,13 +69,13 @@ done
 cat <<EOF
 
   ┌───────────────────────────────────────────────────────────┐
-     Conflict Dynamics 앱이 열렸어요
+     Conflict Dynamics 실행 중
      브라우저에서 →  $URL
   └───────────────────────────────────────────────────────────┘
    메인 화면: 라이브 실행 · 리플레이 · 환경 설정
-   백엔드 API: http://127.0.0.1:$API_PORT/api   ($( [[ $MODE == dev ]] && echo "개발 모드: 화면 수정이 바로 반영돼요" || echo "빌드한 화면을 서버 하나로 제공") )
+   백엔드 API: http://127.0.0.1:$API_PORT/api   ($( [[ $MODE == dev ]] && echo "개발 모드: 화면 수정이 바로 반영됩니다" || echo "빌드한 화면을 서버 하나로 제공") )
    로그: $LOGS
-   끄려면 Ctrl-C
+   종료: Ctrl-C
 
 EOF
 

@@ -27,7 +27,7 @@ class Task:
     helpers: list[str] = field(default_factory=list)  # joined with `help`; they work it too
     assigned: list[str] = field(default_factory=list)  # team members an `assign` added
     help_wanted: bool = False  # its owner or a contributor asked for helpers
-    # The completion record, the evidence agents can cite (C-16: finished work was questioned
+    # The completion record, the evidence agents can cite (without it finished work was questioned
     # hundreds of times because nothing showed who did it, who signed it off, or what it delivered).
     worked_by: dict[str, int] = field(default_factory=dict)  # ticks of work per person
     started_tick: int | None = None

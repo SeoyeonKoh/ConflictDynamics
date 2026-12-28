@@ -1,5 +1,5 @@
 // The scenario generator's work screen: the conversation on the left, the draft's preview on the
-// right (spec docs/superpowers/specs/2026-11-10-scenario-generator-design.md §5.1, mockup option B).
+// right (spec docs/archive/feature_design/specs/2026-11-10-scenario-generator-design.md §5.1, mockup option B).
 // `create.html?draft=<id>` opens that draft; without it the start screen lists drafts to continue.
 import { t, translate, type Key } from './i18n';
 import { applyTheme, getLang } from './prefs';

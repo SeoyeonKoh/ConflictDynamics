@@ -10,4 +10,4 @@ baseline: A1B1C1
 runtime:
   executable_on_current_engine: true
   validation_command: uv run conflict-company-validate large_korean_enterprise_20
-  smoke_test_scope: C-13 adapter plus deterministic 20-agent, 32-tick integration run; no paid LLM call.
+  smoke_test_scope: company adapter plus deterministic 20-agent, 32-tick integration run; no paid LLM call.

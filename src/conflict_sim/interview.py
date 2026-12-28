@@ -4,7 +4,7 @@ The agent is rebuilt from the run's files, not by replaying the engine: memories
 (memory.sqlite), state and relationships (inspect.jsonl), place and action (frames.jsonl), the
 day's plan (events.jsonl), persona (resolved_config.json). Nothing in the run changes; the
 conversation is kept in `interviews/`.
-Spec: docs/superpowers/specs/2026-11-03-agent-interview-design.md.
+Spec: docs/archive/feature_design/specs/2026-11-03-agent-interview-design.md.
 """
 
 import json

@@ -1,4 +1,4 @@
-# One place for the commands people and agents run. `make help` lists them.
+# Common commands. `make help` lists them.
 .DEFAULT_GOAL := help
 .PHONY: help install lint test check demo viewer stats
 
@@ -25,5 +25,5 @@ viewer: ## build the viewer and serve it on http://127.0.0.1:8780
 
 stats: ## recompute the statistics of both experiments from the published records
 	uv run --no-sync python runs/exp_auth_delegation_main_n10/analyze_two_sided.py
-	uv run --no-sync python docs/research/v26_통계/stats.py docs/research/v26_통계/analysis_plan.json
-	uv run --no-sync python docs/research/v26_통계/sensitivity.py
+	uv run --no-sync python docs/research/personal_intervention/stats.py docs/research/personal_intervention/analysis_plan.json
+	uv run --no-sync python docs/research/personal_intervention/sensitivity.py

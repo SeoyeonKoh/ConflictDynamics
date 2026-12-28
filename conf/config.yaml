@@ -1,4 +1,4 @@
-# API 키 없이 실행되는 영어 합성 시드 예제. 실제 CGA 연구 데이터가 아닙니다.
+# API 키 없이 실행되는 영어 합성 시드 예제. 실제 CGA 데이터를 포함하지 않는다.
 defaults:
   - _self_
 
@@ -17,7 +17,7 @@ memory_mode: summary  # none: reflections logged but never fed back; summary: la
 persona_placement: system  # system: before the instructions (default); payload: JSON field in the user message.
 temperature: 0.8
 
-# OpenAI 실행 시 사용할 모델. demo 모드에서는 호출하지 않습니다.
+# OpenAI 실행 시 사용할 모델. demo 모드에서는 호출하지 않는다.
 model_decide: gpt-6-luna
 model_speak: gpt-6-luna
 reasoning_effort: none
@@ -28,7 +28,7 @@ max_tokens_speak: 384
 max_total_tokens: 100000  # Stop before the next call once reported usage reaches this budget.
 max_input_chars: 64000  # Reject oversized prompts, including full memory, without truncating them.
 
-# 회사 시뮬레이션 (plan §1-1, §1-7, §2-6). environment는 시나리오가 conf/environment/ 그룹으로 넣는다.
+# 회사 시뮬레이션. environment는 시나리오가 conf/environment/ 그룹으로 넣는다.
 max_days: 1
 ticks_per_day: 32  # 15 simulated minutes per tick
 turns_per_tick:
