@@ -1,0 +1,83 @@
+{
+  "scenario": "r10_auth_scoped",
+  "seed": 1400,
+  "backend": "openai",
+  "model_id": "gpt-6-luna",
+  "llm": {
+    "provider": "openai",
+    "embed_backend": null,
+    "embed_model": "text-embedding-3-small",
+    "temperature_sent": true,
+    "injected_context": false
+  },
+  "git_commit": "30ea48bcd5db497c582be5e5d05faf92139e5657",
+  "estimated_calls": {
+    "plan_calls": 10,
+    "max_action_calls": 340,
+    "scheduled_meeting_turns": 20,
+    "max_appraisal_calls": 0,
+    "upper_bound_completion_calls": 370
+  },
+  "status": "completed",
+  "retrieval_cache": {
+    "enabled": true,
+    "path": "/Users/sciencemj/dev/ConflictDynamics/runs/exp_auth_delegation_main_n10/r10_auth_scoped/replicate-1/retrieval_cache.sqlite",
+    "call_types": [
+      "memory_retrieval_embedding",
+      "reflection_retrieval_embedding"
+    ],
+    "key": "model + exact text"
+  },
+  "token_usage": {
+    "decide": {
+      "calls": 337,
+      "prompt_tokens": 1784664,
+      "completion_tokens": 91276,
+      "total_tokens": 1875940,
+      "cached_tokens": 1037753,
+      "reasoning_tokens": 0,
+      "missing_usage": 0
+    },
+    "speak": {
+      "calls": 37,
+      "prompt_tokens": 112761,
+      "completion_tokens": 1889,
+      "total_tokens": 114650,
+      "cached_tokens": 63848,
+      "reasoning_tokens": 0,
+      "missing_usage": 0
+    },
+    "embed": {
+      "calls": 234,
+      "prompt_tokens": 92889,
+      "total_tokens": 92889
+    }
+  },
+  "token_usage_segments": [
+    {
+      "decide": {
+        "calls": 337,
+        "prompt_tokens": 1784664,
+        "completion_tokens": 91276,
+        "total_tokens": 1875940,
+        "cached_tokens": 1037753,
+        "reasoning_tokens": 0,
+        "missing_usage": 0
+      },
+      "speak": {
+        "calls": 37,
+        "prompt_tokens": 112761,
+        "completion_tokens": 1889,
+        "total_tokens": 114650,
+        "cached_tokens": 63848,
+        "reasoning_tokens": 0,
+        "missing_usage": 0
+      },
+      "embed": {
+        "calls": 234,
+        "prompt_tokens": 92889,
+        "total_tokens": 92889
+      }
+    }
+  ]
+}

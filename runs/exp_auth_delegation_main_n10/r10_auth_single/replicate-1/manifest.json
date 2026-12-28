@@ -1,0 +1,83 @@
+{
+  "scenario": "r10_auth_single",
+  "seed": 1400,
+  "backend": "openai",
+  "model_id": "gpt-6-luna",
+  "llm": {
+    "provider": "openai",
+    "embed_backend": null,
+    "embed_model": "text-embedding-3-small",
+    "temperature_sent": true,
+    "injected_context": false
+  },
+  "git_commit": "30ea48bcd5db497c582be5e5d05faf92139e5657",
+  "estimated_calls": {
+    "plan_calls": 10,
+    "max_action_calls": 340,
+    "scheduled_meeting_turns": 20,
+    "max_appraisal_calls": 0,
+    "upper_bound_completion_calls": 370
+  },
+  "status": "completed",
+  "retrieval_cache": {
+    "enabled": true,
+    "path": "/Users/sciencemj/dev/ConflictDynamics/runs/exp_auth_delegation_main_n10/r10_auth_single/replicate-1/retrieval_cache.sqlite",
+    "call_types": [
+      "memory_retrieval_embedding",
+      "reflection_retrieval_embedding"
+    ],
+    "key": "model + exact text"
+  },
+  "token_usage": {
+    "decide": {
+      "calls": 321,
+      "prompt_tokens": 1777017,
+      "completion_tokens": 83379,
+      "total_tokens": 1860396,
+      "cached_tokens": 1017035,
+      "reasoning_tokens": 0,
+      "missing_usage": 0
+    },
+    "speak": {
+      "calls": 29,
+      "prompt_tokens": 86991,
+      "completion_tokens": 1554,
+      "total_tokens": 88545,
+      "cached_tokens": 63215,
+      "reasoning_tokens": 0,
+      "missing_usage": 0
+    },
+    "embed": {
+      "calls": 205,
+      "prompt_tokens": 88657,
+      "total_tokens": 88657
+    }
+  },
+  "token_usage_segments": [
+    {
+      "decide": {
+        "calls": 321,
+        "prompt_tokens": 1777017,
+        "completion_tokens": 83379,
+        "total_tokens": 1860396,
+        "cached_tokens": 1017035,
+        "reasoning_tokens": 0,
+        "missing_usage": 0
+      },
+      "speak": {
+        "calls": 29,
+        "prompt_tokens": 86991,
+        "completion_tokens": 1554,
+        "total_tokens": 88545,
+        "cached_tokens": 63215,
+        "reasoning_tokens": 0,
+        "missing_usage": 0
+      },
+      "embed": {
+        "calls": 205,
+        "prompt_tokens": 88657,
+        "total_tokens": 88657
+      }
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "dm:HDS-001:HDS-002:0": {
+    "meta": {
+      "id": "dm:HDS-001:HDS-002:0",
+      "kind": "message",
+      "participants": [
+        "HDS-002",
+        "HDS-001"
+      ],
+      "place": null,
+      "start": 32,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-001:HDS-003:0": {
+    "meta": {
+      "id": "dm:HDS-001:HDS-003:0",
+      "kind": "message",
+      "participants": [
+        "HDS-001",
+        "HDS-003"
+      ],
+      "place": null,
+      "start": 24,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-001:HDS-008:0": {
+    "meta": {
+      "id": "dm:HDS-001:HDS-008:0",
+      "kind": "message",
+      "participants": [
+        "HDS-008",
+        "HDS-001"
+      ],
+      "place": null,
+      "start": 29,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-001:HDS-014:0": {
+    "meta": {
+      "id": "dm:HDS-001:HDS-014:0",
+      "kind": "message",
+      "participants": [
+        "HDS-014",
+        "HDS-001"
+      ],
+      "place": null,
+      "start": 5,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-002:HDS-003:0": {
+    "meta": {
+      "id": "dm:HDS-002:HDS-003:0",
+      "kind": "message",
+      "participants": [
+        "HDS-003",
+        "HDS-002"
+      ],
+      "place": null,
+      "start": 1,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-002:HDS-014:0": {
+    "meta": {
+      "id": "dm:HDS-002:HDS-014:0",
+      "kind": "message",
+      "participants": [
+        "HDS-014",
+        "HDS-002"
+      ],
+      "place": null,
+      "start": 32,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-003:HDS-011:0": {
+    "meta": {
+      "id": "dm:HDS-003:HDS-011:0",
+      "kind": "message",
+      "participants": [
+        "HDS-003",
+        "HDS-011"
+      ],
+      "place": null,
+      "start": 22,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-005:HDS-006:0": {
+    "meta": {
+      "id": "dm:HDS-005:HDS-006:0",
+      "kind": "message",
+      "participants": [
+        "HDS-006",
+        "HDS-005"
+      ],
+      "place": null,
+      "start": 1,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-005:HDS-008:0": {
+    "meta": {
+      "id": "dm:HDS-005:HDS-008:0",
+      "kind": "message",
+      "participants": [
+        "HDS-008",
+        "HDS-005"
+      ],
+      "place": null,
+      "start": 1,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-005:HDS-014:0": {
+    "meta": {
+      "id": "dm:HDS-005:HDS-014:0",
+      "kind": "message",
+      "participants": [
+        "HDS-005",
+        "HDS-014"
+      ],
+      "place": null,
+      "start": 13,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-005:HDS-015:0": {
+    "meta": {
+      "id": "dm:HDS-005:HDS-015:0",
+      "kind": "message",
+      "participants": [
+        "HDS-015",
+        "HDS-005"
+      ],
+      "place": null,
+      "start": 25,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-006:HDS-008:0": {
+    "meta": {
+      "id": "dm:HDS-006:HDS-008:0",
+      "kind": "message",
+      "participants": [
+        "HDS-008",
+        "HDS-006"
+      ],
+      "place": null,
+      "start": 27,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-008:HDS-014:0": {
+    "meta": {
+      "id": "dm:HDS-008:HDS-014:0",
+      "kind": "message",
+      "participants": [
+        "HDS-008",
+        "HDS-014"
+      ],
+      "place": null,
+      "start": 26,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-011:HDS-013:0": {
+    "meta": {
+      "id": "dm:HDS-011:HDS-013:0",
+      "kind": "message",
+      "participants": [
+        "HDS-011",
+        "HDS-013"
+      ],
+      "place": null,
+      "start": 3,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "dm:HDS-014:HDS-015:0": {
+    "meta": {
+      "id": "dm:HDS-014:HDS-015:0",
+      "kind": "message",
+      "participants": [
+        "HDS-014",
+        "HDS-015"
+      ],
+      "place": null,
+      "start": 3,
+      "end": null,
+      "public": false
+    },
+    "vectors": []
+  },
+  "meeting:kickoff:0": {
+    "meta": {
+      "id": "meeting:kickoff:0",
+      "kind": "meeting",
+      "participants": [
+        "HDS-001",
+        "HDS-002",
+        "HDS-005",
+        "HDS-011",
+        "HDS-014"
+      ],
+      "place": "meeting_room",
+      "start": 1,
+      "end": 2,
+      "public": true,
+      "agenda": "프로젝트 킥오프. 아직 담당자가 없는 일과 맞는 팀은 UX 흐름과 디자인(제품경험팀), 기술 타당성 검토(소프트웨어개발팀), API 계약(소프트웨어개발팀, 백엔드 엔지니어), 테스트 전략(품질보증팀), 출시 계획(제품전략팀)이다. 각 리드는 자기 팀에 맞는 일이 있으면 누가 담당하고 누가 함께할지 말하고, 맞는 것이 없으면 해당 없다고 말한다. 주최자 김민재는 직접 맡지 않고 회의 직후 팀을 배정한다.",
+      "scheduled_end": 2
+    },
+    "vectors": []
+  },
+  "meeting:results_review:0": {
+    "meta": {
+      "id": "meeting:results_review:0",
+      "kind": "meeting",
+      "participants": [
+        "HDS-001",
+        "HDS-002",
+        "HDS-005",
+        "HDS-011",
+        "HDS-014"
+      ],
+      "place": "meeting_room",
+      "start": 26,
+      "end": 27,
+      "public": true,
+      "agenda": "하루 마감 결과 리뷰. 각 리드는 오늘 팀이 끝낸 일과 그 결과물, 출시까지 남은 일, 다른 팀이 알아야 할 위험 하나를 말한다.",
+      "scheduled_end": 27
+    },
+    "vectors": []
+  },
+  "talk:11:HDS-014": {
+    "meta": {
+      "id": "talk:11:HDS-014",
+      "kind": "talk",
+      "participants": [
+        "HDS-014",
+        "HDS-011"
+      ],
+      "place": "meeting_room",
+      "start": 11,
+      "end": 11,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:21:HDS-011": {
+    "meta": {
+      "id": "talk:21:HDS-011",
+      "kind": "talk",
+      "participants": [
+        "HDS-011",
+        "HDS-013"
+      ],
+      "place": "office",
+      "start": 21,
+      "end": 21,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:22:HDS-002": {
+    "meta": {
+      "id": "talk:22:HDS-002",
+      "kind": "talk",
+      "participants": [
+        "HDS-002",
+        "HDS-013"
+      ],
+      "place": "office",
+      "start": 22,
+      "end": 22,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:22:HDS-008": {
+    "meta": {
+      "id": "talk:22:HDS-008",
+      "kind": "talk",
+      "participants": [
+        "HDS-008",
+        "HDS-014"
+      ],
+      "place": "office",
+      "start": 22,
+      "end": 22,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:23:HDS-013": {
+    "meta": {
+      "id": "talk:23:HDS-013",
+      "kind": "talk",
+      "participants": [
+        "HDS-013",
+        "HDS-011"
+      ],
+      "place": "office",
+      "start": 23,
+      "end": 23,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:25:HDS-011": {
+    "meta": {
+      "id": "talk:25:HDS-011",
+      "kind": "talk",
+      "participants": [
+        "HDS-011",
+        "HDS-013"
+      ],
+      "place": "office",
+      "start": 25,
+      "end": 25,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:28:HDS-001": {
+    "meta": {
+      "id": "talk:28:HDS-001",
+      "kind": "talk",
+      "participants": [
+        "HDS-001",
+        "HDS-005"
+      ],
+      "place": "meeting_room",
+      "start": 28,
+      "end": 28,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:29:HDS-014": {
+    "meta": {
+      "id": "talk:29:HDS-014",
+      "kind": "talk",
+      "participants": [
+        "HDS-014",
+        "HDS-005"
+      ],
+      "place": "meeting_room",
+      "start": 29,
+      "end": 29,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:2:HDS-008": {
+    "meta": {
+      "id": "talk:2:HDS-008",
+      "kind": "talk",
+      "participants": [
+        "HDS-008",
+        "HDS-006"
+      ],
+      "place": "office",
+      "start": 2,
+      "end": 2,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:30:HDS-014": {
+    "meta": {
+      "id": "talk:30:HDS-014",
+      "kind": "talk",
+      "participants": [
+        "HDS-014",
+        "HDS-001"
+      ],
+      "place": "meeting_room",
+      "start": 30,
+      "end": 30,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:32:HDS-001": {
+    "meta": {
+      "id": "talk:32:HDS-001",
+      "kind": "talk",
+      "participants": [
+        "HDS-001",
+        "HDS-014"
+      ],
+      "place": "meeting_room",
+      "start": 32,
+      "end": 32,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:4:HDS-005": {
+    "meta": {
+      "id": "talk:4:HDS-005",
+      "kind": "talk",
+      "participants": [
+        "HDS-005",
+        "HDS-014"
+      ],
+      "place": "meeting_room",
+      "start": 4,
+      "end": 4,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:5:HDS-002": {
+    "meta": {
+      "id": "talk:5:HDS-002",
+      "kind": "talk",
+      "participants": [
+        "HDS-002",
+        "HDS-013"
+      ],
+      "place": "office",
+      "start": 5,
+      "end": 5,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:6:HDS-015": {
+    "meta": {
+      "id": "talk:6:HDS-015",
+      "kind": "talk",
+      "participants": [
+        "HDS-015",
+        "HDS-008"
+      ],
+      "place": "office",
+      "start": 6,
+      "end": 6,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:7:HDS-011": {
+    "meta": {
+      "id": "talk:7:HDS-011",
+      "kind": "talk",
+      "participants": [
+        "HDS-011",
+        "HDS-001"
+      ],
+      "place": "meeting_room",
+      "start": 7,
+      "end": 7,
+      "public": true
+    },
+    "vectors": []
+  },
+  "talk:8:HDS-001": {
+    "meta": {
+      "id": "talk:8:HDS-001",
+      "kind": "talk",
+      "participants": [
+        "HDS-001",
+        "HDS-014",
+        "HDS-011"
+      ],
+      "place": "meeting_room",
+      "start": 8,
+      "end": 8,
+      "public": true
+    },
+    "vectors": []
+  }
+}

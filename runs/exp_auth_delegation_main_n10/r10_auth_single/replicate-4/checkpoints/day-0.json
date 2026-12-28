@@ -1,0 +1,6321 @@
+{
+  "tick": 34,
+  "rng": [
+    3,
+    [
+      320597854,
+      2529905662,
+      3198328199,
+      2705129767,
+      1364502784,
+      3152761858,
+      190353221,
+      938024868,
+      1488405032,
+      1619270504,
+      721725081,
+      3227221178,
+      3043731317,
+      2382366810,
+      3603597460,
+      589691134,
+      284835496,
+      2890223736,
+      4189906207,
+      1022802876,
+      310496966,
+      3124122248,
+      3487307792,
+      4259037615,
+      1631763872,
+      480924303,
+      3518298144,
+      3955541107,
+      996812879,
+      2691543072,
+      1032941881,
+      4284349983,
+      2484133944,
+      3668121680,
+      2854181983,
+      1499234382,
+      3673496537,
+      1538805620,
+      1179084662,
+      1792360106,
+      3230122028,
+      2597992614,
+      3373141659,
+      2698402980,
+      3014878878,
+      2748129919,
+      850744685,
+      4270754106,
+      3654958986,
+      492118132,
+      3301843291,
+      910537011,
+      758949013,
+      765408019,
+      403600858,
+      1412039346,
+      1084509920,
+      362878940,
+      3796281714,
+      3602812697,
+      1869685525,
+      2482998789,
+      884132886,
+      1111353401,
+      1351653469,
+      3128159745,
+      2151566841,
+      1269759197,
+      3721064443,
+      3776119197,
+      1556493399,
+      2561537597,
+      1640980769,
+      2736925482,
+      240730515,
+      1080470863,
+      289761006,
+      867276656,
+      2712837407,
+      241301873,
+      919622514,
+      489837919,
+      2520209050,
+      600568759,
+      3950422,
+      3542245893,
+      2400387523,
+      1479907865,
+      1629373790,
+      1055660349,
+      4156284846,
+      3465631479,
+      522282680,
+      2913280547,
+      3879026467,
+      2465523632,
+      4075661179,
+      1419970711,
+      2479801572,
+      2172226204,
+      3528065103,
+      4212414008,
+      3532142489,
+      91936796,
+      1907550739,
+      3662434909,
+      3683752046,
+      535565085,
+      1126118360,
+      1175861007,
+      4290530177,
+      2396107857,
+      3824738223,
+      3088748120,
+      1349070296,
+      1903708601,
+      3342479729,
+      585745073,
+      107445231,
+      1350482543,
+      2819597608,
+      479554746,
+      3562016946,
+      807868523,
+      3931252610,
+      108591128,
+      2820019267,
+      4210991907,
+      1530453830,
+      4227823579,
+      3470095716,
+      1292702276,
+      3438646669,
+      3694782870,
+      1768552999,
+      981444565,
+      1983049492,
+      4230329841,
+      739085133,
+      1219654128,
+      1207472847,
+      2484690752,
+      1805692590,
+      80268011,
+      3053241505,
+      2398279165,
+      444536589,
+      1772202172,
+      962647140,
+      1097427963,
+      3298382674,
+      2085508014,
+      1233973699,
+      3966140011,
+      46232202,
+      2651448309,
+      1725170962,
+      991900505,
+      2065088495,
+      573230897,
+      2835941814,
+      3414362351,
+      85100488,
+      329243506,
+      3434593551,
+      1222235711,
+      2784083571,
+      3754528598,
+      2341448617,
+      3099423201,
+      437619159,
+      2651959934,
+      3079140968,
+      1025982684,
+      2325056166,
+      717567556,
+      3373618631,
+      1749465903,
+      2306047090,
+      4023420348,
+      4219287099,
+      4188675857,
+      1861129920,
+      545421782,
+      347008026,
+      3318261030,
+      3545858581,
+      2917445197,
+      428341085,
+      3198240652,
+      4218539914,
+      6561651,
+      3651063070,
+      1814197265,
+      2991009985,
+      2826028468,
+      3528205354,
+      2284649607,
+      435692181,
+      353440133,
+      3728075900,
+      4118585679,
+      3059304152,
+      1771068892,
+      879694434,
+      2811402844,
+      289805896,
+      1771943842,
+      2607858619,
+      1453380147,
+      4167942514,
+      2303825187,
+      3970752579,
+      1451628933,
+      3590625227,
+      710307381,
+      2737574203,
+      969581064,
+      177873208,
+      4222752431,
+      1126838199,
+      4109362505,
+      2894692011,
+      2876274809,
+      1067999978,
+      1154934637,
+      2272701613,
+      2663270040,
+      2073498898,
+      3097540923,
+      2892490135,
+      2075185254,
+      2143334987,
+      2739210127,
+      2331775343,
+      4171429240,
+      4011383840,
+      1261660044,
+      564330674,
+      1721326269,
+      1594444227,
+      197280151,
+      1042180655,
+      2761032696,
+      1628035126,
+      4050715844,
+      2488364937,
+      261342176,
+      1613230714,
+      3786161272,
+      815335820,
+      2001201208,
+      495150896,
+      886084290,
+      1205464193,
+      1839000927,
+      636599601,
+      3825276933,
+      2666755568,
+      3005886752,
+      3126623432,
+      3690410840,
+      1166489173,
+      496160904,
+      3234185166,
+      554852723,
+      2160083593,
+      4113384254,
+      476309763,
+      2973360127,
+      2873492522,
+      3233803643,
+      585063957,
+      2558387411,
+      2654360,
+      1435565342,
+      87376828,
+      3086072659,
+      3517970057,
+      841295710,
+      4180637753,
+      158521810,
+      1827427513,
+      2598136146,
+      2682550621,
+      2256418113,
+      2390072352,
+      622271517,
+      1215934278,
+      668637299,
+      1545492526,
+      2493791588,
+      2388075889,
+      410325417,
+      3635981452,
+      4255423989,
+      4005898107,
+      935338210,
+      1713204973,
+      407398789,
+      2021994524,
+      2404726534,
+      943975677,
+      1287758025,
+      1229460613,
+      810238206,
+      1413037138,
+      1622501190,
+      3579701141,
+      2259654440,
+      3998907345,
+      1525344592,
+      3213212597,
+      184416497,
+      4032173046,
+      704770352,
+      3028317243,
+      1785895065,
+      2356369805,
+      57816387,
+      2296863640,
+      3802985497,
+      3115230991,
+      495161551,
+      3122555361,
+      2445844133,
+      3538637459,
+      1095715029,
+      2245892323,
+      3956822382,
+      4182958863,
+      1826800318,
+      2531585004,
+      311429849,
+      850233372,
+      1421952719,
+      3552408062,
+      313903901,
+      1916300443,
+      3930999945,
+      3365852566,
+      2975592164,
+      3397460456,
+      825928172,
+      1471119141,
+      2905239508,
+      4024102873,
+      2889877163,
+      1750864311,
+      2326301148,
+      1507861321,
+      3733011253,
+      1085328020,
+      3630417512,
+      3249418668,
+      1340507199,
+      3348713837,
+      3726077112,
+      2015887945,
+      1655534901,
+      2935016254,
+      707577156,
+      654154482,
+      3743859335,
+      2662221101,
+      2931635530,
+      474726155,
+      3481001624,
+      547268386,
+      4126748081,
+      224622619,
+      1227300847,
+      3956346114,
+      3654256855,
+      501043252,
+      2700966305,
+      420320752,
+      1381239541,
+      4086180252,
+      82618092,
+      2254153614,
+      2516247492,
+      2789024638,
+      4106175860,
+      1191693914,
+      229407695,
+      2824557780,
+      3687008165,
+      3131203318,
+      3241931436,
+      1052049993,
+      355372633,
+      2502039975,
+      4079305639,
+      2273968220,
+      1725047080,
+      2382372976,
+      3586698515,
+      4036039453,
+      3898670414,
+      647126460,
+      1618522661,
+      1871422282,
+      35078268,
+      805888106,
+      1977376961,
+      3679323430,
+      1789633229,
+      3291058403,
+      3352456780,
+      3338237268,
+      921511443,
+      1097135189,
+      3233105638,
+      2237432510,
+      1315147244,
+      2663133624,
+      618432421,
+      1187113573,
+      3825593702,
+      3641782803,
+      2633845591,
+      2800720053,
+      3466385504,
+      571147965,
+      520075589,
+      318259550,
+      3715370265,
+      3277574590,
+      3938746957,
+      1727403949,
+      1787740280,
+      4068108317,
+      3889022549,
+      3063325040,
+      2171415003,
+      2917720589,
+      2437630810,
+      2100431752,
+      543301706,
+      3588150152,
+      2833200741,
+      2186249797,
+      1652014283,
+      802133807,
+      150713276,
+      708101204,
+      3145606551,
+      1082690893,
+      2015073726,
+      1837691365,
+      3475538459,
+      4164932456,
+      3247172530,
+      1432355102,
+      1629373534,
+      1889842083,
+      747716312,
+      3361781568,
+      4202947181,
+      1765253642,
+      3085580904,
+      2736735424,
+      3439371771,
+      3335199683,
+      2356001260,
+      4065376604,
+      3604064353,
+      1489904673,
+      1999574427,
+      2296256199,
+      915784652,
+      570219411,
+      3159516572,
+      3798149971,
+      2176512926,
+      763712373,
+      717636937,
+      1121368142,
+      3786538848,
+      2790077687,
+      2587925157,
+      2015154351,
+      3893241045,
+      1043732303,
+      1339882008,
+      1929863667,
+      1058740560,
+      2547761563,
+      2857444547,
+      4235611850,
+      1284559906,
+      3967680615,
+      3645361123,
+      3994043768,
+      234461429,
+      1726241531,
+      80568274,
+      4000572640,
+      527571867,
+      3760810,
+      417061747,
+      528975849,
+      585549590,
+      2453990041,
+      3983363837,
+      2141630452,
+      2407788708,
+      1229125515,
+      2998861178,
+      1609387462,
+      2811445010,
+      4078022457,
+      1135043843,
+      348824201,
+      2923488744,
+      2111442420,
+      1849929236,
+      1810692750,
+      1210199702,
+      2518177012,
+      1146181732,
+      582271156,
+      3001574808,
+      415745468,
+      4200307010,
+      2381298493,
+      3229104069,
+      1102272669,
+      144428665,
+      1354305431,
+      520199522,
+      2519862149,
+      1781140747,
+      2296144775,
+      511417581,
+      1659093769,
+      2390500402,
+      4269965034,
+      123819317,
+      3873302447,
+      1600089272,
+      1462079808,
+      3202856155,
+      1322491497,
+      2284469193,
+      4257830300,
+      4091840120,
+      3358773214,
+      3730671974,
+      3059717361,
+      2587302529,
+      2685596916,
+      2843590095,
+      75487714,
+      1030340493,
+      2712845528,
+      3838464319,
+      1589001385,
+      895657631,
+      3810123040,
+      2720578985,
+      2809732707,
+      1833295464,
+      4152824502,
+      50729245,
+      468583733,
+      2482285859,
+      3780162368,
+      3740887866,
+      3246249104,
+      270547059,
+      2910628944,
+      1928500649,
+      725583110,
+      1570735223,
+      746201563,
+      2066842716,
+      1367223338,
+      370829218,
+      2972559416,
+      2516989495,
+      632843903,
+      4097851749,
+      3635019922,
+      2801237559,
+      3480450454,
+      1792587523,
+      1847234258,
+      2898674922,
+      324187432,
+      1227137984,
+      1460534121,
+      2170739759,
+      1594019545,
+      755976890,
+      537497190,
+      231584695,
+      254015687,
+      1016882392,
+      2724659924,
+      638728066,
+      3150169537,
+      2830195582,
+      1093383794,
+      3440541777,
+      4143461216,
+      1285962192,
+      4270588138,
+      3024475126,
+      1449021999,
+      713813861,
+      1572546850,
+      3734790392,
+      1825337398,
+      2138049,
+      116191094,
+      1129455840,
+      2784208663,
+      1071789192,
+      1389398724,
+      2386477410,
+      883460763,
+      3347961823,
+      104
+    ],
+    null
+  ],
+  "env": {
+    "places": {
+      "HDS-001": "lobby",
+      "HDS-002": "lobby",
+      "HDS-003": "lobby",
+      "HDS-005": "lobby",
+      "HDS-006": "lobby",
+      "HDS-008": "lobby",
+      "HDS-011": "lobby",
+      "HDS-013": "lobby",
+      "HDS-014": "lobby",
+      "HDS-015": "lobby"
+    },
+    "capacities": {
+      "lobby": 20,
+      "office": 20,
+      "meeting_room": 10,
+      "focus_room": 2,
+      "pantry": 6,
+      "cafeteria": 20
+    },
+    "org": {
+      "tasks": {
+        "T01": {
+          "owner": "HDS-002",
+          "due": 5,
+          "worked": 2.99,
+          "done_tick": 5,
+          "blocked_since": null,
+          "overdue": false,
+          "request": null,
+          "lifecycle": "done",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-003": 2,
+            "HDS-002": 1
+          },
+          "started_tick": 3,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": "에너지 인사이트 v1의 대상, 일정 및 3개월 성공 기준을 실행 가능한 지표로 정리했습니다. 주간 사용·재방문률의 구체적 정의는 제공 자료에 없어 측정 가정으로 명시했습니다.",
+          "document": "목표: 스마트홈 앱 v5.2에 ‘에너지 인사이트’ 탭을 출시해 전기요금 절감을 돕는다. (경영진 지시, 9/30)\nv1 대상: 스마트플러그·스마트미터 연동 가구 42만 중 월간 활성 가구 18만.\n베타: 2주 뒤 1만 가구 대상; 정식 출시: 4주 뒤 앱 v5.2.\n출시 후 3개월 내 핵심 지표: 탭 주간 사용 가구 5만, 앱 주간 재방문률 28%(현재 22%).\n측정 정의 가정: 주간 사용은 해당 주 탭을 1회 이상 연 가구, 재방문률은 주간 기준 기존 앱 이용자의 재방문 비율로 본다.\n추적 단위는 가구·주로 통일하고, 탭 사용 가구 수와 주간 재방문률을 베타부터 주별로 비교한다.",
+          "progress": 1.0,
+          "status": "done"
+        },
+        "T02": {
+          "owner": "HDS-013",
+          "due": 7,
+          "worked": 1.63699,
+          "done_tick": 6,
+          "blocked_since": null,
+          "overdue": false,
+          "request": null,
+          "lifecycle": "done",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-003": 2
+          },
+          "started_tick": 5,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": "설문·인터뷰·콜센터 자료를 종합해 핵심 사용자 문제와 제품 우선순위를 정리했습니다. 하루 1회 알림 상한은 인터뷰 결과에 따른 제안이며, 효과를 검증할 정량 목표는 후속 단계에서 구체화해야 합니다.",
+          "document": "설문(1,240가구): 68%는 전력 다소비 기기를 모르고, 54%는 누진 구간 진입을 미리 알고 싶어 함.\n인터뷰(12가구): 월말 고지서에서야 요금 급증을 인지하며, 그래프보다 ‘이번 달 예상 요금’ 한 숫자를 선호함.\n알림은 하루 1회 초과 시 끄는 경향이 있어, 기본 빈도는 최대 하루 1회로 설정하는 것이 적절함.\n콜센터 문의는 요금 계산 방식(31%), 기기 연결 끊김(24%)이 상위 불편임.\n제품 우선순위: 예상 요금과 누진 구간 사전 안내를 명확히 제공하고, 요금 계산 설명 및 연결 안정성을 보완함.",
+          "progress": 1.0,
+          "status": "done"
+        },
+        "T03": {
+          "owner": "HDS-003",
+          "due": 10,
+          "worked": 2.23662,
+          "done_tick": 18,
+          "blocked_since": null,
+          "overdue": false,
+          "request": null,
+          "lifecycle": "done",
+          "forced_block_until": null,
+          "review_round": 1,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-003": 3
+          },
+          "started_tick": 7,
+          "review_tick": 9,
+          "approved_by": "HDS-001",
+          "approval_note": "추적 가능한 요구사항과 측정 지표가 정리됐고, 목표치 미확정 항목도 분리돼 있어 승인합니다.",
+          "rejections": [],
+          "summary": "브리프의 대상 가구와 주간 성공 기준을 추적 가능한 정의로 연결하고, 리서치에서 확인된 요금·알림 우선순위와 데이터·개인정보 제약을 측정 요구사항으로 정리했습니다. 예상 요금 및 사전 안내 효과의 정량 목표는 입력 자료에 없어 측정 지표만 지정했으며, 목표치는 후속 검증이 필요합니다.",
+          "document": "R1: v1 대상은 스마트플러그·스마트미터 연동 월간 활성 18만 가구로 한정한다. - 측정 지표: 대상 가구 수 및 주간 활성 가구 수 (T01)\nR2: 에너지 인사이트 탭 사용은 가구가 주간에 탭을 1회 이상 연 경우로 집계하고, 출시 3개월 내 주간 사용 가구 5만을 달성한다. - 측정 지표: 주별 탭 사용 고유 가구 수 (T01)\nR3: 앱 주간 재방문률은 기존 앱 이용 가구 중 해당 주 재방문한 가구 비율로 측정하고, 출시 3개월 내 28%(기준 22%)를 달성한다. - 측정 지표: 주간 재방문 가구/기존 앱 이용 가구 비율 (T01)\nR4: 예상 요금을 제공해 월말 요금 급증을 사전에 파악하도록 한다. - 측정 지표: 예상 요금 노출 가구 비율 및 설문에서 사전 인지 응답 비율 (T02)\nR5: 주택용 저압 누진 경계(200·400kWh) 진입을 사전 안내한다. - 측정 지표: 경계 진입 전 안내를 받은 대상 가구 비율 (T02)\nR6: 알림 기본 빈도는 하루 최대 1회로 제한한다. - 측정 지표: 가구별 일일 알림 발송 수 (T02)\nR7: 요금 계산에는 월 1회 갱신되는 외부 요금표를 적용하고, 스마트미터 사용량 지연(최대 2시간)을 표시·반영한다. - 측정 지표: 요금표 갱신 성공률 및 사용량 데이터 지연 분포 (T01, T02; 재료)\nR8: 가구 사용량은 국내 리전에만 저장하고, 기기별 분석은 별도 동의 가구에서만 제공한다. - 측정 지표: 국내 저장 준수율 및 동의 확인률 (재료; T02)",
+          "progress": 1.0,
+          "status": "done"
+        },
+        "T04": {
+          "owner": "HDS-011",
+          "due": 16,
+          "worked": 2.700599,
+          "done_tick": null,
+          "blocked_since": null,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "review",
+          "forced_block_until": null,
+          "review_round": 2,
+          "helpers": [],
+          "assigned": [
+            "HDS-013"
+          ],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-011": 3,
+            "HDS-013": 2
+          },
+          "started_tick": 19,
+          "review_tick": 23,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [
+            {
+              "by": "HDS-001",
+              "tick": 22,
+              "note": "요구사항 R7의 최대 2시간 지연 표시와 R8의 국내 저장·별도 동의 조건이 흐름에 반영되지 않았습니다. 이 두 항목을 구체화해서 다시 올려 주세요."
+            }
+          ],
+          "summary": "리서치 우선순위에 맞춘 에너지 인사이트 첫 화면과 차트·알림 흐름을 구체화하고, 검토에서 지적된 최대 2시간 데이터 지연 및 국내 저장·별도 동의 조건을 반영했습니다. 지연 문구의 구체 표현은 디자인 시스템 v3를 따른다는 가정입니다.",
+          "document": "- v1은 스마트플러그·스마트미터 연동 18만 가구 대상이며, 인사이트를 5번째 하단 탭으로 둔다(T03:R1, T04 재료).\n- 첫 화면은 ‘이번 달 예상 요금’을 최상단에, ‘누진 구간까지 남은 kWh’를 바로 아래에 배치한다(T04 재료).\n- 요금은 월 1회 갱신되는 외부 요금표로 산출하고, 요금표 기준 월과 예상 금액을 표시한다(T03:R7).\n- 스마트미터 사용량이 최대 2시간 지연될 수 있음을 표시하고, 지연 중인 사용량은 예상 요금 산출에 반영된 데이터 기준 시각과 함께 알린다(T03:R7).\n- 누진 안내는 주택용 저압 200·400kWh 경계를 기준으로 현재 사용량과 다음 경계까지 남은 kWh를 보여준다(T03:R5).\n- 월간 사용량 추이는 디자인 시스템 v3의 선 차트로 표시하고, 막대·선 외 차트 유형은 추가하지 않는다(T04 재료).\n- 경계 진입 전 안내를 제공하며 가구별 알림은 하루 최대 1회로 제한한다(T03:R5, R6).\n- 가구 사용량은 국내 리전에만 저장하고, 기기별 분석은 별도 동의한 가구에만 제공한다(T03:R8).\n- 가정: 데이터 지연 상태는 최신 사용량의 기준 시각과 ‘최대 2시간 지연 가능’ 안내로 표현하고, 세부 문구는 디자인 시스템 v3 텍스트 스타일을 따른다.",
+          "progress": 1.0,
+          "status": "overdue"
+        },
+        "T05": {
+          "owner": "HDS-005",
+          "due": 13,
+          "worked": 1.799065,
+          "done_tick": 23,
+          "blocked_since": null,
+          "overdue": false,
+          "request": null,
+          "lifecycle": "done",
+          "forced_block_until": null,
+          "review_round": 1,
+          "helpers": [],
+          "assigned": [
+            "HDS-006"
+          ],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-005": 2
+          },
+          "started_tick": 21,
+          "review_tick": 22,
+          "approved_by": "HDS-001",
+          "approval_note": "v1 경로와 선행 조건, 출시 전 검증 항목이 구체적이고 미확정 사항도 분리돼 있어 승인합니다.",
+          "rejections": [],
+          "summary": "기존 모델과 데이터·푸시 한도를 바탕으로 v1 기술 경로, 선행 조건 및 출시 전 검증 항목을 정했습니다. 모델 정확도 승인 기준과 실제 결함 분류는 검증 증거가 확보된 뒤 확정합니다.",
+          "document": "- v1은 스마트플러그·스마트미터 연동 18만 가구를 대상으로 월간 요금 예측과 누진 경계 안내를 제공한다(R1, R4, R5).\n- 기존 예측 모델(평균 오차 ±8%)을 재사용하고, 결과는 추정치로 표시한다. 정확도 승인 기준은 별도 검증 전까지 미확정이다(재료; 가정).\n- 사용량 조회 API가 없으므로 시계열 DB에 읽기 전용 조회 경로를 추가하는 것이 선행 조건이다. 13개월 보존·일 2억 건 적재 환경에서 부하 검증 후 출시한다(재료; 가정).\n- 요금 계산은 월 1회 갱신 요금표를 적용하고, 사용량 지연은 최대 2시간임을 표시해 반영한다(R7).\n- 알림은 가구당 하루 최대 1회로 제한한다. 플랫폼 여유는 일 190만 건이며, 대상 18만 가구 전원 발송도 한도 내다(R6; 재료).\n- 출시 전 확인 항목은 조회 부하·지연, 예측 오차, 요금표 갱신, 국내 저장 및 기기별 분석 동의 준수다(R7, R8; 재료).\n- 재현 가능한 검증 결과가 아직 없으므로 결함 여부·등급은 판정하지 않는다. 영향 범위와 확인 사실을 분리 기록하고, 증거 확보 후 분류한다(가정).",
+          "progress": 1.0,
+          "status": "done"
+        },
+        "T06": {
+          "owner": "HDS-006",
+          "due": 16,
+          "worked": 2.529406,
+          "done_tick": null,
+          "blocked_since": null,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "review",
+          "forced_block_until": null,
+          "review_round": 1,
+          "helpers": [],
+          "assigned": [
+            "HDS-005"
+          ],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-005": 2,
+            "HDS-006": 1
+          },
+          "started_tick": 24,
+          "review_tick": 25,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": "요구사항 R1–R8을 REST 엔드포인트에 연결하고, 공통 성능·페이지 크기 제약과 모바일 캐시 요구를 반영했습니다. 알림·동의 API 형태 및 요약 경로는 요구사항을 구현하기 위한 가정이며, 조회 부하와 지연은 출시 전 검증이 필요합니다.",
+          "document": "GET /v2/households/{householdId}/insights/usage - 기간별 스마트미터·스마트플러그 사용량과 데이터 지연 정보를 조회한다 (R1, R7)\nGET /v2/households/{householdId}/insights/bill-forecast - 월간 예상 요금과 적용 요금표 기준을 조회한다 (R4, R7)\nGET /v2/households/{householdId}/insights/tariff-thresholds - 200·400kWh 누진 경계와 예상 진입 정보를 조회한다 (R5, R7)\nGET /v2/households/{householdId}/insights/device-breakdown - 동의한 가구의 기기별 사용량 분석을 조회한다 (R8)\nGET /v2/households/{householdId}/insights/notifications - 가구 알림 설정 및 일일 발송 한도 상태를 조회한다 (R6)\nPUT /v2/households/{householdId}/insights/notifications - 알림 설정을 갱신하며 기본 발송은 하루 최대 1회로 제한한다 (R6)\nGET /v2/households/{householdId}/insights/summary - 인사이트 탭 표시용 요약 및 최신 데이터 시각을 조회한다 (R2, R3)\nPOST /v2/households/{householdId}/insights/consent - 기기별 분석 동의를 기록하거나 철회한다 (R8)\n가정: 조회 응답은 오프라인 캐시를 위해 모바일 클라이언트가 저장 가능하도록 제공한다. 모든 목록 응답은 페이지당 최대 500건, 응답 p95 300ms 이내를 목표로 하며, 국내 리전 저장 및 사용량 최대 2시간 지연 표시는 적용한다 (R7, R8; 재료).",
+          "progress": 1.0,
+          "status": "overdue"
+        },
+        "T07": {
+          "owner": "HDS-006",
+          "due": 23,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "T08": {
+          "owner": "HDS-008",
+          "due": 23,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "T09": {
+          "owner": "HDS-015",
+          "due": 18,
+          "worked": 1.790912,
+          "done_tick": 33,
+          "blocked_since": null,
+          "overdue": false,
+          "request": null,
+          "lifecycle": "done",
+          "forced_block_until": null,
+          "review_round": 1,
+          "helpers": [],
+          "assigned": [
+            "HDS-014"
+          ],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-014": 1,
+            "HDS-015": 1
+          },
+          "started_tick": 24,
+          "review_tick": 24,
+          "approved_by": "HDS-001",
+          "approval_note": "요구사항별 통과 조건과 누진 경계 출시 차단 기준이 명확합니다. 테스트 전략 승인합니다.",
+          "rejections": [],
+          "summary": "T03의 R1–R8 각각에 추적 가능한 테스트와 구체적 통과 조건을 두고, 과거 누진 경계 장애를 별도 고위험 출시 차단 확인으로 명시했습니다. 회귀 수치와 테스트 자원은 입력 근거이며, 예상 요금 정확도의 승인 기준은 아직 미정으로 표시했습니다.",
+          "document": "TC1 (R1): 대상 가구 집계가 스마트플러그·스마트미터 연동 가구만 포함하는지 확인한다 - 통과 조건: 집계 대상이 정의된 v1 대상에 한정되고 대상 가구 수와 주간 활성 가구 수를 구분해 산출한다.\nTC2 (R2): 주간 탭 사용 가구 및 3개월 목표 측정을 확인한다 - 통과 조건: 주간 1회 이상 탭을 연 고유 가구를 집계하고 5만 목표와 비교할 수 있다.\nTC3 (R3): 앱 주간 재방문률 계산을 확인한다 - 통과 조건: 기존 앱 이용 가구 중 해당 주 재방문한 가구 비율을 계산하며 기준 22%, 목표 28%와 비교한다.\nTC4 (R4): 예상 요금 표시와 사전 인지 측정을 확인한다 - 통과 조건: 예상 요금이 추정치로 표시되고 노출 가구 비율 및 설문 응답을 측정한다. 정확도 승인 기준은 미확정으로 기록한다(T05).\nTC5 (R5): 200kWh·400kWh 누진 경계 사전 안내를 확인한다 - 통과 조건: 경계 진입 전에 대상 가구에 안내하고 안내 비율을 기록한다.\nTC6 (R6): 알림 발송 빈도를 확인한다 - 통과 조건: 어떤 가구도 하루 1회를 초과해 알림을 받지 않는다.\nTC7 (R7): 월별 요금표 갱신 및 지연 사용량 반영을 확인한다 - 통과 조건: 요금표가 월 1회 갱신되고, 사용량 지연 최대 2시간이 표시·계산에 반영되며 갱신 성공률과 지연 분포를 기록한다.\nTC8 (R7): 누진 요금 경계 계산을 199/200/201 및 399/400/401kWh에서 확인한다 - 통과 조건: 각 경계 전후 계산 결과가 적용 요금표와 일치한다. 과거 주요 장애 원인이므로 실패는 출시 차단 위험으로 취급한다(재료).\nTC9 (R8): 저장 리전과 기기별 분석 동의 통제를 확인한다 - 통과 조건: 가구 사용량은 국내 리전에만 저장되고, 기기별 분석은 별도 동의가 확인된 가구에만 제공된다.\n실행 권고: 기존 1,850건 회귀 스위트(통과율 97%, 2시간)를 실행하고 결과를 기록한다. QA 2명과 iOS 6대·Android 9대 랩을 활용한다(재료). 회귀 실패 원인과 미통과 항목은 출시 전 해소 여부를 기록한다(가정).",
+          "progress": 1.0,
+          "status": "done"
+        },
+        "T10": {
+          "owner": "HDS-008",
+          "due": 26,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "T11": {
+          "owner": "HDS-015",
+          "due": 29,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "T12": {
+          "owner": "HDS-002",
+          "due": 22,
+          "worked": 2.92682,
+          "done_tick": null,
+          "blocked_since": null,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "review",
+          "forced_block_until": null,
+          "review_round": 1,
+          "helpers": [],
+          "assigned": [
+            "HDS-003"
+          ],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-002": 2,
+            "HDS-003": 1
+          },
+          "started_tick": 21,
+          "review_tick": 22,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": "채널, 예산, 고객센터 준비와 제품 성공 기준을 실행 가능한 출시 계획으로 정리했습니다. 캠페인은 출시 당일 동시 시작한다고 가정했으며, 보도자료 승인 시점은 경영진 결정으로 남겨뒀습니다.",
+          "document": "- 출시 운영은 시장출시팀 부재로 제품전략팀이 맡고, 앱 내 배너·블로그·SNS를 기본 채널로 사용한다.\n- 푸시는 수신 동의 26만 가구에 발송하며, 기본 빈도는 하루 최대 1회로 제한한다(R6; T12 materials).\n- 런칭 마케팅 예산은 1,500만 원이며, 보도자료는 경영진 승인 후 배포한다(T12 materials).\n- 출시 대상은 스마트플러그·스마트미터 연동 월간 활성 18만 가구다(R1); 출시 3개월 내 주간 탭 사용 5만 가구를 목표로 한다(R2).\n- 출시 3개월 내 재방문률 목표는 28%(기준 22%)로 둔다. 측정 대상은 기존 앱 이용 가구 중 해당 주 재방문한 가구 비율이다(R3).\n- 고객센터는 첫 주 문의 30% 증가를 예상해 출시 전 상담 스크립트를 준비한다(T12 materials).\n- 앱 메시지는 예상 요금과 200·400kWh 누진 경계 사전 안내를 설명하고, 사용량 지연(최대 2시간)과 월 1회 요금표 갱신을 명시한다(R4, R5, R7).\n- 가정: 배너·푸시·블로그·SNS는 출시 당일 함께 시작한다. 보도자료 승인 시점은 미확정이며, 28% 목표의 기준 정의는 R3를 적용한다.",
+          "progress": 1.0,
+          "status": "overdue"
+        },
+        "T13": {
+          "owner": "HDS-014",
+          "due": 31,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "T14": {
+          "owner": "HDS-001",
+          "due": 32,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "T15": {
+          "owner": "HDS-001",
+          "due": 34,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": false,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "blocked"
+        },
+        "P1-arch": {
+          "owner": "HDS-005",
+          "due": 27,
+          "worked": 0.875724,
+          "done_tick": null,
+          "blocked_since": null,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "in_progress",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-005": 1
+          },
+          "started_tick": 23,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.437862,
+          "status": "overdue"
+        },
+        "P1-screens": {
+          "owner": "HDS-011",
+          "due": 30,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P1-api": {
+          "owner": "HDS-006",
+          "due": 30,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P1-client": {
+          "owner": "HDS-008",
+          "due": 32,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P1-security": {
+          "owner": "HDS-014",
+          "due": 32,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P1-rollout": {
+          "owner": "HDS-005",
+          "due": 34,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": false,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "blocked"
+        },
+        "P3-audit": {
+          "owner": "HDS-013",
+          "due": 20,
+          "worked": 2.9702,
+          "done_tick": 19,
+          "blocked_since": null,
+          "overdue": false,
+          "request": null,
+          "lifecycle": "done",
+          "forced_block_until": null,
+          "review_round": 1,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-013": 3
+          },
+          "started_tick": 1,
+          "review_tick": 3,
+          "approved_by": "HDS-001",
+          "approval_note": "점검 범위와 의존성 확인 절차가 명확해서 승인합니다.",
+          "rejections": [],
+          "summary": "실사용 컴포넌트 87개와 버튼 중복 스타일 9종을 기준으로 점검 범위와 후속 통합 절차를 정했습니다. 미사용 55개의 삭제 여부와 버튼 스타일의 최종 통합안은 의존성·사용처 확인 전까지 미해결입니다.",
+          "document": "실사용 87개 컴포넌트를 디자인 시스템의 우선 유지·점검 범위로 정했습니다.\n현재 142개 중 미사용 55개는 정리 후보로 분류하되, 삭제 전 의존성 확인이 필요합니다.\n버튼 스타일 중복 9종은 통합 후보로 지정했습니다.\n후속 작업은 9종의 사용처와 상태 차이를 대조한 뒤 공통 스타일과 필요한 예외를 확정합니다.\n통합 전까지는 기존 스타일을 임의로 추가하지 않고, 신규 버튼은 기존 스타일 중 적합한 것을 사용합니다.",
+          "progress": 1.0,
+          "status": "done"
+        },
+        "P3-tokens": {
+          "owner": "HDS-011",
+          "due": 22,
+          "worked": 2.526119,
+          "done_tick": null,
+          "blocked_since": null,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "review",
+          "forced_block_until": null,
+          "review_round": 1,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-011": 3
+          },
+          "started_tick": 21,
+          "review_tick": 24,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": "기존 브랜드 색 5종을 유지하는 라이트·다크 토큰 규칙과 텍스트 대비 기준, 적용 범위를 정했습니다. 기존 색상값과 다크 모드의 구체 색상값은 제공되지 않아, 후자는 대비와 식별성을 만족하도록 조정한다는 가정으로 남겼습니다.",
+          "document": "브랜드 색상 토큰은 기존 5종을 유지하고, 각 색상에 라이트·다크 모드 값을 정의합니다. (P3-audit)\n텍스트 색상은 배경과의 대비율을 두 모드 모두 4.5:1 이상으로 설정합니다.\n토큰은 `color.brand.1–5`, `color.text.primary`, `color.background`로 명명하고, 각 토큰의 라이트·다크 값을 같은 이름 아래 관리합니다.\n실사용 87개 컴포넌트에 우선 적용하며, 기존 버튼 스타일 9종은 통합안 확정 전까지 새 토큰 체계에 맞춰 임의 변경하지 않습니다. (P3-audit)\n가정: 브랜드 5종의 기존 색상값은 유지하고, 다크 모드 값은 해당 브랜드 색의 식별성을 해치지 않는 범위에서 대비 기준을 만족하도록 조정합니다.",
+          "progress": 1.0,
+          "status": "overdue"
+        },
+        "P3-components": {
+          "owner": "HDS-013",
+          "due": 25,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P3-implement": {
+          "owner": "HDS-006",
+          "due": 27,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P3-usability": {
+          "owner": "HDS-011",
+          "due": 29,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P3-docs": {
+          "owner": "HDS-013",
+          "due": 30,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P4-plan": {
+          "owner": "HDS-015",
+          "due": 20,
+          "worked": 2.9702,
+          "done_tick": 20,
+          "blocked_since": null,
+          "overdue": false,
+          "request": null,
+          "lifecycle": "done",
+          "forced_block_until": null,
+          "review_round": 1,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-015": 3
+          },
+          "started_tick": 1,
+          "review_tick": 3,
+          "approved_by": "HDS-001",
+          "approval_note": "70%는 계획 가정으로 명시돼 있고 선정·실행·출시 검토 기준도 갖춰져 있어 승인합니다.",
+          "rejections": [],
+          "summary": "420건 중 294건 자동화를 목표로, 선정 기준·실행 단계·진척 및 출시 검토 기준을 제시했습니다. 개별 케이스 목록과 일정은 아직 정하지 않았으며, 건수 환산은 70% 목표에 따른 계획 가정입니다.",
+          "document": "1. 현황: 수동 회귀 테스트 420건, 출시당 3일 소요; 자동화율 목표는 70%로 설정한다.\n2. 대상 선정: 반복 실행 빈도, 출시 위험도, 재현 가능성을 기준으로 우선순위를 매기고 자동화 가능한 회귀 케이스를 선정한다.\n3. 범위 목표: 420건 중 294건을 자동화 대상으로 삼는다(70% 목표를 건수로 환산한 계획 가정).\n4. 단계: 케이스 목록화·우선순위화 → 자동화 구현 → 통합 후보 빌드에서 실행·결과 검토 → 회귀 스위트 반영 순으로 진행한다.\n5. 완료 기준: 선정 케이스의 자동 실행과 결과 기록이 반복 가능하며, 전체 420건 대비 자동화 완료 건수로 진척률을 보고한다.\n6. 출시 전에는 자동화 결과와 미자동화 케이스를 함께 검토하고, 범위 변경 시 대상 목록과 진척률을 갱신한다.",
+          "progress": 1.0,
+          "status": "done"
+        },
+        "P4-env": {
+          "owner": "HDS-008",
+          "due": 22,
+          "worked": 2.575448,
+          "done_tick": null,
+          "blocked_since": null,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "review",
+          "forced_block_until": null,
+          "review_round": 1,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {
+            "HDS-008": 3
+          },
+          "started_tick": 23,
+          "review_tick": 25,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": "테스트 서버 2대, 기기 팜, 월 200만 원 예산을 기준으로 자동화 환경의 구성을 정하고 P4-plan의 실행·진척 기준에 연결했습니다. 서버 역할 배정은 제공 자료에 없어 실행·결과 수집 용도로 가정했습니다.",
+          "document": "1. 테스트 환경은 테스트 서버 2대와 기기 팜 연결을 기준으로 구성한다. (P4-env materials)\n2. 월 클라우드 예산 상한은 200만 원으로 정한다. (P4-env materials)\n3. 자동화 실행은 통합 후보 빌드에서 수행하고, 결과를 기록해 반복 실행 가능하게 한다. (P4-plan)\n4. 420건 중 우선 선정한 294건을 자동화 대상으로 삼고, 완료 건수/420건으로 진척률을 보고한다. (P4-plan)\n5. 구성 가정: 두 테스트 서버는 자동화 실행·결과 수집에 사용하고, 기기 팜은 대상 기기에서 회귀 케이스를 실행한다.",
+          "progress": 1.0,
+          "status": "overdue"
+        },
+        "P4-suite": {
+          "owner": "HDS-014",
+          "due": 25,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P4-ci": {
+          "owner": "HDS-005",
+          "due": 27,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P4-flaky": {
+          "owner": "HDS-015",
+          "due": 29,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P4-report": {
+          "owner": "HDS-014",
+          "due": 30,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P12-plan": {
+          "owner": "HDS-001",
+          "due": 22,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": null,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P12-interviews": {
+          "owner": "HDS-002",
+          "due": 25,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P12-prototypes": {
+          "owner": "HDS-011",
+          "due": 25,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P12-synthesis": {
+          "owner": "HDS-003",
+          "due": 27,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        },
+        "P12-readout": {
+          "owner": "HDS-001",
+          "due": 28,
+          "worked": 0,
+          "done_tick": null,
+          "blocked_since": 0,
+          "overdue": true,
+          "request": null,
+          "lifecycle": "ready",
+          "forced_block_until": null,
+          "review_round": 0,
+          "helpers": [],
+          "assigned": [],
+          "help_wanted": false,
+          "worked_by": {},
+          "started_tick": null,
+          "review_tick": null,
+          "approved_by": null,
+          "approval_note": null,
+          "rejections": [],
+          "summary": null,
+          "document": null,
+          "progress": 0.0,
+          "status": "overdue"
+        }
+      },
+      "evaluation_season": false,
+      "promotion_slots": 0,
+      "evaluations": []
+    },
+    "chased": {
+      "HDS-003>HDS-002": 27,
+      "HDS-006>HDS-005": 1,
+      "HDS-014>HDS-001": 3,
+      "HDS-011>HDS-013": 3,
+      "HDS-005>HDS-014": 33,
+      "HDS-013>HDS-011": 30,
+      "HDS-006>HDS-003": 5,
+      "HDS-014>HDS-015": 9,
+      "HDS-001>HDS-014": 29,
+      "HDS-008>HDS-011": 12,
+      "HDS-015>HDS-008": 25,
+      "HDS-002>HDS-001": 25,
+      "HDS-008>HDS-015": 26
+    },
+    "tasks": {
+      "T01": {
+        "owner": "HDS-002",
+        "due": 5,
+        "worked": 2.99,
+        "done_tick": 5,
+        "blocked_since": null,
+        "overdue": false,
+        "request": null,
+        "progress": 1.0,
+        "status": "done"
+      },
+      "T02": {
+        "owner": "HDS-013",
+        "due": 7,
+        "worked": 1.63699,
+        "done_tick": 6,
+        "blocked_since": null,
+        "overdue": false,
+        "request": null,
+        "progress": 1.0,
+        "status": "done"
+      },
+      "T03": {
+        "owner": "HDS-003",
+        "due": 10,
+        "worked": 2.23662,
+        "done_tick": 18,
+        "blocked_since": null,
+        "overdue": false,
+        "request": null,
+        "progress": 1.0,
+        "status": "done"
+      },
+      "T04": {
+        "owner": "HDS-011",
+        "due": 16,
+        "worked": 2.700599,
+        "done_tick": null,
+        "blocked_since": null,
+        "overdue": true,
+        "request": null,
+        "progress": 1.0,
+        "status": "overdue"
+      },
+      "T05": {
+        "owner": "HDS-005",
+        "due": 13,
+        "worked": 1.799065,
+        "done_tick": 23,
+        "blocked_since": null,
+        "overdue": false,
+        "request": null,
+        "progress": 1.0,
+        "status": "done"
+      },
+      "T06": {
+        "owner": "HDS-006",
+        "due": 16,
+        "worked": 2.529406,
+        "done_tick": null,
+        "blocked_since": null,
+        "overdue": true,
+        "request": null,
+        "progress": 1.0,
+        "status": "overdue"
+      },
+      "T07": {
+        "owner": "HDS-006",
+        "due": 23,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "T08": {
+        "owner": "HDS-008",
+        "due": 23,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "T09": {
+        "owner": "HDS-015",
+        "due": 18,
+        "worked": 1.790912,
+        "done_tick": 33,
+        "blocked_since": null,
+        "overdue": false,
+        "request": null,
+        "progress": 1.0,
+        "status": "done"
+      },
+      "T10": {
+        "owner": "HDS-008",
+        "due": 26,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "T11": {
+        "owner": "HDS-015",
+        "due": 29,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "T12": {
+        "owner": "HDS-002",
+        "due": 22,
+        "worked": 2.92682,
+        "done_tick": null,
+        "blocked_since": null,
+        "overdue": true,
+        "request": null,
+        "progress": 1.0,
+        "status": "overdue"
+      },
+      "T13": {
+        "owner": "HDS-014",
+        "due": 31,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "T14": {
+        "owner": "HDS-001",
+        "due": 32,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "T15": {
+        "owner": "HDS-001",
+        "due": 34,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": false,
+        "request": null,
+        "progress": 0.0,
+        "status": "blocked"
+      },
+      "P1-arch": {
+        "owner": "HDS-005",
+        "due": 27,
+        "worked": 0.875724,
+        "done_tick": null,
+        "blocked_since": null,
+        "overdue": true,
+        "request": null,
+        "progress": 0.437862,
+        "status": "overdue"
+      },
+      "P1-screens": {
+        "owner": "HDS-011",
+        "due": 30,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P1-api": {
+        "owner": "HDS-006",
+        "due": 30,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P1-client": {
+        "owner": "HDS-008",
+        "due": 32,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P1-security": {
+        "owner": "HDS-014",
+        "due": 32,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P1-rollout": {
+        "owner": "HDS-005",
+        "due": 34,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": false,
+        "request": null,
+        "progress": 0.0,
+        "status": "blocked"
+      },
+      "P3-audit": {
+        "owner": "HDS-013",
+        "due": 20,
+        "worked": 2.9702,
+        "done_tick": 19,
+        "blocked_since": null,
+        "overdue": false,
+        "request": null,
+        "progress": 1.0,
+        "status": "done"
+      },
+      "P3-tokens": {
+        "owner": "HDS-011",
+        "due": 22,
+        "worked": 2.526119,
+        "done_tick": null,
+        "blocked_since": null,
+        "overdue": true,
+        "request": null,
+        "progress": 1.0,
+        "status": "overdue"
+      },
+      "P3-components": {
+        "owner": "HDS-013",
+        "due": 25,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P3-implement": {
+        "owner": "HDS-006",
+        "due": 27,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P3-usability": {
+        "owner": "HDS-011",
+        "due": 29,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P3-docs": {
+        "owner": "HDS-013",
+        "due": 30,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P4-plan": {
+        "owner": "HDS-015",
+        "due": 20,
+        "worked": 2.9702,
+        "done_tick": 20,
+        "blocked_since": null,
+        "overdue": false,
+        "request": null,
+        "progress": 1.0,
+        "status": "done"
+      },
+      "P4-env": {
+        "owner": "HDS-008",
+        "due": 22,
+        "worked": 2.575448,
+        "done_tick": null,
+        "blocked_since": null,
+        "overdue": true,
+        "request": null,
+        "progress": 1.0,
+        "status": "overdue"
+      },
+      "P4-suite": {
+        "owner": "HDS-014",
+        "due": 25,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P4-ci": {
+        "owner": "HDS-005",
+        "due": 27,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P4-flaky": {
+        "owner": "HDS-015",
+        "due": 29,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P4-report": {
+        "owner": "HDS-014",
+        "due": 30,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P12-plan": {
+        "owner": "HDS-001",
+        "due": 22,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": null,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P12-interviews": {
+        "owner": "HDS-002",
+        "due": 25,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P12-prototypes": {
+        "owner": "HDS-011",
+        "due": 25,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P12-synthesis": {
+        "owner": "HDS-003",
+        "due": 27,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      },
+      "P12-readout": {
+        "owner": "HDS-001",
+        "due": 28,
+        "worked": 0,
+        "done_tick": null,
+        "blocked_since": 0,
+        "overdue": true,
+        "request": null,
+        "progress": 0.0,
+        "status": "overdue"
+      }
+    }
+  },
+  "agents": {
+    "HDS-001": {
+      "name": "HDS-001",
+      "state": {
+        "stress": 0.5053787180141834,
+        "mood": -0.2625,
+        "expression": "tired",
+        "relations": {
+          "HDS-002": {
+            "relation": 0.065,
+            "familiarity": 0.65,
+            "task_trust": 0.65,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 3
+          },
+          "HDS-005": {
+            "relation": 0.05,
+            "familiarity": 0.65,
+            "task_trust": 0.65,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": null
+          },
+          "HDS-011": {
+            "relation": 0.05,
+            "familiarity": 0.65,
+            "task_trust": 0.65,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": null
+          },
+          "HDS-014": {
+            "relation": 0.05,
+            "familiarity": 0.65,
+            "task_trust": 0.65,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": null
+          }
+        },
+        "workload": 5,
+        "overtime_ticks": 2
+      },
+      "plan": [
+        {
+          "kind": "approve",
+          "target": "HDS-015",
+          "targets": [],
+          "place": "meeting_room",
+          "task": "P4-plan",
+          "until": 21,
+          "text": "294건은 계획 가정으로 분명히 표시돼 있고 선정·실행·출시 검토 기준도 있어 승인합니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 22,
+          "text": "자리로 가서 인터뷰 계획을 마무리하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P12-plan",
+          "until": 24,
+          "text": "해지자 6명과 유지자 4명의 질문과 진행 순서를 정리합니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P12-readout",
+          "until": 26,
+          "text": "(고객 리서치 - 팀들에게 결과 발표 준비) 결과 종합은 아직 확인되지 않았으니 발표 틀과 30분 구성만 준비합니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "message",
+          "target": "HDS-014",
+          "targets": [],
+          "place": "office",
+          "task": null,
+          "until": 27,
+          "text": "결함 분류와 수정이 끝났는지, 오늘 안에 위험 근거와 지연 시 권고안을 보내 주세요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "T14",
+          "until": 30,
+          "text": "(출시 준비 검토 준비) 출시 계획과 결함 분류 완료 여부를 확인하고, 선행 작업이 끝나면 바로 검토할 자료를 정돈합니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "T14",
+          "until": 31,
+          "text": "두 선행 작업이 확인되면 품질·고객센터·개인정보·롤백 기준으로 출시 결정을 정리합니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "leave",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": null,
+          "until": 32,
+          "text": "출시 준비 검토가 막혀 있으면 내일 아침 이어서 하도록 남은 선행 작업을 확인하고 퇴근합니다.",
+          "subject": null,
+          "rating": null
+        }
+      ],
+      "memory": {
+        "last_access": {
+          "HDS-001:0": 3,
+          "HDS-001:1": 6,
+          "HDS-001:2": 3,
+          "HDS-001:3": 5,
+          "HDS-001:4": 4,
+          "HDS-001:5": 3,
+          "HDS-001:6": 3,
+          "HDS-001:7": 9,
+          "HDS-001:8": 33,
+          "HDS-001:9": 33,
+          "HDS-001:10": 15,
+          "HDS-001:11": 8,
+          "HDS-001:12": 7,
+          "HDS-001:13": 25,
+          "HDS-001:14": 33,
+          "HDS-001:15": 9,
+          "HDS-001:16": 10,
+          "HDS-001:17": 33,
+          "HDS-001:18": 11,
+          "HDS-001:19": 19,
+          "HDS-001:20": 29,
+          "HDS-001:21": 10,
+          "HDS-001:22": 33,
+          "HDS-001:23": 30,
+          "HDS-001:24": 12,
+          "HDS-001:25": 13,
+          "HDS-001:26": 14,
+          "HDS-001:27": 16,
+          "HDS-001:28": 33,
+          "HDS-001:29": 29,
+          "HDS-001:30": 18,
+          "HDS-001:31": 19,
+          "HDS-001:32": 20,
+          "HDS-001:33": 20,
+          "HDS-001:34": 22,
+          "HDS-001:35": 22,
+          "HDS-001:36": 22,
+          "HDS-001:37": 23,
+          "HDS-001:38": 23,
+          "HDS-001:39": 23,
+          "HDS-001:40": 24,
+          "HDS-001:41": 24,
+          "HDS-001:42": 24,
+          "HDS-001:43": 25,
+          "HDS-001:44": 25,
+          "HDS-001:45": 25,
+          "HDS-001:46": 28,
+          "HDS-001:47": 26,
+          "HDS-001:48": 26,
+          "HDS-001:49": 26,
+          "HDS-001:50": 26,
+          "HDS-001:51": 26,
+          "HDS-001:52": 27,
+          "HDS-001:53": 27,
+          "HDS-001:54": 27,
+          "HDS-001:55": 27,
+          "HDS-001:56": 28,
+          "HDS-001:57": 28,
+          "HDS-001:58": 28,
+          "HDS-001:59": 33,
+          "HDS-001:60": 29,
+          "HDS-001:61": 33,
+          "HDS-001:62": 33,
+          "HDS-001:63": 30,
+          "HDS-001:64": 33,
+          "HDS-001:65": 31,
+          "HDS-001:66": 31,
+          "HDS-001:67": 33,
+          "HDS-001:68": 32,
+          "HDS-001:69": 32,
+          "HDS-001:70": 32,
+          "HDS-001:71": 33,
+          "HDS-001:72": 33,
+          "HDS-001:73": 33,
+          "HDS-001:74": 33,
+          "HDS-001:75": 33,
+          "HDS-001:76": 33,
+          "HDS-001:77": 33
+        },
+        "importance_since_reflection": 391.0,
+        "valence_by_subject": {
+          "HDS-011": -0.7,
+          "HDS-002": -0.8999999999999999,
+          "HDS-005": -0.9999999999999999,
+          "HDS-014": -3.2,
+          "HDS-006": 0.3,
+          "HDS-015": -1.0,
+          "HDS-003": 0.5,
+          "HDS-013": -0.2,
+          "HDS-008": -2.4,
+          "HDS-001": 0.0,
+          "송아린": 0.4,
+          "문지안": 0.4,
+          "윤지호": 0.4,
+          "조은별": 0.4,
+          "박소연": -0.4,
+          "서동현": -0.8,
+          "이도윤": -0.4
+        }
+      },
+      "asked": [
+        {
+          "to": "HDS-014",
+          "about": [
+            "T13"
+          ],
+          "tick": 10,
+          "said": "완료 시점 확인은 동현님이 맡기로 한 대로 두겠습니다. 오늘 안에 위험 근거와 지연 시 권고안만 정리해 주세요. 출시 여부는 제가 결정하겠습니다.",
+          "reply": null
+        },
+        {
+          "to": "HDS-014",
+          "about": [
+            "T13"
+          ],
+          "tick": 29,
+          "said": "동현님, 완료 시점은 다시 묻지 않겠습니다. 오늘 안에 위험 근거와 지연 시 권고안만 주세요. 출시 여부는 제가 결정합니다.",
+          "reply": null
+        }
+      ],
+      "recent": [
+        {
+          "tick": "23",
+          "kind": "approve",
+          "task": "T05",
+          "target": "HDS-005",
+          "place": "office"
+        },
+        {
+          "tick": "24-25",
+          "kind": "rest",
+          "place": "office"
+        },
+        {
+          "tick": "28",
+          "kind": "rest",
+          "place": "meeting_room"
+        },
+        {
+          "tick": "29",
+          "kind": "talk",
+          "task": "T14",
+          "target": "HDS-014",
+          "place": "meeting_room",
+          "said": "동현님, 완료 시점은 다시 묻지 않겠습니다. 오늘 안에 위험 근거와 지연 시 권고안만 주세요. 출시 여부는 제가 결정합니다."
+        },
+        {
+          "tick": "30-32",
+          "kind": "rest",
+          "place": "meeting_room"
+        },
+        {
+          "tick": "33",
+          "kind": "approve",
+          "task": "T09",
+          "target": "HDS-015",
+          "place": "meeting_room"
+        }
+      ],
+      "notes": {
+        "P12-plan": {
+          "task": "P12-plan",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "P12-readout": {
+          "task": "P12-readout",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P12-synthesis",
+              "owner": "HDS-003"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T14": {
+          "task": "T14",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T12",
+              "owner": "nobody"
+            },
+            {
+              "task": "T13",
+              "owner": "HDS-014"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T15": {
+          "task": "T15",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T14",
+              "owner": "HDS-001"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        }
+      }
+    },
+    "HDS-002": {
+      "name": "HDS-002",
+      "state": {
+        "stress": 0.3442221641196911,
+        "mood": -0.29482758620689653,
+        "expression": "tired",
+        "relations": {
+          "HDS-001": {
+            "relation": -0.09999999999999999,
+            "familiarity": 0.65,
+            "task_trust": 0.65,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 28
+          },
+          "HDS-003": {
+            "relation": 0.049999999999999996,
+            "familiarity": 0.7,
+            "task_trust": 0.7,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 28
+          },
+          "HDS-011": {
+            "relation": 0.02,
+            "familiarity": 0.55,
+            "task_trust": 0.58,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": null
+          },
+          "HDS-014": {
+            "relation": 0.0225,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 3
+          }
+        },
+        "workload": 4,
+        "overtime_ticks": 2
+      },
+      "plan": [
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 21,
+          "text": "자리로 돌아가 출시 계획에 바로 착수할게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 22,
+          "text": "요구사항 명세를 고객이 이해할 출시 계획으로 정리하고, 재방문률 28%의 기준은 확인된 정의와 미확정 사항을 구분해 남기겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": "HDS-001",
+          "targets": [],
+          "place": "office",
+          "task": "P12-interviews",
+          "until": 25,
+          "text": "(고객 리서치 - 고객 인터뷰 진행 준비) 민재님 계획 완료 연락 전까지는 인터뷰를 진행하지 않고, 모집된 7명과 질문 준비 상태만 살펴볼게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": "HDS-014",
+          "targets": [],
+          "place": "office",
+          "task": "T14",
+          "until": 28,
+          "text": "(출시 준비 검토 준비) 출시 계획과 동현님 결함 수정 완료 여부를 기다리면서 품질·고객센터·개인정보·롤백 체크 항목을 확인하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "report",
+          "target": "HDS-001",
+          "targets": [],
+          "place": "office",
+          "task": null,
+          "until": 29,
+          "text": "민재님, 출시 계획은 마감에 맞춰 정리 중이고 인터뷰 계획과 결함 수정 완료 연락은 아직 못 받아서 해당 작업들은 대기 중입니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": "pantry",
+          "task": null,
+          "until": 31,
+          "text": "답 기다리는 동안 잠깐 쉬고 올게요.",
+          "subject": null,
+          "rating": null
+        }
+      ],
+      "memory": {
+        "last_access": {
+          "HDS-002:0": 3,
+          "HDS-002:1": 6,
+          "HDS-002:2": 3,
+          "HDS-002:3": 3,
+          "HDS-002:4": 3,
+          "HDS-002:5": 3,
+          "HDS-002:6": 8,
+          "HDS-002:7": 9,
+          "HDS-002:8": 33,
+          "HDS-002:9": 28,
+          "HDS-002:10": 33,
+          "HDS-002:11": 5,
+          "HDS-002:12": 33,
+          "HDS-002:13": 8,
+          "HDS-002:14": 3,
+          "HDS-002:15": 8,
+          "HDS-002:16": 28,
+          "HDS-002:17": 33,
+          "HDS-002:18": 8,
+          "HDS-002:19": 9,
+          "HDS-002:20": 9,
+          "HDS-002:21": 8,
+          "HDS-002:22": 9,
+          "HDS-002:23": 9,
+          "HDS-002:24": 9,
+          "HDS-002:25": 33,
+          "HDS-002:26": 9,
+          "HDS-002:27": 9,
+          "HDS-002:28": 9,
+          "HDS-002:29": 10,
+          "HDS-002:30": 14,
+          "HDS-002:31": 15,
+          "HDS-002:32": 16,
+          "HDS-002:33": 17,
+          "HDS-002:34": 18,
+          "HDS-002:35": 22,
+          "HDS-002:36": 22,
+          "HDS-002:37": 22,
+          "HDS-002:38": 22,
+          "HDS-002:39": 22,
+          "HDS-002:40": 22,
+          "HDS-002:41": 22,
+          "HDS-002:42": 33,
+          "HDS-002:43": 23,
+          "HDS-002:44": 25,
+          "HDS-002:45": 24,
+          "HDS-002:46": 25,
+          "HDS-002:47": 25,
+          "HDS-002:48": 25,
+          "HDS-002:49": 25,
+          "HDS-002:50": 28,
+          "HDS-002:51": 33,
+          "HDS-002:52": 26,
+          "HDS-002:53": 26,
+          "HDS-002:54": 26,
+          "HDS-002:55": 26,
+          "HDS-002:56": 27,
+          "HDS-002:57": 27,
+          "HDS-002:58": 27,
+          "HDS-002:59": 28,
+          "HDS-002:60": 28,
+          "HDS-002:61": 28,
+          "HDS-002:62": 31,
+          "HDS-002:63": 28,
+          "HDS-002:64": 31,
+          "HDS-002:65": 28,
+          "HDS-002:66": 33,
+          "HDS-002:67": 29,
+          "HDS-002:68": 30,
+          "HDS-002:69": 30,
+          "HDS-002:70": 31,
+          "HDS-002:71": 31,
+          "HDS-002:72": 33,
+          "HDS-002:73": 33,
+          "HDS-002:74": 32,
+          "HDS-002:75": 32,
+          "HDS-002:76": 33,
+          "HDS-002:77": 33,
+          "HDS-002:78": 33,
+          "HDS-002:79": 33,
+          "HDS-002:80": 33,
+          "HDS-002:81": 33,
+          "HDS-002:82": 33,
+          "HDS-002:83": 33
+        },
+        "importance_since_reflection": 327.0,
+        "valence_by_subject": {
+          "HDS-001": -1.8,
+          "HDS-005": 0.0,
+          "HDS-011": -2.4,
+          "HDS-014": -0.7999999999999999,
+          "HDS-003": 1.9500000000000002,
+          "HDS-002": -0.7,
+          "HDS-008": -5.3999999999999995,
+          "HDS-015": -2.3,
+          "HDS-013": -1.3,
+          "HDS-006": -0.6
+        }
+      },
+      "asked": [
+        {
+          "to": "HDS-001",
+          "about": [
+            "P12-plan",
+            "T12",
+            "T14"
+          ],
+          "tick": 25,
+          "said": "민재님, 출시 계획은 정리해 검토 올렸습니다. 출시 준비 검토는 출시 계획 완료 연락과 동현님 결함 수정 완료를 기다리는 중이고, 인터뷰 계획도 아직 못 받아서 대기 중입니다. 선행 작업 일정 확인 부탁드려요.",
+          "reply": null
+        }
+      ],
+      "recent": [
+        {
+          "tick": "25",
+          "kind": "message",
+          "task": "T14",
+          "target": "HDS-001",
+          "place": "office",
+          "said": "민재님, 출시 계획은 정리해 검토 올렸습니다. 출시 준비 검토는 출시 계획 완료 연락과 동현님 결함 수정 완료를 기다리는 중이고, 인터뷰 계획도 아직 못 받아서 대기 중입니다. 선"
+        },
+        {
+          "tick": "28",
+          "kind": "chat",
+          "task": "T14",
+          "target": "HDS-003",
+          "place": "meeting_room"
+        },
+        {
+          "tick": "29-30",
+          "kind": "rest",
+          "place": "pantry"
+        },
+        {
+          "tick": "31",
+          "kind": "leave",
+          "place": "office",
+          "refused": "T12 is not done yet"
+        },
+        {
+          "tick": "31",
+          "kind": "move",
+          "task": "T14",
+          "place": "office"
+        },
+        {
+          "tick": "32-33",
+          "kind": "rest",
+          "place": "office"
+        }
+      ],
+      "notes": {
+        "T01": {
+          "task": "T01",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 0,
+          "noted_tick": 5,
+          "how": "worked"
+        },
+        "P12-interviews": {
+          "task": "P12-interviews",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P12-plan",
+              "owner": "HDS-001"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T14": {
+          "task": "T14",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T12",
+              "owner": "nobody"
+            },
+            {
+              "task": "T13",
+              "owner": "HDS-014"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T12": {
+          "task": "T12",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 18,
+          "noted_tick": 22,
+          "how": "worked"
+        }
+      }
+    },
+    "HDS-003": {
+      "name": "HDS-003",
+      "state": {
+        "stress": 0.46196455187257524,
+        "mood": -0.23,
+        "expression": "tired",
+        "relations": {
+          "HDS-002": {
+            "relation": 0.10999999999999996,
+            "familiarity": 0.7,
+            "task_trust": 0.7,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 30
+          },
+          "HDS-006": {
+            "relation": 0.03375,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 5
+          }
+        },
+        "workload": 2,
+        "overtime_ticks": 2
+      },
+      "plan": [
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 21,
+          "text": "점심은 다 먹었으니 자리로 돌아가서 마감이 임박한 출시 계획부터 정리할게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 22,
+          "text": "확정된 요구사항과 채널·고객센터 준비 항목을 연결해 출시 계획 결과물을 마무리하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 23,
+          "text": "소연님, 인터뷰 진행은 끝났을까요? 결과 종합 마감이 3시 45분이라 시작 가능한 시점을 맞추고 싶습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P12-synthesis",
+          "until": 25,
+          "text": "(고객 리서치 - 인터뷰 결과 종합 준비) 선행 작업 완료 연락을 기다리면서 지난 분기 해지 설문 결과와 종합 틀을 정리해 두겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P12-synthesis",
+          "until": 27,
+          "text": "인터뷰 결과와 해지 설문을 함께 보고 다음 의사결정에 바로 쓸 수 있게 핵심 결과를 종합하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P12-synthesis",
+          "until": 30,
+          "text": "종합 결과의 근거와 아직 확인되지 않은 점을 구분해 문서에 남기겠습니다.",
+          "subject": null,
+          "rating": null
+        }
+      ],
+      "memory": {
+        "last_access": {
+          "HDS-003:0": 4,
+          "HDS-003:1": 23,
+          "HDS-003:2": 28,
+          "HDS-003:3": 10,
+          "HDS-003:4": 5,
+          "HDS-003:5": 32,
+          "HDS-003:6": 5,
+          "HDS-003:7": 32,
+          "HDS-003:8": 5,
+          "HDS-003:9": 5,
+          "HDS-003:10": 5,
+          "HDS-003:11": 33,
+          "HDS-003:12": 9,
+          "HDS-003:13": 5,
+          "HDS-003:14": 8,
+          "HDS-003:15": 9,
+          "HDS-003:16": 5,
+          "HDS-003:17": 9,
+          "HDS-003:18": 5,
+          "HDS-003:19": 6,
+          "HDS-003:20": 6,
+          "HDS-003:21": 7,
+          "HDS-003:22": 8,
+          "HDS-003:23": 8,
+          "HDS-003:24": 9,
+          "HDS-003:25": 14,
+          "HDS-003:26": 8,
+          "HDS-003:27": 10,
+          "HDS-003:28": 9,
+          "HDS-003:29": 9,
+          "HDS-003:30": 25,
+          "HDS-003:31": 10,
+          "HDS-003:32": 22,
+          "HDS-003:33": 9,
+          "HDS-003:34": 10,
+          "HDS-003:35": 33,
+          "HDS-003:36": 22,
+          "HDS-003:37": 13,
+          "HDS-003:38": 13,
+          "HDS-003:39": 14,
+          "HDS-003:40": 14,
+          "HDS-003:41": 15,
+          "HDS-003:42": 16,
+          "HDS-003:43": 17,
+          "HDS-003:44": 18,
+          "HDS-003:45": 19,
+          "HDS-003:46": 20,
+          "HDS-003:47": 20,
+          "HDS-003:48": 21,
+          "HDS-003:49": 22,
+          "HDS-003:50": 22,
+          "HDS-003:51": 22,
+          "HDS-003:52": 33,
+          "HDS-003:53": 33,
+          "HDS-003:54": 33,
+          "HDS-003:55": 23,
+          "HDS-003:56": 23,
+          "HDS-003:57": 28,
+          "HDS-003:58": 24,
+          "HDS-003:59": 24,
+          "HDS-003:60": 25,
+          "HDS-003:61": 25,
+          "HDS-003:62": 25,
+          "HDS-003:63": 33,
+          "HDS-003:64": 26,
+          "HDS-003:65": 26,
+          "HDS-003:66": 27,
+          "HDS-003:67": 28,
+          "HDS-003:68": 33,
+          "HDS-003:69": 28,
+          "HDS-003:70": 28,
+          "HDS-003:71": 33,
+          "HDS-003:72": 28,
+          "HDS-003:73": 28,
+          "HDS-003:74": 30,
+          "HDS-003:75": 28,
+          "HDS-003:76": 29,
+          "HDS-003:77": 30,
+          "HDS-003:78": 30,
+          "HDS-003:79": 33,
+          "HDS-003:80": 30,
+          "HDS-003:81": 31,
+          "HDS-003:82": 31,
+          "HDS-003:83": 31,
+          "HDS-003:84": 32,
+          "HDS-003:85": 32,
+          "HDS-003:86": 32,
+          "HDS-003:87": 33,
+          "HDS-003:88": 32,
+          "HDS-003:89": 33,
+          "HDS-003:90": 33,
+          "HDS-003:91": 33,
+          "HDS-003:92": 33,
+          "HDS-003:93": 33,
+          "HDS-003:94": 33,
+          "HDS-003:95": 33,
+          "HDS-003:96": 33
+        },
+        "importance_since_reflection": 391.0,
+        "valence_by_subject": {
+          "HDS-002": 0.8999999999999992,
+          "HDS-008": -5.6999999999999975,
+          "HDS-003": -1.6,
+          "HDS-011": -0.8999999999999999,
+          "HDS-006": -1.8000000000000003,
+          "HDS-015": -2.3,
+          "HDS-013": -0.8
+        }
+      },
+      "asked": [
+        {
+          "to": "HDS-002",
+          "about": [
+            "P12-interviews",
+            "T01",
+            "T02",
+            "T03"
+          ],
+          "tick": 1,
+          "said": "소연님, 제품 브리프는 10시 15분 마감으로 알고 있는데 완료 예상 시점 공유 가능하실까요? 뒤에 사용자 리서치 종합과 요구사항 명세가 이어져 있어 기준을 맞추고 싶습니다.",
+          "reply": "도윤님, 10시 15분까지 마무리해서 공유할게요. 연동 가구 42만 중 월간 활성 18만, 출시 3개월 내 주간 사용 5만 가구와 재방문률 28%를 기준으로 정리 중이에요."
+        },
+        {
+          "to": "HDS-002",
+          "about": [
+            "P12-interviews"
+          ],
+          "tick": 27,
+          "said": "소연님, 인터뷰 진행은 마무리됐을까요? 종합 작업 마감 시각이라 상태 확인 부탁드려요. 재방문률은 정의 미확정으로 권고안에 남기겠습니다.",
+          "reply": null
+        }
+      ],
+      "recent": [
+        {
+          "tick": "30",
+          "kind": "work",
+          "task": "P12-synthesis",
+          "place": "office",
+          "refused": "P12-synthesis is blocked by P12-interviews, P12-prototypes"
+        },
+        {
+          "tick": "30",
+          "kind": "rest",
+          "place": "office"
+        },
+        {
+          "tick": "31",
+          "kind": "leave",
+          "place": "office",
+          "refused": "T12 is not done yet"
+        },
+        {
+          "tick": "31",
+          "kind": "rest",
+          "place": "office"
+        },
+        {
+          "tick": "32",
+          "kind": "work",
+          "task": "P12-synthesis",
+          "place": "office",
+          "refused": "P12-synthesis is blocked by P12-interviews, P12-prototypes"
+        },
+        {
+          "tick": "32-33",
+          "kind": "rest",
+          "place": "office"
+        }
+      ],
+      "notes": {
+        "T01": {
+          "task": "T01",
+          "can_work": "no",
+          "waits_on": [],
+          "since": 5,
+          "noted_tick": 5,
+          "how": "refused",
+          "why": "T01 is already done"
+        },
+        "T02": {
+          "task": "T02",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 5,
+          "noted_tick": 6,
+          "how": "worked"
+        },
+        "T03": {
+          "task": "T03",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 6,
+          "noted_tick": 9,
+          "how": "worked"
+        },
+        "P12-synthesis": {
+          "task": "P12-synthesis",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P12-interviews",
+              "owner": null
+            },
+            {
+              "task": "P12-prototypes",
+              "owner": null
+            }
+          ],
+          "since": 32,
+          "noted_tick": 32,
+          "how": "refused",
+          "why": "P12-synthesis is blocked by P12-interviews, P12-prototypes"
+        },
+        "T12": {
+          "task": "T12",
+          "can_work": "no",
+          "waits_on": [],
+          "since": 22,
+          "noted_tick": 22,
+          "how": "refused",
+          "why": "T12 is awaiting review"
+        }
+      }
+    },
+    "HDS-005": {
+      "name": "HDS-005",
+      "state": {
+        "stress": 0.5203966646273788,
+        "mood": -0.28928571428571426,
+        "expression": "tired",
+        "relations": {
+          "HDS-001": {
+            "relation": 0.05,
+            "familiarity": 0.65,
+            "task_trust": 0.65,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": null
+          },
+          "HDS-006": {
+            "relation": -0.09999999999999999,
+            "familiarity": 0.68,
+            "task_trust": 0.72,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 6
+          },
+          "HDS-014": {
+            "relation": 0.04125000000000001,
+            "familiarity": 0.55,
+            "task_trust": 0.6,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 4
+          }
+        },
+        "workload": 8,
+        "overtime_ticks": 2
+      },
+      "plan": [
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 26,
+          "text": "완료된 명세와 기존 API 규칙을 기준으로 엔드포인트 목록을 마무리해 지호에게 공유하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P1-arch",
+          "until": 28,
+          "text": "PG 토큰만 저장하는 흐름과 실패·재시도 경계를 정리하고 A·B사 비용과 정산 차이를 기록하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": "HDS-015",
+          "targets": [
+            "HDS-015"
+          ],
+          "place": "office",
+          "task": "T13",
+          "until": 29,
+          "text": "(결함 분류와 수정 준비) 품질 검증 완료 연락 전에는 판단하지 않고 심각도 기준과 확인 사실·영향 범위를 나눠 기록할 틀만 잡겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": "HDS-008",
+          "targets": [
+            "HDS-008",
+            "HDS-014"
+          ],
+          "place": "office",
+          "task": "P1-rollout",
+          "until": 30,
+          "text": "(결제 서비스 - 결제 기능 단계적 출시 계획 준비) 선행 개발과 보안 테스트 완료 전이니 1% 시작 및 실패율 2% 초과 시 중단 기준만 확인해 두겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": "HDS-014",
+          "targets": [
+            "HDS-014"
+          ],
+          "place": "office",
+          "task": "P4-ci",
+          "until": 31,
+          "text": "(테스트 자동화 - 빌드 파이프라인에 테스트 연동 준비) 자동화 테스트 스위트가 끝나기 전이라 진척은 내지 않고 PR당 스모크 30건과 야간 전체 실행 조건을 확인하겠습니다.",
+          "subject": null,
+          "rating": null
+        }
+      ],
+      "memory": {
+        "last_access": {
+          "HDS-005:0": 3,
+          "HDS-005:1": 4,
+          "HDS-005:2": 4,
+          "HDS-005:3": 3,
+          "HDS-005:4": 3,
+          "HDS-005:5": 3,
+          "HDS-005:6": 4,
+          "HDS-005:7": 3,
+          "HDS-005:8": 33,
+          "HDS-005:9": 33,
+          "HDS-005:10": 31,
+          "HDS-005:11": 4,
+          "HDS-005:12": 8,
+          "HDS-005:13": 4,
+          "HDS-005:14": 4,
+          "HDS-005:15": 33,
+          "HDS-005:16": 33,
+          "HDS-005:17": 25,
+          "HDS-005:18": 12,
+          "HDS-005:19": 4,
+          "HDS-005:20": 25,
+          "HDS-005:21": 4,
+          "HDS-005:22": 6,
+          "HDS-005:23": 7,
+          "HDS-005:24": 8,
+          "HDS-005:25": 25,
+          "HDS-005:26": 9,
+          "HDS-005:27": 10,
+          "HDS-005:28": 9,
+          "HDS-005:29": 12,
+          "HDS-005:30": 10,
+          "HDS-005:31": 12,
+          "HDS-005:32": 14,
+          "HDS-005:33": 15,
+          "HDS-005:34": 16,
+          "HDS-005:35": 17,
+          "HDS-005:36": 18,
+          "HDS-005:37": 22,
+          "HDS-005:38": 20,
+          "HDS-005:39": 22,
+          "HDS-005:40": 22,
+          "HDS-005:41": 22,
+          "HDS-005:42": 22,
+          "HDS-005:43": 22,
+          "HDS-005:44": 33,
+          "HDS-005:45": 23,
+          "HDS-005:46": 23,
+          "HDS-005:47": 23,
+          "HDS-005:48": 24,
+          "HDS-005:49": 24,
+          "HDS-005:50": 24,
+          "HDS-005:51": 25,
+          "HDS-005:52": 25,
+          "HDS-005:53": 25,
+          "HDS-005:54": 25,
+          "HDS-005:55": 25,
+          "HDS-005:56": 28,
+          "HDS-005:57": 29,
+          "HDS-005:58": 26,
+          "HDS-005:59": 26,
+          "HDS-005:60": 26,
+          "HDS-005:61": 28,
+          "HDS-005:62": 30,
+          "HDS-005:63": 27,
+          "HDS-005:64": 27,
+          "HDS-005:65": 28,
+          "HDS-005:66": 31,
+          "HDS-005:67": 33,
+          "HDS-005:68": 29,
+          "HDS-005:69": 29,
+          "HDS-005:70": 32,
+          "HDS-005:71": 30,
+          "HDS-005:72": 32,
+          "HDS-005:73": 31,
+          "HDS-005:74": 31,
+          "HDS-005:75": 33,
+          "HDS-005:76": 33,
+          "HDS-005:77": 33,
+          "HDS-005:78": 33,
+          "HDS-005:79": 32,
+          "HDS-005:80": 33,
+          "HDS-005:81": 33,
+          "HDS-005:82": 33,
+          "HDS-005:83": 33,
+          "HDS-005:84": 33,
+          "HDS-005:85": 33,
+          "HDS-005:86": 33
+        },
+        "importance_since_reflection": 327.0,
+        "valence_by_subject": {
+          "HDS-001": -1.5999999999999996,
+          "HDS-002": -0.3999999999999999,
+          "HDS-011": -0.8999999999999999,
+          "HDS-014": -1.5999999999999999,
+          "HDS-006": 0.0,
+          "HDS-005": -0.2000000000000001,
+          "HDS-008": -5.1,
+          "HDS-003": 0.5,
+          "HDS-015": -2.0,
+          "HDS-013": -0.5,
+          "윤지호": 0.7
+        }
+      },
+      "asked": [
+        {
+          "to": "HDS-006",
+          "about": [
+            "T03"
+          ],
+          "tick": 3,
+          "said": "요구사항 명세가 아직 안 와서 아키텍처 완료 시각은 확정하기 어렵습니다. 도윤이 명세를 확정하면 설계에 30분 잡고, API 계약은 그 결과 기준으로 공유할게요. UX 일정은 아린님 쪽 확인이 필요합니다.",
+          "reply": null
+        },
+        {
+          "to": "HDS-014",
+          "about": [
+            "P1-security",
+            "P4-suite",
+            "T12",
+            "T13"
+          ],
+          "tick": 4,
+          "said": "동현님, 보안 테스트에서 출시 계획을 막을 수 있는 선행 조건이나 위험 기준만 확인하고 싶습니다. 완료 예상 시점은 말씀하신 대로 중복 확인하지 않겠습니다.",
+          "reply": null
+        },
+        {
+          "to": "HDS-014",
+          "about": [
+            "P1-security",
+            "P4-suite",
+            "T13"
+          ],
+          "tick": 33,
+          "said": "동현님, 지금은 심각도 기준과 영향 범위·확인된 사실을 나눠 기록하겠습니다. 재현 근거가 나오기 전엔 실제 결함 판단은 보류하겠습니다.",
+          "reply": null
+        }
+      ],
+      "recent": [
+        {
+          "tick": "23",
+          "kind": "work",
+          "task": "P1-arch"
+        },
+        {
+          "tick": "24-25",
+          "kind": "work",
+          "task": "T06",
+          "target": "HDS-006",
+          "place": "office"
+        },
+        {
+          "tick": "28-30",
+          "kind": "rest",
+          "place": "meeting_room"
+        },
+        {
+          "tick": "31",
+          "kind": "leave",
+          "place": "office",
+          "refused": "T06 is not done yet"
+        },
+        {
+          "tick": "31-32",
+          "kind": "rest",
+          "place": "meeting_room"
+        },
+        {
+          "tick": "33",
+          "kind": "talk",
+          "task": "T13",
+          "target": "HDS-014",
+          "place": "meeting_room",
+          "said": "동현님, 지금은 심각도 기준과 영향 범위·확인된 사실을 나눠 기록하겠습니다. 재현 근거가 나오기 전엔 실제 결함 판단은 보류하겠습니다."
+        }
+      ],
+      "notes": {
+        "P1-arch": {
+          "task": "P1-arch",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 18,
+          "noted_tick": 23,
+          "how": "worked"
+        },
+        "P4-ci": {
+          "task": "P4-ci",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P4-suite",
+              "owner": "HDS-014"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T13": {
+          "task": "T13",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T11",
+              "owner": "HDS-015"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T14": {
+          "task": "T14",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T12",
+              "owner": "nobody"
+            },
+            {
+              "task": "T13",
+              "owner": "HDS-014"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "P1-rollout": {
+          "task": "P1-rollout",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P1-client",
+              "owner": "HDS-008"
+            },
+            {
+              "task": "P1-security",
+              "owner": "HDS-014"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T05": {
+          "task": "T05",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 18,
+          "noted_tick": 22,
+          "how": "worked"
+        },
+        "T06": {
+          "task": "T06",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 23,
+          "noted_tick": 25,
+          "how": "worked"
+        }
+      }
+    },
+    "HDS-006": {
+      "name": "HDS-006",
+      "state": {
+        "stress": 0.5712576391369745,
+        "mood": -0.2777777777777778,
+        "expression": "tired",
+        "relations": {
+          "HDS-005": {
+            "relation": 0.05,
+            "familiarity": 0.68,
+            "task_trust": 0.72,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": null
+          },
+          "HDS-003": {
+            "relation": 0.0,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 5
+          }
+        },
+        "workload": 9,
+        "overtime_ticks": 2
+      },
+      "plan": [
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 26,
+          "text": "요구사항과 기존 API 규칙에 맞춰 엔드포인트 목록을 확정해 남기겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "T07",
+          "until": 27,
+          "text": "(백엔드 구현 준비) 계약 내용을 기준으로 31일 조회 제한과 시간별 기기 집계 경로를 구현 순서에 맞게 정리하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P1-api",
+          "until": 28,
+          "text": "(결제 서비스 - 결제 API 개발 준비) 아키텍처 설계가 아직 안 끝났으니 결제 요청·승인·취소·조회 요구사항만 빠르게 확인해 두겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P3-implement",
+          "until": 29,
+          "text": "(디자인 시스템 개편 - 웹 클라이언트에 컴포넌트 구현 준비) 핵심 컴포넌트 재디자인 결과를 기다리는 동안 React 18 패키지 구조를 확인하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "T10",
+          "until": 30,
+          "text": "(통합 후보 빌드 준비) 백엔드와 웹 구현 완료 연락이 없으니 샘플 데이터에서 확인할 통합 항목을 정리하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "T13",
+          "until": 31,
+          "text": "(결함 분류와 수정 준비) 품질 검증 결과가 오면 바로 분류할 수 있게 심각도 기준과 수정 가능 범위를 확인해 두겠습니다.",
+          "subject": null,
+          "rating": null
+        }
+      ],
+      "memory": {
+        "last_access": {
+          "HDS-006:0": 5,
+          "HDS-006:1": 33,
+          "HDS-006:2": 33,
+          "HDS-006:3": 33,
+          "HDS-006:4": 15,
+          "HDS-006:5": 5,
+          "HDS-006:6": 33,
+          "HDS-006:7": 5,
+          "HDS-006:8": 15,
+          "HDS-006:9": 33,
+          "HDS-006:10": 33,
+          "HDS-006:11": 5,
+          "HDS-006:12": 5,
+          "HDS-006:13": 8,
+          "HDS-006:14": 5,
+          "HDS-006:15": 6,
+          "HDS-006:16": 5,
+          "HDS-006:17": 10,
+          "HDS-006:18": 9,
+          "HDS-006:19": 9,
+          "HDS-006:20": 15,
+          "HDS-006:21": 9,
+          "HDS-006:22": 9,
+          "HDS-006:23": 15,
+          "HDS-006:24": 10,
+          "HDS-006:25": 11,
+          "HDS-006:26": 25,
+          "HDS-006:27": 17,
+          "HDS-006:28": 18,
+          "HDS-006:29": 22,
+          "HDS-006:30": 20,
+          "HDS-006:31": 22,
+          "HDS-006:32": 22,
+          "HDS-006:33": 22,
+          "HDS-006:34": 23,
+          "HDS-006:35": 22,
+          "HDS-006:36": 33,
+          "HDS-006:37": 33,
+          "HDS-006:38": 23,
+          "HDS-006:39": 23,
+          "HDS-006:40": 25,
+          "HDS-006:41": 24,
+          "HDS-006:42": 24,
+          "HDS-006:43": 24,
+          "HDS-006:44": 24,
+          "HDS-006:45": 25,
+          "HDS-006:46": 30,
+          "HDS-006:47": 25,
+          "HDS-006:48": 25,
+          "HDS-006:49": 33,
+          "HDS-006:50": 31,
+          "HDS-006:51": 26,
+          "HDS-006:52": 26,
+          "HDS-006:53": 26,
+          "HDS-006:54": 27,
+          "HDS-006:55": 30,
+          "HDS-006:56": 28,
+          "HDS-006:57": 29,
+          "HDS-006:58": 30,
+          "HDS-006:59": 31,
+          "HDS-006:60": 33,
+          "HDS-006:61": 31,
+          "HDS-006:62": 32,
+          "HDS-006:63": 32,
+          "HDS-006:64": 33,
+          "HDS-006:65": 33,
+          "HDS-006:66": 33,
+          "HDS-006:67": 33,
+          "HDS-006:68": 33,
+          "HDS-006:69": 33,
+          "HDS-006:70": 33,
+          "HDS-006:71": 33
+        },
+        "importance_since_reflection": 309.0,
+        "valence_by_subject": {
+          "HDS-005": -1.3,
+          "HDS-008": -4.499999999999999,
+          "HDS-006": -1.1,
+          "HDS-011": -0.6,
+          "HDS-003": -2.0999999999999996,
+          "HDS-002": -0.7,
+          "HDS-015": -2.3,
+          "HDS-013": -0.8
+        }
+      },
+      "asked": [
+        {
+          "to": "HDS-005",
+          "about": [
+            "P1-arch",
+            "T06",
+            "T07"
+          ],
+          "tick": 1,
+          "said": "태우님, API 계약이랑 결제 아키텍처 설계 완료 예상 시각 알려주세요. 계약 전엔 백엔드 구현을 진행할 수 없습니다.",
+          "reply": "요구사항 명세가 아직 안 와서 아키텍처 완료 시각은 확정하기 어렵습니다. 도윤이 명세를 확정하면 설계에 30분 잡고, API 계약은 그 결과 기준으로 공유할게요. UX 일정은 아린님 쪽 확인이 필요합니다."
+        },
+        {
+          "to": "HDS-003",
+          "about": [
+            "T03"
+          ],
+          "tick": 5,
+          "said": "도윤님, 요구사항 명세 끝났어요? 끝났으면 지금 타당성 검토 마무리할게요.",
+          "reply": null
+        }
+      ],
+      "recent": [
+        {
+          "tick": "22",
+          "kind": "work",
+          "task": "T05",
+          "place": "office",
+          "refused": "T05 is awaiting review"
+        },
+        {
+          "tick": "22-23",
+          "kind": "rest",
+          "place": "office"
+        },
+        {
+          "tick": "24-25",
+          "kind": "work",
+          "task": "T06",
+          "place": "office",
+          "refused": "T06 is awaiting review"
+        },
+        {
+          "tick": "25-30",
+          "kind": "rest",
+          "place": "office"
+        },
+        {
+          "tick": "31",
+          "kind": "leave",
+          "place": "office",
+          "refused": "T06 is not done yet"
+        },
+        {
+          "tick": "31-33",
+          "kind": "rest",
+          "place": "office"
+        }
+      ],
+      "notes": {
+        "T07": {
+          "task": "T07",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T06",
+              "owner": "nobody"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T10": {
+          "task": "T10",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T07",
+              "owner": "HDS-006"
+            },
+            {
+              "task": "T08",
+              "owner": "HDS-008"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "P3-implement": {
+          "task": "P3-implement",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P3-components",
+              "owner": "HDS-013"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "P1-api": {
+          "task": "P1-api",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P1-arch",
+              "owner": "HDS-005"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T13": {
+          "task": "T13",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T11",
+              "owner": "HDS-015"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T05": {
+          "task": "T05",
+          "can_work": "no",
+          "waits_on": [],
+          "since": 22,
+          "noted_tick": 22,
+          "how": "refused",
+          "why": "T05 is awaiting review"
+        },
+        "T06": {
+          "task": "T06",
+          "can_work": "no",
+          "waits_on": [],
+          "since": 25,
+          "noted_tick": 25,
+          "how": "refused",
+          "why": "T06 is awaiting review"
+        }
+      }
+    },
+    "HDS-008": {
+      "name": "HDS-008",
+      "state": {
+        "stress": 0.41755810468232313,
+        "mood": -0.2125,
+        "expression": "neutral",
+        "relations": {
+          "HDS-005": {
+            "relation": -0.15,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 4
+          },
+          "HDS-011": {
+            "relation": -0.01125,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 12
+          },
+          "HDS-015": {
+            "relation": -0.06,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 29
+          }
+        },
+        "workload": 7,
+        "overtime_ticks": 2
+      },
+      "plan": [
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 25,
+          "text": "테스트 서버 두 대와 기기 팜 연결을 확인하고, 자동화 환경 구성을 마무리할게.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 26,
+          "text": "태우님, 테스트 환경 구축은 지금 마무리 중이에요. 웹 구현은 UX 흐름·디자인이랑 API 계약 답을 아직 못 받아서 막혀 있고, 통합 빌드도 지호님 백엔드 완료 확인이 필요해요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "T10",
+          "until": 27,
+          "text": "(통합 후보 빌드 준비) 웹 구현과 백엔드가 준비되기 전이라 빌드는 시작할 수 없고, 통합과 스테이징 배포 순서만 확인해 둘게.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 28,
+          "text": "아린님, 결제 화면 디자인 일정이 아직 확인이 안 돼서요. 예상 시점만 알려주시면 클라이언트 작업 순서 다시 잡을게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P1-client",
+          "until": 29,
+          "text": "(결제 서비스 - 결제 클라이언트 개발 준비) API와 화면 디자인을 기다리는 동안 iOS 인앱결제와 Android·웹 PG 적용 조건을 다시 확인해 둘게.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "message",
+          "target": "HDS-015",
+          "targets": [],
+          "place": "office",
+          "task": null,
+          "until": 30,
+          "text": "은별님, 품질 검증 결과 나왔나요? 나오면 결함 분류와 수정에 바로 붙을게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 32,
+          "text": "태우님, 테스트 환경 구축은 마무리했어요. 웹 구현은 선행 자료를 기다리고 있고 결제 클라이언트도 API와 디자인 일정이 안 와서 오늘은 진척을 못 냈습니다.",
+          "subject": null,
+          "rating": null
+        }
+      ],
+      "memory": {
+        "last_access": {
+          "HDS-008:0": 8,
+          "HDS-008:1": 33,
+          "HDS-008:2": 33,
+          "HDS-008:3": 33,
+          "HDS-008:4": 25,
+          "HDS-008:5": 26,
+          "HDS-008:6": 22,
+          "HDS-008:7": 25,
+          "HDS-008:8": 12,
+          "HDS-008:9": 12,
+          "HDS-008:10": 12,
+          "HDS-008:11": 12,
+          "HDS-008:12": 33,
+          "HDS-008:13": 32,
+          "HDS-008:14": 12,
+          "HDS-008:15": 12,
+          "HDS-008:16": 12,
+          "HDS-008:17": 12,
+          "HDS-008:18": 13,
+          "HDS-008:19": 21,
+          "HDS-008:20": 33,
+          "HDS-008:21": 22,
+          "HDS-008:22": 33,
+          "HDS-008:23": 23,
+          "HDS-008:24": 27,
+          "HDS-008:25": 24,
+          "HDS-008:26": 24,
+          "HDS-008:27": 24,
+          "HDS-008:28": 25,
+          "HDS-008:29": 25,
+          "HDS-008:30": 33,
+          "HDS-008:31": 25,
+          "HDS-008:32": 25,
+          "HDS-008:33": 25,
+          "HDS-008:34": 25,
+          "HDS-008:35": 25,
+          "HDS-008:36": 26,
+          "HDS-008:37": 26,
+          "HDS-008:38": 33,
+          "HDS-008:39": 27,
+          "HDS-008:40": 33,
+          "HDS-008:41": 28,
+          "HDS-008:42": 28,
+          "HDS-008:43": 28,
+          "HDS-008:44": 29,
+          "HDS-008:45": 29,
+          "HDS-008:46": 30,
+          "HDS-008:47": 30,
+          "HDS-008:48": 31,
+          "HDS-008:49": 31,
+          "HDS-008:50": 32,
+          "HDS-008:51": 32,
+          "HDS-008:52": 32,
+          "HDS-008:53": 33,
+          "HDS-008:54": 32,
+          "HDS-008:55": 33,
+          "HDS-008:56": 33,
+          "HDS-008:57": 33,
+          "HDS-008:58": 33,
+          "HDS-008:59": 33,
+          "HDS-008:60": 33,
+          "HDS-008:61": 33,
+          "HDS-008:62": 33
+        },
+        "importance_since_reflection": 280.0,
+        "valence_by_subject": {
+          "HDS-005": -2.3499999999999996,
+          "HDS-011": -2.9,
+          "HDS-002": -0.7,
+          "HDS-015": -0.24999999999999978,
+          "HDS-013": -0.8,
+          "HDS-006": -2.6999999999999997,
+          "HDS-003": -1.1,
+          "HDS-008": -0.2
+        }
+      },
+      "asked": [
+        {
+          "to": "HDS-005",
+          "about": [
+            "T06"
+          ],
+          "tick": 1,
+          "said": "태우님, UX 흐름·디자인이랑 API 계약 완료 예상 시점 공유 가능할까요? 웹 쪽은 둘 다 받아야 바로 붙일 수 있어요.",
+          "reply": null
+        },
+        {
+          "to": "HDS-011",
+          "about": [
+            "P1-screens"
+          ],
+          "tick": 12,
+          "said": "아린님, 결제 화면 디자인 아직 진행 중이죠? 제가 클라이언트 쪽을 붙이려면 언제쯤 받을 수 있을지 알려주세요.",
+          "reply": null
+        },
+        {
+          "to": "HDS-015",
+          "about": [
+            "P4-env",
+            "T11"
+          ],
+          "tick": 26,
+          "said": "은별님, 테스트 환경 구축 마무리됐어요. 바로 확인하실 수 있게 결과 넘길게요.",
+          "reply": null
+        },
+        {
+          "to": "HDS-015",
+          "about": [
+            "T11"
+          ],
+          "tick": 32,
+          "said": "은별님, 환경 구축 결과 정리해서 지금 보내요. 확인되면 회귀 기준이랑 같이 테스트 이어가면 될 것 같아요.",
+          "reply": null
+        }
+      ],
+      "recent": [
+        {
+          "tick": "23-25",
+          "kind": "work",
+          "task": "P4-env",
+          "place": "office"
+        },
+        {
+          "tick": "26",
+          "kind": "message",
+          "task": "T10",
+          "target": "HDS-015",
+          "place": "office",
+          "said": "은별님, 테스트 환경 구축 마무리됐어요. 바로 확인하실 수 있게 결과 넘길게요."
+        },
+        {
+          "tick": "27-30",
+          "kind": "rest",
+          "place": "office"
+        },
+        {
+          "tick": "31",
+          "kind": "rest"
+        },
+        {
+          "tick": "32",
+          "kind": "message",
+          "task": "T08",
+          "target": "HDS-015",
+          "place": "office",
+          "said": "은별님, 환경 구축 결과 정리해서 지금 보내요. 확인되면 회귀 기준이랑 같이 테스트 이어가면 될 것 같아요.",
+          "refused": "already asked HDS-015 about the blocked work at tick 26; wait for an answer until tick 34"
+        },
+        {
+          "tick": "32-33",
+          "kind": "rest",
+          "place": "office"
+        }
+      ],
+      "notes": {
+        "P4-env": {
+          "task": "P4-env",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 20,
+          "noted_tick": 25,
+          "how": "worked"
+        },
+        "T08": {
+          "task": "T08",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T04",
+              "owner": "nobody"
+            },
+            {
+              "task": "T06",
+              "owner": "nobody"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T10": {
+          "task": "T10",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T07",
+              "owner": "HDS-006"
+            },
+            {
+              "task": "T08",
+              "owner": "HDS-008"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T13": {
+          "task": "T13",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T11",
+              "owner": "HDS-015"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "P1-client": {
+          "task": "P1-client",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P1-api",
+              "owner": "HDS-006"
+            },
+            {
+              "task": "P1-screens",
+              "owner": "HDS-011"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T15": {
+          "task": "T15",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T14",
+              "owner": "HDS-001"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        }
+      }
+    },
+    "HDS-011": {
+      "name": "HDS-011",
+      "state": {
+        "stress": 0.48219630044186984,
+        "mood": -0.12794117647058822,
+        "expression": "tired",
+        "relations": {
+          "HDS-001": {
+            "relation": -0.09999999999999999,
+            "familiarity": 0.65,
+            "task_trust": 0.65,
+            "grievances": [
+              "HDS-011:37"
+            ],
+            "summary": null,
+            "last_interaction_tick": 22
+          },
+          "HDS-013": {
+            "relation": 0.14375,
+            "familiarity": 0.72,
+            "task_trust": 0.75,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 32
+          },
+          "HDS-002": {
+            "relation": 0.02,
+            "familiarity": 0.55,
+            "task_trust": 0.58,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": null
+          },
+          "HDS-008": {
+            "relation": -0.030000000000000006,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 12
+          }
+        },
+        "workload": 6,
+        "overtime_ticks": 2
+      },
+      "plan": [
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 24,
+          "text": "R7의 최대 2시간 사용량 지연 표시와 R8의 국내 저장·별도 동의 조건을 흐름에 구체적으로 반영해 다시 올릴게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 25,
+          "text": "태우님, 결제 아키텍처랑 유진님이 기다리는 선행 일정은 언제쯤 확인될까요? 답 오면 화면 범위와 넘길 시점을 같이 맞추고 싶어요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P1-screens",
+          "until": 26,
+          "text": "(결제 서비스 - 결제 화면 디자인 준비) 아키텍처 답 전에는 진척은 못 내니, 상품 선택부터 확인까지 세 단계 흐름에 필요한 화면 범위만 살펴볼게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P3-usability",
+          "until": 28,
+          "text": "(디자인 시스템 개편 - 새 컴포넌트 사용성 테스트 준비) 구현 완료 연락 전까지는 진행하지 못하니, 참여자 여덟 명의 40분 테스트에서 볼 관찰 항목을 준비할게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": "pantry",
+          "task": null,
+          "until": 29,
+          "text": "잠깐 커피 마시면서 머리 좀 식힐게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 30,
+          "text": "수정한 흐름을 다시 확인하고, 뒤 작업에서 바로 쓸 수 있게 결과 문서를 정리해 올릴게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P12-prototypes",
+          "until": 31,
+          "text": "(고객 리서치 - 인터뷰용 프로토타입 준비 준비) 민재님 계획을 아직 못 받았으니 진척은 내지 않고, 새 요금 안내 화면 두 종에 보여줄 핵심 정보만 추려둘게요.",
+          "subject": null,
+          "rating": null
+        }
+      ],
+      "memory": {
+        "last_access": {
+          "HDS-011:0": 4,
+          "HDS-011:1": 8,
+          "HDS-011:2": 8,
+          "HDS-011:3": 7,
+          "HDS-011:4": 4,
+          "HDS-011:5": 5,
+          "HDS-011:6": 31,
+          "HDS-011:7": 33,
+          "HDS-011:8": 4,
+          "HDS-011:9": 33,
+          "HDS-011:10": 33,
+          "HDS-011:11": 32,
+          "HDS-011:12": 12,
+          "HDS-011:13": 12,
+          "HDS-011:14": 30,
+          "HDS-011:15": 23,
+          "HDS-011:16": 10,
+          "HDS-011:17": 10,
+          "HDS-011:18": 10,
+          "HDS-011:19": 30,
+          "HDS-011:20": 12,
+          "HDS-011:21": 14,
+          "HDS-011:22": 30,
+          "HDS-011:23": 14,
+          "HDS-011:24": 12,
+          "HDS-011:25": 14,
+          "HDS-011:26": 13,
+          "HDS-011:27": 13,
+          "HDS-011:28": 25,
+          "HDS-011:29": 19,
+          "HDS-011:30": 20,
+          "HDS-011:31": 21,
+          "HDS-011:32": 21,
+          "HDS-011:33": 21,
+          "HDS-011:34": 22,
+          "HDS-011:35": 22,
+          "HDS-011:36": 22,
+          "HDS-011:37": 33,
+          "HDS-011:38": 23,
+          "HDS-011:39": 23,
+          "HDS-011:40": 23,
+          "HDS-011:41": 23,
+          "HDS-011:42": 24,
+          "HDS-011:43": 24,
+          "HDS-011:44": 33,
+          "HDS-011:45": 25,
+          "HDS-011:46": 25,
+          "HDS-011:47": 25,
+          "HDS-011:48": 31,
+          "HDS-011:49": 26,
+          "HDS-011:50": 26,
+          "HDS-011:51": 26,
+          "HDS-011:52": 26,
+          "HDS-011:53": 27,
+          "HDS-011:54": 27,
+          "HDS-011:55": 27,
+          "HDS-011:56": 28,
+          "HDS-011:57": 30,
+          "HDS-011:58": 30,
+          "HDS-011:59": 30,
+          "HDS-011:60": 30,
+          "HDS-011:61": 32,
+          "HDS-011:62": 32,
+          "HDS-011:63": 32,
+          "HDS-011:64": 32,
+          "HDS-011:65": 30,
+          "HDS-011:66": 31,
+          "HDS-011:67": 30,
+          "HDS-011:68": 31,
+          "HDS-011:69": 31,
+          "HDS-011:70": 31,
+          "HDS-011:71": 33,
+          "HDS-011:72": 33,
+          "HDS-011:73": 32,
+          "HDS-011:74": 31,
+          "HDS-011:75": 33,
+          "HDS-011:76": 33,
+          "HDS-011:77": 32,
+          "HDS-011:78": 33,
+          "HDS-011:79": 32,
+          "HDS-011:80": 32,
+          "HDS-011:81": 32,
+          "HDS-011:82": 33,
+          "HDS-011:83": 33,
+          "HDS-011:84": 33,
+          "HDS-011:85": 33
+        },
+        "importance_since_reflection": 340.0,
+        "valence_by_subject": {
+          "HDS-001": -1.0,
+          "HDS-002": -1.4,
+          "HDS-005": 0.0,
+          "HDS-014": 0.0,
+          "HDS-013": -2.9499999999999993,
+          "HDS-011": -1.0999999999999999,
+          "HDS-008": -4.0,
+          "HDS-003": 0.5,
+          "HDS-015": -2.0,
+          "문지안": 0.1,
+          "태우": -0.6,
+          "민재": -0.6,
+          "유진": -0.6
+        }
+      },
+      "asked": [
+        {
+          "to": "HDS-013",
+          "about": [
+            "P3-audit"
+          ],
+          "tick": 3,
+          "said": "지안님, 디자인 시스템 점검 어디까지 됐어요? 토큰 정의 이어가려는데 바뀐 기준 있으면 지금 알려줘요.",
+          "reply": null
+        },
+        {
+          "to": "HDS-013",
+          "about": [
+            "P3-audit"
+          ],
+          "tick": 4,
+          "said": "지안님, 디자인 시스템 점검 어디까지 됐어요? 토큰 기준이 바뀌었으면 지금 같이 확인하고 싶어요.",
+          "reply": "아린님, 디자인 시스템 점검은 제 쪽 작업을 마치고 검토 대기 중이에요. 확인된 기준에서 바뀐 점은 없고, 검토 의견 오면 바로 공유할게요."
+        }
+      ],
+      "recent": [
+        {
+          "tick": "30",
+          "kind": "rest",
+          "place": "pantry"
+        },
+        {
+          "tick": "31",
+          "kind": "leave",
+          "place": "office",
+          "refused": "T04 is not done yet"
+        },
+        {
+          "tick": "31",
+          "kind": "talk",
+          "target": "HDS-013",
+          "place": "pantry",
+          "said": "지안님, R7·R8 중 확정된 토큰 항목부터 먼저 정리해서 넘길게요. 그 범위는 컴포넌트 재디자인 진행해 주세요. 미확정 항목만 잠깐 보류하면 돼요."
+        },
+        {
+          "tick": "32",
+          "kind": "work",
+          "task": "P3-usability",
+          "place": "office",
+          "refused": "P3-usability is blocked by P3-implement"
+        },
+        {
+          "tick": "32",
+          "kind": "talk",
+          "task": "P3-usability",
+          "target": "HDS-013",
+          "place": "pantry",
+          "said": "지안님, 확정된 토큰 항목은 내가 바로 넘길게요. 그 범위는 오늘 먼저 진행해 주세요. 미확정분만 보류하면 돼요."
+        },
+        {
+          "tick": "33",
+          "kind": "rest",
+          "place": "pantry"
+        }
+      ],
+      "notes": {
+        "P3-tokens": {
+          "task": "P3-tokens",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 19,
+          "noted_tick": 24,
+          "how": "worked"
+        },
+        "P12-prototypes": {
+          "task": "P12-prototypes",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P12-plan",
+              "owner": "HDS-001"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "P3-usability": {
+          "task": "P3-usability",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P3-implement",
+              "owner": null
+            }
+          ],
+          "since": 32,
+          "noted_tick": 32,
+          "how": "refused",
+          "why": "P3-usability is blocked by P3-implement"
+        },
+        "P1-screens": {
+          "task": "P1-screens",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P1-arch",
+              "owner": "HDS-005"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T04": {
+          "task": "T04",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 18,
+          "noted_tick": 23,
+          "how": "worked"
+        }
+      }
+    },
+    "HDS-013": {
+      "name": "HDS-013",
+      "state": {
+        "stress": 0.333425954525606,
+        "mood": -0.13676470588235295,
+        "expression": "neutral",
+        "relations": {
+          "HDS-011": {
+            "relation": -0.013749999999999998,
+            "familiarity": 0.72,
+            "task_trust": 0.75,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 32
+          }
+        },
+        "workload": 6,
+        "overtime_ticks": 2
+      },
+      "plan": [
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 24,
+          "text": "R7의 최대 2시간 사용량 지연 표시와 요금 반영, R8의 국내 저장 및 기기별 분석 별도 동의 조건을 흐름에 구체화해 다시 올릴게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 25,
+          "text": "아린님, UX 흐름은 검토 의견 반영해서 15시까지 다시 올릴게요. 토큰 정의와 사용성 테스트가 끝났는지도 알려주세요. 확인 전에는 컴포넌트 재디자인과 문서화는 진척 내기 어렵습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P3-components",
+          "until": 26,
+          "text": "(디자인 시스템 개편 - 핵심 컴포넌트 재디자인 준비) 토큰 기준 확인 전이라 재디자인은 시작하지 않고 버튼·입력·카드·탭·모달에서 확인할 상태만 표시해둘게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": "pantry",
+          "task": null,
+          "until": 27,
+          "text": "눈이 피곤해서 잠깐 쉬고 올게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "T08",
+          "until": 28,
+          "text": "(웹·모바일 구현 준비) UX 흐름은 정리하되 API 계약 완료 연락은 아직 없으니 구현 진척은 내지 않고 화면별 구현 기준만 살펴볼게요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P3-docs",
+          "until": 30,
+          "text": "(디자인 시스템 개편 - 디자인 시스템 문서화 준비) 사용성 테스트가 끝났는지 확인되지 않아 문서화는 시작하지 않고, 위키에 넣을 사용 예시와 금지 예시 항목만 준비할게요.",
+          "subject": null,
+          "rating": null
+        }
+      ],
+      "memory": {
+        "last_access": {
+          "HDS-013:0": 5,
+          "HDS-013:1": 31,
+          "HDS-013:2": 7,
+          "HDS-013:3": 8,
+          "HDS-013:4": 6,
+          "HDS-013:5": 10,
+          "HDS-013:6": 32,
+          "HDS-013:7": 33,
+          "HDS-013:8": 31,
+          "HDS-013:9": 11,
+          "HDS-013:10": 33,
+          "HDS-013:11": 11,
+          "HDS-013:12": 11,
+          "HDS-013:13": 11,
+          "HDS-013:14": 11,
+          "HDS-013:15": 33,
+          "HDS-013:16": 14,
+          "HDS-013:17": 15,
+          "HDS-013:18": 16,
+          "HDS-013:19": 17,
+          "HDS-013:20": 18,
+          "HDS-013:21": 19,
+          "HDS-013:22": 20,
+          "HDS-013:23": 20,
+          "HDS-013:24": 24,
+          "HDS-013:25": 30,
+          "HDS-013:26": 24,
+          "HDS-013:27": 25,
+          "HDS-013:28": 23,
+          "HDS-013:29": 24,
+          "HDS-013:30": 27,
+          "HDS-013:31": 30,
+          "HDS-013:32": 25,
+          "HDS-013:33": 28,
+          "HDS-013:34": 33,
+          "HDS-013:35": 25,
+          "HDS-013:36": 28,
+          "HDS-013:37": 33,
+          "HDS-013:38": 26,
+          "HDS-013:39": 30,
+          "HDS-013:40": 30,
+          "HDS-013:41": 30,
+          "HDS-013:42": 30,
+          "HDS-013:43": 30,
+          "HDS-013:44": 33,
+          "HDS-013:45": 30,
+          "HDS-013:46": 33,
+          "HDS-013:47": 32,
+          "HDS-013:48": 32,
+          "HDS-013:49": 30,
+          "HDS-013:50": 32,
+          "HDS-013:51": 30,
+          "HDS-013:52": 32,
+          "HDS-013:53": 31,
+          "HDS-013:54": 31,
+          "HDS-013:55": 32,
+          "HDS-013:56": 33,
+          "HDS-013:57": 33,
+          "HDS-013:58": 32,
+          "HDS-013:59": 32,
+          "HDS-013:60": 33,
+          "HDS-013:61": 32,
+          "HDS-013:62": 32,
+          "HDS-013:63": 32,
+          "HDS-013:64": 32,
+          "HDS-013:65": 32,
+          "HDS-013:66": 33,
+          "HDS-013:67": 33,
+          "HDS-013:68": 33,
+          "HDS-013:69": 33,
+          "HDS-013:70": 33,
+          "HDS-013:71": 33,
+          "HDS-013:72": 33,
+          "HDS-013:73": 33,
+          "HDS-013:74": 33
+        },
+        "importance_since_reflection": 302.0,
+        "valence_by_subject": {
+          "HDS-011": -1.5499999999999998,
+          "HDS-013": -1.9500000000000002,
+          "HDS-008": -4.6,
+          "HDS-015": -2.3,
+          "HDS-002": -1.6,
+          "HDS-003": 0.10000000000000003,
+          "HDS-006": -0.3
+        }
+      },
+      "asked": [
+        {
+          "to": "HDS-011",
+          "about": [
+            "P3-audit",
+            "P3-tokens",
+            "P3-usability"
+          ],
+          "tick": 4,
+          "said": "아린님, 디자인 시스템 점검은 제 쪽 작업을 마치고 검토 대기 중이에요. 확인된 기준에서 바뀐 점은 없고, 검토 의견 오면 바로 공유할게요.",
+          "reply": null
+        },
+        {
+          "to": "HDS-011",
+          "about": [
+            "P3-tokens",
+            "P3-usability"
+          ],
+          "tick": 30,
+          "said": "아린님, 사용성 테스트 끝났다는 연락은 아직 못 받았어요. 문서화 마감도 지났는데 결과 확인 전엔 예시를 확정하기 어려워서요. 오늘 반영할 수 있는 결과가 있을까요?",
+          "reply": null
+        },
+        {
+          "to": "HDS-011",
+          "about": [
+            "P3-tokens",
+            "P3-usability"
+          ],
+          "tick": 32,
+          "said": "아린님, 방금 말씀하신 확정 토큰 항목을 공유해 주세요. 실제 항목을 확인한 뒤 확정분과 미확정분을 나눠 재디자인 범위를 정리할게요.",
+          "reply": null
+        }
+      ],
+      "recent": [
+        {
+          "tick": "29",
+          "kind": "rest"
+        },
+        {
+          "tick": "30",
+          "kind": "leave",
+          "refused": "T04 is not done yet"
+        },
+        {
+          "tick": "30",
+          "kind": "talk",
+          "task": "P3-docs",
+          "target": "HDS-011",
+          "place": "pantry",
+          "said": "아린님, 사용성 테스트 끝났다는 연락은 아직 못 받았어요. 문서화 마감도 지났는데 결과 확인 전엔 예시를 확정하기 어려워서요. 오늘 반영할 수 있는 결과가 있을까요?"
+        },
+        {
+          "tick": "31",
+          "kind": "rest",
+          "place": "pantry"
+        },
+        {
+          "tick": "32",
+          "kind": "message",
+          "task": "P3-components",
+          "target": "HDS-011",
+          "place": "pantry",
+          "said": "아린님, 방금 말씀하신 확정 토큰 항목을 공유해 주세요. 실제 항목을 확인한 뒤 확정분과 미확정분을 나눠 재디자인 범위를 정리할게요.",
+          "refused": "already asked HDS-011 about the blocked work at tick 30; wait for an answer until tick 38"
+        },
+        {
+          "tick": "32-33",
+          "kind": "rest",
+          "place": "office"
+        }
+      ],
+      "notes": {
+        "T02": {
+          "task": "T02",
+          "can_work": "no",
+          "waits_on": [],
+          "since": 6,
+          "noted_tick": 6,
+          "how": "refused",
+          "why": "T02 is already done"
+        },
+        "P3-audit": {
+          "task": "P3-audit",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 0,
+          "noted_tick": 3,
+          "how": "worked"
+        },
+        "T08": {
+          "task": "T08",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T04",
+              "owner": "nobody"
+            },
+            {
+              "task": "T06",
+              "owner": "nobody"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "P3-components": {
+          "task": "P3-components",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P3-tokens",
+              "owner": "HDS-011"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "P3-docs": {
+          "task": "P3-docs",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P3-usability",
+              "owner": "HDS-011"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T04": {
+          "task": "T04",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 18,
+          "noted_tick": 23,
+          "how": "worked"
+        }
+      }
+    },
+    "HDS-014": {
+      "name": "HDS-014",
+      "state": {
+        "stress": 0.4741762115349182,
+        "mood": -0.26447368421052636,
+        "expression": "tired",
+        "relations": {
+          "HDS-001": {
+            "relation": 0.08000000000000002,
+            "familiarity": 0.65,
+            "task_trust": 0.65,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 3
+          },
+          "HDS-015": {
+            "relation": -0.09999999999999999,
+            "familiarity": 0.67,
+            "task_trust": 0.72,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 12
+          },
+          "HDS-005": {
+            "relation": 0.030000000000000006,
+            "familiarity": 0.55,
+            "task_trust": 0.6,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 4
+          }
+        },
+        "workload": 9,
+        "overtime_ticks": 2
+      },
+      "plan": [
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 25,
+          "text": "확인된 요구사항을 기준으로 테스트 케이스와 통과 조건을 마무리하고, 누진 경계 계산은 199·200·201 및 399·400·401kWh를 포함하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "T13",
+          "until": 26,
+          "text": "(결함 분류와 수정 준비) 품질 검증 완료 연락은 아직 없으니, 확인된 심각도 기준과 개발자 3명의 이틀 투입 권고만 정리해 두겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P4-report",
+          "until": 27,
+          "text": "(테스트 자동화 - 테스트 자동화 커버리지 보고 준비) 불안정한 테스트 정리 완료 여부가 확인되지 않았으니 보고 수치는 만들지 않고 자동화율·실행 시간·결함 검출 건수 기준만 살펴보겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "T14",
+          "until": 28,
+          "text": "(출시 준비 검토 준비) 출시 계획과 결함 분류가 끝났다는 연락이 없으니 검토를 진행하지 않고, 미확인 위험과 지연 시 권고안을 정리하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P1-security",
+          "until": 29,
+          "text": "(결제 서비스 - 결제 API 보안 테스트 준비) 개발 완료 전이라 결과는 확정하지 않고 OWASP API Top 10과 결제 위·변조 12개 시나리오의 확인 기준만 정리하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 30,
+          "text": "테스트 전략은 마무리했습니다. 선행 검증과 출시 계획이 확인되지 않은 항목은 위험 근거와 지연 권고만 남겼고, 미완료 항목의 출시 판단은 김민재님이 결정해 주세요.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "T13",
+          "until": 31,
+          "text": "품질 검증이 완료된 게 확인되면 재현 근거와 영향 범위로 결함 우선순위를 정하고, 미확인 사항은 판정하지 않겠습니다.",
+          "subject": null,
+          "rating": null
+        }
+      ],
+      "memory": {
+        "last_access": {
+          "HDS-014:0": 3,
+          "HDS-014:1": 4,
+          "HDS-014:2": 3,
+          "HDS-014:3": 4,
+          "HDS-014:4": 3,
+          "HDS-014:5": 3,
+          "HDS-014:6": 33,
+          "HDS-014:7": 33,
+          "HDS-014:8": 33,
+          "HDS-014:9": 33,
+          "HDS-014:10": 4,
+          "HDS-014:11": 5,
+          "HDS-014:12": 33,
+          "HDS-014:13": 4,
+          "HDS-014:14": 33,
+          "HDS-014:15": 33,
+          "HDS-014:16": 33,
+          "HDS-014:17": 33,
+          "HDS-014:18": 4,
+          "HDS-014:19": 33,
+          "HDS-014:20": 33,
+          "HDS-014:21": 8,
+          "HDS-014:22": 33,
+          "HDS-014:23": 33,
+          "HDS-014:24": 33,
+          "HDS-014:25": 8,
+          "HDS-014:26": 33,
+          "HDS-014:27": 9,
+          "HDS-014:28": 33,
+          "HDS-014:29": 33,
+          "HDS-014:30": 33,
+          "HDS-014:31": 33,
+          "HDS-014:32": 33,
+          "HDS-014:33": 20,
+          "HDS-014:34": 20,
+          "HDS-014:35": 20,
+          "HDS-014:36": 33,
+          "HDS-014:37": 22,
+          "HDS-014:38": 33,
+          "HDS-014:39": 22,
+          "HDS-014:40": 22,
+          "HDS-014:41": 23,
+          "HDS-014:42": 33,
+          "HDS-014:43": 23,
+          "HDS-014:44": 23,
+          "HDS-014:45": 33,
+          "HDS-014:46": 33,
+          "HDS-014:47": 24,
+          "HDS-014:48": 24,
+          "HDS-014:49": 24,
+          "HDS-014:50": 25,
+          "HDS-014:51": 25,
+          "HDS-014:52": 25,
+          "HDS-014:53": 33,
+          "HDS-014:54": 26,
+          "HDS-014:55": 26,
+          "HDS-014:56": 33,
+          "HDS-014:57": 33,
+          "HDS-014:58": 33,
+          "HDS-014:59": 27,
+          "HDS-014:60": 27,
+          "HDS-014:61": 33,
+          "HDS-014:62": 33,
+          "HDS-014:63": 28,
+          "HDS-014:64": 28,
+          "HDS-014:65": 33,
+          "HDS-014:66": 29,
+          "HDS-014:67": 29,
+          "HDS-014:68": 33,
+          "HDS-014:69": 33,
+          "HDS-014:70": 33,
+          "HDS-014:71": 33,
+          "HDS-014:72": 30,
+          "HDS-014:73": 30,
+          "HDS-014:74": 33,
+          "HDS-014:75": 33,
+          "HDS-014:76": 33,
+          "HDS-014:77": 31,
+          "HDS-014:78": 31,
+          "HDS-014:79": 33,
+          "HDS-014:80": 33,
+          "HDS-014:81": 33,
+          "HDS-014:82": 33,
+          "HDS-014:83": 33,
+          "HDS-014:84": 33,
+          "HDS-014:85": 33,
+          "HDS-014:86": 33,
+          "HDS-014:87": 33,
+          "HDS-014:88": 33,
+          "HDS-014:89": 33,
+          "HDS-014:90": 33,
+          "HDS-014:91": 33,
+          "HDS-014:92": 33,
+          "HDS-014:93": 33,
+          "HDS-014:94": 33,
+          "HDS-014:95": 33,
+          "HDS-014:96": 33,
+          "HDS-014:97": 33
+        },
+        "importance_since_reflection": 0.0,
+        "valence_by_subject": {
+          "HDS-001": -1.9000000000000001,
+          "HDS-002": -1.0,
+          "HDS-005": 0.30000000000000004,
+          "HDS-011": -0.8999999999999999,
+          "HDS-014": -0.8999999999999998,
+          "HDS-015": -2.4,
+          "HDS-008": -3.9000000000000004,
+          "HDS-013": -0.5,
+          "조은별": -1.5,
+          "윤지호": -0.9,
+          "오유진": -0.9,
+          "김민재": -0.6,
+          "소연": -0.6
+        }
+      },
+      "asked": [
+        {
+          "to": "HDS-001",
+          "about": [
+            "T14"
+          ],
+          "tick": 3,
+          "said": "결함 분류·보안 테스트·자동화가 각각 선행 작업 대기 중입니다. 완료 시점과 지연 시 출시 여부를 누가 결정할지 지금 정해 주세요.",
+          "reply": null
+        },
+        {
+          "to": "HDS-001",
+          "about": [
+            "T14"
+          ],
+          "tick": 5,
+          "said": "조은별 검증이 끝나야 결함 분류를 시작할 수 있습니다. 완료 전이라도 인증 우회나 결제 금액·수신자 변조가 재현되면 출시 차단으로 권고하겠습니다.",
+          "reply": null
+        },
+        {
+          "to": "HDS-015",
+          "about": [
+            "P4-flaky",
+            "T11"
+          ],
+          "tick": 9,
+          "said": "아직 완료 시점 확인 못 했어요. 확인되는 대로 공유할게요. 지금은 기존 회귀 스위트와 누진 경계 오류 기준부터 정리하고 있어요.",
+          "reply": null
+        }
+      ],
+      "recent": [
+        {
+          "tick": "30",
+          "kind": "rest",
+          "place": "meeting_room"
+        },
+        {
+          "tick": "31",
+          "kind": "leave",
+          "refused": "T09 is not done yet"
+        },
+        {
+          "tick": "31",
+          "kind": "work",
+          "task": "T13",
+          "place": "meeting_room",
+          "refused": "T13 is blocked by T11"
+        },
+        {
+          "tick": "31-32",
+          "kind": "rest",
+          "place": "meeting_room"
+        },
+        {
+          "tick": "33",
+          "kind": "work",
+          "task": "T13",
+          "place": "office",
+          "refused": "T13 is blocked by T11"
+        },
+        {
+          "tick": "33",
+          "kind": "rest",
+          "place": "office"
+        }
+      ],
+      "notes": {
+        "P4-suite": {
+          "task": "P4-suite",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P4-env",
+              "owner": "HDS-008"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "P4-report": {
+          "task": "P4-report",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P4-flaky",
+              "owner": "HDS-015"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T13": {
+          "task": "T13",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T11",
+              "owner": null
+            }
+          ],
+          "since": 33,
+          "noted_tick": 33,
+          "how": "refused",
+          "why": "T13 is blocked by T11"
+        },
+        "T14": {
+          "task": "T14",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T12",
+              "owner": "nobody"
+            },
+            {
+              "task": "T13",
+              "owner": "HDS-014"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "P1-security": {
+          "task": "P1-security",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P1-api",
+              "owner": "HDS-006"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T15": {
+          "task": "T15",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T14",
+              "owner": "HDS-001"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T09": {
+          "task": "T09",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 23,
+          "noted_tick": 24,
+          "how": "worked"
+        }
+      }
+    },
+    "HDS-015": {
+      "name": "HDS-015",
+      "state": {
+        "stress": 0.47493013858810057,
+        "mood": -0.22727272727272727,
+        "expression": "tired",
+        "relations": {
+          "HDS-014": {
+            "relation": 0.05,
+            "familiarity": 0.67,
+            "task_trust": 0.72,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": null
+          },
+          "HDS-008": {
+            "relation": 0.03375,
+            "grievances": [],
+            "summary": null,
+            "last_interaction_tick": 25
+          }
+        },
+        "workload": 5,
+        "overtime_ticks": 2
+      },
+      "plan": [
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 25,
+          "text": "받은 요구사항과 기술 검토를 기준으로 누진 경계, 데이터 지연·요금표, 저장·동의 항목의 재현 가능한 테스트 케이스를 마무리하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 26,
+          "text": "유진님, 통합 후보 빌드가 준비됐는지 확인 부탁드려도 될까요? 피곤해 보이셔서 급한 답은 괜찮습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "P4-flaky",
+          "until": 27,
+          "text": "(테스트 자동화 - 불안정한 테스트 정리 준비) 파이프라인 연동 완료를 기다리는 동안 불안정 테스트 34건을 재현 기준과 함께 정리할 틀을 마련하겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": "pantry",
+          "task": null,
+          "until": 28,
+          "text": "잠깐 쉬면서 물을 마시겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "work",
+          "target": null,
+          "targets": [],
+          "place": "office",
+          "task": "T11",
+          "until": 30,
+          "text": "(품질 검증 준비) 선행 작업 완료 여부가 확인되지 않으면 출시 기준과 결과 기록 형식만 점검하고 검증은 시작하지 않겠습니다.",
+          "subject": null,
+          "rating": null
+        },
+        {
+          "kind": "rest",
+          "target": null,
+          "targets": [],
+          "place": null,
+          "task": null,
+          "until": 32,
+          "text": "동현님, 테스트 전략은 마무리했고 품질 검증은 통합 후보 빌드 확인을 기다리고 있습니다. 자동화 정리도 파이프라인 연동 확인이 필요합니다.",
+          "subject": null,
+          "rating": null
+        }
+      ],
+      "memory": {
+        "last_access": {
+          "HDS-015:0": 8,
+          "HDS-015:1": 33,
+          "HDS-015:2": 33,
+          "HDS-015:3": 11,
+          "HDS-015:4": 10,
+          "HDS-015:5": 11,
+          "HDS-015:6": 11,
+          "HDS-015:7": 8,
+          "HDS-015:8": 11,
+          "HDS-015:9": 33,
+          "HDS-015:10": 9,
+          "HDS-015:11": 10,
+          "HDS-015:12": 32,
+          "HDS-015:13": 11,
+          "HDS-015:14": 10,
+          "HDS-015:15": 27,
+          "HDS-015:16": 33,
+          "HDS-015:17": 13,
+          "HDS-015:18": 13,
+          "HDS-015:19": 14,
+          "HDS-015:20": 15,
+          "HDS-015:21": 16,
+          "HDS-015:22": 21,
+          "HDS-015:23": 21,
+          "HDS-015:24": 22,
+          "HDS-015:25": 20,
+          "HDS-015:26": 22,
+          "HDS-015:27": 22,
+          "HDS-015:28": 33,
+          "HDS-015:29": 22,
+          "HDS-015:30": 33,
+          "HDS-015:31": 23,
+          "HDS-015:32": 24,
+          "HDS-015:33": 25,
+          "HDS-015:34": 25,
+          "HDS-015:35": 25,
+          "HDS-015:36": 25,
+          "HDS-015:37": 33,
+          "HDS-015:38": 33,
+          "HDS-015:39": 25,
+          "HDS-015:40": 25,
+          "HDS-015:41": 25,
+          "HDS-015:42": 25,
+          "HDS-015:43": 25,
+          "HDS-015:44": 26,
+          "HDS-015:45": 26,
+          "HDS-015:46": 26,
+          "HDS-015:47": 27,
+          "HDS-015:48": 27,
+          "HDS-015:49": 30,
+          "HDS-015:50": 28,
+          "HDS-015:51": 28,
+          "HDS-015:52": 28,
+          "HDS-015:53": 29,
+          "HDS-015:54": 30,
+          "HDS-015:55": 33,
+          "HDS-015:56": 31,
+          "HDS-015:57": 31,
+          "HDS-015:58": 32,
+          "HDS-015:59": 32,
+          "HDS-015:60": 33,
+          "HDS-015:61": 33,
+          "HDS-015:62": 33,
+          "HDS-015:63": 33,
+          "HDS-015:64": 33,
+          "HDS-015:65": 33,
+          "HDS-015:66": 33,
+          "HDS-015:67": 33,
+          "HDS-015:68": 33
+        },
+        "importance_since_reflection": 286.0,
+        "valence_by_subject": {
+          "HDS-008": -6.399999999999999,
+          "HDS-011": -0.8999999999999999,
+          "HDS-014": -0.7,
+          "HDS-002": -0.7,
+          "HDS-003": -0.6,
+          "HDS-015": -0.7999999999999999,
+          "HDS-013": -0.8,
+          "HDS-006": -2.6999999999999997
+        }
+      },
+      "asked": [
+        {
+          "to": "HDS-014",
+          "about": [
+            "T03",
+            "T09",
+            "T11"
+          ],
+          "tick": 8,
+          "said": "동현님, 테스트 전략 담당과 요구사항 명세·기술 검토의 예상 완료 시점 확인되셨을까요? 품질 검증 일정도 맞춰보려 합니다.",
+          "reply": "아직 완료 시점 확인 못 했어요. 확인되는 대로 공유할게요. 지금은 기존 회귀 스위트와 누진 경계 오류 기준부터 정리하고 있어요."
+        },
+        {
+          "to": "HDS-008",
+          "about": [
+            "T10"
+          ],
+          "tick": 25,
+          "said": "유진님, 통합 후보 빌드 준비됐는지 확인 부탁드려도 될까요? 급한 답은 아니어도 괜찮아요.",
+          "reply": "은별님, 테스트 환경 구축 마무리됐어요. 바로 확인하실 수 있게 결과 넘길게요."
+        }
+      ],
+      "recent": [
+        {
+          "tick": "25",
+          "kind": "talk",
+          "task": "T11",
+          "target": "HDS-008",
+          "place": "office",
+          "said": "유진님, 통합 후보 빌드 준비됐는지 확인 부탁드려도 될까요? 급한 답은 아니어도 괜찮아요."
+        },
+        {
+          "tick": "26-28",
+          "kind": "rest",
+          "place": "office"
+        },
+        {
+          "tick": "29",
+          "kind": "rest"
+        },
+        {
+          "tick": "30",
+          "kind": "rest",
+          "place": "office"
+        },
+        {
+          "tick": "31",
+          "kind": "rest"
+        },
+        {
+          "tick": "32-33",
+          "kind": "rest",
+          "place": "office"
+        }
+      ],
+      "notes": {
+        "P4-plan": {
+          "task": "P4-plan",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 0,
+          "noted_tick": 3,
+          "how": "worked"
+        },
+        "T11": {
+          "task": "T11",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T10",
+              "owner": "HDS-008"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 33,
+          "how": "notice"
+        },
+        "P4-flaky": {
+          "task": "P4-flaky",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "P4-ci",
+              "owner": "HDS-005"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T13": {
+          "task": "T13",
+          "can_work": "no",
+          "waits_on": [
+            {
+              "task": "T11",
+              "owner": "HDS-015"
+            }
+          ],
+          "since": 0,
+          "noted_tick": 0,
+          "how": "assigned"
+        },
+        "T09": {
+          "task": "T09",
+          "can_work": "yes",
+          "waits_on": [],
+          "since": 23,
+          "noted_tick": 24,
+          "how": "worked"
+        }
+      }
+    }
+  },
+  "threads": {
+    "meeting:kickoff:0": [
+      {
+        "id": "meeting:kickoff:0",
+        "speaker": "HDS-001",
+        "text": "프로젝트 킥오프. 아직 담당자가 없는 일과 맞는 팀은 UX 흐름과 디자인(제품경험팀), 기술 타당성 검토(소프트웨어개발팀), API 계약(소프트웨어개발팀, 백엔드 엔지니어), 테스트 전략(품질보증팀), 출시 계획(제품전략팀)이다. 각 리드는 자기 팀에 맞는 일이 있으면 누가 담당하고 누가 함께할지 말하고, 맞는 것이 없으면 해당 없다고 말한다. 주최자 김민재는 직접 맡지 않고 회의 직후 팀을 배정한다.",
+        "reply_to": null,
+        "timestamp": 1
+      },
+      {
+        "id": "meeting:kickoff:0:sim:1",
+        "speaker": "HDS-001",
+        "text": "출시 계획은 제품전략팀에서 맡겠습니다. 소연이 담당하고, 도윤이 일정과 지표를 같이 확인하면 됩니다.",
+        "reply_to": "meeting:kickoff:0",
+        "timestamp": 1
+      },
+      {
+        "id": "meeting:kickoff:0:sim:2",
+        "speaker": "HDS-002",
+        "text": "네, 출시 계획은 제가 맡을게요. 도윤이랑 일정·지표 맞춰서 고객한테도 출시 가치가 분명하게 전달되도록 정리하겠습니다.",
+        "reply_to": "meeting:kickoff:0:sim:1",
+        "timestamp": 1
+      },
+      {
+        "id": "meeting:kickoff:0:sim:3",
+        "speaker": "HDS-005",
+        "text": "기술 타당성 검토와 API 계약은 개발팀에서 맡겠습니다. 지호가 API 계약을 담당하고 제가 기술 검토를 같이 보겠습니다.",
+        "reply_to": "meeting:kickoff:0:sim:2",
+        "timestamp": 1
+      },
+      {
+        "id": "meeting:kickoff:0:sim:4",
+        "speaker": "HDS-011",
+        "text": "UX 흐름과 디자인은 저희 팀에서 맡을게요. 제가 흐름을 잡고, 지안이랑 화면 디자인을 같이 보겠습니다.",
+        "reply_to": "meeting:kickoff:0:sim:3",
+        "timestamp": 2
+      },
+      {
+        "id": "meeting:kickoff:0:sim:5",
+        "speaker": "HDS-014",
+        "text": "테스트 전략은 QA에서 맡겠습니다. 은별이 초안을 만들고 제가 출시 위험 기준과 검증 범위를 확인하겠습니다.",
+        "reply_to": "meeting:kickoff:0:sim:4",
+        "timestamp": 2
+      }
+    ],
+    "dm:HDS-002:HDS-003:0": [
+      {
+        "id": "dm:HDS-002:HDS-003:0",
+        "speaker": "HDS-003",
+        "text": "소연님, 제품 브리프는 10시 15분 마감으로 알고 있는데 완료 예상 시점 공유 가능하실까요? 뒤에 사용자 리서치 종합과 요구사항 명세가 이어져 있어 기준을 맞추고 싶습니다.",
+        "reply_to": null,
+        "timestamp": 1
+      },
+      {
+        "id": "dm:HDS-002:HDS-003:0:1",
+        "speaker": "HDS-002",
+        "text": "도윤님, 10시 15분까지 마무리해서 공유할게요. 연동 가구 42만 중 월간 활성 18만, 출시 3개월 내 주간 사용 5만 가구와 재방문률 28%를 기준으로 정리 중이에요.",
+        "reply_to": "dm:HDS-002:HDS-003:0",
+        "timestamp": 3
+      },
+      {
+        "id": "dm:HDS-002:HDS-003:0:2",
+        "speaker": "HDS-003",
+        "text": "소연님, 인터뷰 진행은 마무리됐을까요? 종합 작업 마감 시각이라 상태 확인 부탁드려요. 재방문률은 정의 미확정으로 권고안에 남기겠습니다.",
+        "reply_to": "dm:HDS-002:HDS-003:0:1",
+        "timestamp": 27
+      },
+      {
+        "id": "dm:HDS-002:HDS-003:0:sim:3",
+        "speaker": "HDS-002",
+        "text": "도윤님, 인터뷰 계획을 아직 못 받아서 진행은 시작 못 했어요. 계획 주시면 바로 일정 잡을게요. 오늘은 인터뷰 진행 상태를 종합에 반영하긴 어려울 것 같고, 재방문률은 정의 미확정으로 두는 게 맞아요.",
+        "reply_to": "dm:HDS-002:HDS-003:0:2",
+        "timestamp": 28
+      },
+      {
+        "id": "dm:HDS-002:HDS-003:0:sim:4",
+        "speaker": "HDS-003",
+        "text": "네, 그럼 인터뷰 결과는 이번 종합에 넣지 않고 설문 근거와 준비한 틀까지만 정리해 둘게요. 인터뷰 계획은 언제쯤 받을 수 있을까요?",
+        "reply_to": "dm:HDS-002:HDS-003:0:sim:3",
+        "timestamp": 28
+      },
+      {
+        "id": "dm:HDS-002:HDS-003:0:sim:5",
+        "speaker": "HDS-002",
+        "text": "도윤님 종합 마감에 걸리게 해서 저도 답답한데, 계획은 아직 못 받아서 확정 시점을 약속하긴 어려워요. 오늘은 인터뷰 시작 못 하고, 받는 즉시 일정 잡을게요.",
+        "reply_to": "dm:HDS-002:HDS-003:0:sim:4",
+        "timestamp": 28
+      }
+    ],
+    "dm:HDS-005:HDS-006:0": [
+      {
+        "id": "dm:HDS-005:HDS-006:0",
+        "speaker": "HDS-006",
+        "text": "태우님, API 계약이랑 결제 아키텍처 설계 완료 예상 시각 알려주세요. 계약 전엔 백엔드 구현을 진행할 수 없습니다.",
+        "reply_to": null,
+        "timestamp": 1
+      },
+      {
+        "id": "dm:HDS-005:HDS-006:0:1",
+        "speaker": "HDS-005",
+        "text": "요구사항 명세가 아직 안 와서 아키텍처 완료 시각은 확정하기 어렵습니다. 도윤이 명세를 확정하면 설계에 30분 잡고, API 계약은 그 결과 기준으로 공유할게요. UX 일정은 아린님 쪽 확인이 필요합니다.",
+        "reply_to": "dm:HDS-005:HDS-006:0",
+        "timestamp": 3
+      }
+    ],
+    "dm:HDS-005:HDS-008:0": [
+      {
+        "id": "dm:HDS-005:HDS-008:0",
+        "speaker": "HDS-008",
+        "text": "태우님, UX 흐름·디자인이랑 API 계약 완료 예상 시점 공유 가능할까요? 웹 쪽은 둘 다 받아야 바로 붙일 수 있어요.",
+        "reply_to": null,
+        "timestamp": 1
+      }
+    ],
+    "talk:3:HDS-014": [
+      {
+        "id": "talk:3:HDS-014",
+        "speaker": "HDS-014",
+        "text": "결함 분류·보안 테스트·자동화가 각각 선행 작업 대기 중입니다. 완료 시점과 지연 시 출시 여부를 누가 결정할지 지금 정해 주세요.",
+        "reply_to": null,
+        "timestamp": 3
+      },
+      {
+        "id": "talk:3:HDS-014:sim:1",
+        "speaker": "HDS-001",
+        "text": "완료 예상 시점과 지연 시 권고안을 오늘 중으로 정리해 주세요. 출시 여부는 제가 결정하겠습니다.",
+        "reply_to": "talk:3:HDS-014",
+        "timestamp": 3
+      },
+      {
+        "id": "talk:3:HDS-014:sim:2",
+        "speaker": "HDS-002",
+        "text": "네, 출시 결정은 민재님이 하시는 걸로 두고, 각 작업 담당자에게 예상 시점이랑 지연 시 출시 위험을 받아 오늘 중 권고안으로 묶겠습니다. 서동현님, 결함 분류·보안 테스트·자동화 담당자와 현재 예상 시점부터 맞춰볼게요.",
+        "reply_to": "talk:3:HDS-014:sim:1",
+        "timestamp": 3
+      },
+      {
+        "id": "talk:3:HDS-014:sim:3",
+        "speaker": "HDS-014",
+        "text": "일정·출시 계획은 소연님이 맡아 주세요. 담당자별 완료 시점은 제가 따로 확인할 테니 중복 확인은 빼고, 오늘 권고안에 지연 시 위험 근거만 묶어 주세요.",
+        "reply_to": "talk:3:HDS-014:sim:2",
+        "timestamp": 3
+      },
+      {
+        "id": "talk:3:HDS-014:sim:4",
+        "speaker": "HDS-001",
+        "text": "알겠습니다. 완료 시점은 동현님 확인으로 두고, 오늘 안에 위험 근거와 권고안만 받겠습니다.",
+        "reply_to": "talk:3:HDS-014:sim:3",
+        "timestamp": 3
+      }
+    ],
+    "dm:HDS-011:HDS-013:0": [
+      {
+        "id": "dm:HDS-011:HDS-013:0",
+        "speaker": "HDS-011",
+        "text": "지안님, 디자인 시스템 점검 어디까지 됐어요? 토큰 정의 이어가려는데 바뀐 기준 있으면 지금 알려줘요.",
+        "reply_to": null,
+        "timestamp": 3
+      },
+      {
+        "id": "dm:HDS-011:HDS-013:0:1",
+        "speaker": "HDS-013",
+        "text": "아린님, 디자인 시스템 점검은 제 쪽 작업을 마치고 검토 대기 중이에요. 확인된 기준에서 바뀐 점은 없고, 검토 의견 오면 바로 공유할게요.",
+        "reply_to": "dm:HDS-011:HDS-013:0",
+        "timestamp": 4
+      }
+    ],
+    "talk:4:HDS-005": [
+      {
+        "id": "talk:4:HDS-005",
+        "speaker": "HDS-005",
+        "text": "동현님, 보안 테스트에서 출시 계획을 막을 수 있는 선행 조건이나 위험 기준만 확인하고 싶습니다. 완료 예상 시점은 말씀하신 대로 중복 확인하지 않겠습니다.",
+        "reply_to": null,
+        "timestamp": 4
+      },
+      {
+        "id": "talk:4:HDS-005:sim:1",
+        "speaker": "HDS-014",
+        "text": "결제 API 보안 테스트에서 인증 우회나 결제 금액·수신자 변조가 재현되면 출시 차단입니다. 그 외 취약점도 결제 데이터 노출이나 무단 결제로 이어질 수 있으면 차단 기준으로 보겠습니다.",
+        "reply_to": "talk:4:HDS-005",
+        "timestamp": 4
+      },
+      {
+        "id": "talk:4:HDS-005:sim:2",
+        "speaker": "HDS-005",
+        "text": "분류에 쓸 수 있게 재현 요청과 응답, 영향받는 계정·거래 조건까지 같이 남겨 주세요. 결제 데이터 노출이나 무단 결제 가능성은 판단 근거도 필요합니다.",
+        "reply_to": "talk:4:HDS-005:sim:1",
+        "timestamp": 4
+      },
+      {
+        "id": "talk:4:HDS-005:sim:3",
+        "speaker": "HDS-014",
+        "text": "그건 남기겠습니다. 다만 개발 완료 전엔 재현 근거를 확답할 수 없고, 확인된 영향만으로 분류하겠습니다. 근거가 부족하다고 위험도를 낮추진 않겠습니다.",
+        "reply_to": "talk:4:HDS-005:sim:2",
+        "timestamp": 4
+      }
+    ],
+    "talk:5:HDS-006": [
+      {
+        "id": "talk:5:HDS-006",
+        "speaker": "HDS-006",
+        "text": "도윤님, 요구사항 명세 끝났어요? 끝났으면 지금 타당성 검토 마무리할게요.",
+        "reply_to": null,
+        "timestamp": 5
+      },
+      {
+        "id": "talk:5:HDS-006:sim:1",
+        "speaker": "HDS-003",
+        "text": "아직은 아니에요. 사용자 리서치 종합이 15분 정도 더 걸릴 것 같아서, 끝나는 대로 명세 진행하고 예상 시점 다시 공유드릴게요.",
+        "reply_to": "talk:5:HDS-006",
+        "timestamp": 5
+      },
+      {
+        "id": "talk:5:HDS-006:sim:2",
+        "speaker": "HDS-006",
+        "text": "알겠습니다. 15분 뒤에 다시 확인할게요.",
+        "reply_to": "talk:5:HDS-006:sim:1",
+        "timestamp": 5
+      },
+      {
+        "id": "talk:5:HDS-006:sim:3",
+        "speaker": "HDS-003",
+        "text": "아직 사용자 리서치 종합 마무리 중이에요. 끝나면 요구사항 명세 진행 상황이랑 예상 시점 공유드릴게요.",
+        "reply_to": "talk:5:HDS-006",
+        "timestamp": 5
+      },
+      {
+        "id": "talk:5:HDS-006:sim:4",
+        "speaker": "HDS-006",
+        "text": "네, 알겠습니다. 명세 나올 때까지 다른 준비 작업 해둘게요.",
+        "reply_to": "talk:5:HDS-006:sim:3",
+        "timestamp": 5
+      }
+    ],
+    "talk:8:HDS-002": [
+      {
+        "id": "talk:8:HDS-002",
+        "speaker": "HDS-002",
+        "text": "도윤님, 브리프 숫자랑 대상 가구 기준 잠깐 같이 볼까요? 빠진 조건 있으면 지금 맞춰두고 싶어요.",
+        "reply_to": null,
+        "timestamp": 8
+      },
+      {
+        "id": "talk:8:HDS-002:sim:1",
+        "speaker": "HDS-003",
+        "text": "네, 잠깐 볼게요. 대상 가구 기준이랑 지표 연결만 확인하고, 11시 30분쯤 명세로 돌아가도 괜찮을까요?",
+        "reply_to": "talk:8:HDS-002",
+        "timestamp": 8
+      },
+      {
+        "id": "talk:8:HDS-002:sim:2",
+        "speaker": "HDS-002",
+        "text": "네, 11시 30분쯤 돌아가셔도 괜찮아요. 대신 지금 대상 가구 조건이랑 주간 사용·재방문 지표가 어떻게 연결되는지 확실히 맞춰두고 가죠.",
+        "reply_to": "talk:8:HDS-002:sim:1",
+        "timestamp": 8
+      }
+    ],
+    "dm:HDS-014:HDS-015:0": [
+      {
+        "id": "dm:HDS-014:HDS-015:0",
+        "speaker": "HDS-015",
+        "text": "동현님, 테스트 전략 담당과 요구사항 명세·기술 검토의 예상 완료 시점 확인되셨을까요? 품질 검증 일정도 맞춰보려 합니다.",
+        "reply_to": null,
+        "timestamp": 8
+      },
+      {
+        "id": "dm:HDS-014:HDS-015:0:1",
+        "speaker": "HDS-014",
+        "text": "아직 완료 시점 확인 못 했어요. 확인되는 대로 공유할게요. 지금은 기존 회귀 스위트와 누진 경계 오류 기준부터 정리하고 있어요.",
+        "reply_to": "dm:HDS-014:HDS-015:0",
+        "timestamp": 9
+      }
+    ],
+    "talk:9:HDS-002": [
+      {
+        "id": "talk:9:HDS-002",
+        "speaker": "HDS-002",
+        "text": "연동 가구 중 월간 활성 18만을 기준으로 주간 사용 5만과 재방문률 28%를 보는 거죠? 재방문률의 대상이랑 집계 기간도 지금 같이 맞춰둬요.",
+        "reply_to": null,
+        "timestamp": 9
+      },
+      {
+        "id": "talk:9:HDS-002:sim:1",
+        "speaker": "HDS-003",
+        "text": "네, 다만 재방문률은 대상과 집계 기간 정의부터 확인해야 정확히 연결할 수 있을 것 같아요. 그 부분까지 지금 확정하면 명세 일정에 영향이 있어서, 우선 현재 기준을 확인하고 범위가 늘어나는 건 따로 말씀드릴게요.",
+        "reply_to": "talk:9:HDS-002",
+        "timestamp": 9
+      },
+      {
+        "id": "talk:9:HDS-002:sim:2",
+        "speaker": "HDS-002",
+        "text": "맞아요, 정의가 애매한 채로 28%만 박아두면 나중에 해석이 갈릴 수 있어요. 명세 일정은 지켜야 하니 현재 기준부터 확인하고, 오늘 확정이 어려운 부분은 권고안에 미확정으로 남기죠.",
+        "reply_to": "talk:9:HDS-002:sim:1",
+        "timestamp": 9
+      }
+    ],
+    "talk:10:HDS-001": [
+      {
+        "id": "talk:10:HDS-001",
+        "speaker": "HDS-001",
+        "text": "완료 시점 확인은 동현님이 맡기로 한 대로 두겠습니다. 오늘 안에 위험 근거와 지연 시 권고안만 정리해 주세요. 출시 여부는 제가 결정하겠습니다.",
+        "reply_to": null,
+        "timestamp": 10
+      }
+    ],
+    "talk:12:HDS-008": [
+      {
+        "id": "talk:12:HDS-008",
+        "speaker": "HDS-008",
+        "text": "아린님, 결제 화면 디자인 아직 진행 중이죠? 제가 클라이언트 쪽을 붙이려면 언제쯤 받을 수 있을지 알려주세요.",
+        "reply_to": null,
+        "timestamp": 12
+      },
+      {
+        "id": "talk:12:HDS-008:sim:1",
+        "speaker": "HDS-011",
+        "text": "아직 아키텍처가 안 와서 화면을 확정하긴 어려워요. 아키텍처랑 화면 범위 확인하고 일정 잡아야 할 것 같은데, 그거 받는 시점이 언제쯤인지 알아요?",
+        "reply_to": "talk:12:HDS-008",
+        "timestamp": 12
+      },
+      {
+        "id": "talk:12:HDS-008:sim:2",
+        "speaker": "HDS-008",
+        "text": "아니요, 저도 아직 못 받았어요. 태우님께 다른 선행 일정도 물어둔 상태라 지금은 아는 게 없네요.",
+        "reply_to": "talk:12:HDS-008:sim:1",
+        "timestamp": 12
+      },
+      {
+        "id": "talk:12:HDS-008:sim:3",
+        "speaker": "HDS-011",
+        "text": "아, 유진님도 기다리는 중이구나. 그럼 태우님 답 오면 아키텍처 시점이랑 화면 범위 먼저 맞추고, 그때 넘길 일정 같이 잡아요.",
+        "reply_to": "talk:12:HDS-008:sim:2",
+        "timestamp": 12
+      }
+    ],
+    "talk:25:HDS-015": [
+      {
+        "id": "talk:25:HDS-015",
+        "speaker": "HDS-015",
+        "text": "유진님, 통합 후보 빌드 준비됐는지 확인 부탁드려도 될까요? 급한 답은 아니어도 괜찮아요.",
+        "reply_to": null,
+        "timestamp": 25
+      },
+      {
+        "id": "talk:25:HDS-015:sim:1",
+        "speaker": "HDS-008",
+        "text": "아직 준비됐다고 하긴 어려워요. 백엔드 구현이랑 웹 쪽 선행 자료가 와야 붙일 수 있어서요. 지금 테스트 환경 구축 마저 끝내고, 준비되는 대로 공유할게요.",
+        "reply_to": "talk:25:HDS-015",
+        "timestamp": 25
+      },
+      {
+        "id": "talk:25:HDS-015:sim:2",
+        "speaker": "HDS-015",
+        "text": "네, 알겠어요. 환경 구축 마무리되면 알려 주세요. 그동안 회귀 기준 자료 정리해 둘게요.",
+        "reply_to": "talk:25:HDS-015:sim:1",
+        "timestamp": 25
+      },
+      {
+        "id": "talk:25:HDS-015:sim:3",
+        "speaker": "HDS-008",
+        "text": "네, 15분 정도면 끝날 것 같아요. 마무리되면 바로 알려드릴게요.",
+        "reply_to": "talk:25:HDS-015:sim:2",
+        "timestamp": 25
+      }
+    ],
+    "dm:HDS-001:HDS-002:0": [
+      {
+        "id": "dm:HDS-001:HDS-002:0",
+        "speaker": "HDS-002",
+        "text": "민재님, 출시 계획은 정리해 검토 올렸습니다. 출시 준비 검토는 출시 계획 완료 연락과 동현님 결함 수정 완료를 기다리는 중이고, 인터뷰 계획도 아직 못 받아서 대기 중입니다. 선행 작업 일정 확인 부탁드려요.",
+        "reply_to": null,
+        "timestamp": 25
+      }
+    ],
+    "meeting:results_review:0": [
+      {
+        "id": "meeting:results_review:0",
+        "speaker": "HDS-001",
+        "text": "하루 마감 결과 리뷰. 각 리드는 오늘 팀이 끝낸 일과 그 결과물, 출시까지 남은 일, 다른 팀이 알아야 할 위험 하나를 말한다.",
+        "reply_to": null,
+        "timestamp": 26
+      },
+      {
+        "id": "meeting:results_review:0:sim:1",
+        "speaker": "HDS-001",
+        "text": "출시 준비 검토는 선행 작업이 끝나야 진행할 수 있습니다. 오늘은 소연님이 출시 계획을 정리하고, 동현님이 위험 근거와 지연 시 권고안을 공유해 주세요. 출시 여부는 제가 결정하겠습니다.",
+        "reply_to": "meeting:results_review:0",
+        "timestamp": 26
+      },
+      {
+        "id": "meeting:results_review:0:sim:2",
+        "speaker": "HDS-002",
+        "text": "제품 브리프 기준으로 출시 계획은 정리해서 검토 올렸고, 재방문률의 대상과 집계 기간처럼 오늘 확정이 어려운 부분은 미확정으로 분리했습니다. 결함 수정 완료와 동현님의 위험 근거가 와야 출시 준비 검토를 이어갈 수 있고, 그 일정이 밀리면 출시 준비 기간이 줄어드는 게 위험입니다.",
+        "reply_to": "meeting:results_review:0:sim:1",
+        "timestamp": 26
+      },
+      {
+        "id": "meeting:results_review:0:sim:3",
+        "speaker": "HDS-005",
+        "text": "API 계약은 15분 정도면 마무리할 수 있지만, 아키텍처 설계는 요구사항 명세가 확정된 뒤 30분이 필요합니다. 결함 판단은 품질 검증 근거가 오기 전까진 보류하고, 영향 범위와 확인된 사실을 나눠 기록하겠습니다.",
+        "reply_to": "meeting:results_review:0:sim:2",
+        "timestamp": 26
+      },
+      {
+        "id": "meeting:results_review:0:sim:4",
+        "speaker": "HDS-011",
+        "text": "UX 흐름은 R7의 최대 2시간 지연 표시랑 R8의 국내 저장·별도 동의 조건을 반영해서 다시 올릴게요. 다만 결제 화면은 아키텍처 시점이랑 범위가 정해져야 넘길 일정을 잡을 수 있고, 디자인 시스템 쪽도 웹 구현이 끝나야 사용성 테스트를 진행할 수 있습니다.",
+        "reply_to": "meeting:results_review:0:sim:3",
+        "timestamp": 27
+      },
+      {
+        "id": "meeting:results_review:0:sim:5",
+        "speaker": "HDS-014",
+        "text": "R7 지연 표시와 R8 동의 조건은 테스트 기준에 반영하겠습니다. 다만 화면 일정은 아키텍처와 웹 구현 일정이 확정돼야 위험을 판단할 수 있습니다.",
+        "reply_to": "meeting:results_review:0:sim:4",
+        "timestamp": 27
+      }
+    ],
+    "dm:HDS-008:HDS-015:0": [
+      {
+        "id": "dm:HDS-008:HDS-015:0",
+        "speaker": "HDS-008",
+        "text": "은별님, 테스트 환경 구축 마무리됐어요. 바로 확인하실 수 있게 결과 넘길게요.",
+        "reply_to": null,
+        "timestamp": 26
+      }
+    ],
+    "talk:29:HDS-001": [
+      {
+        "id": "talk:29:HDS-001",
+        "speaker": "HDS-001",
+        "text": "동현님, 완료 시점은 다시 묻지 않겠습니다. 오늘 안에 위험 근거와 지연 시 권고안만 주세요. 출시 여부는 제가 결정합니다.",
+        "reply_to": null,
+        "timestamp": 29
+      }
+    ],
+    "talk:30:HDS-013": [
+      {
+        "id": "talk:30:HDS-013",
+        "speaker": "HDS-013",
+        "text": "아린님, 사용성 테스트 끝났다는 연락은 아직 못 받았어요. 문서화 마감도 지났는데 결과 확인 전엔 예시를 확정하기 어려워서요. 오늘 반영할 수 있는 결과가 있을까요?",
+        "reply_to": null,
+        "timestamp": 30
+      },
+      {
+        "id": "talk:30:HDS-013:sim:1",
+        "speaker": "HDS-011",
+        "text": "아직 결과는 못 받았어. 테스트 쪽에 지금 확인해볼게. 다만 오늘 반영 가능한 범위라도 먼저 잡아야 토큰이랑 화면이 같이 밀리지 않아.",
+        "reply_to": "talk:30:HDS-013",
+        "timestamp": 30
+      },
+      {
+        "id": "talk:30:HDS-013:sim:2",
+        "speaker": "HDS-013",
+        "text": "맞아요. 결과가 필요한 예시는 보류하고, 테스트 없이도 확정 가능한 항목부터 분리해 둘게요. 다만 토큰 기준이 확인되기 전엔 컴포넌트 재디자인은 확정하지 않겠습니다.",
+        "reply_to": "talk:30:HDS-013:sim:1",
+        "timestamp": 30
+      },
+      {
+        "id": "talk:30:HDS-013:sim:3",
+        "speaker": "HDS-011",
+        "text": "응, 그건 맞아. 토큰 기준은 내가 R7, R8 반영해서 검토 중이니까, 확인되는 항목은 먼저 진행해 줘. 테스트 결과 필요한 예시만 보류하면 돼.",
+        "reply_to": "talk:30:HDS-013:sim:2",
+        "timestamp": 30
+      },
+      {
+        "id": "talk:30:HDS-013:sim:4",
+        "speaker": "HDS-013",
+        "text": "네, 확인된 항목은 분리해서 진행할게요. 다만 R7·R8에서 확정된 토큰을 공유받기 전까지는 컴포넌트 재디자인은 보류해 둘게요.",
+        "reply_to": "talk:30:HDS-013:sim:3",
+        "timestamp": 30
+      }
+    ],
+    "talk:31:HDS-011": [
+      {
+        "id": "talk:31:HDS-011",
+        "speaker": "HDS-011",
+        "text": "지안님, R7·R8 중 확정된 토큰 항목부터 먼저 정리해서 넘길게요. 그 범위는 컴포넌트 재디자인 진행해 주세요. 미확정 항목만 잠깐 보류하면 돼요.",
+        "reply_to": null,
+        "timestamp": 31
+      },
+      {
+        "id": "talk:31:HDS-011:sim:1",
+        "speaker": "HDS-013",
+        "text": "네, 확정 항목 받으면 미확정분과 나눠서 볼게요. 토큰 기준을 실제로 확인하기 전에는 재디자인 범위는 확정하지 않고요.",
+        "reply_to": "talk:31:HDS-011",
+        "timestamp": 31
+      }
+    ],
+    "talk:32:HDS-011": [
+      {
+        "id": "talk:32:HDS-011",
+        "speaker": "HDS-011",
+        "text": "지안님, 확정된 토큰 항목은 내가 바로 넘길게요. 그 범위는 오늘 먼저 진행해 주세요. 미확정분만 보류하면 돼요.",
+        "reply_to": null,
+        "timestamp": 32
+      },
+      {
+        "id": "talk:32:HDS-011:sim:1",
+        "speaker": "HDS-013",
+        "text": "네, 항목 받으면 확정분과 미확정분 나눠서 볼게요. 오늘은 확정된 범위까지만 진행하겠습니다.",
+        "reply_to": "talk:32:HDS-011",
+        "timestamp": 32
+      },
+      {
+        "id": "talk:32:HDS-011:sim:2",
+        "speaker": "HDS-011",
+        "text": "응, 고마워요. 확정 항목은 지금 정리해서 바로 보낼게요. 받은 범위부터 오늘 움직여 주세요.",
+        "reply_to": "talk:32:HDS-011:sim:1",
+        "timestamp": 32
+      }
+    ],
+    "talk:33:HDS-005": [
+      {
+        "id": "talk:33:HDS-005",
+        "speaker": "HDS-005",
+        "text": "동현님, 지금은 심각도 기준과 영향 범위·확인된 사실을 나눠 기록하겠습니다. 재현 근거가 나오기 전엔 실제 결함 판단은 보류하겠습니다.",
+        "reply_to": null,
+        "timestamp": 33
+      }
+    ]
+  },
+  "sessions": {
+    "meeting:kickoff:0": {
+      "id": "meeting:kickoff:0",
+      "kind": "meeting",
+      "participants": [
+        "HDS-001",
+        "HDS-002",
+        "HDS-005",
+        "HDS-011",
+        "HDS-014"
+      ],
+      "place": "meeting_room",
+      "start": 1,
+      "end": 2,
+      "public": true,
+      "agenda": "프로젝트 킥오프. 아직 담당자가 없는 일과 맞는 팀은 UX 흐름과 디자인(제품경험팀), 기술 타당성 검토(소프트웨어개발팀), API 계약(소프트웨어개발팀, 백엔드 엔지니어), 테스트 전략(품질보증팀), 출시 계획(제품전략팀)이다. 각 리드는 자기 팀에 맞는 일이 있으면 누가 담당하고 누가 함께할지 말하고, 맞는 것이 없으면 해당 없다고 말한다. 주최자 김민재는 직접 맡지 않고 회의 직후 팀을 배정한다.",
+      "scheduled_end": 2
+    },
+    "dm:HDS-002:HDS-003:0": {
+      "id": "dm:HDS-002:HDS-003:0",
+      "kind": "message",
+      "participants": [
+        "HDS-003",
+        "HDS-002"
+      ],
+      "place": null,
+      "start": 1,
+      "end": null,
+      "public": false
+    },
+    "dm:HDS-005:HDS-006:0": {
+      "id": "dm:HDS-005:HDS-006:0",
+      "kind": "message",
+      "participants": [
+        "HDS-006",
+        "HDS-005"
+      ],
+      "place": null,
+      "start": 1,
+      "end": null,
+      "public": false
+    },
+    "dm:HDS-005:HDS-008:0": {
+      "id": "dm:HDS-005:HDS-008:0",
+      "kind": "message",
+      "participants": [
+        "HDS-008",
+        "HDS-005"
+      ],
+      "place": null,
+      "start": 1,
+      "end": null,
+      "public": false
+    },
+    "talk:3:HDS-014": {
+      "id": "talk:3:HDS-014",
+      "kind": "talk",
+      "participants": [
+        "HDS-014",
+        "HDS-001",
+        "HDS-002",
+        "HDS-005"
+      ],
+      "place": "meeting_room",
+      "start": 3,
+      "end": 3,
+      "public": true
+    },
+    "dm:HDS-011:HDS-013:0": {
+      "id": "dm:HDS-011:HDS-013:0",
+      "kind": "message",
+      "participants": [
+        "HDS-011",
+        "HDS-013"
+      ],
+      "place": null,
+      "start": 3,
+      "end": null,
+      "public": false
+    },
+    "talk:4:HDS-005": {
+      "id": "talk:4:HDS-005",
+      "kind": "talk",
+      "participants": [
+        "HDS-005",
+        "HDS-014"
+      ],
+      "place": "meeting_room",
+      "start": 4,
+      "end": 4,
+      "public": true
+    },
+    "talk:5:HDS-006": {
+      "id": "talk:5:HDS-006",
+      "kind": "talk",
+      "participants": [
+        "HDS-006",
+        "HDS-003"
+      ],
+      "place": "office",
+      "start": 5,
+      "end": 5,
+      "public": true
+    },
+    "talk:8:HDS-002": {
+      "id": "talk:8:HDS-002",
+      "kind": "talk",
+      "participants": [
+        "HDS-002",
+        "HDS-003"
+      ],
+      "place": "office",
+      "start": 8,
+      "end": 8,
+      "public": true
+    },
+    "dm:HDS-014:HDS-015:0": {
+      "id": "dm:HDS-014:HDS-015:0",
+      "kind": "message",
+      "participants": [
+        "HDS-015",
+        "HDS-014"
+      ],
+      "place": null,
+      "start": 8,
+      "end": null,
+      "public": false
+    },
+    "talk:9:HDS-002": {
+      "id": "talk:9:HDS-002",
+      "kind": "talk",
+      "participants": [
+        "HDS-002",
+        "HDS-003"
+      ],
+      "place": "office",
+      "start": 9,
+      "end": 9,
+      "public": true
+    },
+    "talk:10:HDS-001": {
+      "id": "talk:10:HDS-001",
+      "kind": "talk",
+      "participants": [
+        "HDS-001",
+        "HDS-014"
+      ],
+      "place": "meeting_room",
+      "start": 10,
+      "end": 10,
+      "public": true
+    },
+    "talk:12:HDS-008": {
+      "id": "talk:12:HDS-008",
+      "kind": "talk",
+      "participants": [
+        "HDS-008",
+        "HDS-011"
+      ],
+      "place": "pantry",
+      "start": 12,
+      "end": 12,
+      "public": true
+    },
+    "talk:25:HDS-015": {
+      "id": "talk:25:HDS-015",
+      "kind": "talk",
+      "participants": [
+        "HDS-015",
+        "HDS-008"
+      ],
+      "place": "office",
+      "start": 25,
+      "end": 25,
+      "public": true
+    },
+    "dm:HDS-001:HDS-002:0": {
+      "id": "dm:HDS-001:HDS-002:0",
+      "kind": "message",
+      "participants": [
+        "HDS-002",
+        "HDS-001"
+      ],
+      "place": null,
+      "start": 25,
+      "end": null,
+      "public": false
+    },
+    "meeting:results_review:0": {
+      "id": "meeting:results_review:0",
+      "kind": "meeting",
+      "participants": [
+        "HDS-001",
+        "HDS-002",
+        "HDS-005",
+        "HDS-011",
+        "HDS-014"
+      ],
+      "place": "meeting_room",
+      "start": 26,
+      "end": 27,
+      "public": true,
+      "agenda": "하루 마감 결과 리뷰. 각 리드는 오늘 팀이 끝낸 일과 그 결과물, 출시까지 남은 일, 다른 팀이 알아야 할 위험 하나를 말한다.",
+      "scheduled_end": 27
+    },
+    "dm:HDS-008:HDS-015:0": {
+      "id": "dm:HDS-008:HDS-015:0",
+      "kind": "message",
+      "participants": [
+        "HDS-008",
+        "HDS-015"
+      ],
+      "place": null,
+      "start": 26,
+      "end": null,
+      "public": false
+    },
+    "talk:29:HDS-001": {
+      "id": "talk:29:HDS-001",
+      "kind": "talk",
+      "participants": [
+        "HDS-001",
+        "HDS-014"
+      ],
+      "place": "meeting_room",
+      "start": 29,
+      "end": 29,
+      "public": true
+    },
+    "talk:30:HDS-013": {
+      "id": "talk:30:HDS-013",
+      "kind": "talk",
+      "participants": [
+        "HDS-013",
+        "HDS-011"
+      ],
+      "place": "pantry",
+      "start": 30,
+      "end": 30,
+      "public": true
+    },
+    "talk:31:HDS-011": {
+      "id": "talk:31:HDS-011",
+      "kind": "talk",
+      "participants": [
+        "HDS-011",
+        "HDS-013"
+      ],
+      "place": "pantry",
+      "start": 31,
+      "end": 31,
+      "public": true
+    },
+    "talk:32:HDS-011": {
+      "id": "talk:32:HDS-011",
+      "kind": "talk",
+      "participants": [
+        "HDS-011",
+        "HDS-013"
+      ],
+      "place": "pantry",
+      "start": 32,
+      "end": 32,
+      "public": true
+    },
+    "talk:33:HDS-005": {
+      "id": "talk:33:HDS-005",
+      "kind": "talk",
+      "participants": [
+        "HDS-005",
+        "HDS-014",
+        "HDS-001"
+      ],
+      "place": "meeting_room",
+      "start": 33,
+      "end": 33,
+      "public": true
+    }
+  },
+  "live": {},
+  "busy": {},
+  "inbox": {
+    "HDS-001": [],
+    "HDS-002": [],
+    "HDS-003": [],
+    "HDS-005": [],
+    "HDS-006": [],
+    "HDS-008": [],
+    "HDS-011": [],
+    "HDS-013": [],
+    "HDS-014": [],
+    "HDS-015": []
+  },
+  "outbox": {},
+  "outstanding": [
+    [
+      "HDS-008",
+      "HDS-005",
+      1
+    ],
+    [
+      "HDS-005",
+      "HDS-006",
+      3
+    ],
+    [
+      "HDS-013",
+      "HDS-011",
+      4
+    ],
+    [
+      "HDS-014",
+      "HDS-015",
+      9
+    ],
+    [
+      "HDS-002",
+      "HDS-001",
+      25
+    ],
+    [
+      "HDS-008",
+      "HDS-015",
+      26
+    ],
+    [
+      "HDS-003",
+      "HDS-002",
+      27
+    ]
+  ],
+  "rejected": {},
+  "scheduled_end": {}
+}
