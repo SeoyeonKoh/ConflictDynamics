@@ -76,7 +76,7 @@ def validate_verdict(verdict, posts):
 
 
 def desktop_notice(title, body):
-    """Local user-authorized per-run notification; no messages to other people."""
+    """Per-run desktop notification on macOS; False where it is unavailable."""
     script = (
         "on run argv\ndisplay notification (item 2 of argv) with title (item 1 of argv)\nend run"
     )

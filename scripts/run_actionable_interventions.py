@@ -40,6 +40,7 @@ from conflict_sim.models import Config
 from conflict_sim.nightly import KST, family_budget
 
 REPO = base.REPO
+KEEP_AWAKE = base.KEEP_AWAKE
 CAP = 2300000
 ARM_CAP = CAP // 3
 LIMITS = {"completion": 300, "embedding": 150, "http": 600}
@@ -529,8 +530,7 @@ def main():
         with (root / "worker.log").open("ab", buffering=0) as stream:
             child = subprocess.Popen(
                 [
-                    "/usr/bin/caffeinate",
-                    "-i",
+                    *KEEP_AWAKE,
                     str(REPO / ".venv/bin/python"),
                     "-u",
                     str(Path(__file__).absolute()),

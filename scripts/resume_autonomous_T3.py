@@ -39,6 +39,7 @@ from conflict_sim.nightly import KST, family_budget
 from conflict_sim.usage_audit import current_context
 
 REPO = trial.REPO
+KEEP_AWAKE = trial.KEEP_AWAKE
 ROOT = REPO / "runs/autonomous-interventions-20261227"
 FOLDER = ROOT / "branches/T3"
 
@@ -425,8 +426,7 @@ def main():
         if os.environ.get("ALLOW_PAID_API_EXPERIMENTS") != "1":
             raise PermissionError("Paid guard required")
         command = [
-            "/usr/bin/caffeinate",
-            "-i",
+            *KEEP_AWAKE,
             str(REPO / ".venv/bin/python"),
             "-u",
             str(Path(__file__).absolute()),

@@ -1,9 +1,10 @@
 # ruff: noqa: E501
 """v26 batches: C0/T1/T2/T3 x replicates from the C0 tick-64 checkpoint, detached and bounded.
 
-Approved on 2026-12-28: 100M tokens in total for the project, at most $10 for this
-work, Flex first; after an hour without Flex capacity standard processing, back to Flex as soon as
-it answers. Source data in the main research copy is only read.
+Limits: 100M tokens for the whole project and $10 for this experiment. Flex first; after an hour
+without Flex capacity standard processing, back to Flex as soon as it answers. The source runs are
+only read, from runs/ of this repository or of the copy named by CONFLICT_MAIN. They are not
+published, so the experiment cannot be rerun from a public clone.
 """
 
 import argparse
@@ -22,13 +23,8 @@ from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-MAIN = Path(
-    os.environ.get(
-        "CONFLICT_MAIN",
-        Path.home()
-        / ".codex/visualizations/2026/11/06/01a1b1bc-4538-7d61-af9f-427433c38b59/ConflictDynamics",
-    )
-)
+MAIN = Path(os.environ.get("CONFLICT_MAIN", REPO))
+KEEP_AWAKE = ["/usr/bin/caffeinate", "-i"] if shutil.which("caffeinate") else []  # macOS only
 sys.path.insert(0, str(REPO / "src"))
 
 from conflict_sim import intervention_v26 as v26  # noqa: E402
@@ -524,8 +520,7 @@ def launch(root):
     with (root / "worker.log").open("ab", buffering=0) as log:
         child = subprocess.Popen(
             [
-                "/usr/bin/caffeinate",
-                "-i",
+                *KEEP_AWAKE,
                 sys.executable,
                 "-u",
                 str(Path(__file__).resolve()),

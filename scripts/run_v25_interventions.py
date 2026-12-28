@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""Approved v25 only: frozen three-arm batch, detached, bounded, and self-reporting."""
+"""v25 only: frozen three-arm batch, detached, bounded, and self-reporting."""
 
 import argparse
 import fcntl
@@ -44,6 +44,7 @@ from conflict_sim.models import Config
 from conflict_sim.nightly import KST, family_budget
 
 REPO = base.REPO
+KEEP_AWAKE = base.KEEP_AWAKE
 ARMS = ("T1", "T2", "T3")
 CAP = 4000000
 FAMILY_CAP = 55000000
@@ -514,7 +515,7 @@ def analyze(root):
             f"- 결정 이후 배분 이탈/복귀 기록 {len(ev['allocation_deviations'])}건. 실제 상태 변경과 실제 수행은 위 표에서 분리했다."
         )
         lines.append(
-            f"- 스트레스 변화 {json.dumps(ev['final_metrics'].get('affected_stress', {}), ensure_ascii=False)}. 수직·수평12방향 관계와 평가 기회/근거는 CAUSAL_EVIDENCE.json 및 원문을 함께 확인한다. 평가가 없으면 심리적 무반응으로 단정하지 않는다."
+            f"- 업무 압박 지수 변화 {json.dumps(ev['final_metrics'].get('affected_stress', {}), ensure_ascii=False)}. 수직·수평12방향 관계와 평가 기회/근거는 CAUSAL_EVIDENCE.json 및 원문을 함께 확인한다. 평가가 없으면 심리적 무반응으로 단정하지 않는다."
         )
         for u in ev["actual_dialogue_first_and_last_sample"]:
             lines.append(
@@ -868,8 +869,7 @@ def recover(root):
     with (root / "worker.log").open("ab", buffering=0) as stream:
         child = subprocess.Popen(
             [
-                "/usr/bin/caffeinate",
-                "-i",
+                *KEEP_AWAKE,
                 str(REPO / ".venv/bin/python"),
                 "-u",
                 str(Path(__file__).resolve()),
@@ -905,8 +905,7 @@ def launch(root):
     with (root / "worker.log").open("ab", buffering=0) as stream:
         child = subprocess.Popen(
             [
-                "/usr/bin/caffeinate",
-                "-i",
+                *KEEP_AWAKE,
                 str(REPO / ".venv/bin/python"),
                 "-u",
                 str(Path(__file__).resolve()),

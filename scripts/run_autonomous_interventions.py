@@ -49,6 +49,7 @@ from conflict_sim.storage import read_memory
 from conflict_sim.usage_audit import audit_context
 
 REPO = Path(__file__).resolve().parents[1]
+KEEP_AWAKE = ["/usr/bin/caffeinate", "-i"] if shutil.which("caffeinate") else []  # macOS only
 SOURCE = REPO / "runs/executable-v22-20261227/seed-1401/modified"
 PARENT = REPO / "runs/factorial-night-20261224"
 CAP = 5500000
@@ -381,7 +382,7 @@ def collect(root, pr, records):
         "자연 발생 관계갈등을 확인한 실험이 아니라, 관찰된 업무 공방 상태에서 시작한 개입 적용 탐색이다.",
         "동일 상태 1개·조건별 1회·20틱 후속 관찰이며 장기 갈등 해소나 통계적 효과를 주장하지 않는다.",
         "",
-        "|조건|상태|실제 토큰|관계 평균 변화|스트레스 평균 변화|개입 전달|",
+        "|조건|상태|실제 토큰|관계 평균 변화|업무 압박 지수 평균 변화|개입 전달|",
         "|---|---|---:|---:|---:|---|",
     ]
     for r in arms:
@@ -395,7 +396,7 @@ def collect(root, pr, records):
         "",
         f"총 확인 사용: {totals['total']:,}토큰. 실패/중단 조건을 제외해 좋은 조건만 선택하지 않았다.",
         "",
-        "관계·스트레스는 시뮬레이션 내부 척도다. 자동 귀인 후보는 의미 라벨이 아니다. 자세한 실제 대화·수락 행동·배분 변경은 각 조건의 treatment.json, evidence.json, events.jsonl, llm_audit.jsonl을 참조한다.",
+        "관계·업무 압박 지수는 시뮬레이션 내부 척도다. 자동 귀인 후보는 의미 라벨이 아니다. 자세한 실제 대화·수락 행동·배분 변경은 각 조건의 treatment.json, evidence.json, events.jsonl, llm_audit.jsonl을 참조한다.",
     ]
     lines += [
         "",
@@ -871,8 +872,7 @@ def main():
         if shutil.disk_usage(root).free < 2147483648:
             raise ValueError("Less than 2GiB available before launch")
         command = [
-            "/usr/bin/caffeinate",
-            "-i",
+            *KEEP_AWAKE,
             str(REPO / ".venv/bin/python"),
             "-u",
             str(Path(__file__).absolute()),

@@ -1,4 +1,4 @@
-"""Offline wire rendering and approval plan; never constructs a network client."""
+"""Offline wire rendering and budget plan; never constructs a network client."""
 
 import argparse
 import json

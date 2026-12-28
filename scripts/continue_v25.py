@@ -1,20 +1,20 @@
 # ruff: noqa: E501
-"""Finish the approved v25 batch in a copy. Same frozen code, prompts, state and 4M-token/$1 caps;
-only the wall limit and the Flex waiting rule change, as approved on 2026-12-28."""
+"""Finish the interrupted v25 batch in a copy. Same frozen code, prompts, state and 4M-token/$1 caps;
+only the wall limit and the Flex waiting rule change. CONFLICT_MAIN names the repository copy that
+holds the interrupted batch (default: this one)."""
 
 import contextlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
-MAIN = (
-    Path.home()
-    / ".codex/visualizations/2026/11/06/01a1b1bc-4538-7d61-af9f-427433c38b59/ConflictDynamics"
-)
+MAIN = Path(os.environ.get("CONFLICT_MAIN", HERE))
+KEEP_AWAKE = ["/usr/bin/caffeinate", "-i"] if shutil.which("caffeinate") else []  # macOS only
 ROOT = HERE / "runs/v25-continued"
 OLD = MAIN / "runs/interventions-v25-approved"
 sys.path[:0] = [str(MAIN / "scripts"), str(MAIN / "src")]
@@ -105,7 +105,7 @@ if __name__ == "__main__":
         prepare()
         with (ROOT / "continue.log").open("ab", buffering=0) as log:
             child = subprocess.Popen(
-                ["/usr/bin/caffeinate", "-i", sys.executable, "-u", __file__, "--worker"],
+                [*KEEP_AWAKE, sys.executable, "-u", __file__, "--worker"],
                 cwd=MAIN,
                 env=os.environ | dict(ALLOW_PAID_API_EXPERIMENTS="1", PYTHONDONTWRITEBYTECODE="1"),
                 stdin=subprocess.DEVNULL,
