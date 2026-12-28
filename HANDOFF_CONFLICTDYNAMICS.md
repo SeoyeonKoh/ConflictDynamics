@@ -69,7 +69,7 @@ C0/T1촉진/T2비구속권고/T3구속결정 각1회·20틱 실행을 명시 승
 
 ## 저장소와 작업 환경
 
-- 로컬: `/Users/user/.codex/visualizations/2026/11/06/01a1b1bc-4538-7d61-af9f-427433c38b59/ConflictDynamics`
+- 로컬: 이 저장소의 루트(`.`)
 - GitHub: https://github.com/SeoyeonKoh/ConflictDynamics
 - 브랜치: `experiment/handoff-baseline`
 - handoff 작성 직전 HEAD: `c04b13b` — 독립 원인 감사 보관. 당시 working tree clean. 이 handoff 커밋은 그 다음이다.
@@ -138,7 +138,7 @@ C0/T1촉진/T2비구속권고/T3구속결정 각1회·20틱 실행을 명시 승
 
 방법:
 - 새 에이전트 `/root/v19_independent_cause_review`, 부모 이력 전달 없음.
-- 스킬 `/Users/user/.codex/skills/eval-llm-judge/SKILL.md` 및 `references/conflict-semantic-review.md`. Calibre-Labs/reforge-ai-evals에서 설치·현 도메인에 적응한 버전.
+- 스킬 `~/.codex/skills/eval-llm-judge/SKILL.md` 및 `references/conflict-semantic-review.md`. Calibre-Labs/reforge-ai-evals에서 설치·현 도메인에 적응한 버전.
 - Phase1: 기존 판정·CRAFT·관계값·코드 없이 공개43건+당시 업무 상태만 읽음. 업무 갈등/반복/부담met, 공개 부정적 귀인not_met. 원문 근거21건 부모 재검증.
 - Phase2: Phase1 고정 후 v18/v19 raw appraisals·업무·관계 기록·선택 코드 발췌를 추가로 읽은 **비맹검 원인 감사**. 기존 연구자 보고서는 제공하지 않음.
 - 전체 입력·결과·방법은 `runs/adaptive-v19-flex-20261226/independent_review_a/`에 보존. 임시 원본 `/private/tmp/cd-v19-independent-review-a`, `/private/tmp/cd-cause-phase2-a`.

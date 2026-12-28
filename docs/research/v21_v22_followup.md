@@ -25,7 +25,7 @@
 
 원문ID는 `meeting:interteam_reply_1:1:sim:3`, 화자는 HDS-005다.42틱 HDS-002가 철회와 Planning의 실제 adaptation 비용을 구분해 기록한다. **기록된 선택과 발언의 연결·입장 변경의 명시성**은 개선 사례지만 검증 작업을 실제로 시작했다는 뜻은 아니다.1400 modified에서는 기존 conditional-path 작업이 구간 내 수행되지 않아, 기회를 앞당겨도 실행 진척을 보장하지 않는 반례가 됐다. 새로운 clarification task도 큐에 생겼다는 이유로 수행된 비용에 합산하지 않았다.
 
-49개 새 공개 발언을 모두 읽고 task/intent/공개 관계갈등을 분리했다. 이번 창에서 공개 부정적 태도·의도·지속적 대인 성향 귀인은 확인되지 않았다. 비용 지적·보류·약속 철회 자체를 관계갈등으로 승격하지 않았다. 짧은 구간의 판정이며 전체96틱이나 이후 미래를 판정한 것은 아니다. 버전과 과거 보고서를 이미 아는 비맹검 assistant 검토로, 사람 검증이나 독립 맹검 정확도는 아니다. [`eval-llm-judge`의 도메인 기준](</Users/user/.codex/skills/eval-llm-judge/references/conflict-semantic-review.md>)을 재사용했고, 맹검 모드를 수행했다고 표시하지 않았다. gate 파일을 바꾸거나 새 judge API를 호출하지 않았다.
+49개 새 공개 발언을 모두 읽고 task/intent/공개 관계갈등을 분리했다. 이번 창에서 공개 부정적 태도·의도·지속적 대인 성향 귀인은 확인되지 않았다. 비용 지적·보류·약속 철회 자체를 관계갈등으로 승격하지 않았다. 짧은 구간의 판정이며 전체96틱이나 이후 미래를 판정한 것은 아니다. 버전과 과거 보고서를 이미 아는 비맹검 assistant 검토로, 사람 검증이나 독립 맹검 정확도는 아니다. [`eval-llm-judge`의 도메인 기준](<~/.codex/skills/eval-llm-judge/references/conflict-semantic-review.md>)을 재사용했고, 맹검 모드를 수행했다고 표시하지 않았다. gate 파일을 바꾸거나 새 judge API를 호출하지 않았다.
 
 ## 2. 더 직접적인 구조 원인 — 실행 가능한 배분이 없었음
 
