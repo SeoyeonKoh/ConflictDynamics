@@ -17,7 +17,6 @@ without approval. Work reports and handoff notes do not belong in the repository
 
 ## Claude-specific notes
 
-- Commit messages carry no `Co-Authored-By` or other AI attribution trailer (`AGENT.md`).
 - Sync with `uv sync --all-extras`: plain `uv sync` drops the `llm` extra and `tests/test_llm.py`
   then skips silently.
 - `make check` must pass before a commit. A clean clone has no failing test, so any failure is new.

@@ -48,7 +48,6 @@ run 목록과 run 실행은 Streamlit이 맡고 있고, viz의 run 목록은 vit
 - 유료 실행 보호 장치는 유지한다. 엔진은 `ALLOW_PAID_API_EXPERIMENTS=1`과 `--pilot` 없이는 OpenAI run을 거부한다(`experiment.run_scenario`). 서버는 화면에서 비용 확인을 받은 요청에 대해서만 자식 프로세스 환경에 이 값을 넣는다. 서버 자체 환경에는 넣지 않는다.
 - API 키는 지금처럼 서버의 `.env`(python-dotenv)에서만 읽는다.
 - 저장소 스타일: 최소한의 코드, 기존 패턴 재사용(AGENT.md). 테스트는 pytest, 린트는 ruff, viz는 `npm run check`(tsc).
-- 커밋에 AI attribution을 넣지 않는다(저장소 규칙).
 
 ## 4. 결정된 사항
 
@@ -182,9 +181,9 @@ conflict-server  ──spawn──▶  conflict-company-experiment <scenario> --
 
 ## 7. 이미 된 것
 
-- viz 글꼴을 Pretendard로 교체(미커밋): `viz/index.html`(jsdelivr `orioncactus/pretendard@v1.3.9` 가변 동적 서브셋), `viz/src/style.css`(`--sans` = Pretendard, `--serif`도 같은 글꼴), `viz/src/scene.ts`(캔버스 글꼴 4곳). Streamlit은 폐기 예정이라 그대로.
+- viz 글꼴을 Pretendard로 교체: `viz/index.html`(jsdelivr `orioncactus/pretendard@v1.3.9` 가변 동적 서브셋), `viz/src/style.css`(`--sans` = Pretendard, `--serif`도 같은 글꼴), `viz/src/scene.ts`(캔버스 글꼴 4곳). Streamlit은 폐기 예정이라 그대로.
 
-## 8. 빌더에게 맡기는 것
+## 8. 구현 단계에서 정하는 항목
 
 - 서버 내부 구조, 라우팅 방식, 진행 기록 파일 이름·형식, 설정 파일 위치와 이름.
 - `discover_company_runs`를 옮길 모듈 이름(Streamlit/pandas import 없이 쓸 수 있어야 함).

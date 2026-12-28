@@ -7,8 +7,8 @@
 | 파일 | 한 행의 의미 | 용도 |
 |---|---|---|
 | [runs.csv](data/runs.csv) | 실행 1회 (117행) | 중심 표. 설정, 상태, 비용, 주요 지표 |
-| [stress_timeline.csv](data/stress_timeline.csv) | 실행 × 틱 | 평균과 두 리드의 스트레스 |
-| [agents.csv](data/agents.csv) | 실행 × 에이전트 | 작업, 휴식, 발언, 종료 스트레스 |
+| [stress_timeline.csv](data/stress_timeline.csv) | 실행 × 틱 | 평균과 두 리드의 업무 압박 지수 |
+| [agents.csv](data/agents.csv) | 실행 × 에이전트 | 작업, 휴식, 발언, 종료 업무 압박 지수 |
 | [appraisals.csv.gz](data/appraisals.csv.gz) | 만남 뒤 한 사람이 상대를 평가한 1건 | 점수와 이유 원문 |
 | [relation_changes.csv](data/relation_changes.csv) | 관계값 변화 1건 | `cause` 열로 규칙과 LLM 평가 구분 |
 | [document_returns.csv](data/document_returns.csv) | 상호 검토 문서 1개 (v11~v19) | 반려, 재작업, 작성자의 관계 변화 |
@@ -32,7 +32,7 @@
 | `document_returns`, `revision_work_ticks` | 상호 검토 문서 반려 수, 반려 뒤 작업 틱 |
 | `completion_pct_excl_prior` | 시작 전에 끝난 업무를 뺀 완료율 |
 | `rel_planning_to_eng_end` | 기획 리드가 개발 리드를 보는 관계값(종료). 반대 방향 열도 있음 |
-| `stress_mean_end` | 10명 평균 스트레스(종료). 0~1 |
+| `stress_mean_end` | 10명 평균 업무 압박 지수(종료). 0~1 |
 | `appraisals_pos/zero/neg` | LLM이 매긴 평가의 부호별 건수 |
 | `craft_max`, `craft_over_threshold_n` | 최대 점수, 임계값 0.570617 초과 발언 수 |
 | `public_conflict_gate` | 당시 남긴 갈등 기준 판정 |
@@ -44,7 +44,7 @@
 코드에서 확인한 계산 방식은 다음과 같다([state.py](../../../../src/conflict_sim/agent/state.py), [models.py](../../../../src/conflict_sim/models.py)).
 
 - **관계값** 변화 = 0.1 × 상대에 대한 평가 점수 − 0.15 × (거절·반려·무응답이 있었는지). 여러 사람 앞이면 1.5배.
-- **스트레스**는 마감, 지연, 밀린 요청, 작업, 평가의 정해진 압박값과 LLM이 매긴 각성도로 오른다. 압박이 없으면 틱당 0.02, 휴식하면 0.06을 더 회복한다.
+- **업무 압박 지수**는 마감, 지연, 밀린 요청, 작업, 평가의 정해진 압박값과 LLM이 매긴 각성도로 오른다. 압박 항의 합이 0인 틱에는 0.02 감소하고, 휴게 장소에서 쉰 틱에는 0.06이 추가로 감소한다.
 - 따라서 두 값은 관찰한 심리가 아니라 **연구자가 정한 규칙과 LLM 평가를 합친 상태값**이다. 사람의 심리 척도로 검증하지 않았다.
 
 ## 비교할 수 없는 조합
@@ -64,9 +64,9 @@
 | 검사 | 결과 |
 |---|---|
 | CRAFT 재채점과 기존 저장 점수 | 19회 모두 차이 0 |
-| 완주 baseline 38회의 업무 수·완료 수·스트레스와 `conflict_sim.run_summary` | 수정 후 일치 |
+| 완주 baseline 38회의 업무 수·완료 수·업무 압박 지수와 `conflict_sim.run_summary` | 수정 후 일치 |
 | 완주 출시 baseline 33회의 공개 발언 합 | 1,599건, v21 전수조사와 일치 |
-| v24 완료 틱, 관계, 스트레스, 토큰 | 기존 최종 보고서와 일치 |
+| v24 완료 틱, 관계, 업무 압박 지수, 토큰 | 기존 최종 보고서와 일치 |
 
 작성 과정에서 두 가지 집계 오류를 수정했다. v16 이후의 업무 총수에 선택되지 않은 조건부 업무 8~9개가 포함된 오류와, 휴식 활동의 이름을 잘못 읽어 0으로 집계한 오류이다.
 

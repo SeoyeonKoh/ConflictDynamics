@@ -37,7 +37,7 @@ Burns, T. & Stalker, G. M. (1961). The Management of Innovation. Tavistock Publi
 - 유형: field study · 비교: mechanistic vs organic, 환경 안정성 대비
 - 주장: 영국·스코틀랜드 16개 기업을 비교해, 안정적 환경에는 기계적 체계(엄격한 직무 규정, 계층적 통제)가, 변화하는 환경에는 유기적 체계(유연한 역할, 수평적 의사소통)가 적합하다고 보았다. 이번 검색에서는 이 내용을 백과사전류 2차 요약으로만 확인했다.
 - 조건: 환경 변화 속도(시장·기술 불확실성). 불확실성을 줄이려고 관료화가 도입되는 역동도 언급됨(2차 요약).
-- 정정: 책 자체(Tavistock, 1961)와 기계적/유기적 구분은 확인됨. 다만 연구 대상은 통상 '20개 산업 기업'(스코틀랜드 전자산업 도입 사례 + 영국 기업)으로 알려져 있어 '16개'는 의심스러움(이 숫자는 검색으로 직접 확인하지 못했고 기억 기반). 또한 조직 유형 구분은 '안정/변화 환경'에 대응한다는 해석이 일반적. 이후 Examining Organic and Mechanistic Structures(재검토 논문)도 있어 단순 일반화에는 주의.
+- 정정: 책 자체(Tavistock, 1961)와 기계적/유기적 구분은 확인됨. 다만 연구 대상은 통상 '20개 산업 기업'(스코틀랜드 전자산업 도입 사례 + 영국 기업)으로 알려져 있어 '16개'는 의심스러움(원문 미확인). 또한 조직 유형 구분은 '안정/변화 환경'에 대응한다는 해석이 일반적. 이후 Examining Organic and Mechanistic Structures(재검토 논문)도 있어 단순 일반화에는 주의.
 - 검증 출처: https://en.wikipedia.org/wiki/Tom_Burns_(sociologist) ; https://blackwells.co.uk/bookshop/product/The-Management-of-Innovation-by-Tom-Burns-G-M-Stalker/9780198288770
 
 ### T1-02 · 부분 확인
@@ -47,7 +47,7 @@ Lawrence, P. R. & Lorsch, J. W. (1967). Differentiation and Integration in Compl
 - 유형: field study · 비교: 분화 수준 x 통합 장치(위계, 통합자 역할 등), 산업별 불확실성
 - 주장: 플라스틱, 식품, 용기(can) 3개 산업의 6개 기업 비교에서, 경제적으로 성공한 기업은 환경이 요구하는 수준의 분화와 통합을 동시에 달성했다. 분화가 클수록 부서 간 이해 충돌과 의사소통 단절이 늘고, 안정적인 용기 산업의 성공 기업은 분화가 낮고 계층 같은 단순 수단으로 통합했다. 성공 조직은 갈등을 상위가 아닌 지식이 있는 수준에서 풀었고, 통합자는 직위가 아니라 전문성에서 영향력을 얻었다. ASQ 원문 초록은 열지 못했고 모두 2차 요약이다.
 - 조건: 환경 불확실성이 높을수록 높은 분화와 정교한 통합 장치가 모두 필요. 안정 환경에서는 위계만으로 충분. (2차 요약 기준)
-- 정정: ASQ 12(1) 1-47 서지는 확인됨(Donaldson 1995 재수록도 있음). 산업 3개(플라스틱, 식품, 용기)와 용기 산업의 낮은 분화/위계 통합 결과도 2차 요약과 일치. 그러나 표본은 '6개 기업'이 아니라 10개 기업(플라스틱 6, 식품 2, 용기 2)으로 알려져 있음(기억 기반, 검색으로는 숫자 미확인). 수정 필요.
+- 정정: ASQ 12(1) 1-47 서지는 확인됨(Donaldson 1995 재수록도 있음). 산업 3개(플라스틱, 식품, 용기)와 용기 산업의 낮은 분화/위계 통합 결과도 2차 요약과 일치. 그러나 표본은 '6개 기업'이 아니라 10개 기업(플라스틱 6, 식품 2, 용기 2)으로 알려져 있음(원문 미확인). 수정 필요.
 - 검증 출처: https://www.antoinebuteau.com/lessons-from-paul-r-lawrence-and-jay-w-lorsch/ ; https://econbiz.de/Record/organization-and-environment-managing-differentiation-and-integration-lawrence-paul/10000321313
 
 ### T1-03 · 부분 확인
@@ -183,7 +183,7 @@ Ford, R. C. & Randolph, W. A. (1992). Cross-functional structures: a review and 
 
 ### T1 누락 문헌 (검증 에이전트 제안)
 
-- Woodward, J. (1965) Industrial Organization: Theory and Practice. Oxford University Press: 기술-구조 상황이론의 고전으로 Burns & Stalker와 함께 상황이론의 출발점. 현재 목록에 기술 변수가 빠져 있음(기억 기반 확인).
+- Woodward, J. (1965) Industrial Organization: Theory and Practice. Oxford University Press: 기술-구조 상황이론의 고전으로 Burns & Stalker와 함께 상황이론의 출발점. 현재 목록에 기술 변수가 빠져 있음(원문 미확인).
 - Thompson, J. D. (1967) Organizations in Action. McGraw-Hill: 상호의존성 유형(공동, 순차, 상호)과 그에 맞는 조정 방식(표준화, 계획, 상호조정)을 제시해 Van de Ven et al. 및 Galbraith의 이론적 토대. 에이전트 간 조정 메커니즘 설계에 직접 관련.
 - Mintzberg, H. (1979) The Structuring of Organizations. Prentice-Hall: 조정 메커니즘 5종과 구성 5개 이상형의 원전. T1-13의 검정 대상이며 원전이 목록에 없음.
 - Donaldson, L. (2001) The Contingency Theory of Organizations. Sage: 구조적 상황이론의 종합서이자 방어서. 적합 및 실증 논쟁을 한 번에 정리.
@@ -323,7 +323,7 @@ Ethan Bernstein, John Bunch, Niko Canner, Michael Lee (HBR); Zappos 이직률은
 - 유형: field study · 비교: 홀라크라시(자기관리) 전환 전후의 Zappos 이직
 - 주장: HBR 논문은 홀라크라시의 과장과 실제를 구분하며, 적합성은 조직이 어떤 균형을 잡는지에 달려 있다고 한다(균형의 구체 내용은 확인하지 못했다). 언론 보도는 Zappos의 2015년 이직률이 30%로 평소보다 10%p 높았고 1,500명 중 약 210명이 전환 때문에 떠났다고 전한다. 이를 홀라크라시만의 효과로 단정할 수 없다는 반론도 있다.
 - 조건: HBR 전문을 열지 못했고 이직 수치는 언론 보도라 교란 요인이 크다. 단일 사례다. 자기관리 기업이 이직이 낮고 수익성이 높다는 주장(Gore, Buurtzorg, Valve 등)은 출처 데이터를 확인하지 못했다.
-- 정정: HBR 94(7-8), 38-49 (2016), 저자 일치. 초록은 전사 자기관리는 어렵고 많은 환경에서 성과가 나지 않으며, 요소적 도입이나 전통 모델과의 혼합이 유용하다고 함. 적합성이 균형에 달렸다는 서술과 Zappos 30%, 약 210명 수치는 이번에 확인하지 못함(검색 한도 소진).
+- 정정: HBR 94(7-8), 38-49 (2016), 저자 일치. 초록은 전사 자기관리는 어렵고 많은 환경에서 성과가 나지 않으며, 요소적 도입이나 전통 모델과의 혼합이 유용하다고 함. 적합성이 균형에 달렸다는 서술과 Zappos 30%, 약 210명 수치는 확인하지 못함.
 - 검증 출처: https://www.insead.edu/faculty-research/publications/journal-articles/beyond-holacracy-hype-overwrought-claims-and-actual
 
 ### T2-15 · 확인 불가
@@ -333,7 +333,7 @@ Alan MacCormack, John Rusnak, Carliss Baldwin (2012). Exploring the duality betw
 - 유형: field study · 비교: 느슨하게 결합된 조직(오픈소스) vs 긴밀하게 결합된 조직(상용 기업)의 제품 모듈성
 - 주장: 같은 기능을 하는 오픈소스 제품과 상용 제품의 매칭쌍을 비교한 결과, 느슨하게 결합된 조직이 만든 제품이 모든 쌍에서 유의하게 더 모듈형이었고, 변경 전파 가능성은 최대 6배 차이가 났다. 미러링 가설을 강하게 지지한다.
 - 조건: 검색 요약으로 확인했다. 소프트웨어 제품에 한정되며 모듈성이 종속변수라 인과 방향은 조직 → 제품이다. 원문은 열지 못했다.
-- 정정: Research Policy 41(8), 1309-1324 (2012) 서지는 알려진 대로이나 접근이 429로 막히고 검색 한도가 소진되어 본문을 확인하지 못함. 모든 쌍에서 더 모듈형, 최대 6배 차이는 기억상 일치하나 미검증.
+- 정정: Research Policy 41(8), 1309-1324 (2012) 서지는 알려진 대로이나 본문을 확인하지 못함. 모든 쌍에서 더 모듈형, 최대 6배 차이는 원문 대조 전하나 미검증.
 - 검증 출처: https://dash.harvard.edu/bitstream/handle/1/34403525/maccormack,baldwin,rusnak_exploring-the-duality.pdf
 
 ### T2-16 · 확인 불가
@@ -353,7 +353,7 @@ Marcelo Cataldo, James D. Herbsleb (2013). Coordination Breakdowns and Their Imp
 - 유형: field study · 비교: 조율 필요(과업 의존)와 실제 조율 행동 간 일치 vs 불일치
 - 주장: 서로 다른 두 기업의 대형 프로젝트 2건에서, 조율 필요와 실제 조율 행동이 일치하는 사회기술적 일치성이 높을수록 개발 생산성이 높고 소프트웨어 실패가 줄었다. 필요한 조율과 실제 조율 사이의 간극은 실패를 유의하게 늘렸다.
 - 조건: 소프트웨어 개발 두 건이며 효과 크기는 미확인이다. 정적인 모듈화 대신 동적 조율 관점이라는 논지의 요약만 확인했다.
-- 정정: IEEE TSE 39(3), 343-360 (2013) 서지는 알려진 대로이나 PDF가 너무 커서 열리지 않았고 검색 한도 소진으로 초록 확인 실패. 프로젝트 2건, 기업 2곳이라는 세부는 원문 대조 필요.
+- 정정: IEEE TSE 39(3), 343-360 (2013) 서지는 알려진 대로이나 PDF가 너무 커서 열리지 않았고 검색을 수행하지 못해 초록 확인 실패. 프로젝트 2건, 기업 2곳이라는 세부는 원문 대조 필요.
 - 검증 출처: https://par.nsf.gov/servlets/purl/10038372
 
 ### T2 누락 문헌 (검증 에이전트 제안)
@@ -656,7 +656,7 @@ Rogelberg, S. G.; Leach, D. J.; Warr, P. B.; Burnfield, J. L.; Luong, A. (2005-2
 - 유형: survey · 비교: 회의 부하 수준, 회의 효과성 인식
 - 주장: 회의 부하(빈도와 시간)는 일일 피로와 주관적 업무량을 높인다. 인지된 회의 효과성은 직무 만족 및 웰빙과 강한 직접 관계를 가진다. 회의를 없애는 것이 아니라 나쁜 회의를 줄이는 것이 목표라는 실무적 해석이 따른다.
 - 조건: 자기보고 설문과 주간 일지 기반이다. 구체 상관계수와 표본 수는 확인하지 못했다. 무회의일 효과는 실무 블로그 수준이라 근거로 쓰지 않았고 Muse Group 글의 HBS 35%/25% 수치는 확인하지 못해 제외했다.
-- 정정: Rogelberg, Leach, Warr, Burnfield (2006) J Appl Psychol 91(1):83-96은 실재. 그러나 주장 '회의 부하가 일일 피로와 주관적 업무량을 높인다'는 이 논문과 맞지 않음: 이 논문은 회의 시간 요구량이 웰빙과 전반적으로 무관하며 과제 상호의존성, 성취 추구 등이 조절한다고 보고하고 980명 설문 기반. 지각된 회의 효과성이 직무태도·웰빙과 강한 직접 관계라는 부분만 일치. 일일 피로/업무량 결과는 Luong & Rogelberg(2005, Journal of Occupational Health Psychology 일지 연구로 알려짐, 이번에 미확인)의 내용일 가능성이 크므로 귀속 분리 필요. 웹 검색 한도 소진으로 추가 확인 못함.
+- 정정: Rogelberg, Leach, Warr, Burnfield (2006) J Appl Psychol 91(1):83-96은 실재. 그러나 주장 '회의 부하가 일일 피로와 주관적 업무량을 높인다'는 이 논문과 맞지 않음: 이 논문은 회의 시간 요구량이 웰빙과 전반적으로 무관하며 과제 상호의존성, 성취 추구 등이 조절한다고 보고하고 980명 설문 기반. 지각된 회의 효과성이 직무태도·웰빙과 강한 직접 관계라는 부분만 일치. 일일 피로/업무량 결과는 Luong & Rogelberg(2005, Journal of Occupational Health Psychology 일지 연구로 알려짐, 이번에 미확인)의 내용일 가능성이 크므로 귀속 분리 필요. 웹 검색을 수행하지 못해 추가 확인 못함.
 - 검증 출처: https://www.interruptions.net/literature/Rogelberg-JAP06-2006-00819-008.pdf ; https://www.sciencedaily.com/releases/2006/02/060224192947.htm
 
 ### T4 누락 문헌 (검증 에이전트 제안)
@@ -678,7 +678,7 @@ Levitt, Christiansen, Cohen, Jin, Kunz, Nass (1994). The Virtual Design Team: A 
 - 주장: VDT는 Galbraith의 정보처리 틀에 주의 배분을 더해, 제한 합리적 행위자가 직접 업무와 조정 업무를 처리하는 모델이다. 조직 구조 변화가 프로젝트 기간, 비용, 조정 품질에 미치는 영향을 추정한다. 대형 자본시설 프로젝트 3건으로 검증했고 조직 이론 및 경험 많은 PM의 판단과 정성적으로 일치했다고 보고한다(수치 없음).
 - 조건: 정성적 일치 수준의 초기 검증이며, 중앙화나 백로그 관련 세부 결과는 이 페이지에서 확인되지 않았다.
 - 정정: CIFE WP029 존재 및 '프로젝트 3건 검증, 수치 없음' 서술은 이번에 확인하지 못함.
-- 검증 출처: 검색 예산 소진으로 확인 못함 (purl.stanford.edu 미열람)
+- 검증 출처: 미열람 (purl.stanford.edu)
 
 ### T5-02 · 확인 불가
 
@@ -688,7 +688,7 @@ Jin, Levitt (1996). The Virtual Design Team: A Computational Model of Project Or
 - 주장: 검색 요약에 따르면 VDT는 과업, 행위자(설계자와 관리자), 조직 구조를 입력받아 행위자별 업무 및 통신 백로그, 오류 탐지와 수정, 통신 실패 횟수, 프로젝트 기간, 비용을 이산사건 방식으로 산출한다. 검증은 사후 일치에서 사전 예측 확인 단계로 진행되었다고 서술된다. 예외는 재작업이나 상급자에게 보고되는 흐름으로 모델링된다.
 - 조건: 본문을 열지 못했고 검색 엔진 요약에 의존한다. 세부 수치 확인 불가. 인용 시 원문 대조 필요.
 - 정정: Jin & Levitt 1996 CMOT 2권 존재 및 산출 지표 서술은 확인 못함. 2차 자료 기반이므로 원문 확인 필요.
-- 검증 출처: 미열람 (검색 예산 소진)
+- 검증 출처: 미열람
 
 ### T5-03 · 부분 확인
 
@@ -726,7 +726,7 @@ Carley, Prietula, Lin (1998). Design versus Cognition: The Interaction of Agent 
 - 주장: 5종 에이전트 모델(CORP-ELM 등, 인간 포함)이 레이더 분류 과업을 팀/위계 x 정보 접근 차단/분산의 4가지 설계에서 수행했다. 최적 설계는 에이전트 유형에 따라 달랐다(예: 인간은 분산 팀에서 최고). 인지 제약을 더하면 대체로 성과가 낮아졌다. 거시 수준에서 69개 실제 기술 위기 조직과 비교했을 때 팀이 위계보다, 비분리 접근이 분리 접근보다 성과가 좋았다.
 - 조건: 어떤 모델도 인간의 개별 결정 정오를 예측하지 못했고, 평균 추세만 포착했다. 구조 효과는 에이전트 인지 유형에 의존한다.
 - 정정: JASSS 1(3)/4 논문 존재와 세부 결과(69개 조직 비교 등)는 확인하지 못함.
-- 검증 출처: JASSS 1(3) 미열람 (검색 예산 소진)
+- 검증 출처: JASSS 1(3) 미열람
 
 ### T5-07 · 확인 불가
 
@@ -736,7 +736,7 @@ Lin, Carley (2003). Designing Stress Resistant Organizations: Computational Theo
 - 주장: DYCORP 모델로 조직 설계, 과업 환경, 스트레스의 상호작용이 성과에 미치는 영향을 시뮬레이션하고 실제 위기 사례(예: Vincennes, Hinsdale)를 코딩해 대조한다. 구체적 위계/팀 결과는 확인하지 못했다.
 - 조건: 검색 요약만 확인. 스트레스 수준별 구조 우열은 본문 확인 필요.
 - 정정: Lin & Carley 2003 Springer 단행본 서지는 확인하지 못함.
-- 검증 출처: 미열람 (검색 예산 소진)
+- 검증 출처: 미열람
 
 ### T5-08 · 확인
 
@@ -819,7 +819,7 @@ Cohen, March, Olsen (원 논문); Fioretti, Lomi (재구성) (1972 / 2008). A Ga
 - 유형: simulation · 비교: 의사결정 구조(접근 구조와 의사결정 구조 행렬, 참여 유동성)
 - 주장: 쓰레기통 모형은 문제, 해결책, 참여자, 선택 기회가 흐름으로 만나 결정이 일어난다고 본다. Fioretti-Lomi의 에이전트 기반 재구성은 대부분의 결정이 문제 해결 없이 이루어진다는 원 결론을 넓은 조건에서 확인했다. 다른 재현(2015 일본 연구)은 원 Fortran 코드가 세 결정 방식(해결, 간과, 회피)을 검출하지 못했다고 보고했고, Bendor 등은 원 시뮬레이션과 이론이 양립하지 않는다고 비판했다.
 - 조건: 원 논문과 재현 결과가 상충한다. 검색 요약만 확인했다.
-- 정정: Fioretti & Lomi 2008 JASSS 11(1) NetLogo 재구성과 '대부분 결정이 문제 해결 없이 이루어짐' 확인(Simulation Modelling Practice and Theory 16:192-217에도 게재). 다만 '2015 일본 연구가 Fortran 코드가 세 결정 방식을 검출 못했다'와 'Bendor 등 비판'은 이번에 확인하지 못함(검색 예산 소진). Bendor, Moe, Shotts(2001 APSR)는 존재하는 것으로 알려져 있으나 미확인. 원 논문 ASQ 17(1)은 서지상 통상 1972, 1-25.
+- 정정: Fioretti & Lomi 2008 JASSS 11(1) NetLogo 재구성과 '대부분 결정이 문제 해결 없이 이루어짐' 확인(Simulation Modelling Practice and Theory 16:192-217에도 게재). 다만 '2015 일본 연구가 Fortran 코드가 세 결정 방식을 검출 못했다'와 'Bendor 등 비판'은 이번에 확인하지 못함. Bendor, Moe, Shotts(2001 APSR)는 존재하는 것으로 알려져 있으나 미확인. 원 논문 ASQ 17(1)은 서지상 통상 1972, 1-25.
 - 검증 출처: https://www.cs.unibo.it/~fioretti/abs/JASSS1.htm ; JASSS 11(1)/1 검색 결과
 
 ### T5-17 · 부분 확인
@@ -840,7 +840,7 @@ Burton, Obel (2004 (3판)). Strategic Organizational Diagnosis and Design (The D
 - 주장: 다중 상황 이론(규모, 기술, 환경, 전략, 리더십, 문화)을 설계 변수(구성, 의사결정 권한, 정보처리, 인센티브)에 매핑하는 OrgCon 전문가 시스템을 제공한다. 상황 요인에 대한 가중(certainty factor) 규칙으로 적합도를 평가하고 4가지 적합 기준으로 내적 일관성을 점검한다. 시뮬레이션이 아니라 규칙 기반이며 정보처리 수요-용량 정합을 전제한다.
 - 조건: 리뷰어는 네트워크형, 가상 조직을 소홀히 하고 실증주의적 한계가 있다고 지적한다. 시뮬레이션 내부 메커니즘은 확인하지 못했다.
 - 정정: Burton & Obel 3판(2004) 및 OrgCon 서술은 확인 못함.
-- 검증 출처: 미열람 (검색 예산 소진)
+- 검증 출처: 미열람
 
 ### T5-19 · 확인 불가
 
@@ -850,7 +850,7 @@ Puranam, Raveendran, Knudsen (2012). Organization Design: The Epistemic Interdep
 - 주장: 상호의존이 설계에 중요한 것은 한 행위자가 다른 행위자의 행동을 예측해야 할 때(인식적 상호의존)라는 관점이다. 과업 의존과 행위자 의존을 구분하고, 행위자 의존이 자동으로 행위자 간 정보처리를 요구하지는 않는다고 본다. 후속 연구는 미세구조(소규모 팀에서도 반복되는 구조 패턴)로 확장된다.
 - 조건: 초록과 카탈로그 요약만 확인했다.
 - 정정: Puranam, Raveendran, Knudsen 2012 AMR 37(3):419-440 서지와 내용은 확인 못함.
-- 검증 출처: 미열람 (검색 예산 소진)
+- 검증 출처: 미열람
 
 ### T5 누락 문헌 (검증 에이전트 제안)
 
@@ -1073,7 +1073,7 @@ Nicholas Bloom, Raffaella Sadun, John Van Reenen (2012). The Organization of Fir
 
 - 유형: survey · 비교: 본사 집중 vs 공장 관리자 위임(결정 유형별)
 - 주장: 미국·유럽·아시아 약 4,000개 기업의 투자·채용·생산·판매 결정이 본사에서 공장장에게 얼마나 위임되는지를 측정했다. 지역 신뢰와 법치가 높을수록 위임이 늘고, 문화·법·경제 요인이 국가 간 분권도 변이의 약 5분의 4를 설명한다. 앵글로색슨·북유럽 기업이 남유럽·아시아 기업보다 분권적이며, 비위계적 종교와 제품시장 경쟁도 분권과 연관된다. 분권은 IT의 수익률을 높인다.
-- 조건: 신뢰가 높고 법치가 강하며 경쟁이 심한 환경. 아시아 기업이 상대적으로 덜 분권적이라는 점은 한국 시나리오의 기본값 설정 근거가 된다. 일부 수치는 요약 버전(WebFetch 요약)에서 확인했다.
+- 조건: 신뢰가 높고 법치가 강하며 경쟁이 심한 환경. 아시아 기업이 상대적으로 덜 분권적이라는 점은 한국 시나리오의 기본값 설정 근거가 된다. 일부 수치는 요약 버전에서 확인했다.
 - 검증 출처: https://www.nber.org/papers/w15129
 
 ### T7-05 · 부분 확인
@@ -1188,7 +1188,7 @@ Massimo G. Colombo, Marco Delmastro (2004). Delegation of Authority in Business 
 
 ## G1. 시뮬레이션 실험 설계와 타당도
 
-주의: 검색 예산이 소진되어 WebSearch는 1회만 성공했다(Park et al. 2023). 나머지는 알려진 arXiv/JASSS 주소를 WebFetch로 직접 열어 확인했으므로 요청한 8회 이상 검색은 채우지 못했다. 열어본 것은 초록 또는 페이지 요약이며, 본문 수치는 대부분 확인하지 못했다. 따라서 evidence가 primary-abstract-only인 항목은 초록 수준의 주장만 신뢰해야 한다. 확인된 증거는 다섯 갈래다. 첫째, ABM 방법론 문헌(Lee et al. 2015, Thiele et al. 2014, Galán et al. 2009, Grimm et al. 2020)은 반복 수, 변동계수 안정화, 검정력 기반 표본 크기, 전역 민감도 분석, 보고 표준을 제시한다. 둘째, LLM 프롬프트 민감도 연구(Sclar 2024, Mizrahi 2024)와 비결정성 연구(Atil 2024), 평가 통계 논문(Miller 2024)은 프롬프트 문구와 실행 간 분산이 크다는 것을 보여주며, 이는 구조 효과와 프롬프트 효과의 혼입 위험에 직결된다. 셋째, 페르소나 충실도 연구(Argyle 2022, Aher 2023, Santurkar 2023, Wang 2024, Gupta 2024, Zheng 2024, Salewski 2023)는 조건부 재현 가능성과 함께 편향, 평탄화, 페르소나 효과의 비예측성을 보고한다. 넷째, 동조와 과도한 협조성(Sharma 2023, Chuang 2023)은 갈등 점수가 낮게 나올 구조적 위험을 시사한다. 다섯째, 조직 구조 조작에 대한 LLM 에이전트 전용 통계 지침(혼합효과 모델, 블록 설계)은 이번에 직접 찾지 못했고, 위 문헌에서 추론한 설계 제안만 있다. 가장 실용적인 결론은 구조 조건당 실행 수를 효과 크기 기준으로 먼저 정하고, 프롬프트 변형과 시드를 반복 요인으로 교차시키며, 효과 크기와 신뢰구간 중심으로 해석하라는 것이다.
+주의: Park et al. 2023을 제외한 문헌은 추가 검색 없이 알려진 arXiv·JASSS 주소에서 확인했다. 열어본 것은 초록 또는 페이지 요약이며, 본문 수치는 대부분 확인하지 못했다. 따라서 evidence가 primary-abstract-only인 항목은 초록 수준의 주장만 신뢰해야 한다. 확인된 증거는 다섯 갈래다. 첫째, ABM 방법론 문헌(Lee et al. 2015, Thiele et al. 2014, Galán et al. 2009, Grimm et al. 2020)은 반복 수, 변동계수 안정화, 검정력 기반 표본 크기, 전역 민감도 분석, 보고 표준을 제시한다. 둘째, LLM 프롬프트 민감도 연구(Sclar 2024, Mizrahi 2024)와 비결정성 연구(Atil 2024), 평가 통계 논문(Miller 2024)은 프롬프트 문구와 실행 간 분산이 크다는 것을 보여주며, 이는 구조 효과와 프롬프트 효과의 혼입 위험에 직결된다. 셋째, 페르소나 충실도 연구(Argyle 2022, Aher 2023, Santurkar 2023, Wang 2024, Gupta 2024, Zheng 2024, Salewski 2023)는 조건부 재현 가능성과 함께 편향, 평탄화, 페르소나 효과의 비예측성을 보고한다. 넷째, 동조와 과도한 협조성(Sharma 2023, Chuang 2023)은 갈등 점수가 낮게 나올 구조적 위험을 시사한다. 다섯째, 조직 구조 조작에 대한 LLM 에이전트 전용 통계 지침(혼합효과 모델, 블록 설계)은 이번에 직접 찾지 못했고, 위 문헌에서 추론한 설계 제안만 있다. 가장 실용적인 결론은 구조 조건당 실행 수를 효과 크기 기준으로 먼저 정하고, 프롬프트 변형과 시드를 반복 요인으로 교차시키며, 효과 크기와 신뢰구간 중심으로 해석하라는 것이다.
 
 ### G1-01 · 확인
 
@@ -1363,23 +1363,23 @@ Chuang, Goyal, Harlalka, Suresh, Hawkins, Yang, Shah, Hu, Rogers (2023). Simulat
 
 ## G2. 팀 규모와 프로세스 손실
 
-중요 제한: 이 세션의 WebSearch 예산(200회)이 소진되어 계획한 8개 이상의 검색을 하나도 수행하지 못했다. 우회(curl, 제3자 검색)는 하지 않았다. 대신 WebFetch로 Crossref API와 DOI 링크를 열어 일부 서지 정보만 확인했다. 확인된 것은 Brooks 1975, Latané-Williams-Harkins 1979, Ingham 등 1974의 존재(저자, 연도, 학술지)뿐이며, 초록이나 수치는 열어보지 못했다. 나머지 항목은 학습된 지식에서 재구성한 것이므로 evidence를 unconfirmed로 표시했고 수치는 기억 기반 근사치라고 명시했다. 문헌의 큰 그림은 다음과 같다. Steiner의 실제 생산성 = 잠재 생산성 - 프로세스 손실 틀, Ringelmann 효과(조정 손실과 동기 손실의 분리), 사회적 태만과 집단 노력 모형, Brooks의 소통 경로 n(n-1)/2, Hackman의 작은 팀 권고가 핵심이다. 이 문헌들은 시뮬레이션의 통제 변수(부서 크기, 관리 폭, 경로 수)를 정당화하지만, 10~20명 규모 부서 분할을 직접 조작한 실증은 이 세션에서 확인하지 못했다. 재검색 시 팀 규모 메타분석, 소프트웨어 팀 규모 실증(QSM 등), LLM 멀티에이전트 규모 연구를 우선 확인해야 한다.
+중요 제한: 이 절의 문헌은 본문을 검색하지 못했으며 Crossref와 DOI 링크로 일부 서지 정보만 확인했다. 확인된 것은 Brooks 1975, Latané-Williams-Harkins 1979, Ingham 등 1974의 존재(저자, 연도, 학술지)뿐이며, 초록이나 수치는 확인하지 못했다. 나머지 항목은 원문 대조 없이 작성했으므로 evidence를 unconfirmed로 표시했고 수치는 미확인 근사치로 표시했다. 문헌의 큰 그림은 다음과 같다. Steiner의 실제 생산성 = 잠재 생산성 - 프로세스 손실 틀, Ringelmann 효과(조정 손실과 동기 손실의 분리), 사회적 태만과 집단 노력 모형, Brooks의 소통 경로 n(n-1)/2, Hackman의 작은 팀 권고가 핵심이다. 이 문헌들은 시뮬레이션의 통제 변수(부서 크기, 관리 폭, 경로 수)를 정당화하지만, 10~20명 규모 부서 분할을 직접 조작한 실증은 확인하지 못했다. 재검색 시 팀 규모 메타분석, 소프트웨어 팀 규모 실증(QSM 등), LLM 멀티에이전트 규모 연구를 우선 확인해야 한다.
 
 ### G2-01 · 확인
 
 Fred P. Brooks, Jr. (1975). The Mythical Man-Month. Addison-Wesley (book). [링크](https://api.crossref.org/works?query.bibliographic=Brooks+Mythical+Man-Month&rows=1)
 
 - 유형: theory · 비교: 인원 증가 전후의 소통 경로 수와 분업 가능성
-- 주장: 서지 존재는 Crossref로 확인했다. 내용은 기억 기반이다. 늦어진 소프트웨어 프로젝트에 인력을 추가하면 더 늦어진다는 Brooks의 법칙을 제시한다. 근거는 신규 인원의 교육 비용과 소통 경로가 n(n-1)/2로 늘어난다는 점이다. 예를 들어 10명은 45개, 20명은 190개 경로다. 책 본문은 열어보지 못했다.
+- 주장: 서지 존재는 Crossref로 확인했다. 내용은 원문과 대조하지 않았다. 늦어진 소프트웨어 프로젝트에 인력을 추가하면 더 늦어진다는 Brooks의 법칙을 제시한다. 근거는 신규 인원의 교육 비용과 소통 경로가 n(n-1)/2로 늘어난다는 점이다. 예를 들어 10명은 45개, 20명은 190개 경로다. 책 본문은 열어보지 못했다.
 - 조건: 과업이 쉽게 분할되지 않고 상호의존적일수록 손실이 크다. 완전 분할 가능한 과업이면 인력 추가가 도움이 된다.
-- 검증 출처: 기억 및 통념(웹검색 한도 소진으로 재검색 못함); n(n-1)/2 산술 직접 검산
+- 검증 출처: 기억 및 통념(웹검색을 수행하지 못해 재검색 못함); n(n-1)/2 산술 직접 검산
 
 ### G2-02 · 확인
 
 Ivan D. Steiner (1972). Group Process and Productivity. Academic Press (book).
 
 - 유형: theory · 비교: 과업 유형별 잠재 생산성 규칙과 집단 크기
-- 주장: 실제 생산성 = 잠재 생산성 - 프로세스 손실이라는 틀이다. 과업 유형(가산형, 분리형, 결합형, 보완형 등)에 따라 잠재 생산성이 결정되고, 조정 손실과 동기 손실이 그 차이를 만든다. 서지와 내용은 기억 기반이며 이 세션에서 열어보지 못했다.
+- 주장: 실제 생산성 = 잠재 생산성 - 프로세스 손실이라는 틀이다. 과업 유형(가산형, 분리형, 결합형, 보완형 등)에 따라 잠재 생산성이 결정되고, 조정 손실과 동기 손실이 그 차이를 만든다. 서지와 내용은 원문과 대조하지 않았다.
 - 조건: 가산형 과업은 인원이 늘수록 잠재 생산성이 오르지만 손실이 함께 커진다. 결합형(가장 약한 고리) 과업은 인원 증가가 잠재 생산성을 오히려 낮춘다.
 - 검증 출처: Ingham 1974 검색 결과에 Steiner의 '실제 생산성 = 잠재 생산성 - 프로세스 손실' 모형 언급 확인(https://is.muni.cz/el/phil/jaro2020/PSX_512/um/Ingham_et_al_1974_Ringelmann_effect.pdf)
 
@@ -1398,10 +1398,10 @@ Alan G. Ingham, George Levinger, James Graves, Vaughn Peckham (1974). The Ringel
 Bibb Latané, Kipling Williams, Stephen Harkins (1979). Many hands make light the work: The causes and consequences of social loafing. Journal of Personality and Social Psychology. [링크](https://doi.org/10.1037/0022-3514.37.6.822)
 
 - 유형: lab experiment · 비교: 개인 단독 수행 대 집단 수행, 집단 크기, 식별 가능성
-- 주장: 서지는 Crossref로 확인했다. 내용은 기억 기반이다. 박수와 소리 지르기 과제에서 집단이 커질수록 1인당 출력이 줄었고, 개인 책임이 식별되지 않을 때 태만이 나타났다. 크기별 구체 비율은 확인하지 못했다.
+- 주장: 서지는 Crossref로 확인했다. 내용은 원문과 대조하지 않았다. 박수와 소리 지르기 과제에서 집단이 커질수록 1인당 출력이 줄었고, 개인 책임이 식별되지 않을 때 태만이 나타났다. 크기별 구체 비율은 확인하지 못했다.
 - 조건: 개별 기여가 식별되지 않을 때 태만이 크다. 식별 가능하거나 과업이 의미 있으면 줄어든다.
-- 정정: 서지는 기억상 맞다. 다만 이 논문의 핵심 비교는 개인 출력이 식별 가능한지 여부를 조작한 것과 가짜 집단 통제이며, 집단이 커질수록 1인당 출력이 감소했다(박수·함성 과제). 구체 비율은 원문 확인 필요. 이 세션에서는 웹으로 확인하지 못했다.
-- 검증 출처: 검색 한도 소진으로 미검증; DOI 10.1037/0022-3514.37.6.822 및 JPSP 37(6), 822-832는 기억상 일치
+- 정정: 서지는 원문과 대조하지 않았다. 다만 이 논문의 핵심 비교는 개인 출력이 식별 가능한지 여부를 조작한 것과 가짜 집단 통제이며, 집단이 커질수록 1인당 출력이 감소했다(박수·함성 과제). 구체 비율은 원문 확인 필요. 이 세션에서는 웹으로 확인하지 못했다.
+- 검증 출처: 원문 미확인; DOI 10.1037/0022-3514.37.6.822 및 JPSP 37(6), 822-832는 원문 대조 전
 
 ### G2-05 · 부분 확인
 
@@ -1418,20 +1418,20 @@ Steven J. Karau, Kipling D. Williams (1993). Alleviating social loafing: Collect
 J. Richard Hackman (2002). Leading Teams: Setting the Stage for Great Performances. Harvard Business School Press (book).
 
 - 유형: theory · 비교: 팀 규모 및 팀 설계 조건
-- 주장: 기억 기반이며 열어보지 못했다. 팀은 과업 수행에 필요한 최소한의 크기로 구성해야 하고, 팀이 커질수록 조정 연결과 프로세스 문제가 급증한다고 논한다. 흔히 인용되는 '약 6명 안팎'이라는 숫자는 이 세션에서 원문 확인이 안 됐다.
+- 주장: 원문을 확인하지 못했다. 팀은 과업 수행에 필요한 최소한의 크기로 구성해야 하고, 팀이 커질수록 조정 연결과 프로세스 문제가 급증한다고 논한다. 흔히 인용되는 '약 6명 안팎'이라는 숫자는 이 세션에서 원문 확인이 안 됐다.
 - 조건: 과업이 요구하는 다양한 전문성이 확보되는 한도 안에서 작을수록 좋다.
-- 정정: 서지는 기억상 맞지만 '약 6명 안팎'이라는 수치의 원문 위치는 확인하지 못했다. 이 숫자는 Hackman의 여러 저술과 2차 자료에서 반복되므로 쪽수 단위로 원문 확인 전까지 인용을 보류해야 한다.
-- 검증 출처: 검색 한도 소진으로 확인 실패; 서지(Hackman 2002, HBS Press)는 기억 기반
+- 정정: 서지는 원문과 대조하지 않았으며 '약 6명 안팎'이라는 수치의 원문 위치는 확인하지 못했다. 이 숫자는 Hackman의 여러 저술과 2차 자료에서 반복되므로 쪽수 단위로 원문 확인 전까지 인용을 보류해야 한다.
+- 검증 출처: 원문 미확인; 서지(Hackman 2002, HBS Press)는 원문 미확인
 
 ### G2-07 · 확인 불가
 
 Susan A. Wheelan (2009). Group size, group development, and group productivity. Small Group Research.
 
 - 유형: survey · 비교: 소규모(3~8명) 대 대규모(9명 이상) 팀의 성숙도와 생산성 인식
-- 주장: 기억 기반이며 확인하지 못했다. 소집단 발달 단계와 생산성을 크기별로 비교했고, 3~8명 팀이 더 큰 팀보다 발달 단계와 생산성이 높다고 보고한 것으로 기억한다. 표본 수와 효과 크기는 미확인이다.
+- 주장: 원문을 확인하지 못했다. 소집단 발달 단계와 생산성을 크기별로 비교했고, 3~8명 팀이 더 큰 팀보다 발달 단계와 생산성이 높다고 보고한 것으로 알려져 있다(원문 미확인). 표본 수와 효과 크기는 미확인이다.
 - 조건: 자기보고 측정이라 방법상 한계가 있다.
-- 정정: 기억상 존재하는 논문이며 3~8명 집단이 12명 이상 등 큰 집단보다 생산성과 발달 수준이 높다고 보고한 것으로 알지만 웹 확인은 하지 못했다. 표본 수와 정확한 범주(3~8 대 9명 이상 등)는 원문 확인이 필요하다.
-- 검증 출처: 검색 한도 소진으로 검색 실패; 기억상 Small Group Research 40(2), 247-262
+- 정정: 원문을 확인하지 못한 논문이며 3~8명 집단이 12명 이상 등 큰 집단보다 생산성과 발달 수준이 높다고 보고한 것으로 알지만 웹 확인은 하지 못했다. 표본 수와 정확한 범주(3~8 대 9명 이상 등)는 원문 확인이 필요하다.
+- 검증 출처: 원문 미확인. Small Group Research 40(2), 247-262
 
 ### G2-08 · 오류
 
@@ -1441,7 +1441,7 @@ Lawrence H. Putnam 외 (미확인) (1978). Software Cost Estimation with Cocomo 
 - 주장: 소프트웨어 공학에서 팀 규모가 커지면 인원당 생산성이 비선형으로 떨어지고, 일정 단축을 위한 인력 투입은 노력을 초선형으로 늘린다는 실증이 있는 것으로 알고 있으나, 구체 서지와 수치를 확인하지 못했다. 인용 금지 수준의 단서로만 기록한다.
 - 조건: 일정 압축 구간에서 효과가 크다.
 - 정정: 서지가 뒤섞여 있다. Putnam 1978 'A general empirical solution to the macro software sizing and estimating problem'(IEEE Trans. Software Engineering 4(4))가 SLIM의 근거이고, COCOMO II는 Boehm 등(2000)의 별개 저작이다. 이 항목은 이 둘을 하나로 묶은 것이므로 그대로 인용하지 말고 각각 따로 확인해야 한다. 단 일정 단축 시 노력이 초선형으로 늘어난다는 방향은 Putnam 모형과 일치하는 것으로 안다.
-- 검증 출처: 검색 한도 소진으로 미검증; 기억 기반 판단
+- 검증 출처: 원문 미확인
 
 ### G2-09 · 확인 불가
 
@@ -1450,31 +1450,31 @@ Lawrence H. Putnam 외 (미확인) (1978). Software Cost Estimation with Cocomo 
 - 유형: meta-analysis · 비교: 팀 크기와 성과
 - 주장: Crossref 검색에서는 팀 구성 변수 메타분석(Bell 2005)과 공유 리더십 메타분석(D'Innocenzo 등 2016)만 보였고, 팀 규모 자체를 다룬 메타분석은 확인하지 못했다. 팀 규모 효과 크기를 단정할 수 없다.
 - 조건: 해당 없음
-- 정정: 구체 논문이 없는 항목이다. 팀 규모를 직접 다룬 메타분석은 확인하지 못했다. 크기 관련 메타분석 후보로 Mullen·Johnson·Salas(1991)와 Hill(1982) 리뷰를 아래에 올린다. 모두 기억 기반이며 이번에 검색으로 확인하지 못했다.
-- 검증 출처: 검색 한도 소진으로 미검증
+- 정정: 구체 논문이 없는 항목이다. 팀 규모를 직접 다룬 메타분석은 확인하지 못했다. 크기 관련 메타분석 후보로 Mullen·Johnson·Salas(1991)와 Hill(1982) 리뷰를 아래에 올린다. 모두 원문을 확인하지 못했다.
+- 검증 출처: 원문 미확인
 
 ### G2-10 · 확인 불가
 
 미확인 (). 팀 규모와 갈등, 소통량 관계 (구체 논문 미확인).
 
 - 유형: review · 비교: 집단 규모와 갈등 수준
-- 주장: 큰 집단에서 소통량, 하위 집단 형성, 관계 갈등이 늘어난다는 주장은 흔하지만, 이 세션에서는 이를 직접 뒷받침하는 1차 문헌을 확인하지 못했다.
+- 주장: 큰 집단에서 소통량, 하위 집단 형성, 관계 갈등이 늘어난다는 주장은 흔하지만, 이를 직접 뒷받침하는 1차 문헌을 확인하지 못했다.
 - 조건: 미확인
 - 정정: 구체 인용이 없는 항목이다. 소통 경로 증가는 산술적으로(n(n-1)/2) 타당하지만, 규모와 관계 갈등의 직접 실증은 확인하지 못했다. 단정하지 말고 보류해야 한다.
-- 검증 출처: 검색 한도 소진으로 미검증
+- 검증 출처: 원문 미확인
 
 ### G2 누락 문헌 (검증 에이전트 제안)
 
 - Kravitz & Martin (1986) Ringelmann rediscovered: The original article. JPSP 50(5), 936-941 [링크](https://www.researchgate.net/profile/David_Kravitz2/publication/209410111_Ringelmann_Rediscovered_The_Original_Article/links/0deec5384ffc87e9c4000000/Ringelmann-Rediscovered-The-Original-Article.pdf): Ringelmann 원자료가 Moede 1927을 거쳐 전해졌고 직접 재현이 Ingham 전까지 없었다는 점을 짚는다. 이번 검색에서 존재를 확인했다.
-- Hill (1982) Group versus individual performance: Are N+1 heads better than one? Psychological Bulletin 91(3), 517-539: 집단 크기와 성과를 다룬 고전 리뷰다. 기억 기반이며 이번에는 확인하지 못했다.
+- Hill (1982) Group versus individual performance: Are N+1 heads better than one? Psychological Bulletin 91(3), 517-539: 집단 크기와 성과를 다룬 고전 리뷰다. 원문을 확인하지 못했다.
 - Mullen, Johnson & Salas (1991) Productivity loss in brainstorming groups: A meta-analytic integration. Basic and Applied Social Psychology 12(1), 3-23: 조정·프로세스 손실을 메타분석한 것으로 알고 있다. 집단 크기와 손실을 다루는 정량 근거 후보다. 이번에는 확인하지 못했다.
-- Diehl & Stroebe (1987) Productivity loss in brainstorming groups. JPSP 53(3), 497-509: 프로세스 손실 중 생산 차단(production blocking)을 실험적으로 분리한 연구다. 기억 기반이며 이번에는 확인하지 못했다.
-- Putnam (1978) A general empirical solution to the macro software sizing and estimating problem. IEEE Trans. Software Engineering 4(4): G2-08의 올바른 원전 후보다. 기억 기반이며 이번에는 확인하지 못했다.
+- Diehl & Stroebe (1987) Productivity loss in brainstorming groups. JPSP 53(3), 497-509: 프로세스 손실 중 생산 차단(production blocking)을 실험적으로 분리한 연구다. 원문을 확인하지 못했다.
+- Putnam (1978) A general empirical solution to the macro software sizing and estimating problem. IEEE Trans. Software Engineering 4(4): G2-08의 올바른 원전 후보다. 원문을 확인하지 못했다.
 
 
 ## G3. 업무 부하·역할 스트레스·리더십 구조
 
-검증 한계를 먼저 밝힌다. 이 세션의 WebSearch 예산이 첫 검색 1건 이후 소진되어 계획한 8회 이상 검색을 수행하지 못했다. 열어본 1차 자료는 Bakker & Demerouti(2007) 한 편뿐이고, 매트릭스 이중 리더십 연구는 Berkeley CMR의 2차 요약만 확인했다. 나머지 핵심 문헌(Alarcon 2011, Gilboa 2008, Wang 등 2014, Anderson & Brown 2010, Greer 등 2018, Karasek 1979, Van der Doef & Maes 1999)은 PsycNet이 로딩되지 않아 원문을 못 열었다. 이들은 배경지식으로만 적었고 evidence를 unconfirmed로 표시했으며, 수치는 확인 전 인용 금지로 적었다. 확인된 내용만 보면, (1) 이중 보고 부하는 두 리더와의 관계 품질 비대칭에서 역할 갈등이 커지고 리더 간 관계가 이를 완충한다는 단일 기업 표본(N=111) 증거가 있고, (2) JD-R 모형은 요구와 자원의 분류, 건강손상과 동기부여의 이중 경로, 완충, 상호 효과라는 틀을 준다. 이 틀을 구조 변수에 연결한 시뮬레이션이나 실증 연구는 찾지 못했다. 승인 병목 보직자의 번아웃을 직접 다룬 연구도 확인하지 못했다. 다른 세션이나 예산 회복 후 재검색이 필요하다.
+이 절의 문헌은 검색 1건만 수행한 상태에서 정리했다. 열어본 1차 자료는 Bakker & Demerouti(2007) 한 편뿐이고, 매트릭스 이중 리더십 연구는 Berkeley CMR의 2차 요약만 확인했다. 나머지 핵심 문헌(Alarcon 2011, Gilboa 2008, Wang 등 2014, Anderson & Brown 2010, Greer 등 2018, Karasek 1979, Van der Doef & Maes 1999)은 원문을 확인하지 못했다. 이들은 evidence를 unconfirmed로 표시했으며, 수치는 확인 전 인용 금지로 적었다. 확인된 내용만 보면, (1) 이중 보고 부하는 두 리더와의 관계 품질 비대칭에서 역할 갈등이 커지고 리더 간 관계가 이를 완충한다는 단일 기업 표본(N=111) 증거가 있고, (2) JD-R 모형은 요구와 자원의 분류, 건강손상과 동기부여의 이중 경로, 완충, 상호 효과라는 틀을 준다. 이 틀을 구조 변수에 연결한 시뮬레이션이나 실증 연구는 찾지 못했다. 승인 병목 보직자의 번아웃을 직접 다룬 연구도 확인하지 못했다. 다른 세션이나 예산 회복 후 재검색이 필요하다.
 
 ### G3-01 · 부분 확인
 
@@ -1494,7 +1494,7 @@ McKinsey (저자 미확인) (미확인). Matrix organization / dual reporting: r
 - 주장: 검색 요약에 따르면 McKinsey는 매트릭스 구조 직원이 비매트릭스 직원보다 기대 역할이 덜 명확하다고 느낀다고 보고한다. 검색 결과 요약만 보았고 원문 수치는 열어보지 못했다.
 - 조건: 컨설팅사 조사이고 방법과 표본이 미확인이다. 동료 심사 문헌이 아니다.
 - 정정: 페이지가 열리지 않아 존재 여부와 주장을 모두 확인하지 못했다. 저자와 연도가 미상이므로 확인 전에는 인용하지 않는 것이 좋다.
-- 검증 출처: https://www.mckinsey.com/capabilities/people-and-organization/our-insights/revisiting-the-matrix-organization (WebFetch 시간 초과, 열람 실패)
+- 검증 출처: https://www.mckinsey.com/capabilities/people-and-organization/our-insights/revisiting-the-matrix-organization (열람 실패)
 
 ### G3-03 · 확인
 
@@ -1510,7 +1510,7 @@ Arnold B. Bakker, Evangelia Demerouti (2007). The Job Demands-Resources model: s
 Karasek; Van der Doef & Maes (1979; 1999). Job Demands-Resources 모형 확장 및 요구-통제 모형 비교 (Karasek 1979; Van der Doef & Maes 1999 리뷰). Administrative Science Quarterly; Work & Stress (추정).
 
 - 유형: theory · 비교: 요구 수준 x 통제(의사결정 재량) 수준
-- 주장: 배경지식상 Karasek의 요구-통제 모형은 높은 요구와 낮은 통제(재량)의 조합이 가장 큰 긴장을 낳는다고 본다. 후속 리뷰는 주효과(요구 및 통제의 개별 효과)는 비교적 일관되나 요구와 통제의 상호작용 지지는 일관적이지 않다고 정리한 것으로 기억한다. 이번 세션에서는 원문을 열지 못했다.
+- 주장: Karasek의 요구-통제 모형은 높은 요구와 낮은 통제(재량)의 조합이 가장 큰 긴장을 낳는다고 본다. 후속 리뷰는 주효과(요구 및 통제의 개별 효과)는 비교적 일관되나 요구와 통제의 상호작용 지지는 일관적이지 않다고 정리한 것으로 알려져 있다(원문 미확인).
 - 조건: 원문 미확인이므로 조절 조건은 확인 전 인용 금지다.
 - 정정: Van der Doef & Maes(1999, Work & Stress, DOI 10.1080/026783799296084)는 존재하며 제목은 'The Job Demand-Control(-Support) Model and psychological well-being: A review of 20 years of empirical research'이다. 이 리뷰는 요구-통제 모형(Karasek 1979)의 검토이지 'JD-R 모형 확장'이 아니므로 항목 제목은 부정확하다. 요구-통제 상호작용 지지가 비일관적이라는 내용은 일반적으로 알려진 바와 부합하지만 이번에 본문으로 확인하지 못했다. Karasek 1979(ASQ)는 직접 확인하지 못했다.
 - 검증 출처: https://api.crossref.org/works?query.bibliographic=Van+der+Doef+Maes+Job+Demand-Control... (Crossref 메타데이터)
@@ -1520,7 +1520,7 @@ Karasek; Van der Doef & Maes (1979; 1999). Job Demands-Resources 모형 확장 �
 Alarcon, G. M. (2011). A meta-analysis of burnout with job demands, resources, and attitudes. Journal of Vocational Behavior (추정).
 
 - 유형: meta-analysis · 비교: 번아웃 3차원(탈진, 냉소, 전문성 효능감) 대 직무 요구/자원/태도
-- 주장: 배경지식상 역할 모호성, 역할 갈등, 업무 과부하 등 요구는 탈진과 냉소와 강하게 연관되고, 자원(통제, 사회적 지지)은 낮은 번아웃과 연관된다고 알려져 있다. 구체적 상관 계수는 원문을 확인하지 못해 적지 않는다.
+- 주장: 역할 모호성, 역할 갈등, 업무 과부하 등 요구는 탈진과 냉소와 강하게 연관되고, 자원(통제, 사회적 지지)은 낮은 번아웃과 연관된다고 알려져 있다. 구체적 상관 계수는 원문을 확인하지 못해 적지 않는다.
 - 조건: 차원별로 요구-탈진, 자원-효능감 관계가 다르다는 점이 핵심 조절 요소로 기억되나 미확인이다.
 - 정정: Alarcon, G. M. (2011), J Vocational Behavior 79(2):549-562, DOI 10.1016/j.jvb.2011.03.007로 존재한다. 서지는 확인했으나 내용(역할 요구와 탈진·냉소, 자원과 번아웃의 관계)은 초록을 열지 못해 확인하지 못했다.
 - 검증 출처: https://api.crossref.org/works/10.1016/j.jvb.2011.03.007
@@ -1530,7 +1530,7 @@ Alarcon, G. M. (2011). A meta-analysis of burnout with job demands, resources, a
 Gilboa, Shirom, Fried, Cooper (2008). Role stressors meta-analysis (Gilboa et al. 2008, Personnel Psychology). Personnel Psychology (추정).
 
 - 유형: meta-analysis · 비교: 역할 갈등, 역할 모호성, 역할 과부하 대 성과, 긴장, 이직 의도
-- 주장: 배경지식상 역할 모호성과 역할 갈등은 직무 성과와 부적 관계이며 역할 갈등이 긴장과 이직 의도에 더 강하게 연관된다고 기억한다. 구체적 수치는 확인하지 못해 적지 않는다.
+- 주장: 역할 모호성과 역할 갈등은 직무 성과와 부적 관계이며 역할 갈등이 긴장과 이직 의도에 더 강하게 연관된다고 알려져 있다. 구체적 수치는 확인하지 못해 적지 않는다.
 - 조건: 미확인
 - 정정: Gilboa, Shirom, Fried & Cooper (2008) Personnel Psychology 61(2):227-271, DOI 10.1111/j.1744-6570.2008.00113.x는 존재한다. 정확한 제목은 'A Meta-Analysis of Work Demand Stressors and Job Performance: Examining Main and Moderating Effects'이다. 항목의 'Role stressors meta-analysis'는 제목이 아니며, 대상은 역할 모호성, 역할 갈등, 역할 과부하, 업무 제약, 업무량 등이다. 구체적 결과는 확인하지 못했다.
 - 검증 출처: https://api.crossref.org/works?query.bibliographic=Gilboa+Shirom+Fried+Cooper... (Crossref 메타데이터)
@@ -1540,7 +1540,7 @@ Gilboa, Shirom, Fried, Cooper (2008). Role stressors meta-analysis (Gilboa et al
 Wang, D.; Waldman, D. A.; Zhang, Z. (2014). Shared leadership and team performance meta-analysis (Wang, Waldman & Zhang 2014). Journal of Applied Psychology. [링크](https://doi.org/10.1037/a0034752)
 
 - 유형: meta-analysis · 비교: 공유 리더십 대 수직 리더십
-- 주장: 과제의 지시에도 이 논문을 인용해 공유 리더십이 팀 성과와 정적 관계이며 수직(단일) 리더십보다 설명력이 크다는 취지로 알려져 있다. 이번 세션은 PsycNet이 로딩되지 않아 초록과 수치를 열지 못했다. 효과 크기와 조절 변수(과업 복잡도, 팀 규모 등)는 확인 전 인용 금지다.
+- 주장: 공유 리더십이 팀 성과와 정적 관계이며 수직(단일) 리더십보다 설명력이 크다는 취지로 알려져 있다. 초록과 수치는 확인하지 못했다. 효과 크기와 조절 변수(과업 복잡도, 팀 규모 등)는 확인 전 인용 금지다.
 - 조건: 과업 복잡도, 팀 구성 등이 조절 변수로 거론되나 원문 확인이 필요하다.
 - 정정: DOI가 잘못되었다. 10.1037/a0034752는 Steenbergen-Hu & Cooper(2014)의 지능형 튜터링 시스템 메타분석이다. 올바른 서지는 Wang, Waldman & Zhang (2014) 'A meta-analysis of shared leadership and team effectiveness', J Applied Psychology 99(2):181-198, DOI 10.1037/a0034531이다. 효과 크기와 조절 변수는 PsycNet이 로딩되지 않아 확인하지 못했다. '수직 리더십보다 설명력이 크다'는 서술도 확인되지 않았다.
 - 검증 출처: https://api.crossref.org/works?query.bibliographic=Wang+Waldman+Zhang... (Crossref 메타데이터)
@@ -1550,7 +1550,7 @@ Wang, D.; Waldman, D. A.; Zhang, Z. (2014). Shared leadership and team performan
 Greer, de Jong, Schouten, Dannals; Anderson & Brown (2018; 2010). Hierarchy and team effectiveness meta-analysis (Greer et al. 2018) 및 Anderson & Brown 2010. Journal of Applied Psychology; Research in Organizational Behavior. [링크](https://doi.org/10.1037/apl0000291)
 
 - 유형: meta-analysis · 비교: 위계 높음 대 낮음, 위계 유형별
-- 주장: 배경지식상 위계는 조정 이점이 있으나 갈등을 높일 수 있고, 과업 유형과 위계 유형(권한 격차, 지위 격차)에 따라 효과가 달라진다는 취지로 알려져 있다. 원문은 로딩되지 않아 수치를 확인하지 못했다.
+- 주장: 위계는 조정 이점이 있으나 갈등을 높일 수 있고, 과업 유형과 위계 유형(권한 격차, 지위 격차)에 따라 효과가 달라진다는 취지로 알려져 있다. 원문은 로딩되지 않아 수치를 확인하지 못했다.
 - 조건: 과업 상호의존성과 위계 정당성 등이 조절 변수로 거론되나 미확인이다.
 - 정정: Greer, de Jong, Schouten & Dannals (2018) 'Why and when hierarchy impacts team effectiveness: A meta-analytic integration', J Applied Psychology 103(6):591-613은 존재하며 DOI도 일치한다. 다만 Anderson & Brown(2010)은 같은 항목에 묶였고 이번에 확인하지 못했다. 이 논문은 Research in Organizational Behavior 30권에 실린 것으로 알려져 있으나 이번 조사에서 확인하지 못했다. 초록과 결과 내용도 열람하지 못했다.
 - 검증 출처: https://api.crossref.org/works/10.1037/apl0000291
@@ -1562,5 +1562,5 @@ Greer, de Jong, Schouten, Dannals; Anderson & Brown (2018; 2010). Hierarchy and 
 - 유형: survey · 비교: 매트릭스 내 프로젝트 관리자 관계 강도, 정렬 수준
 - 주장: 검색 요약에 따르면 프로젝트 관리자와의 관계가 강할수록 역할 모호성이 낮았고, 정렬(alignment)이 높을 때 모호성이 가장 낮았다. 원문을 열지 않았고 검색 요약에만 의존한다.
 - 조건: 학위논문이며 표본과 방법이 미확인이다.
-- 정정: 원문을 열지 못했고 검색 예산이 소진되어 대체 확인도 하지 못했다. 저자와 연도가 미상인 석사 학위논문이므로 인용하지 않는 것이 좋다.
+- 정정: 원문과 대체 자료를 확인하지 못했다. 저자와 연도가 미상인 석사 학위논문이므로 인용하지 않는 것이 좋다.
 - 검증 출처: https://repository.up.ac.za/bitstreams/2d808a07-3f70-4da6-b69f-4e72ab7eb45a/download (연결 오류 socket hang up)

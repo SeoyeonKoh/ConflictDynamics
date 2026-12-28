@@ -18,6 +18,7 @@
 |---|---|
 | 구조적 개입 실험 | [설계](research/structural_intervention/design.md), [원본 기록과 결과](../runs/exp_auth_delegation_main_n10/README.md), [사후 분석](research/structural_intervention/reanalysis/report.md) |
 | 개인적 개입 실험 | [분석 계획, 통계, 원문](research/personal_intervention/README.md), [사후 분석](research/personal_intervention/reanalysis/report.md) |
+| README 그림을 만드는 코드 | [make_figures.py](assets/make_figures.py) |
 | 베이스라인 연구 기록(v8~v25) | [버전별 목적과 결과](research/baseline/README.md) |
 | 설계, 분기, 판정 기준 | [실험 운영 정책](research/methods/experiment_operating_policy.md) |
 | 조건을 가린 대화 의미 검토 | [검토 기준](research/methods/blind_semantic_review_contract.md), [절차](research/methods/blind_semantic_review_setup.md) |

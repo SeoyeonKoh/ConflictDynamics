@@ -26,20 +26,20 @@
 
 ## 구현 및 검증
 
-- [x] 모델·엔진: `models.py`, `engine.py`, `config.py`를 구현한다.
+- 모델·엔진: `models.py`, `engine.py`, `config.py`를 구현한다.
   먼저 seed tick=0 읽기, 같은 틱의 뒤늦은 답글, 침묵 종료, bidding의 승자/동점,
   event_driven의 호명, random 재현성, 잘못된 트리 거부를 테스트로 고정한다.
   `uv run pytest tests/test_engine.py tests/test_models.py`로 확인한다.
-- [x] 에이전트·LLM: `agent.py`, `llm.py`를 구현한다.
+- 에이전트·LLM: `agent.py`, `llm.py`를 구현한다.
   JSON urge 범위, reply_to 존재 여부, 생성 모델 분리, 실패 시 중단을 테스트한다.
   외부 HTTP 경계에서 응답을 대체하고 내부 파싱과 프롬프트는 실제 코드를 실행한다.
   `uv run pytest tests/test_agent.py tests/test_llm.py`로 확인한다.
-- [x] CLI·저장: `cli.py`, `storage.py`, `config.yaml`, 합성 시드와 README를 작성한다.
+- CLI·저장: `cli.py`, `storage.py`, `config.yaml`, 합성 시드와 README를 작성한다.
   config 상대 경로, 참여자 검증, 데모 실행, 로그 재로딩, 출력 덮어쓰기 방지를 확인한다.
   `uv run conflict-sim --config config.yaml --output runs/demo`를 실행한다.
-- [x] 전체 pytest, Ruff, wheel 빌드를 확인하고 실제 API/CRAFT 미검증 범위를 명시한다.
+- 전체 pytest, Ruff, wheel 빌드를 확인하고 실제 API/CRAFT 미검증 범위를 명시한다.
 
-작업은 현재 세션에서 순서대로 수행하며, 유료 API 요청은 검증에 사용하지 않는다.
+유료 API 요청은 검증에 사용하지 않는다.
 
 ## 검증 결과
 

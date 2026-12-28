@@ -64,7 +64,7 @@
 | | 가설 | 방향 | 주 지표 |
 |---|---|---|---|
 | **H1 (효율)** | 결재 집중도가 높을수록 승인 대기가 길고 완료가 줄어든다 | waiting_approval·리뷰 대기: **S > D > M**, 코어 완료·기한 준수: **S < D ≤ M** | `idle.counts.waiting_approval`, 리뷰 대기 틱, `tasks.completion_pct`, `on_time` |
-| **H2 (부하 편중)** | 집중 구조에서 결재자 스트레스가 오르고 구성원 간 스트레스 분산이 커진다 | HDS-001 최종 stress·전체 분산: **S > D > M** | `stress.agents[HDS-001]`, `stress.std`(또는 max−min) |
+| **H2 (부하 편중)** | 집중 구조에서 결재자 업무 압박 지수가 오르고 구성원 간 업무 압박 지수 분산이 커진다 | HDS-001 최종 stress·전체 분산: **S > D > M** | `stress.agents[HDS-001]`, `stress.std`(또는 max−min) |
 | **H3 (갈등)** | 집중 구조에서 결재자를 향한 부정 관계와 불만이 는다. 복수 결재에서는 "누가 승인하나"류 과정 갈등이 상대적으로 는다(경쟁 예측) | 결재자 향 부정 관계·grievance: **S > D > M**. 역할 모호 발화: **M ≥ D** | `relations.conflict_pairs`, `negative_pairs`, `grievances`, `changes`의 HDS-001 향 delta, 역할 모호 발화 수 |
 
 H3의 두 번째 예측은 문헌 근거가 제한적이므로([문헌 검토](../literature/org_structure_review.md) §4) 탐색적 가설로 분류한다.
@@ -286,7 +286,7 @@ experiment:
 | 승인 대기 휴식 | `idle.counts.waiting_approval`, `idle.share_of_idle.waiting_approval`, `idle.per_agent[*].waiting_approval` | `idle_summary` `:342-385`, 분류 `classify_rest` `:286-310` | H1 |
 | 기타 휴식 | `idle.counts.no_workable / other_idle`, `idle.idle_pct` | 같음 | 대조(구조 효과가 승인 대기에만 실리는지) |
 | 완료·기한 | `tasks.completion_pct`, `done`, `on_time`, `late`, `overdue_open`, `mean_progress_pct` | `task_summary` `:180-219` | H1 |
-| 스트레스 | `stress.mean/max/…`(`stats` `:104-115`), `stress.agents[HDS-001]`, `stress.timeline` | `stress_summary` `:406-437` | H2 |
+| 업무 압박 지수 | `stress.mean/max/…`(`stats` `:104-115`), `stress.agents[HDS-001]`, `stress.timeline` | `stress_summary` `:406-437` | H2 |
 | 관계·갈등 | `relations.conflict_pairs`(≤−0.2), `negative_pairs`, `mutual_negative_pairs`, `grievances`, `changes` | `relation_summary` `:448-500` | H3 |
 
 ### 3.3 추가 지표 (run_summary에 없음, events/frames에서 계산)
@@ -296,7 +296,7 @@ experiment:
 - **크리티컬 패스 도달**: 코어 T01~T15 중 done 수(기존 "core n/15"), T15 도달 여부.
 - **반려 수**: `record.rejections` 길이 합. M에서 결재자 간 기준 불일치로 늘어날 수 있다.
 - **결재자 측 유휴**: run_summary는 대기하는 쪽만 집계하므로, 결재자의 휴식 중 리뷰가 적체된 틱 수를 별도로 집계한다(review 상태 과업이 있는데 signer가 rest한 틱).
-- **스트레스 분산**: `stress.agents`로 표준편차를 계산한다. 결재자 대 대기자(리뷰 중인 과업의 팀원)로 나눈 평균도 본다(T3-13).
+- **업무 압박 지수 분산**: `stress.agents`로 표준편차를 계산한다. 결재자 대 대기자(리뷰 중인 과업의 팀원)로 나눈 평균도 본다(T3-13).
 - **역할 모호 발화**: 발화 중 "누가 승인/결재/사인", "누구한테 올려" 같은 패턴 빈도. 검토문서 §6의 대리 지표다.
 - **결재자를 향한 대화량**: HDS-001을 대상으로 한 talk·chase 수(`chase_counts`).
 - **비용**: 입·출력 토큰과 act 호출 수. 조건 간 비용 차이도 결과로 보고한다.

@@ -58,7 +58,7 @@ M = [
     ("일하는 시간의 비율 (%)", lambda r: 100 * f(r, "work_share"), "%", True),
     ("실행이 거부된 행동 (회)", lambda r: f(r, "engine_refused_actions"), "", True),
     ("도착한 업무 수 (건)", lambda r: f(r, "tasks_total"), "", True),
-    ("종료 시 평균 스트레스 (업무 압박)", lambda r: f(r, "stress_mean_end"), "", True),
+    ("종료 시 평균 업무 압박 지수", lambda r: f(r, "stress_mean_end"), "", True),
     ("두 팀이 모두 첫 검토를 요청한 틱", review, "", True),
     ("“증거를 기다린다”를 고른 비율 (%)", defer, "%", True),
     ("두 팀이 모두 후속 업무를 시작한 틱", followup_start, "", True),
@@ -83,7 +83,7 @@ for ax, (title, fn, unit, good) in zip(axes.flat, M, strict=True):
     spots[-1] = (0, -20) if ys[-2] > ys[-1] * 1.05 and ys[-1] > 0.15 * max(ys) else (4, 12)
     for j in (0, -1):
         ax.annotate(
-            f"{ys[j]:.2f}" if "스트레스" in title else f"{ys[j]:.0f}{unit}",
+            f"{ys[j]:.2f}" if "업무 압박 지수" in title else f"{ys[j]:.0f}{unit}",
             (xs[j], ys[j]),
             spots[j],
             textcoords="offset points",

@@ -30,7 +30,6 @@ run을 보다가 "왜 그때 쉬었지?", "왜 돌려보냈지?" 같은 궁금�
 - 새 Python 의존성 없음. conflict-server(`server.py`)에 API를 더한다. 같은 보안 규칙(로컬 Host/Origin, JSON 본문)을 따른다.
 - LLM은 환경 설정의 provider(OpenAI/Demo)와 모델을 쓴다. Demo면 규칙 응답.
 - 화면 문구는 한/영 사전(`i18n.ts`), 테마 토큰, Pretendard를 따른다.
-- 커밋에 AI attribution 없음.
 
 ## 4. 결정된 사항
 
@@ -39,7 +38,7 @@ run을 보다가 "왜 그때 쉬었지?", "왜 돌려보냈지?" 같은 궁금�
 - 대화 저장.
 - 화면은 목업 `docs/archive/feature_design/specs/2026-11-03-agent-interview/interview.html` 그대로:
   - 지도에서 에이전트를 누르면 나오는 카드(기존 inspect 패널)에 "💬 인터뷰" 버튼.
-  - 오른쪽 채팅 패널: 이름, 역할, 그 시점의 스트레스·기분, "N일차 HH:MM까지의 기억으로 답해요" 표시, 예전 인터뷰 고르기(이 에이전트, 이 run).
+  - 오른쪽 채팅 패널: 이름, 역할, 그 시점의 업무 압박 지수·기분, "N일차 HH:MM까지의 기억으로 답해요" 표시, 예전 인터뷰 고르기(이 에이전트, 이 run).
   - 대화: 내 질문은 오른쪽 파란 말풍선, 답은 왼쪽 회색 말풍선. 맨 위 안내 "인터뷰는 run에 영향을 주지 않아요 · run 폴더에 저장돼요".
   - 입력칸 + 보내기, 그 위에 "질문 1번에 LLM 1회 호출 · <provider/모델>".
 
@@ -53,7 +52,7 @@ run을 보다가 "왜 그때 쉬었지?", "왜 돌려보냈지?" 같은 궁금�
 |---|---|---|
 | 페르소나·이름·역할 | `resolved_config.json` agents | 그대로 |
 | 기억 | `memory.sqlite` records(+embedding) | `created_tick <= t` |
-| 스트레스·기분·관계·최근 회고 | `inspect.jsonl` | 그 에이전트의 `tick <= t` 마지막 줄 |
+| 업무 압박 지수·기분·관계·최근 회고 | `inspect.jsonl` | 그 에이전트의 `tick <= t` 마지막 줄 |
 | 그 시점에 하던 일·있던 곳 | `frames.jsonl` | `tick <= t` 마지막 frame의 그 에이전트 항목 |
 | 오늘 계획 | `events.jsonl`의 `action` `kind: plan` | `tick <= t` 마지막 것 |
 
@@ -82,7 +81,7 @@ run을 보다가 "왜 그때 쉬었지?", "왜 돌려보냈지?" 같은 궁금�
 |---|---|
 | `GET /api/runs/<run>/interviews?agent=<id>` | 그 run의 인터뷰 목록(에이전트로 거르기): id, agent, tick, 질문 수, 시작 시각 |
 | `GET /api/runs/<run>/interviews/<id>` | 인터뷰 하나 전체 |
-| `POST /api/runs/<run>/interviews` | 새 인터뷰: `{agent, tick}` → 빈 인터뷰와 그 시점 요약(이름, 역할, 스트레스·기분) |
+| `POST /api/runs/<run>/interviews` | 새 인터뷰: `{agent, tick}` → 빈 인터뷰와 그 시점 요약(이름, 역할, 업무 압박 지수·기분) |
 | `POST /api/runs/<run>/interviews/<id>/ask` | `{question}` → 답 한 개, 저장 후 돌려줌 |
 
 - provider·모델은 서버 설정에서. OpenAI는 키가 `.env`에 있어야 하고 없으면 409로 이유를 알린다.
@@ -100,7 +99,7 @@ run을 보다가 "왜 그때 쉬었지?", "왜 돌려보냈지?" 같은 궁금�
 ## 6. 성공 기준
 
 1. 리플레이를 1일차 16:00에 멈추고 정태우에게 질문하면, 답에 쓰인 기억이 모두 `created_tick <= 그 tick`이다(서버 테스트로 고정). OpenAI 벡터를 가진 run을 Demo 서버로 물어도 실패하지 않는다(차원이 다른 벡터를 곱하지 않음).
-2. 같은 에이전트에게 다른 시점으로 물으면 그 시점의 스트레스·기분·기억이 쓰인다.
+2. 같은 에이전트에게 다른 시점으로 물으면 그 시점의 업무 압박 지수·기분·기억이 쓰인다.
 3. 인터뷰는 `interviews/`에 저장되고, 화면을 닫았다 열어도 예전 인터뷰를 다시 열어 이어서 묻는다.
 4. 인터뷰 전후로 run 폴더의 다른 파일 해시가 같다.
 5. Demo provider로 API·화면 전체가 동작한다(테스트는 Demo만, 유료 호출 없음).

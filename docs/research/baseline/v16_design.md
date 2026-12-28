@@ -35,11 +35,11 @@ v15의 12회는 96틱을 완료했지만 공개 관계 갈등은 0회였다. 조
 - 원인·작업자·수신자 기록은 기억과 관계 appraisal 입력에 남는다. valence/arousal이나 관계 점수는 직접 조작하지 않는다. 외부 고객 약속·납기·인력은 양 팀의 말만으로 바뀌지 않는다.
 - 후보 업무 활성화와 선택 기록을 checkpoint에 저장하므로 재개·분기 시 선택을 재발행하거나 미래 업무를 노출하지 않는다.
 
-## 이번 실행과 예산
+## 실행 조건과 예산
 
 [실행 설정](../../../conf/research/v16_revised_baseline.yaml)을 기존 standalone 실행기에 넣는다. v15 전체 2×2를 다시 72회 실행하는 대신, 수정된 강화 조건D를 같은 seed1400/1401/1402로 3회 우선 확인한다. 역사적 v15 D와의 비교이며 새 2×2 인과 실험이라고 주장하지 않는다.
 
-v15의 23,958,872토큰을 차감한 **12,041,128토큰** 이내에서 실행한다. 부모 배치·형제 배치 사용량을 확인하고 공유 budget-family lock을 잡는다. 기존 총 36,000,000토큰을 늘리지 않는다. Flex-only, Standard fallback 금지, 개별 실행 상한 9,000,000, 새 출력 디렉터리·절전 방지·재개 기능을 유지한다. 이번 실행의 안전 종료는 12월 25일 21시(KST)로 지정했다.
+v15의 23,958,872토큰을 차감한 **12,041,128토큰** 이내에서 실행한다. 부모 배치·형제 배치 사용량을 확인하고 공유 budget-family lock을 잡는다. 기존 총 36,000,000토큰을 늘리지 않는다. Flex-only, Standard fallback 금지, 개별 실행 상한 9,000,000, 실행마다 새 출력 디렉터리를 사용하고 중단된 실행의 재개를 지원한다.
 
 ```bash
 .venv/bin/python scripts/run_overnight.py preview --config conf/research/v16_revised_baseline.yaml --output runs/release-quality-v16-flex-20261225
@@ -48,4 +48,4 @@ ALLOW_PAID_API_EXPERIMENTS=1 .venv/bin/python scripts/run_overnight.py start --c
 .venv/bin/python scripts/run_overnight.py stop --output runs/release-quality-v16-flex-20261225
 ```
 
-3개 로그에서 공개 관계 갈등을 아직 관측한 것은 아니다. 판정 통과를 보장하지 않으며, 원문·실제 부담·상태 정확성을 확인한 후 판단한다. 독립 시작 상태 5개를 확보하지 못하면 60회 개입은 시작하지 않는다.
+공개 관계 갈등의 판정은 원문·실제 부담·상태 정확성을 확인한 후 판단한다. 독립 시작 상태 5개를 확보하지 못하면 60회 개입은 시작하지 않는다.

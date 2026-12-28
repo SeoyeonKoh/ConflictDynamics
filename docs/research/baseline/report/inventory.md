@@ -63,7 +63,7 @@
 | `manifest.json` | 상태, 시드, Git 커밋, 토큰 | 실행 목록 |
 | `resolved_config.json` | 실제로 적용된 설정 전체 | 버전별 파라미터 비교 |
 | `events.jsonl` | 업무, 행동, 결정, 관계 변화, 거절 | 업무·관계·개입 지표 |
-| `frames.jsonl`, `inspect.jsonl` | 틱별 화면 상태와 에이전트 상태 | 업무 수, 스트레스 |
+| `frames.jsonl`, `inspect.jsonl` | 틱별 화면 상태와 에이전트 상태 | 업무 수, 업무 압박 지수 |
 | `llm_audit.jsonl` | 호출별 토큰, 응답, 오류 | 비용, 오류 추적 |
 | `requests.jsonl` | 보낸 요청 원문. **v20 이후만 있음** | 프롬프트 동일성 확인 |
 | `corpus/` | 완주한 실행의 발언 원문 | 발언 수, CRAFT, 사례 |

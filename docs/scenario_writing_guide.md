@@ -130,7 +130,7 @@ Task 이름, 자료, 안건, 문서 형식도 한국어로 쓰고, 한국어 프
 | `engine.meetings` | `id`, `day`, `tick`, `duration_ticks`, `organizer`, `participants`, `agenda`, `place`, `public`, `rule` | `rule: everyone`이면 모두 한 번씩 순서대로 말함 |
 | `engine.shocks` | 외부 사건(E01~E10): `kind`, `day`, `tick`, `task`, `resource`, `agent`, `amount`, `until_tick` | 의존 실패, 마감 단축, 자원 손실, 평가 발표 등 |
 | `engine.interventions` | 개입: `kind`, `day`, `tick`, `actor`, `task`, `target`, `amount` | 매니저 명확화, 업무 재분배, 비공개 중재 등 |
-| `engine.evaluation_season`, `promotion_slots` | 평가 시즌, 승진 자리 | 평가는 스트레스 요인 |
+| `engine.evaluation_season`, `promotion_slots` | 평가 시즌, 승진 자리 | 평가는 업무 압박 지수를 높임 |
 | `observable_outputs`, `theory_tags`, `manipulation_check` | 측정 계획 | |
 
 ## 4. 유료 실행 전 점검
@@ -155,7 +155,7 @@ Task 이름, 자료, 안건, 문서 형식도 한국어로 쓰고, 한국어 프
 | 회의에서 각자 맞는 일을 맡는가 | `call: speak`, `speak.meeting`, 앞선 발언(`before`) |
 | 완료 시점을 물으면 시각으로 답하는가 | `context.inbox`에 질문, `expect`에 시각 정규식 |
 | 막힌 작업을 시도하지 않는가 | 실제 체크포인트, `agent: all`, `refused: false` |
-| 스트레스가 말투에 드러나는가 | `context.stress: 0.8`, `call: speak` |
+| 업무 압박 지수가 말투에 드러나는가 | `context.stress: 0.8`, `call: speak` |
 | 서운한 상대에게 어떻게 말하는가 | `context.relations`, `context.memories` |
 
 케이스 예시는 `probes/`에 있다. 떼어 낸 가상 상황에서는 문제가 잘 재현되지 않는다. 실제 실행의

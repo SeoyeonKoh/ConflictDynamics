@@ -1,6 +1,6 @@
 # 갈등 개입 분류 체계
 
-작성일: 2026-10-05 · 20인 회사와 S0–S4 시나리오를 대상으로 한 초기 설계안이다. 이후 확정한 개인적 개입 실험은 관리자의 결정 수준을 조작하며, 그 설계는 [개인적 개입 실험](../personal_intervention/README.md)에 있다.
+작성일: 2026-10-05 · 20인 회사와 S0–S4 시나리오를 대상으로 한 초기 설계안이다. 이후 확정한 개인적 개입 실험은 관리자 의사결정 방식을 조작하며, 그 설계는 [개인적 개입 실험](../personal_intervention/README.md)에 있다.
 
 ## 1. 제안 framework
 
@@ -200,7 +200,7 @@ IRP 세 방식 중 무엇이 가장 우월한지, 예방이 모든 경우에 더
 - agent 20명이나 대화 turn을 독립 replicate로 세지 않는다. **run/seed가 반복 단위**다.
 - small-n exploratory comparison이다. paired effect와 trajectory·censoring을 보여주되, 3seed로 강한 통계적 유의성·일반화를 주장하지 않는다.
 - C16 기존 8조건×3회=24회보다 run 수를 절반으로 좁힌다. 절감률은 condition count 기준이지 token cost의 50% 감소 보장은 아니다.
-- 68-tick real API run의 비용을 아직 모른다. 먼저 문서·공통 payload·state visibility를 demo/fake로 검증하고, 비용 승인을 받은 단일 full-horizon pilot이 완주·usage gate를 통과한 뒤 반복을 판단한다. **지금 12회 실행 승인을 요청하거나 실행하지 않는다.**
+- 68-tick real API run의 비용을 아직 모른다. 먼저 문서·공통 payload·state visibility를 demo/fake로 검증하고, 단일 full-horizon pilot이 완주·usage gate를 통과한 뒤 반복을 판단한다.
 - API seed는 provider가 보장하는 deterministic simulation seed와 동일하지 않다. 모델·temperature·버전·cache warm-up·budget을 고정 기록하고, 흔들리는 출력은 반복과 human sample로 평가한다.
 - 예산 중단은 개입 효과가 아니다. 누락 run을 조용히 제외하거나 다른 seed로 자동 교체하지 말고 중단·completion status를 함께 보고한다.
 
@@ -291,7 +291,7 @@ CRAFT threshold·human codebook·outcome 방향은 결과를 본 뒤 바꾸지 �
 6. **pilot 비용 gate**: full-horizon 20-agent run의 cap·중단 처리·반복 승인. cache policy·model version·warm-up을 모든 arm에 동일 적용.
 7. **I3 명칭/충실도**: alias 유지와 실제 mediation 신설은 별도 후속 결정. 독립 neutral을 추가하면 20-agent fixed composition이 바뀌므로 지금 넣지 않음.
 
-이번 작업의 검증은 code/config/source reading, 8개 scenario의 config-only loading, 문서 정합성 점검이다. 20 agents·68ticks, seed·meetings·intervention timing, T01/T02 owner/handoff/authority_scope를 확인했으며 `git diff --check`가 통과했다. 테스트·simulation·CRAFT·API를 새로 실행하지 않았으며 기존 519-pass 결과를 이 연구 설계의 효과 검증으로 인용하지 않는다.
+검증 범위는 code/config/source reading, 8개 scenario의 config-only loading, 문서 정합성 점검이다. 20 agents·68ticks, seed·meetings·intervention timing, T01/T02 owner/handoff/authority_scope를 확인했으며 `git diff --check`가 통과했다. 테스트·simulation·CRAFT·API를 새로 실행하지 않았으며 기존 519-pass 결과를 이 연구 설계의 효과 검증으로 인용하지 않는다.
 
 ---
 
@@ -307,7 +307,7 @@ CRAFT threshold·human codebook·outcome 방향은 결과를 본 뒤 바꾸지 �
 
 **고정 조건**: 20명, 기존 S1 15-task DAG·effort/due·authority/persona, shock tick 2–10, 68ticks, 같은 3seed, model/cache/retry/memory 설정. treatment body·recipient·길이·경로 동일. 정보·memory 변화만 허용하고 hard block·due·owner는 그대로다.
 
-**규모**: 4조건×3seed=12run의 계획. 비용상 실행 가능성을 아직 보장하지 않는다. 후속 demo/fake fidelity 확인과 별도 비용 승인 single full-run pilot 뒤 반복을 결정한다. 이 설계는 실행하지 않았다.
+**규모**: 4조건×3seed=12run의 계획. 비용상 실행 가능성을 아직 보장하지 않는다. 후속 demo/fake fidelity 확인과 single full-run pilot 뒤 반복을 결정한다. 이 설계는 실행하지 않았다.
 
 **Primary**: T01 실제 완료 이후 T02 첫 유효 work까지 coordination latency, 미완료는 censored. **Secondary**: blocked task×ticks, completion/overdue, relevant requests/help, 관계·grievance 기록, stress/mood. CRAFT는 observer만 사용하고 human-coded sample과 대조한다. 간단한 단일 갈등 점수로 성공을 판정하지 않는다.
 

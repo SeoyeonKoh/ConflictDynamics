@@ -20,7 +20,7 @@ INK, INK2, GRID = "#191919", "#666666", "#e8e8e8"
 TH = 0.570617
 plt.rcParams.update(
     {
-        "font.family": ["Apple SD Gothic Neo", "DejaVu Sans"],
+        "font.family": ["Pretendard", "Apple SD Gothic Neo", "DejaVu Sans"],
         "axes.unicode_minus": False,
         "font.size": 11,
         "axes.edgecolor": GRID,
@@ -69,12 +69,12 @@ def dots(ax, rows, m, color=BLUE):
 def f1():
     fig, ax = plt.subplots(figsize=(10, 5))
     dots(ax, [r for r in base if r["version"] != "v8-intervention"], "stress_mean_end")
-    ax.set_ylabel("72시간 종료 시 10명 평균 스트레스 (0–1)")
+    ax.set_ylabel("72시간 종료 시 10명 평균 업무 압박 지수 (0–1)")
     ax.set_ylim(0, 0.6)
     save(
         fig,
         "fig1_stress_by_version.png",
-        "상호 검토 업무를 넣은 v11부터 종료 스트레스가 대체로 높아졌다",
+        "상호 검토 업무를 넣은 v11부터 종료 업무 압박 지수가 대체로 높아졌다",
         "점 1개 = 완주한 독립 baseline 1회. 버전마다 여러 설정이 함께 바뀌어 특정 요인의 효과로 해석할 수 없음.",
     )
 
@@ -130,7 +130,7 @@ def f4():
         axs,
         (
             ("document_returns", "패키지 반려 (건)"),
-            ("stress_mean_end", "종료 평균 스트레스"),
+            ("stress_mean_end", "종료 평균 업무 압박 지수"),
             ("craft_max", "최대 CRAFT"),
         ),
     ):
@@ -159,7 +159,7 @@ def f4():
     save(
         fig,
         "fig4_v15_factorial.png",
-        "v15 2×2: D의 스트레스는 모두 높았지만 관계 갈등 기준 충족은 0/12였다",
+        "v15 2×2: D의 업무 압박 지수는 모두 높았지만 관계 갈등 기준 충족은 0/12였다",
         "조건당 3회(시드 1400–1402). 반려와 CRAFT는 조건 간에 겹침. 사후에 발견한 차이이므로 효과로 단정할 수 없음.",
         top=0.8,
     )
@@ -186,11 +186,11 @@ def f5():
     ax.set_ylim(0, 0.6)
     ax.set_xticks([0, 32, 64, 95])
     ax.set_xlabel("틱 (1틱 = 15분)")
-    ax.set_ylabel("10명 평균 스트레스")
+    ax.set_ylabel("10명 평균 업무 압박 지수")
     save(
         fig,
         "fig5_stress_trajectory.png",
-        "스트레스는 업무가 도착하는 2–3일차에 쌓인다",
+        "업무 압박 지수는 업무가 도착하는 2–3일차에 쌓인다",
         "버전별 완주 실행 평균. 모든 실행이 값을 가진 틱만 표시.",
     )
 
@@ -318,7 +318,7 @@ def f8():
     rows.sort()
     fig, axs = plt.subplots(1, 2, figsize=(10.5, 5), sharey=True)
     for ax, i, t, c in (
-        (axs[0], 0, "종료 스트레스 (평균)", ORANGE),
+        (axs[0], 0, "종료 업무 압박 지수 (평균)", ORANGE),
         (axs[1], 1, "공개 발언 수 (실행당 평균)", BLUE),
     ):
         ax.barh([r[2] for r in rows], [r[i] for r in rows], color=c, height=0.55)

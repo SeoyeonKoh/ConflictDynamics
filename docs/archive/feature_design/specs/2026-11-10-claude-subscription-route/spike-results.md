@@ -1,7 +1,7 @@
 # Claude Agent SDK 스파이크 결과
 
 2026-11-11 · `claude-agent-sdk` 0.2.180 (번들 CLI 2.1.321) · macOS · 구독 로그인(`claude auth status`: `authMethod: claude.ai`) · 모델 `claude-haiku-5-5`
-스크립트는 저장소 밖 임시 폴더에서 돌렸고 커밋하지 않았다. 호출은 약 60회.
+검증 호출은 약 60회이며 검증용 스크립트는 저장소에 포함하지 않는다.
 
 | # | 질문 | 답 | 계획에 반영 |
 |---|---|---|---|

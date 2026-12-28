@@ -6,26 +6,20 @@ and scope. The labels A, B and C are development phases. The current structure i
 
 ## Status and direction
 
-`master` has reached **milestone A: the company simulation engine runs a demo day** (plan §6
-tasks 1–7 done; `uv run conflict-sim --config-name company`) and **A-8 is done** (real-API
-preparation: checkpoint/resume, embed cache, parallel judgements). **B-9 is implemented** (frames +
-WebSocket journal/control transport) and **B-10/B-11 are done** (live and replay Phaser viewer in `viz/`). Next: B-12 real-API check, then **C persona tests**
-(C-13 onwards). Plan §1-14 and §6 were revised on 2026-09-19: the viewer comes before the
-persona tests because it is how a real-LLM run gets checked before scenarios and experiments are
-built on it, and the phases were renamed to match (B = visualisation, C = persona tests).
-The wiki simulator as it stood at the fork is preserved on branch `wiki`
-(tag `wiki-fork`, commit `76d6e9e`). Wiki-direction research happens there; `master` never merges
-from `wiki`. Shared improvements go `master` → `wiki` by cherry-pick.
+Milestone A (the company simulation engine runs a demo day), A-8 (checkpoint and resume, embedding
+cache, parallel judgements), B-9 (frames and WebSocket transport) and B-10/B-11 (live and replay
+viewer) were implemented in this order. The viewer precedes the persona tests because it is used to
+check a real-LLM run before scenarios and experiments are built on it. The wiki simulator at the
+fork is commit `76d6e9e`.
 
-The design source of truth is [company_world_design.md](company_world_design.md). Decisions
-recorded there are settled — do not reopen them in code: English only; CRAFT scored per session;
+The design follows [company_world_design.md](company_world_design.md): English only; CRAFT scored per session;
 `persona_placement: system` becomes the default; no deliberately irrational personas (conflict
 comes from structure: scarce resources, zero-sum rewards, dependency failure, partial observation);
 memory nested under `agent/`; one `environment/` package; websocket between engine and the Phaser
 viewer; order A engine (incl. A-8 real-API prep) → B visualisation → C persona tests (renamed
 2026-09-19).
 
-**Phase A target** (plan §5, §6). Two packages and a few renamed files — no more than that:
+**Phase A target** (plan §5, §6). Two packages and a few renamed files:
 
 ```
 src/conflict_sim/
@@ -74,7 +68,7 @@ Rules while building A (plan §5-3, audit in §6):
   `decide` JSON; observation records use the expression table. No small "importance model".
 - The only free experimental parameter is `alpha_mood` (mood-congruent recall). Everything else in
   plan §2-6 is a fixed default in `conf/config.yaml`.
-- Deferred to C (plan §6 row 13), do not build earlier: manager-LLM task generation (A uses the
+- Deferred to C (plan §6 row 13): manager-LLM task generation (A uses the
   scenario's static task list), meeting turn-taking, private/gossip sessions, hearsay, forgetting,
   KPI/promotion slots, interventions, overtime, shock schedule. Checkpoint/resume, embed cache and
   parallel LLM calls were A-8 and exist.
@@ -82,21 +76,17 @@ Rules while building A (plan §5-3, audit in §6):
   `memory` + `plan` + intent methods (`act · decide · speak · observe · apply_outcome · end_tick ·
   snapshot`). Per-thread bookkeeping (`last_seen`) lives on `conversation.Participant`,
   owned by the `Session`; scheduling state (current session, inbox) lives in `loop.py`. Today's
-  `Agent.last_seen` moves to `Participant` — do not turn it into a `dict[thread_id, int]`.
+  `Agent.last_seen` moves to `Participant`.
 - Nothing outside `agent/` mutates `agent.state`. A session produces an `Outcome` (facts: valence
   toward me, rejected/ignored/sided, public); `Agent.apply_outcome()` owns the numeric rules.
   `MemoryStore` takes the `llm` by injection and is the only place that calls it for reflection.
-- Do not split a file before it is actually large. `org.py` gets a `tasks.py` only when the Task
+- `org.py` gets a `tasks.py` only when the Task
   part outgrows it.
-
-Update the *Current code* section below as each piece lands; do not describe planned code as
-existing.
 
 ## Current code
 
 Latest completed research: v23 (four20-tick arms) and v24 (new T1/T2/T3 for16 ticks,
-a historical C0 prefix,12-tick primary endpoint) have finished. Read
-`docs/research/research_reading_guide.md` first.
+a historical C0 prefix,12-tick primary endpoint) have finished.
 Actual work/deadline changes, resistance and managerial reversal were observed;
 intervention superiority and post-work psychological causality remain unproven.
 The opt-in follow-up below was free-tested only and was not applied to those runs.
@@ -110,8 +100,8 @@ state to shared JSON requests. `remaining_work_replan` (default false) asks for 
 plan when the slots planned to finish a task ran out and work is left; `level_setup(...,
 label_deadlines=True)` marks each due date as recorded, proposed or implemented. Both are
 free-checked only: `docs/research/baseline/v24_followup.md`. Real v22 ran before these repairs; free replay/tests are not
-post-repair LLM behavior. The separate appraisal-factor probe remains blocked pending
-explicit approval; see its frozen protocol for budget/authorization state.
+post-repair LLM behavior. The separate appraisal-factor probe was
+not run; its protocol is frozen.
 
 
 **Recent (2026-11-17 to 11-20): cost, batches, prompts, results, viewer.** The rules for running

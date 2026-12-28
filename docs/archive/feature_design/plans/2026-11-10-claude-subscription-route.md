@@ -1,7 +1,5 @@
 # Claude 구독 경로 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** 설정에서 "Claude (구독)"을 고르면 시뮬레이션 실행 · 인터뷰 · 시나리오 생성기의 모델 호출이 Claude Agent SDK를 거쳐 사용자의 구독으로 나간다.
 
 **Architecture:** `LanguageModel` 규약의 세 번째 구현 `ClaudeAgentBackend`를 새 모듈에 두고, `complete` 한 번을 SDK `query()` 한 번(도구 · 설정 · 작업 폴더가 격리된 CLI 프로세스 하나)으로 옮긴다. 임베딩은 백엔드에 주입하는 함수로 분리해 로컬 모델과 OpenAI 중에서 고른다. 흩어진 백엔드 생성 다섯 군데를 `llm.make_backend` 하나로 모으고, 서버 · 라이브 · 화면은 그 위에 provider `claude`를 더한다.
@@ -21,8 +19,7 @@
 - 토큰, API 키, CLI의 `stderr` 원문은 로그 · 오류 메시지 · 매니페스트 · HTTP 응답에 싣지 않는다.
 - 한도에 닿으면 기다리지 않고 `LLMError`로 멈춘다.
 - 검증 명령: `uv run --all-extras pytest`, `uv run ruff check .`, `viz/`에서 `npx tsc --noEmit`.
-- 커밋 메시지는 영어 conventional 형식(`feat(llm): …`)이고 AI 표기 트레일러를 붙이지 않는다(저장소 규칙).
-- 실제 구독을 쓰는 단계(Task 0, Task 9)는 사용자의 구독 한도를 쓴다. 시작 전에 사용량을 확인한다.
+- 실제 구독을 쓰는 단계(Task 0, Task 9)는 사용자의 구독 한도를 쓴다.
 
 ## Review Focus
 
@@ -54,13 +51,12 @@
 **Files:**
 - Create: `docs/archive/feature_design/specs/2026-11-10-claude-subscription-route/spike-results.md`
 - Modify: 스펙 §4.2 · §9, 이 계획에서 "S번호"가 붙은 값
-- 스크립트는 저장소 밖(임시 폴더)에 두고 커밋하지 않는다.
 
 **Interfaces:**
 - Produces: 아래 S1~S10의 답. 뒤 Task들이 "S번호 기본값"으로 적은 결정을 이 답으로 확정하거나 고친다.
 
-- [ ] **Step 1: 사용량 확인** — 구독으로 짧은 호출 수십 번을 보낸다는 것, 필요한 준비(`claude` 로그인, `pip install claude-agent-sdk`).
-- [ ] **Step 2: 스크립트로 S1~S10을 잰다**
+- **1단계: 사용량 확인** — 구독으로 짧은 호출 수십 번을 보낸다는 것, 필요한 준비(`claude` 로그인, `pip install claude-agent-sdk`).
+- **2단계: 스크립트로 S1~S10을 잰다**
 
 | # | 확인할 것 | 이 계획의 기본값 |
 |---|---|---|
@@ -75,9 +71,8 @@
 | S9 | `claude-haiku-5-5`에서 `thinking={"type": "disabled"}` 수용 여부, 모델 id 형식 | 수용, 전체 id |
 | S10 | 40만 자 입력을 `prompt`로 넘길 수 있는가 | 가능 |
 
-- [ ] **Step 3: `spike-results.md`에 답과 측정값을 적고, 스펙 §4.2 · §9와 이 계획의 해당 값을 고친다**
-- [ ] **Step 4: 결과를 확인한다** — S4의 예상 시간, 기본값과 달라진 항목. S4가 "10명 · 하루에 여러 시간"이면 여기서 멈추고 방향을 다시 정한다(스펙 §9).
-- [ ] **Step 5: Commit** — `docs: claude sdk spike results`
+- **3단계: `spike-results.md`에 답과 측정값을 적고, 스펙 §4.2 · §9와 이 계획의 해당 값을 고친다**
+- **4단계: 결과를 확인한다** — S4의 예상 시간, 기본값과 달라진 항목. S4가 "10명 · 하루에 여러 시간"이면 여기서 멈추고 방향을 다시 정한다(스펙 §9).
 
 ---
 
@@ -112,7 +107,7 @@ class ClaudeAgentBackend:
 - `run_query`의 기본값은 SDK를 첫 호출에서 import해 `query(prompt=..., options=ClaudeAgentOptions(**options))`를 부르는 어댑터다. 테스트는 가짜 `run_query`를 넣는다.
 - 메시지는 SDK 클래스를 import하지 않고 `type(message).__name__`(`"ResultMessage"`, `"RateLimitEvent"`, `"SystemMessage"`)으로 가린다. 테스트의 가짜 메시지가 SDK 설치 없이 돌게 하기 위해서다.
 
-- [ ] **Step 1: 실패하는 테스트를 쓴다** (`tests/test_claude_backend.py`)
+- **1단계: 실패하는 테스트를 쓴다** (`tests/test_claude_backend.py`)
 
 가짜 준비: 이름이 `ResultMessage`인 dataclass(`subtype="success"`, `is_error=False`, `result`, `structured_output=None`, `stop_reason="end_turn"`, `usage`, `model_usage=None`), 받은 `options`를 기록하고 주어진 메시지 열을 내는 `fake_query(messages)`.
 
@@ -174,15 +169,14 @@ def test_missing_sdk_explains_the_install(monkeypatch):
     # run_query 없이 만들고 import가 실패하게 하면 LLMError 메시지에 "uv sync --extra claude"
 ```
 
-- [ ] **Step 2: 실패를 확인한다** — `uv run pytest tests/test_claude_backend.py -q` → import 오류로 FAIL
-- [ ] **Step 3: `claude_backend.py`를 구현한다**
+- **2단계: 실패를 확인한다** — `uv run pytest tests/test_claude_backend.py -q` → import 오류로 FAIL
+- **3단계: `claude_backend.py`를 구현한다**
   - `complete`는 스레드에서 불리므로 호출마다 `asyncio.run`으로 스트림을 끝까지 읽는다.
   - `prompt_tokens = input_tokens + cache_read_input_tokens + cache_creation_input_tokens`, `completion_tokens = output_tokens`, `cached_tokens = cache_read_input_tokens`. `model_usage`가 있으면 그 합을 쓴다. 카운터는 락으로 보호하고 `"decide"`(json_mode) / `"speak"`로 나눈다.
   - `log_call("completion", call_count=1, model=..., input_tokens=..., output_tokens=..., total_tokens=..., cached_tokens=..., provider="claude", **completion_metadata(system, prompt))`.
   - `json_mode`만 있는 경우: `output_format` 없이 부르고 결과에서 코드 펜스를 벗겨 `json.loads`로 확인, 객체가 아니면 `LLMError`(스파이크 S5).
   - 사용량은 `model_usage`를 우선한다(스파이크 결과 5). 스트림은 결과 메시지 뒤에도 끝까지 읽는다(결과 6). `is_error=True` 결과 뒤의 예외는 그 결과의 실패로 보고한다(결과 7).
-- [ ] **Step 4: 통과를 확인한다** — `uv run pytest tests/test_claude_backend.py -q`, `uv run ruff check src/conflict_sim/claude_backend.py`
-- [ ] **Step 5: Commit** — `feat(llm): claude agent sdk backend for completions`
+- **4단계: 통과를 확인한다** — `uv run pytest tests/test_claude_backend.py -q`, `uv run ruff check src/conflict_sim/claude_backend.py`
 
 ---
 
@@ -205,7 +199,7 @@ def subscription_env(environ: Mapping[str, str] = os.environ) -> dict[str, str]:
 
 - 매 호출의 `options["env"]`에 `subscription_env()`를 넣는다. 프로세스 환경은 바꾸지 않는다(스파이크 S2). `env_file`의 `CLAUDE_CODE_OAUTH_TOKEN`은 팩토리(Task 4)가 dotenv로 읽어 둔다.
 
-- [ ] **Step 1: 실패하는 테스트를 쓴다**
+- **1단계: 실패하는 테스트를 쓴다**
 
 ```python
 def test_a_rejected_limit_stops_at_once_and_names_the_window():
@@ -239,13 +233,12 @@ def test_a_call_that_is_not_on_the_subscription_is_refused():
     # init(api_key_source="none") 뒤에는 backend.auth == "subscription"
 ```
 
-- [ ] **Step 2: 실패를 확인한다** — `uv run pytest tests/test_claude_backend.py -q`
-- [ ] **Step 3: 구현한다**
+- **2단계: 실패를 확인한다** — `uv run pytest tests/test_claude_backend.py -q`
+- **3단계: 구현한다**
   - 한도 메시지: `Claude 구독 한도에 닿았습니다 (five_hour); <재설정 시각>에 풀립니다. 그 뒤에 이어서 실행하세요.` 재설정 시각이 없으면 그 구절을 뺀다.
   - 일시적 실패는 예외 클래스 이름이 `ProcessError`, `CLIConnectionError`, `CLIJSONDecodeError`인 것. `CLINotFoundError`는 재시도하지 않고 설치 안내를 낸다. 메시지는 `Claude call failed: <클래스 이름>, exit <코드>`.
   - 세마포어는 `threading.BoundedSemaphore(max_concurrent)`, 제한 시간은 `asyncio.wait_for`.
-- [ ] **Step 4: 통과를 확인한다**
-- [ ] **Step 5: Commit** — `feat(llm): subscription limits, retries and credential guard for the claude backend`
+- **4단계: 통과를 확인한다**
 
 ---
 
@@ -270,8 +263,8 @@ class LocalEmbedder:
 - `encoder`는 테스트용 주입구다(`encoder(texts) -> Iterable[Sequence[float]]`). 없으면 첫 호출에서 `fastembed.TextEmbedding(model)`을 만든다.
 - 모델 선택 근거(스펙 §5.5): 다국어(한국어 포함), 질문 · 문서 접두어가 없는 대칭 모델, CPU, torch 불필요.
 
-- [ ] **Step 1: 모델을 확인한다** — `fastembed.TextEmbedding.list_supported_models()`에 기본 모델이 있는지 본다. 없으면 같은 조건을 채우는 지원 모델로 `DEFAULT_LOCAL_EMBED_MODEL`을 바꾸고 스펙 §5.5에 이름을 적는다. 한국어 문장 두 쌍(비슷한 뜻 / 다른 뜻)으로 유사도 순서가 맞는지 한 번 본다.
-- [ ] **Step 2: 실패하는 테스트를 쓴다**
+- **1단계: 모델을 확인한다** — `fastembed.TextEmbedding.list_supported_models()`에 기본 모델이 있는지 본다. 없으면 같은 조건을 채우는 지원 모델로 `DEFAULT_LOCAL_EMBED_MODEL`을 바꾸고 스펙 §5.5에 이름을 적는다. 한국어 문장 두 쌍(비슷한 뜻 / 다른 뜻)으로 유사도 순서가 맞는지 한 번 본다.
+- **2단계: 실패하는 테스트를 쓴다**
 
 ```python
 def test_vectors_come_back_as_lists_in_input_order():
@@ -285,10 +278,9 @@ def test_the_embed_cache_keys_on_the_local_model(tmp_path):
     # EmbedCache(backend, path)가 backend.model_embed로 키를 만든다 → 모델 이름이 다르면 캐시가 섞이지 않는다
 ```
 
-- [ ] **Step 3: 실패를 확인한다** — `uv run pytest tests/test_local_embed.py -q`
-- [ ] **Step 4: 구현한다** — `ClaudeAgentBackend`에 `model_embed` 속성을 더해 주입된 임베더의 모델 이름을 돌려주게 한다(`EmbedCache`가 읽는 속성). `embed`는 `usage["embed"]["calls"]`만 센다(토큰 없음). OpenAI 임베더를 주입한 경우의 토큰은 Task 4의 팩토리가 맡는다.
-- [ ] **Step 5: 통과를 확인한다**
-- [ ] **Step 6: Commit** — `feat(llm): local embedding model for keyless runs`
+- **3단계: 실패를 확인한다** — `uv run pytest tests/test_local_embed.py -q`
+- **4단계: 구현한다** — `ClaudeAgentBackend`에 `model_embed` 속성을 더해 주입된 임베더의 모델 이름을 돌려주게 한다(`EmbedCache`가 읽는 속성). `embed`는 `usage["embed"]["calls"]`만 센다(토큰 없음). OpenAI 임베더를 주입한 경우의 토큰은 Task 4의 팩토리가 맡는다.
+- **5단계: 통과를 확인한다**
 
 ---
 
@@ -321,7 +313,7 @@ def is_paid(backend: str, embed_backend: str | None) -> bool      # openai, 또�
 - `model_embed`는 두 경우 모두 그 실행의 임베딩 모델 이름이다. `embed_backend="local"`이고 비어 있으면 `DEFAULT_LOCAL_EMBED_MODEL`로 채워 `resolved_config.json`에 남긴다.
 - 매니페스트: `"model_id"`는 `backend != "demo"`이면 `cfg.model_decide`. 새 키 `"llm": {"provider", "embed_backend", "embed_model", "temperature_sent": false, "sdk_version", "cli_version", "auth"}`. `sdk_version` 이하 셋은 첫 호출 뒤에 채운다.
 
-- [ ] **Step 1: 실패하는 테스트를 쓴다**
+- **1단계: 실패하는 테스트를 쓴다**
 
 ```python
 # tests/test_models.py
@@ -353,15 +345,14 @@ def test_a_limit_warning_reaches_the_live_status_once(...):
     # 백엔드의 warnings에 한 줄이 생기면 다음 stream.status 메시지에 그 문구가 한 번 실린다
 ```
 
-- [ ] **Step 2: 실패를 확인한다** — `uv run pytest tests/test_models.py tests/test_llm.py tests/test_live.py -q`
-- [ ] **Step 3: 구현한다**
+- **2단계: 실패를 확인한다** — `uv run pytest tests/test_models.py tests/test_llm.py tests/test_live.py -q`
+- **3단계: 구현한다**
   - `run_scenario`와 `cli._backend`의 생성 코드를 `make_backend`로 바꾼다. `cli.py`의 `isinstance(llm, OpenAIBackend)` 두 곳은 `getattr(llm, "usage", None) is not None`으로, `cfg.backend == "openai"` 사용량 조건은 `cfg.backend != "demo"`로 바꾼다.
   - 유료 관문(`experiment.py:113`)은 `is_paid(backend, embed_backend)`로 판정한다.
   - 임베딩을 쓰는 실행(`cfg.environment`가 있고 `backend != "demo"`)은 틱 0 전에 `llm.embed(["probe"])`를 한 번 부른다.
   - 틱마다 상태를 보낼 때 `getattr(llm, "warnings", [])`에서 아직 알리지 않은 경고를 꺼내 메시지에 붙인다(스펙 §5.4의 `allowed_warning`).
   - `company_runtime.py:308`의 `backend == "openai"` 분기가 무엇을 채우는지 읽고, Claude 실행에 필요한 값(모델 이름은 CLI 인자로 온다)이 빠지지 않게 한다.
-- [ ] **Step 4: 전체 테스트를 돌린다** — `uv run --all-extras pytest -q`, `uv run ruff check .`. 기존 테스트가 그대로 통과해야 한다.
-- [ ] **Step 5: Commit** — `feat(experiment): claude backend runs through one backend factory`
+- **4단계: 전체 테스트를 돌린다** — `uv run --all-extras pytest -q`, `uv run ruff check .`. 기존 테스트가 그대로 통과해야 한다.
 
 ---
 
@@ -393,7 +384,7 @@ def _run_models(settings: dict) -> dict   # provider별 model_decide / model_spe
 # runs.py의 실행 행: "paid": bool          # 매니페스트의 backend와 llm.embed_backend로 계산
 ```
 
-- [ ] **Step 1: 실패하는 테스트를 쓴다**
+- **1단계: 실패하는 테스트를 쓴다**
 
 ```python
 def test_claude_settings_round_trip(server):
@@ -412,10 +403,9 @@ def test_run_rows_say_whether_resuming_is_paid(...):                  # runs.py 
 def test_claude_check_never_returns_credentials(server, monkeypatch): # 응답에 토큰 문자열이 없다
 ```
 
-- [ ] **Step 2: 실패를 확인한다** — `uv run pytest tests/test_server.py tests/test_live.py tests/test_runs.py -q`
-- [ ] **Step 3: 구현한다** — `_put_settings`의 모델 문자열 검사는 `model_`로 시작하는 키와 `claude_model_`로 시작하는 키 모두에 적용한다. 기존 테스트 `test_settings_round_trip_and_never_show_the_key`는 고치지 않는다.
-- [ ] **Step 4: 통과를 확인한다** — `uv run --all-extras pytest -q`
-- [ ] **Step 5: Commit** — `feat(server): claude provider settings and paid-run rule`
+- **2단계: 실패를 확인한다** — `uv run pytest tests/test_server.py tests/test_live.py tests/test_runs.py -q`
+- **3단계: 구현한다** — `_put_settings`의 모델 문자열 검사는 `model_`로 시작하는 키와 `claude_model_`로 시작하는 키 모두에 적용한다. 기존 테스트 `test_settings_round_trip_and_never_show_the_key`는 고치지 않는다.
+- **4단계: 통과를 확인한다** — `uv run --all-extras pytest -q`
 
 ---
 
@@ -436,7 +426,7 @@ def test_claude_check_never_returns_credentials(server, monkeypatch): # 응답�
 | OpenAI | `demo` | 없음 — 최근성 · 중요도로만 (지금과 같음) |
 | OpenAI | `openai` 또는 `claude` | 그 실행의 OpenAI 모델, 키가 없으면 없음 |
 
-- [ ] **Step 1: 실패하는 테스트를 쓴다**
+- **1단계: 실패하는 테스트를 쓴다**
 
 ```python
 def test_a_question_about_a_claude_run_uses_that_runs_embedder(tmp_path):      # Review Focus 5
@@ -449,10 +439,9 @@ def test_interview_on_the_claude_provider_asks_claude(server, monkeypatch):
     # interview.start의 기록에 provider == "claude", model == "claude-haiku-5-5"
 ```
 
-- [ ] **Step 2: 실패를 확인한다** — `uv run pytest tests/test_interview.py tests/test_server.py -q`
-- [ ] **Step 3: 구현한다** — 인터뷰용 Claude 백엔드는 `max_total_tokens=None`, `reasoning_effort="none"`으로 만든다. `interview.run_reasoning_effort`는 OpenAI 실행에만 쓴다.
-- [ ] **Step 4: 통과를 확인한다**
-- [ ] **Step 5: Commit** — `feat(interview): interviews on the claude provider`
+- **2단계: 실패를 확인한다** — `uv run pytest tests/test_interview.py tests/test_server.py -q`
+- **3단계: 구현한다** — 인터뷰용 Claude 백엔드는 `max_total_tokens=None`, `reasoning_effort="none"`으로 만든다. `interview.run_reasoning_effort`는 OpenAI 실행에만 쓴다.
+- **4단계: 통과를 확인한다**
 
 ---
 
@@ -466,7 +455,7 @@ def test_interview_on_the_claude_provider_asks_claude(server, monkeypatch):
 - Consumes: `ClaudeAgentBackend`, `GENERATION_TOKEN_CAP`
 - Produces: `Server.generator_llm() -> tuple[LanguageModel, str]`이 provider에 따라 백엔드를 고른다. 거절 문구가 바뀐다: `"scenario generation needs a real model provider"`(provider가 `demo`), `"the Claude Agent SDK is not installed"`(SDK 없음). OpenAI의 `"no OpenAI key in the server's .env"`는 그대로다.
 
-- [ ] **Step 1: 실패하는 테스트를 쓴다**
+- **1단계: 실패하는 테스트를 쓴다**
 
 ```python
 def test_the_generator_runs_on_the_claude_provider(server, monkeypatch):
@@ -479,10 +468,9 @@ def test_a_limit_during_generation_keeps_the_message(server, monkeypatch):
 def test_a_backend_failure_from_claude_is_reported_like_openai(...):  # _backend_failure가 LLMError를 그대로 다룬다
 ```
 
-- [ ] **Step 2: 실패를 확인한다**
-- [ ] **Step 3: 구현한다** — Claude 생성기 백엔드는 `reasoning_effort="none"`, `max_concurrent=1`. 생성기의 `complete`는 `json_mode=True`, 스키마 없음(Task 1의 임의 객체 경로)이다.
-- [ ] **Step 4: 통과를 확인한다** — `uv run --all-extras pytest -q`
-- [ ] **Step 5: Commit** — `feat(generator): scenario generation on the claude provider`
+- **2단계: 실패를 확인한다**
+- **3단계: 구현한다** — Claude 생성기 백엔드는 `reasoning_effort="none"`, `max_concurrent=1`. 생성기의 `complete`는 `json_mode=True`, 스키마 없음(Task 1의 임의 객체 경로)이다.
+- **4단계: 통과를 확인한다** — `uv run --all-extras pytest -q`
 
 ---
 
@@ -506,10 +494,10 @@ export interface Settings {
 export function confirmPaid(paid: boolean, estimate: string, cap: number | null, embedOnly?: boolean): Promise<boolean>
 ```
 
-- [ ] **Step 1: 설정 대화상자** — provider 카드에 `prov('claude', 'Claude', 'claudeDesc', true)`를 OpenAI 다음에 넣는다. Anthropic 카드는 그대로 "준비 중"이다. `claudeFields`: 로그인 상태 줄(`claude_login`이 true → 확인됨, null → "확인" 버튼이 `claude-check`를 부른다), 판단 · 발화 모델, 임베딩 `segmented`(로컬 / OpenAI), 토큰 상한, 안내 두 줄. `claude_sdk`가 false이면 필드 대신 설치 안내를 보인다. 저장은 `claude_*` 키를 함께 보낸다.
-- [ ] **Step 2: 비용 확인** — `confirmPaid`는 `paid`로 판단한다. 시작: `paid_confirmed: s.paid`. 이어서 실행: `paid_confirmed: row.paid`. Claude + OpenAI 임베딩이면 확인 문구가 `embedOnlyCost`다.
-- [ ] **Step 3: 나머지** — 시작 화면의 provider 줄(`Claude · <모델>`), `interview.ts`의 `paid`(`s?.paid`), `create.ts`의 거절 문구 매핑과 `providerNote`(Claude이면 생성 가능).
-- [ ] **Step 4: 문구를 `i18n.ts`에 한국어 · 영어로 더한다**
+- **1단계: 설정 대화상자** — provider 카드에 `prov('claude', 'Claude', 'claudeDesc', true)`를 OpenAI 다음에 넣는다. Anthropic 카드는 그대로 "준비 중"이다. `claudeFields`: 로그인 상태 줄(`claude_login`이 true → 확인됨, null → "확인" 버튼이 `claude-check`를 부른다), 판단 · 발화 모델, 임베딩 `segmented`(로컬 / OpenAI), 토큰 상한, 안내 두 줄. `claude_sdk`가 false이면 필드 대신 설치 안내를 보인다. 저장은 `claude_*` 키를 함께 보낸다.
+- **2단계: 비용 확인** — `confirmPaid`는 `paid`로 판단한다. 시작: `paid_confirmed: s.paid`. 이어서 실행: `paid_confirmed: row.paid`. Claude + OpenAI 임베딩이면 확인 문구가 `embedOnlyCost`다.
+- **3단계: 나머지** — 시작 화면의 provider 줄(`Claude · <모델>`), `interview.ts`의 `paid`(`s?.paid`), `create.ts`의 거절 문구 매핑과 `providerNote`(Claude이면 생성 가능).
+- **4단계: 문구를 `i18n.ts`에 한국어 · 영어로 더한다**
 
 | 키 | 한국어 |
 |---|---|
@@ -523,8 +511,7 @@ export function confirmPaid(paid: boolean, estimate: string, cap: number | null,
 | `capForLimits` | 토큰 상한 (구독 한도 보호) |
 | `embedOnlyCost` | 이 실행은 임베딩만 OpenAI로 과금됩니다. |
 
-- [ ] **Step 5: 검증한다** — `cd viz && npx tsc --noEmit && npm run build`. 수동 확인(conflict-server + vite): Claude 카드를 고르고 저장 → 다시 열면 유지, 임베딩을 OpenAI로 바꾸면 시작할 때 비용 확인이 뜨고 로컬이면 뜨지 않는다, Demo · OpenAI 화면은 전과 같다, 라이트 · 다크에서 카드와 필드가 깨지지 않는다.
-- [ ] **Step 6: Commit** — `feat(viz): claude subscription provider in settings and run start`
+- **5단계: 검증한다** — `cd viz && npx tsc --noEmit && npm run build`. 수동 확인(conflict-server + vite): Claude 카드를 고르고 저장 → 다시 열면 유지, 임베딩을 OpenAI로 바꾸면 시작할 때 비용 확인이 뜨고 로컬이면 뜨지 않는다, Demo · OpenAI 화면은 전과 같다, 라이트 · 다크에서 카드와 필드가 깨지지 않는다.
 
 ---
 
@@ -534,13 +521,12 @@ export function confirmPaid(paid: boolean, estimate: string, cap: number | null,
 - Modify: `AGENT.md`(명령 · provider 설명), `README.md`(설치 extra, 범위 한 줄), 스펙 §8 · §9
 - Create: `docs/archive/feature_design/specs/2026-11-10-claude-subscription-route/live-check.md`
 
-- [ ] **Step 1: 사용량 확인** — 구독 한도를 쓰는 실제 실행이다.
-- [ ] **Step 2: 확인한다** (결과를 `live-check.md`에 적는다)
+- **1단계: 사용량 확인** — 구독 한도를 쓰는 실제 실행이다.
+- **2단계: 확인한다** (결과를 `live-check.md`에 적는다)
   - `ANTHROPIC_API_KEY`를 셸에 넣은 채로 Claude + 로컬 임베딩 실행을 시작한다 → 매니페스트 `llm.auth`가 구독이고, Anthropic Console 사용량에 호출이 없다. (Review Focus 1)
   - 가장 작은 시나리오를 하루 돌린다 → 완료, 걸린 시간, 호출 수, `usage.json`.
   - 토큰 상한을 낮게 잡아 멈춘 뒤 이어서 실행한다 → 완료.
   - 그 실행에서 인터뷰 질문 하나, 생성기 메시지 하나.
   - 호출 중인 CLI 프로세스의 작업 폴더가 빈 임시 폴더이고, 응답에 저장소의 `CLAUDE.md` 내용이 드러나지 않는다.
-- [ ] **Step 3: 문서를 고친다** — 측정한 시간과 한도 소모를 스펙 §8에, 설치 · 로그인 · 범위를 `README.md`와 `AGENT.md`에 적는다.
-- [ ] **Step 4: 전체 검증** — `uv run --all-extras pytest -q`, `uv run ruff check .`, `cd viz && npx tsc --noEmit`
-- [ ] **Step 5: Commit** — `docs: claude subscription route setup and live check`
+- **3단계: 문서를 고친다** — 측정한 시간과 한도 소모를 스펙 §8에, 설치 · 로그인 · 범위를 `README.md`와 `AGENT.md`에 적는다.
+- **4단계: 전체 검증** — `uv run --all-extras pytest -q`, `uv run ruff check .`, `cd viz && npx tsc --noEmit`

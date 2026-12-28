@@ -35,7 +35,7 @@ uv run conflict-sim --config-name company hydra.run.dir=runs/company-demo
 대조해 회고하고 로비를 통해 퇴근한다.
 
 대화 세션이 끝날 때 기본 `relation_appraisal=llm`은 각 참여자가 다른 발화자를 평가한다.
-평가의 `valence`·`arousal`은 자신이 보는 상대와 스트레스에 반영되고, 이유는 기억에 남는다.
+평가의 `valence`·`arousal`은 자신이 보는 상대와 업무 압박 지수에 반영되고, 이유는 기억에 남는다.
 추가 평가 호출을 쓰지 않는 비교 조건은 `relation_appraisal=listener`이다. 데모 백엔드의
 고정 응답과 관계 변화는 기능 확인용이며 실제 LLM 행동의 연구 결과가 아니다.
 
@@ -139,7 +139,7 @@ uv run conflict-server                 # http://127.0.0.1:8780/ 이 화면까지
 ### 실행 요약과 지표 내보내기
 
 뷰어 왼쪽 위의 요약 버튼(또는 `/summary.html?run=<run 경로>`)은 한 run의 업무 진행·유휴 원인·
-스트레스·관계 지표를 한 화면에 보여 준다. 라이브 run은 5초마다 갱신된다. 오른쪽 위 버튼으로
+업무 압박 지수·관계 지표를 한 화면에 보여 준다. 라이브 run은 5초마다 갱신된다. 오른쪽 위 버튼으로
 지표를 내보낸다.
 
 - **JSON 내보내기**: 요약 전체를 `<run>-metrics.json`으로 내려받는다.

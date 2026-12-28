@@ -18,7 +18,7 @@
 
 메커니즘: configure_v16의 remit은 queue retain/bounded technical preparation을 명시하지만 public dialogue에서는 portfolio reprioritization 필요가 그 준비 선택에도 일반화된다. apply_choice는 task arrives/activation/receipt만 갱신하고 manager의 구두 allocation이나 Q-staffing 문서 완료는 실제 queue 우선순위 변화와 연결하지 않는다(지정 파일 기준). before036 case03 Q-staffing은 done30이지만 summary는 uncommitted decision이며 실제 coverage assignment가 없다. WORK의 4/6/8 effort 후속 작업은 실제 single worker 시간 부담이므로 상호 부담 가능성은 있다. 다만 defer는 자기 2 effort이고 conditional은 자기 부서 HDS003에게 4 effort이므로 다른 팀의 선택 때문에 비용을 치렀다는 관측은 거의 생기지 않는다. maintained full/protect delivery가 만드는 상대 부서 task는 이번 선택에서 활성화되지 않았다.
 
-경쟁 설명/반례: 합리적인 portfolio 보호와 정직한 no-allocation 자체는 오류가 아니다. case01 conditional task와 adaptation은 실제 수행되어 문서 교환 비용은 존재한다. 관계갈등을 얻으려고 protect/maintain 선택을 강제하거나 합의를 막으면 안 된다.
+경쟁 설명/반례: 합리적인 portfolio 보호와 근거를 밝힌 no-allocation 자체는 오류가 아니다. case01 conditional task와 adaptation은 실제 수행되어 문서 교환 비용은 존재한다. 관계갈등을 얻으려고 protect/maintain 선택을 강제하거나 합의를 막으면 안 된다.
 
 최소 수정: local prep의 허용 범위/영향 task/실제 소비자/추정비용과 portfolio decision의 권한을 action card에 구분한다. manager에게는 현 queue에서 선택 가능한 구체적 task/time/scope 조합 또는 유지 결정을 기존 staffing 문서 안에서 구조화하게 하며, no-allocation도 유효 상태로 둔다. 실제 allocation을 원할 때만 승인된 task 우선순위/coverage record에 원자적으로 반영한다. 보류만 했을 때 rework가 상대 탓으로 기록되지 않게 causal activation을 보존한다. 검증: 선택→task activation→worked_by→queue delta 추적 완전성, 결정권자/준비권자 혼동 건수, 상대 원인 실제 시간과 자기 clarification 시간의 분리 정확도.
 

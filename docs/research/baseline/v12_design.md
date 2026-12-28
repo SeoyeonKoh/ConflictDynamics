@@ -21,7 +21,7 @@
 
 ## 공통 베이스라인에서 분기
 
-- 새 실행은 매 틱 종료의 checkpoint(include_live=True)를 gzip으로 보존한다. 기억 메타데이터, agent receipt, 관계·스트레스, 실제 업무 상태, 진행 중 대화, inbox/outbox, RNG를 포함한다. 기억 본문·임베딩은 같은 실행 memory.sqlite에 보존한다.
+- 새 실행은 매 틱 종료의 checkpoint(include_live=True)를 gzip으로 보존한다. 기억 메타데이터, agent receipt, 관계·업무 압박 지수, 실제 업무 상태, 진행 중 대화, inbox/outbox, RNG를 포함한다. 기억 본문·임베딩은 같은 실행 memory.sqlite에 보존한다.
 - 임계 발언을 검토하여 최초 해당 발언의 틱 종료 체크포인트를 선택할 수 있다. 이는 발언 직전/직후의 세부 턴 상태와 구분되며 이후 실행은 다음 틱에서 시작한다.
 - C0/T1/T2/T3는 같은 선택 상태와 동일한 분기 전 사건·기억을 복제한다. 새 스토리를 처음부터 따로 시작하지 않는다. 기존 clone_start는 반복별 scheduler RNG만 지정 seed로 바꾸고 네 조건에 공통 적용하며 상태 hash를 기록한다.
 - clone_start의 frames/inspect 복제도 분기 이전 tick만 남기도록 수정했다. 완료 baseline의 미래 장면이나 completed 상태가 개입 분기로 복사되면 안 된다. events/memory도 이미 분기 시점으로 절단한다.

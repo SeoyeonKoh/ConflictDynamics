@@ -10,7 +10,7 @@ Claude Code 세션의 환경 변수(`CLAUDE*`)를 지운 셸에서 돌렸다(일
 | 같은 실행 이어서, 상한 100만 | 테이프로 틱 8까지 재생 뒤 틱 13까지 진행하고 다시 `paused`. 프레임 13개, 중복 0, 세그먼트 2개, 3분 23초 |
 | 매니페스트 `llm` | `provider claude, embed_backend local, embed_model paraphrase-multilingual-MiniLM-L12-v2, temperature_sent false, injected_context true, sdk_version 0.2.180, cli_version 2.1.321, auth subscription` |
 | `~/.claude/projects`에 세션 기록 | 0개 (`--no-session-persistence`) |
-| 서버(워크트리, 포트 8791)로 인터뷰 질문 1개 | 200, 5.8초, 그 시점의 업무를 근거로 답함. 답에 마크다운(굵게 · 목록)이 섞인다 |
+| 서버(포트 8791)로 인터뷰 질문 1개 | 200, 5.8초, 그 시점의 업무를 근거로 답함. 답에 마크다운(굵게 · 목록)이 섞인다 |
 | 서버로 생성기 메시지 1개 | 200, 3.4초, 실험 정보를 되묻는 답 |
 | 설정 화면 "확인" 버튼 | 실제 호출 1회로 "구독 로그인 확인됨" |
 

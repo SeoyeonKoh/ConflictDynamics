@@ -20,11 +20,10 @@ The working rules are below; the listed documents hold the details.
   work unit.
 - Keep implementation consistent with the existing readable, minimal style. Do not split a file
   before it is actually large.
-- Commit messages carry no `Co-Authored-By` or other AI attribution trailer.
 - Paid runs, pushes and deletions need the user's approval first. Keys live only in `.env`.
 - Never rewrite recorded results, frozen analysis plans (`docs/research/personal_intervention/analysis_plan*.json`)
   or run records under `runs/`. A new analysis goes in a new file and says it is exploratory.
-- When a piece lands, update [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); do not describe planned
+- When a change is complete, update [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); do not describe planned
   code as existing.
 
 ## Invariants

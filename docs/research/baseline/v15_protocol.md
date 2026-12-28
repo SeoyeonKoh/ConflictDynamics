@@ -37,9 +37,9 @@
 
 ## 운영·예산
 
-[설정](../../../conf/research/overnight_factorial.yaml), [실행기](../../../scripts/run_overnight.py). 전체 **3,600만 토큰/실행 900만** 기존 상한을 공유한다. 72회에 맞춰 상한을 늘리지 않는다. 예약 비용이 불명확하면 배치를 멈추고 정산 검토를 요구한다. 알림 연동이 없어 STATUS.json·RESULTS.md·로그 alerts가 알림 경로다. 세트마다 완료·남은 수, 실측 시간, 누적 사용량, Flex/오류 대기, ETA를 갱신한다. 병렬 call-seconds와 실제 경과 시간을 구별한다. 평균 ETA는 관측 전 null, 이후에도 개입 소요시간이 달라질 수 있는 잠정 추정이다.
+[설정](../../../conf/research/overnight_factorial.yaml), [실행기](../../../scripts/run_overnight.py). 전체 **3,600만 토큰/실행 900만** 기존 상한을 공유한다. 72회에 맞춰 상한을 늘리지 않는다. 예약 비용이 불명확하면 배치를 멈추고 정산 검토를 요구한다. 진행 상태는 STATUS.json, RESULTS.md, 로그에 기록한다. 세트마다 완료·남은 수, 실측 시간, 누적 사용량, Flex/오류 대기, ETA를 갱신한다. 병렬 call-seconds와 실제 경과 시간을 구별한다. 평균 ETA는 관측 전 null, 이후에도 개입 소요시간이 달라질 수 있는 잠정 추정이다.
 
-오전 9시에는 신규 작업을 중단한다. 이미 전송한 요청은 최대 요청 timeout까지 종료가 늦어질 수 있다. 남은 디스크 2GiB 이하에도 멈춘다. 완료 skip·독립 디렉터리·동일 설정 검증·단일 프로세스 lock·매틱 체크포인트를 사용한다. UI 버튼은 이번 범위에서 추가하지 않고 기존 앱에서 개별 run 결과를 볼 수 있다.
+오전 9시에는 신규 작업을 중단한다. 이미 전송한 요청은 최대 요청 timeout까지 종료가 늦어질 수 있다. 남은 디스크 2GiB 이하에도 멈춘다. 완료 skip·독립 디렉터리·동일 설정 검증·단일 프로세스 lock·매틱 체크포인트를 사용한다.
 
 ```bash
 .venv/bin/python scripts/run_overnight.py preview --output runs/factorial-night-20261224
@@ -49,4 +49,4 @@ ALLOW_PAID_API_EXPERIMENTS=1 .venv/bin/python scripts/run_overnight.py start --o
 ALLOW_PAID_API_EXPERIMENTS=1 .venv/bin/python scripts/run_overnight.py resume --output runs/factorial-night-20261224
 ```
 
-실제 야간 실행은 caffeinate를 감싼 별도 프로세스로 시작한다. 개발 도구 반복 호출·모델 의미 심판·자동 승인·Standard fallback은 사용하지 않는다. CRAFT는 로컬 자산이 있을 때만 별도 관찰기로 실행하며 실패/누락을 기록한다. 원본·조건별 요약·CSV/JSON/Markdown·실행 시간·토큰/비용 추정은 배치 출력 폴더에 모인다.
+모델에 의한 의미 판정과 Standard fallback은 사용하지 않는다. CRAFT는 로컬 자산이 있을 때만 별도 관찰기로 실행하며 실패/누락을 기록한다. 원본·조건별 요약·CSV/JSON/Markdown·실행 시간·토큰/비용 추정은 배치 출력 폴더에 모인다.

@@ -69,8 +69,8 @@
         <p class="kicker"><span lang="ko">LLM 에이전트 사무실 시뮬레이션</span><span lang="en">LLM agent office simulation</span></p>
         <h1>Conflict Dynamics</h1>
         <p class="lead">
-          <span lang="ko">LLM 에이전트 10명이 가상 회사에서 하루 동안 업무, 대화, 결재를 수행합니다. 에이전트의 기억, 업무 압박, 관계값은 상호작용에 따라 변합니다. 아래 사무실은 실행 기록을 재생한 화면입니다.</span>
-          <span lang="en">Ten LLM agents work, talk and approve work for one day in a virtual company. Memory, stress and relations change with their interactions. The office below replays a recorded run.</span>
+          <span lang="ko">LLM 에이전트 10명이 가상 회사에서 하루 동안 업무, 대화, 결재를 수행합니다. 에이전트의 기억, 업무 압박 지수, 관계값은 상호작용에 따라 변합니다. 아래 사무실은 실행 기록을 재생한 화면입니다.</span>
+          <span lang="en">Ten LLM agents work, talk and approve work for one day in a virtual company. Memory, the work pressure index and relations change with their interactions. The office below replays a recorded run.</span>
         </p>
         <button class="primary-btn cta" data-go="next">
           <span lang="ko">하루 기록 보기</span><span lang="en">Step through the day</span>
@@ -115,8 +115,8 @@
         <div class="cast" id="cast"></div>
         <div class="chips" id="places"></div>
         <p class="fine">
-          <span lang="ko">업무는 사무실과 집중실에서만 수행할 수 있습니다. 탕비실, 구내식당, 로비에서 쉬면 스트레스가 더 많이 회복됩니다.</span>
-          <span lang="en">Work only counts in the Office and the Focus Room. Resting in the Pantry, Cafeteria or Lobby brings stress down.</span>
+          <span lang="ko">업무는 사무실과 집중실에서만 수행할 수 있습니다. 탕비실, 구내식당, 로비에서 쉬면 업무 압박 지수가 추가로 낮아집니다.</span>
+          <span lang="en">Work only counts in the Office and the Focus Room. Resting in the Pantry, Cafeteria or Lobby lowers the work pressure index further.</span>
         </p>
       </div>
     </section>
@@ -154,8 +154,8 @@
       <div class="card">
         <h2><span lang="ko">대화 이후의 관계 변화</span><span lang="en">Relation change after a talk</span></h2>
         <p>
-          <span lang="ko">대화가 종료되면 각 참여자가 상대의 발언을 평가합니다. 평가값은 관계값과 스트레스에 반영되고 이유는 기억에 저장됩니다. 아래는 이 실행에서 하루 동안 기록된 관계 변화입니다.</span>
-          <span lang="en">When a talk closes, each participant appraises what the other said. The value updates the relation and the stress, and the reason is stored in memory. Below are the relation changes recorded over the day in this run.</span>
+          <span lang="ko">대화가 종료되면 각 참여자가 상대의 발언을 평가합니다. 평가값은 관계값과 업무 압박 지수에 반영되고 이유는 기억에 저장됩니다. 아래는 이 실행에서 하루 동안 기록된 관계 변화입니다.</span>
+          <span lang="en">When a talk closes, each participant appraises what the other said. The value updates the relation and the work pressure index, and the reason is stored in memory. Below are the relation changes recorded over the day in this run.</span>
         </p>
         <div class="rel" id="rel"><svg viewBox="0 0 320 320" aria-hidden="true"></svg></div>
         <div class="rel-ctl">
@@ -181,7 +181,7 @@
           <h2><span lang="ko">뷰어: 실시간 관찰과 재생</span><span lang="en">Viewer: live observation and replay</span></h2>
           <div class="cap" id="viewer-cap">
             <p data-cap="tasks"><span lang="ko">프로젝트별 업무와 진행 상태를 표시합니다. 지도의 말풍선과 표정은 해당 틱의 사건을 나타냅니다.</span><span lang="en">Tasks sit beside the map, grouped by project with their state. On the map, bubbles and faces show what happened that tick.</span></p>
-            <p data-cap="relations" hidden><span lang="ko">에이전트를 선택하면 스트레스, 기분, 관계, 성찰이 표시됩니다. 원 위의 화살표는 A가 B를 어떻게 보는지입니다.</span><span lang="en">Pick a person to open their stress, mood, relationships and reflection. Arrows on the circle are how A sees B.</span></p>
+            <p data-cap="relations" hidden><span lang="ko">에이전트를 선택하면 업무 압박 지수, 기분, 관계, 성찰이 표시됩니다. 원 위의 화살표는 A가 B를 어떻게 보는지입니다.</span><span lang="en">Pick a person to open their work pressure index, mood, relationships and reflection. Arrows on the circle are how A sees B.</span></p>
             <p data-cap="events" hidden><span lang="ko">업무 전환, 거절된 행동, 관계 변화를 틱 순서로 표시합니다.</span><span lang="en">Task changes, rejected actions and relation changes, in tick order.</span></p>
             <p data-cap="talk" hidden><span lang="ko">대화 전문과 발언별 속마음 기록을 확인할 수 있습니다.</span><span lang="en">Read each conversation whole, and open the thought behind any line.</span></p>
             <p data-cap="plans" hidden><span lang="ko">출근 시 세운 하루 계획과 현재 시각을 표시합니다. 계획은 점심 이후와 업무가 변경될 때 다시 작성됩니다.</span><span lang="en">The plan each agent made in the morning, against the clock. Plans are remade after lunch and when someone's work changes.</span></p>

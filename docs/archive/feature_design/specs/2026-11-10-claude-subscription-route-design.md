@@ -2,7 +2,6 @@
 
 2026-11-10 · 대상: `src/conflict_sim/`(LLM 백엔드, 실행 설정, conflict-server), `viz/`(설정 · 실행 시작 화면)
 선행 작업: `2026-11-03-viz-main-menu-design.md`(provider 카드, `/api/settings`), `2026-11-03-agent-interview-design.md`, `2026-11-10-scenario-generator-design.md`(LLM을 부르는 서버 기능 두 가지)
-작업 위치: 워크트리 `../ConflictDynamics-claude-route`, 브랜치 `feat/claude-subscription-route`
 
 ## 1. 의도
 

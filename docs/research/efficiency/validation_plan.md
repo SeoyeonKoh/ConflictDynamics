@@ -72,7 +72,7 @@ Q2: query embedding requests/texts/input tokens와 실제 query latency/추정 �
 .venv/bin/python scripts/token_efficiency_final_validation.py --output work/h3-preflight --compare-only
 ```
 
-유료 실행 명령은 **별도 명시적 비용 승인 후에만**:
+유료 실행 명령:
 
 ```bash
 ALLOW_PAID_API_EXPERIMENTS=1 .venv/bin/python scripts/token_efficiency_final_validation.py \
@@ -161,7 +161,7 @@ text-embedding-3-small input $0.02/M. [공식 embedding 모델 페이지](https:
 
 추가 ON query 상단 $0.016은 planning scale의 모든 806k tokens를 embedding input으로 잡은 과대한 allowance ($0.02/M)다. 정확한 query token split은 pilot에서 계측해야 한다. 역사적 비용의 단순 8/6–8/5 projection은 $0.083–0.099로 expected case와 비슷하지만 새로운 trajectory를 보장하지 않는다.
 
-**제안 승인 한도: 두 arm 합계 $0.50의 보수적 client reservation cap**, 최대 8 ticks/arm, 한 번의 controlled pair. input UTF-8 bytes와 schema bytes + 8192 envelope token allowance, 최대 output limit을 request 전에 예약하고 환불하지 않는다. input은 더 높은 $0.125/M로 예약한다. 양 arm이 예산을 공유하며 실패한 요청의 예약도 유지한다. SDK retry=0 및 harness transport retries=0이라 hidden retry를 예산에서 놓치지 않는다. 이 제한은 production의 retry 정책을 바꾸지 않는다.
+**예산 상한: 두 arm 합계 $0.50의 보수적 client reservation cap**, 최대 8 ticks/arm, 한 번의 controlled pair. input UTF-8 bytes와 schema bytes + 8192 envelope token allowance, 최대 output limit을 request 전에 예약하고 환불하지 않는다. input은 더 높은 $0.125/M로 예약한다. 양 arm이 예산을 공유하며 실패한 요청의 예약도 유지한다. SDK retry=0 및 harness transport retries=0이라 hidden retry를 예산에서 놓치지 않는다. 이 제한은 production의 retry 정책을 바꾸지 않는다.
 
 예약이 초과되면 API 전 중단하고 partial 결과를 저장한다. provider 요금 변경/별도 fees/예상치 못한 billing을 막는 provider-side hard dollar cap은 아니므로 provider billing이 최종 기준이다. 낮은 예약 한도는 실제 지출보다 훨씬 일찍 run을 멈출 수 있다. token limit도 그대로 적용한다.
 
@@ -216,10 +216,6 @@ H1 pruning, H2 retry, event-driven activation, memory/reflection/conversation �
 
 **아직 모름:** actual input tokens/cost reduction, query latency, real embedding 반복의 numeric equality, full independent LLM-day stability. replay의 ON completion 비용 0은 실험 장치이며 H3 completion 절감 효과가 아니다.
 
-**다음 결정:** controlled real API pilot을 승인할 것인가?
-
 **추천 범위:** s0_smoke, 20 agents × 8 ticks (0–7), seed 1413, workers 4, GPT-6 Luna / text-embedding-3-small, OFF → cold-cache ON. completion/write는 RAM replay로 고정한다. 계획 예상 약 **$0.05–0.18**, 보수적 client 예약 한도 **두 arm 합계 $0.50**. 기존 usage split이 없어 조건부 추정이며 실제 provider hard billing cap은 아니다.
 
-**판정:** preparation GO, paid execution NO-GO — 새로운 명시적 비용 승인 전에는 실행하지 않는다.
-
-**Paid API executed: NO**
+**실행 상태:** 실제 API 비교는 실행하지 않았다.

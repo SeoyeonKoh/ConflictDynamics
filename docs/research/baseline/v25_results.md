@@ -2,7 +2,7 @@
 
 [사전 점검](v25_validation.md)을 마친 뒤 수행한 실행이다. 전체 상한 55,000,000토큰, v25 자체 4,000,000토큰/$1/180분, completion450/embedding180/HTTP1000, T1/T2/T3 각 1회·60~75틱. Completion Flex-only/fallback 금지, embedding standard만 허용한다. 기존 baseline은 재실행하지 않는다.
 
-실행기 `scripts/run_v25_interventions.py`, 실제 폴더 `runs/interventions-v25-approved`. 기존 `run_scenario`, `SharedBudget`, `ExactCache`, `SameTickReplay`, `family_budget`를 재사용하고 검증된 v25 `install`/Flex fence를 연결했다. 원본 설정과 초기 체크포인트·기억은 보존한다. 변경되는 max_total_tokens는 승인한 전송 상한이며 환경/행동 파라미터가 아니다.
+실행기 `scripts/run_v25_interventions.py`, 실제 폴더 `runs/interventions-v25-approved`. 기존 `run_scenario`, `SharedBudget`, `ExactCache`, `SameTickReplay`, `family_budget`를 재사용하고 검증된 v25 `install`/Flex fence를 연결했다. 원본 설정과 초기 체크포인트·기억은 보존한다. 변경되는 max_total_tokens는 전송 상한이며 환경/행동 파라미터가 아니다.
 
 최종 무료 gate40건 통과(모의 전송·강제 조건 실패·독립 조건 지속·자동 결과/보고서·복구/디스크 보존 포함), 실제 API0. 합성 검증을 실제 모델 행동 결과로 인용하지 않는다. 기록은 실행 폴더 `FREE_LAUNCH_TESTS.json`/`LAUNCH_GATE.json`이다.
 
@@ -10,16 +10,16 @@
 
 ## 독립성·종료·복구
 
-- `caffeinate -i` 아래 `start_new_session=True`, stdin닫기, stdout/stderr 파일 전환. worker는SIGHUP무시. 시작 도구의 종료가 부모 세션 종료로 전파되지 않는다.
+- worker는 별도 프로세스 세션에서 실행되며 시작한 터미널의 종료에 영향을 받지 않는다.
 - worker 자체가 3개 조건의 실행/실패 처리/주기적 상태/매 틱 복구/조건별 비용/마지막 집계를 담당한다. 조건 사이에 수동 명령이 필요하지 않다.
 - 실행 시작 시 고정한 180분 기한을 재개에도 유지한다. 완료 조건은 재실행하지 않는다. API timeout900초이므로 종료 신호 후 비행 요청의 정리에 최대 15분이 추가될 수 있다.
-- 실행 환경의 전원·프로세스·네트워크·API 크레딧·디스크가 유지되면 계속한다. 강제 잠자기/덮개 닫기/재부팅/프로세스 강제 종료/통신·API·한도 오류는 중단 원인이다. `caffeinate -i`는 강제 잠자기를 막는 약속이 아니다.
+- 실행 환경의 전원·프로세스·네트워크·API 크레딧·디스크가 유지되면 계속한다. 강제 잠자기/덮개 닫기/재부팅/프로세스 강제 종료/통신·API·한도 오류는 중단 원인이다.
 - `RECOVERY.json`이 가리키는 완전한 세대의 해시·next_tick·원장·SQLite를 함께 복구한다. 부분 pending은 사용하지 않는다. 완료된 동일 틱/행위자/모델/프롬프트/스키마 응답만 재사용한다. 모호한 과금 예약이나 응답 유실은 자동 재전송하지 않는다.
 - 특수 선택 호출의 actor/tick 감사 식별자 누락을 전송 경계에서 보완했다. 프롬프트나 심리 점수는 바꾸지 않았다.
 
 ## 결과의 기준 파일
 
-`PID.json`은 실제 Python worker, `LAUNCH.json`은 caffeinate supervisor. `worker.log`, `HEARTBEAT.json`, 조건별 `progress.json`/`RECOVERY.json`으로 진행을 확인한다. 종료 여부는 `STATUS.json`/`RESULTS.json`이 기준이다.
+`PID.json`은 worker, `LAUNCH.json`은 시작 프로세스의 기록이다. `worker.log`, `HEARTBEAT.json`, 조건별 `progress.json`/`RECOVERY.json`으로 진행을 확인한다. 종료 여부는 `STATUS.json`/`RESULTS.json`이 기준이다.
 
 조건별 `requests.jsonl`, `llm_audit.jsonl`, `events.jsonl`, `state_window.jsonl`, `v25_state_window.jsonl`, `intervention_contract.json`, `PRIMARY.json`, `SECONDARY.json`, `corpus/`를 저장한다. 종료 후 자동으로 `CAUSAL_EVIDENCE.json`, `V24_REFERENCE.json`, `FINAL_REPORT.md`를 작성한다. 심리/관계는 4인 전체, 수직 6/수평 6방향을 보며 평가 기회 누락을 0효과와 구분한다.
 

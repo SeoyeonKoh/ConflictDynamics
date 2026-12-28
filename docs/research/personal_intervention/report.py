@@ -342,7 +342,7 @@ def card(r):
         f"| 관리자에 대한 관계 변화 | 박→김 {f(m['rel_002>001'], 4, True)}, 정→김 {f(m['rel_005>001'], 4, True)} |",
         f"| 상호 평가 평균(-1~1) | 리드끼리 {f(x['lead_appraisal'], 2, True)}, 관리자에게 {f(x['manager_appraisal'], 2, True)} |",
         f"| 부정적 평가 | {neg_text(x)} |",
-        f"| 스트레스 변화 | 박 {f(m['stress_002'], 3, True)}, 정 {f(m['stress_005'], 3, True)} |",
+        f"| 업무 압박 지수 변화 | 박 {f(m['stress_002'], 3, True)}, 정 {f(m['stress_005'], 3, True)} |",
     ]
     if r["probes"]:
         last = r["probes"][max(r["probes"], key=int)]
