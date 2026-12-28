@@ -1,12 +1,12 @@
 # ConflictDynamics 세션 handoff
 
-> **과거 기록이다. 더 이상 고치지 않는다.** 현재 상태는 `~/Desktop/고려대학교/KUBIG/02_컨퍼런스/실험현황.md`에 있다.
+> **과거 기록이다. 더 이상 고치지 않는다.** 현재 결과는 [프로젝트 README](../../README.md)에 있다.
 
 ## 현재 최우선 — 2026-12-27 v24 최종 완료
 
 이 절이 아래 v23 실행 전/v22/v19 당시 기록보다 최신이다. 아래의 ‘미실행·다음 작업·남은 예산’은 당시 기록으로 읽는다. **v23/v24를 중복 실행하지 말 것.**
 
-먼저 [인수인계 읽기 안내](docs/research/HANDOFF_READING_GUIDE.md), [v24 설계·결과](docs/research/v24_actionable_interventions.md), [최종 전체 보고서](runs/actionable-interventions-v24-final-20261227/FINAL_RESEARCH_REPORT.md)를 읽는다. 안내 문서에 v9~v24 목적·검토 보고서·원자료 읽기 순서가 있다.
+먼저 [인수인계 읽기 안내](HANDOFF_READING_GUIDE.md), [v24 설계·결과](v24_actionable_interventions.md), 최종 전체 보고서(`runs/actionable-interventions-v24-final-20261227/FINAL_RESEARCH_REPORT.md`, 비공개 로컬 기록)를 읽는다. 안내 문서에 v9~v24 목적·검토 보고서·원자료 읽기 순서가 있다.
 
 - v24 최종 실제 폴더: runs/actionable-interventions-v24-final-20261227. 동일60틱 상태의 주요12틱/부차16틱 완료. C0는 기존 궤적 재사용, 새 T1/T2/T3 각1회.
 - T1 무변경·미완료, T2 원담당자+기한74 대안·66틱 완료, T3 실제 QA 이전/수행 후 관리자 철회·65틱 완료. C0는70틱 완료. 개입 우열·전체 갈등 해소를 입증하지 않았다.

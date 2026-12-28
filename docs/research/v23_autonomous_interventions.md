@@ -16,7 +16,7 @@
 - 총사용 **3,175,505토큰** = 입력3,035,700 + 출력89,456 + embedding50,349. 확인 completion373건.
 - 논리 completion374 / embedding177 / HTTP559. 전송 전 거부1건은 확인 completion 사용량에 없다.
 - T3는64,335자 입력이 로컬64,000자 검사에서 막혔다. 무전송 확인 후 입력 삭제 없이 검증 한도만96,000자로 조정해70→80틱을 이어갔다. 다른 완료군은 재실행하지 않았고 동일 틱 응답2건을 재사용했다. [복구 완료 기록](v23_T3_recovery.md).
-- 실제 결과: [STATUS.json](../../runs/autonomous-interventions-20261227/STATUS.json), [RESULTS.json](../../runs/autonomous-interventions-20261227/RESULTS.json), [발표 요약](../../runs/autonomous-interventions-20261227/PRESENTATION_SUMMARY.md).
+- 실제 결과: STATUS.json(`runs/autonomous-interventions-20261227/STATUS.json`, 비공개 로컬 기록), RESULTS.json(`runs/autonomous-interventions-20261227/RESULTS.json`, 비공개 로컬 기록), 발표 요약(`runs/autonomous-interventions-20261227/PRESENTATION_SUMMARY.md`, 비공개 로컬 기록).
 - 이 처치 내용의 한계를 해결하기 위한 [v24 추가 비교](v24_actionable_interventions.md)도 완료했다. 두 버전을 같은 설계의 독립 반복으로 합치지 않는다.
 - v23/v24 모두 ConvoKit 대화 원문은 저장했지만 CRAFT 점수는 새로 산출하지 않았다.
 

@@ -14,10 +14,10 @@
 
 ## 먼저 읽을 순서
 
-1. [루트 인수인계](../../HANDOFF_CONFLICTDYNAMICS.md)의 최상단 v24 완료 상태.
+1. [인수인계](HANDOFF_CONFLICTDYNAMICS.md)의 최상단 v24 완료 상태.
 2. [v24 설계·검증·결과](v24_actionable_interventions.md).
-3. [v24 최종 전체 보고서](../../runs/actionable-interventions-v24-final-20261227/FINAL_RESEARCH_REPORT.md)와 [발표 요약](../../runs/actionable-interventions-v24-final-20261227/PRESENTATION_FINDINGS.md).
-4. v23의 이전 처치와 비교하려면 [v23 개입 설계](v23_autonomous_interventions.md), [T3 복구 기록](v23_T3_recovery.md), [실제 v23 결과](../../runs/autonomous-interventions-20261227/RESULTS.json).
+3. v24 최종 전체 보고서(`runs/actionable-interventions-v24-final-20261227/FINAL_RESEARCH_REPORT.md`, 비공개 로컬 기록)와 발표 요약(`runs/actionable-interventions-v24-final-20261227/PRESENTATION_FINDINGS.md`, 비공개 로컬 기록).
+4. v23의 이전 처치와 비교하려면 [v23 개입 설계](v23_autonomous_interventions.md), [T3 복구 기록](v23_T3_recovery.md), 실제 v23 결과(`runs/autonomous-interventions-20261227/RESULTS.json`, 비공개 로컬 기록).
 5. 구조적 원인까지 이어받으려면 v20→v21→v22 보고서를 아래 표 순서로 읽는다. 실행·수정 전에 CLAUDE.md, AGENT.md, AGENTS.md의 운영 규칙을 따른다.
 
 ## 연구 목적과 현재 결론
@@ -49,7 +49,7 @@ v23은 공통 해결안이 현행 유지라 실질적 배분 효과를 평가할
 |v21|발언·제안·업무 배분·수행을 통합 검토|[통합 검토](v21_integrated_system_review.md), [v22 후속](v21_v22_followup.md)|
 |v22|운영 전이와 실제 비용·심리·관계의 인과 연결 감사|[인과 검토](v22_causal_review.md)|
 |v23|관리자 개입 수준4군의20틱 자동 비교; 현행 유지 공통안의 한계|[설계](v23_autonomous_interventions.md), [기술 복구](v23_T3_recovery.md)|
-|v24|실행 가능한 실제 업무 대안으로 개입·수용·환경 변화·수행·반응을 분리|[설계와 결과](v24_actionable_interventions.md), [최종 전체 보고서](../../runs/actionable-interventions-v24-final-20261227/FINAL_RESEARCH_REPORT.md)|
+|v24|실행 가능한 실제 업무 대안으로 개입·수용·환경 변화·수행·반응을 분리|[설계와 결과](v24_actionable_interventions.md), 최종 전체 보고서(`runs/actionable-interventions-v24-final-20261227/FINAL_RESEARCH_REPORT.md`, 비공개 로컬 기록)|
 
 이 표는 탐색용이다. 버전 번호만으로 개선/성공/비교 가능성을 가정하지 말고 각 보고서의 실제 결과와 한계를 확인한다. 무료 fixture 검증을 실제 LLM 행동 개선으로 인용하지 않는다.
 

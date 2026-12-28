@@ -2,9 +2,9 @@
 
 |내용|자료|
 |---|---|
-|최신 인수인계·버전별 목적·완료 상태|[읽기 안내](HANDOFF_READING_GUIDE.md), [세션 handoff](../../HANDOFF_CONFLICTDYNAMICS.md)|
+|최신 인수인계·버전별 목적·완료 상태|[읽기 안내](HANDOFF_READING_GUIDE.md), [세션 handoff](HANDOFF_CONFLICTDYNAMICS.md)|
 |완료된 v23 관리자 수준4군·20틱·현행 유지의 한계|[v23 완료 보고](v23_autonomous_interventions.md), [T3 복구 완료](v23_T3_recovery.md)|
-|완료된 v24 실제 업무 개입·12/16틱·비용·미해결 한계|[v24 완료 보고](v24_actionable_interventions.md), [전체 결과](../../runs/actionable-interventions-v24-final-20261227/FINAL_RESEARCH_REPORT.md)|
+|완료된 v24 실제 업무 개입·12/16틱·비용·미해결 한계|[v24 완료 보고](v24_actionable_interventions.md), 전체 결과(`runs/actionable-interventions-v24-final-20261227/FINAL_RESEARCH_REPORT.md`, 비공개 로컬 기록)|
 |v24 완료 뒤 기본 OFF 무료 수정(실제 LLM 미검증)|[기한 상태 구분·잔여 진척 재계획](v24_followup_deadline_and_replan.md)|
 |v16 독립 에이전트 블라인드 검토 결과·원문 근거|[검토 결과](v16_blind_semantic_review_20261225.md)|
 |새 에이전트의 블라인드 의미 검토·스킬 설치·출처|[설치와 분리 절차](blind_semantic_review_setup.md), [검토 계약](blind_semantic_review_contract.md)|

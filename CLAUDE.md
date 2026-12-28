@@ -1,28 +1,28 @@
-> **현황은 한 곳에서만 본다:** 작업 전에 `~/Desktop/고려대학교/KUBIG/02_컨퍼런스/실험현황.md`를 읽고, 같은 폴더의
-> `CLAUDE.md` 규칙에 따라 시작할 때, 상태가 바뀔 때, 끝낼 때 자기 세션의 줄을 고친다.
-> 새 handoff 문서는 만들지 않는다. `HANDOFF_CONFLICTDYNAMICS.md`는 v24까지의 과거 기록이다.
-> 끝난 실험(v23~v26)을 자동으로 다시 실행하지 않는다.
-
 # CLAUDE.md
 
 Instructions for Claude Code in this repository.
 
-- `AGENT.md` (tracked): the project's settled design, commands, current code map and history.
-  Read it before changing engine behaviour.
+- [AGENT.md](AGENT.md): entry point with the working rules, invariants and commands. Read it first.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): settled design and code map. Read it before changing
+  engine behaviour.
+- [docs/research/experiment_operating_policy.md](docs/research/experiment_operating_policy.md): how
+  experiments are designed, branched and judged.
 - `AGENTS.md` (local, gitignored, kept by graft): how to explore the code with graft. Its
-  `<!-- graft:start --> ... <!-- graft:end -->` block is generated: never edit it. It also
-  repeats the operating rules below for other agents.
-- `README.md`: user-facing commands and options, in Korean.
+  `<!-- graft:start --> ... <!-- graft:end -->` block is generated: never edit it.
+- [README.md](README.md): the project and its results. [docs/엔진_사용설명서.md](docs/엔진_사용설명서.md):
+  user-facing commands and options. Both in Korean.
+
+**Status.** Experiments v23 to v26 and experiment 1 are finished: never rerun them on your own.
+On 고서연's machine the live status board is `../실험현황.md` beside this repository; when it exists,
+read it before working and update only your own line. Do not write new handoff documents;
+`docs/research/HANDOFF_CONFLICTDYNAMICS.md` is a record up to v24.
 
 ## Claude-specific notes
 
 - Commit messages carry no `Co-Authored-By` or other AI attribution trailer (`AGENT.md`).
 - Sync with `uv sync --all-extras`: plain `uv sync` drops the `llm` extra and `tests/test_llm.py`
   then skips silently.
-- `uv run --all-extras pytest` currently has 7 known failures in `tests/test_generator.py` and
-  `tests/test_runs.py::test_generated_scenarios_appear_in_the_catalog`. They come from a
-  generated scenario left in `conf/` and are not caused by run or LLM changes. Any other
-  failure is new.
+- `make check` must pass before a commit. A clean clone has no failing test, so any failure is new.
 - For UI work, check the rendered pages in the Orca browser: open a **new** tab, and never take
   over a tab the user is watching. A live viewer (`/view.html?live=...`) belongs to a running
   experiment.
