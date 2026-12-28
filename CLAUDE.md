@@ -1,6 +1,7 @@
-> Current research handoff (2026-12-27): Read `HANDOFF_CONFLICTDYNAMICS.md`
-> and `docs/research/HANDOFF_READING_GUIDE.md` before changing or running experiments.
-> v23/v24 have finished; older "next run" instructions are historical. Do not rerun them automatically.
+> **현황은 한 곳에서만 본다:** 작업 전에 `~/Desktop/고려대학교/KUBIG/02_컨퍼런스/실험현황.md`를 읽고, 같은 폴더의
+> `CLAUDE.md` 규칙에 따라 시작할 때, 상태가 바뀔 때, 끝낼 때 자기 세션의 줄을 고친다.
+> 새 handoff 문서는 만들지 않는다. `HANDOFF_CONFLICTDYNAMICS.md`는 v24까지의 과거 기록이다.
+> 끝난 실험(v23~v26)을 자동으로 다시 실행하지 않는다.
 
 # CLAUDE.md
 
