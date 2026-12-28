@@ -219,7 +219,7 @@ AI 코딩 도구와 함께 작업했기 때문에, 비용과 결과를 지키는
 
 | 이름 | 한 일 | 볼 수 있는 곳 |
 |---|---|---|
-| 고서연 (팀장, [SeoyeonKoh](https://github.com/SeoyeonKoh)) | 실험 2: 갈등 시나리오와 관리자 개입 설계, 반복 실행, 분석 | [개입 정의](src/conflict_sim/intervention_v26.py), [결과](docs/research/v26_통계), [기여 지도](docs/research/contribution_map.md) |
+| 고서연 (팀장, [SeoyeonKoh](https://github.com/SeoyeonKoh)) | 실험 2: 갈등 시나리오와 관리자 개입 설계, 반복 실행, 분석 | [개입 정의](src/conflict_sim/intervention_v26.py), [결과](docs/research/v26_통계), [버전별 기여 지도](docs/research/contribution_map.md) |
 | 박민준 ([sciencemj](https://github.com/sciencemj)) | 시뮬레이션 엔진과 뷰어, 실험 1: 결재 구조 비교 | [엔진](src/conflict_sim), [뷰어](viz), [실험 1 설계](docs/research/approval_delegation_experiment_design.md), [결과](runs/exp_auth_delegation_main_n10) |
 
 - 도구: OpenAI GPT-6 Luna(두 실험의 에이전트), Codex와 Claude(코드 작성과 기록 정리 보조)
