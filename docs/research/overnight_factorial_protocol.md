@@ -49,4 +49,4 @@ ALLOW_PAID_API_EXPERIMENTS=1 .venv/bin/python scripts/run_overnight.py start --o
 ALLOW_PAID_API_EXPERIMENTS=1 .venv/bin/python scripts/run_overnight.py resume --output runs/factorial-night-20261224
 ```
 
-실제 야간 실행은 caffeinate를 감싼 별도 프로세스로 시작한다. Codex 반복 호출·모델 의미 심판·자동 승인·Standard fallback은 사용하지 않는다. CRAFT는 로컬 자산이 있을 때만 별도 관찰기로 실행하며 실패/누락을 기록한다. 원본·조건별 요약·CSV/JSON/Markdown·실행 시간·토큰/비용 추정은 배치 출력 폴더에 모인다.
+실제 야간 실행은 caffeinate를 감싼 별도 프로세스로 시작한다. 개발 도구 반복 호출·모델 의미 심판·자동 승인·Standard fallback은 사용하지 않는다. CRAFT는 로컬 자산이 있을 때만 별도 관찰기로 실행하며 실패/누락을 기록한다. 원본·조건별 요약·CSV/JSON/Markdown·실행 시간·토큰/비용 추정은 배치 출력 폴더에 모인다.

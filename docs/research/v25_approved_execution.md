@@ -1,6 +1,6 @@
 # v25 승인된 독립 실행
 
-사용자가 최종 preflight 후 명시 승인했다. 전체 상한55,000,000토큰, v25 자체4,000,000토큰/$1/180분, completion450/embedding180/HTTP1000, T1/T2/T3 각1회·60~75틱. Completion Flex-only/fallback 금지, embedding standard만 허용한다. 기존 baseline은 재실행하지 않는다.
+최종 preflight 후 명시 승인된 실행이다. 전체 상한55,000,000토큰, v25 자체4,000,000토큰/$1/180분, completion450/embedding180/HTTP1000, T1/T2/T3 각1회·60~75틱. Completion Flex-only/fallback 금지, embedding standard만 허용한다. 기존 baseline은 재실행하지 않는다.
 
 실행기 `scripts/run_v25_interventions.py`, 실제 폴더 `runs/interventions-v25-approved`. 기존 `run_scenario`, `SharedBudget`, `ExactCache`, `SameTickReplay`, `family_budget`를 재사용하고 검증된 v25 `install`/Flex fence를 연결했다. 원본 설정과 초기 체크포인트·기억은 보존한다. 변경되는 max_total_tokens는 승인한 전송 상한이며 환경/행동 파라미터가 아니다.
 
@@ -10,8 +10,8 @@
 
 ## 독립성·종료·복구
 
-- `caffeinate -i` 아래 `start_new_session=True`, stdin닫기, stdout/stderr 파일 전환. worker는SIGHUP무시. Codex 종료가 부모 세션 종료로 전파되지 않는다.
-- worker 자체가3개 조건의 실행/실패 처리/주기적 상태/매 틱 복구/조건별 비용/마지막 집계를 담당한다. 사용자나 Codex가 다음 조건 명령을 내려야 하는 구조가 아니다.
+- `caffeinate -i` 아래 `start_new_session=True`, stdin닫기, stdout/stderr 파일 전환. worker는SIGHUP무시. 시작 도구의 종료가 부모 세션 종료로 전파되지 않는다.
+- worker 자체가3개 조건의 실행/실패 처리/주기적 상태/매 틱 복구/조건별 비용/마지막 집계를 담당한다. 조건 사이에 수동 명령이 필요하지 않다.
 - 실행 시작 시 고정한180분 기한을 재개에도 유지한다. 완료 조건은 재실행하지 않는다. API timeout900초이므로 종료 신호 후 비행 요청의 정리에 최대15분이 추가될 수 있다.
 - Mac이 켜져 있고 프로세스·네트워크·API 크레딧·디스크가 유지되면 계속한다. 강제 잠자기/덮개 닫기/재부팅/프로세스 강제 종료/통신·API·한도 오류는 중단 원인이다. `caffeinate -i`는 강제 잠자기를 막는 약속이 아니다.
 - `RECOVERY.json`이 가리키는 완전한 세대의 해시·next_tick·원장·SQLite를 함께 복구한다. 부분 pending은 사용하지 않는다. 완료된 동일 틱/행위자/모델/프롬프트/스키마 응답만 재사용한다. 모호한 과금 예약이나 응답 유실은 자동 재전송하지 않는다.

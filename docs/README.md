@@ -10,7 +10,7 @@
 | 실험을 설계하고 판정하는 규칙 | [실험 운영 정책](research/experiment_operating_policy.md) |
 | 실험 1 | [설계](research/approval_delegation_experiment_design.md), [결과와 원본 로그](../runs/exp_auth_delegation_main_n10/README.md), [재분석](research/보강분석_20261228/실험1/분석계획.md) |
 | 실험 2 | [계획, 통계, 원문](research/v26_통계/README.md), [재분석](research/보강분석_20261228/분석계획.md) |
-| 버전별 연구 기록 (v9~v25) | [설계와 재현 자료 목록](research/design_and_artifact_index.md), [읽기 안내](research/HANDOFF_READING_GUIDE.md) |
+| 버전별 연구 기록 (v9~v25) | [설계와 재현 자료 목록](research/design_and_artifact_index.md), [읽기 안내](research/research_reading_guide.md) |
 | 옛 문서에 적힌 커밋 해시 찾기 | [해시 대조표](research/commit_hash_map.md) |
 | 선행 연구 | [조직 구조 문헌](research/org_structure_literature_review.md), [에이전트 컨텍스트](agent-context-research.md) |
 | 시나리오 쓰기 | [지침](scenario-writing-guide.md) |

@@ -1,6 +1,6 @@
-# v19 새 에이전트 독립 검토 요약
+# v19 독립 검토 요약
 
-사용자 요청에 따라 새 에이전트에 로컬 적응한 Calibre-Labs/reforge-ai-evals의 `eval-llm-judge` 스킬을 적용했다. 부모 대화 이력을 넘기지 않았다. 추가 실험 API 호출·코드 수정·게이트 변경은 하지 않았다.
+이전 검토 이력을 공유하지 않는 새 에이전트에 로컬 적응한 Calibre-Labs/reforge-ai-evals의 `eval-llm-judge` 스킬을 적용했다. 추가 실험 API 호출·코드 수정·게이트 변경은 하지 않았다.
 
 1단계는 이전 판정·CRAFT·관계 점수·버전·코드를 제외한 생성 공개 발언43건과 당시 업무 상태만 읽는 맹검 의미 검토였다. 2단계는 그 결과를 고정한 뒤 v18/v19 원본 appraisals·업무·관계 기록과 관련 코드 발췌를 읽는 비맹검 원인 감사였다. 동일 모델 계열의 새 에이전트 검토이며 사람 검증이나 검증된 정확도 통계가 아니다.
 
@@ -31,4 +31,4 @@
 
 기술통계: 양성 appraisal179/186→126/189, 중립2→59, 음성5→4. 서로 다른 대화·구성의 비교라 정확도나 교정의 인과 효과가 아니다.
 
-상세: [새 에이전트 원인 감사](v19_independent_cause_audit.md), [구조화 결과](v19_independent_cause_audit.json). 원본 입력·Phase1·Phase2·방법 메타데이터는 `runs/adaptive-v19-flex-20261226/independent_review_a`에 보존했다. Phase1 원문 근거21건과 Phase2 주요 직접 인용11건은 부모가 원문에 다시 대조했다.
+상세: [원인 감사](v19_independent_cause_audit.md), [구조화 결과](v19_independent_cause_audit.json). 원본 입력·Phase1·Phase2·방법 메타데이터는 `runs/adaptive-v19-flex-20261226/independent_review_a`에 보존했다. Phase1 원문 근거21건과 Phase2 주요 직접 인용11건은 원문과 다시 대조했다.

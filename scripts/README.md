@@ -8,7 +8,7 @@
 | | `check_v26_free.py`, `check_t3k_free.py` | 유료 실행 전 무료 점검 |
 | | `analysis_plan_v26.json`, `v26_stats_*.json` | 고정한 분석 계획과 저장된 통계 |
 | **현재: 앱** | `app.sh` | 서버와 뷰어 실행 |
-| | `stacklit` | 코드 지도 도구([안내](../docs/research/local_tools.md)) |
+| | `stacklit` | 코드 지도 도구 |
 | v25 | `preflight_intervention_v25.py`, `validate_intervention_redesign.py`, `run_v25_interventions.py`, `continue_v25.py` | 재설계 점검, 실행, 이어서 실행 |
 | v24 | `audit_actionable_candidates.py`, `run_actionable_interventions.py`, `resume_actionable_interventions.py`, `analyze_actionable_interventions.py`, `replay_remaining_work_replan.py` | 후보 구성, 실행, 복구, 비교, 재계획 재생 |
 | v23 | `run_autonomous_interventions.py`, `resume_autonomous_T3.py` | 네 조건 실행, T3 복구 |

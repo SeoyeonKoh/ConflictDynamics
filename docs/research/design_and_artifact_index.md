@@ -2,18 +2,17 @@
 
 |내용|자료|
 |---|---|
-|최신 인수인계·버전별 목적·완료 상태|[읽기 안내](HANDOFF_READING_GUIDE.md), [세션 handoff](HANDOFF_CONFLICTDYNAMICS.md)|
+|버전별 목적·완료 상태|[읽기 안내](research_reading_guide.md)|
 |완료된 v23 관리자 수준4군·20틱·현행 유지의 한계|[v23 완료 보고](v23_autonomous_interventions.md), [T3 복구 완료](v23_T3_recovery.md)|
 |완료된 v24 실제 업무 개입·12/16틱·비용·미해결 한계|[v24 완료 보고](v24_actionable_interventions.md), 전체 결과(`runs/actionable-interventions-v24-final-20261227/FINAL_RESEARCH_REPORT.md`, 비공개 로컬 기록)|
 |v24 완료 뒤 기본 OFF 무료 수정(실제 LLM 미검증)|[기한 상태 구분·잔여 진척 재계획](v24_followup_deadline_and_replan.md)|
 |v16 독립 에이전트 블라인드 검토 결과·원문 근거|[검토 결과](v16_blind_semantic_review_20261225.md)|
-|새 에이전트의 블라인드 의미 검토·스킬 설치·출처|[설치와 분리 절차](blind_semantic_review_setup.md), [검토 계약](blind_semantic_review_contract.md)|
+|독립 에이전트의 블라인드 의미 검토·스킬 설치·출처|[설치와 분리 절차](blind_semantic_review_setup.md), [검토 계약](blind_semantic_review_contract.md)|
 |업무 식별·개인별 비용·로컬 CRAFT 수정과 팀별 실제 선택|[v16 설계](v16_repair_and_local_choices.md), [실행 설정](../../conf/research/v16_revised_baseline.yaml)|
 |v15 전체12회 공개 원문 의미 검토·조건별 결과·남은 오류|[베이스라인 검토](v15_baseline_review_20261225.md)|
 |v15 2×2 야간 반복·공유 예산·의미 검토 대기|[운영 안내](overnight_factorial_protocol.md), [설정](../../conf/research/overnight_factorial.yaml), [CLI](../../scripts/run_overnight.py)|
 |1일차 교환·조건부 편향과 실제 결과|[v14 설계](v14_early_exchange_and_bias.md), [최종 검토](v14_final_review_20261220.md)|
 |공개 의미 gate 이후 같은 실제 상태에서 분기|[프로토콜](checkpoint_pilot_protocol.md), [실행기](../../scripts/run_checkpoint_interventions.py)|
-|설계·구현 기여 근거와 계정 표시|[기여 지도](contribution_map.md), [GitHub 진단](github_contribution_visibility.md)|
 |현재 목표·판정·정보 범위·API 실패·분기 정책|[실험 운영 정책](experiment_operating_policy.md)|
 |버전별 실제 결과와 제한|[v9–v12 현황](baseline_v9_v12_status_20261220.md)|
 |v12 대비 v13 최종 비교·관계 평가 연결·남은 한계|[v13 최종 검토](v13_final_review_20261220.md)|

@@ -72,7 +72,7 @@ Q2: query embedding requests/texts/input tokens와 실제 query latency/추정 �
 .venv/bin/python scripts/token_efficiency_final_validation.py --output work/h3-preflight --compare-only
 ```
 
-유료 실행 명령은 **별도 명시적 사용자 승인 후에만**:
+유료 실행 명령은 **별도 명시적 비용 승인 후에만**:
 
 ```bash
 ALLOW_PAID_API_EXPERIMENTS=1 .venv/bin/python scripts/token_efficiency_final_validation.py \
@@ -184,11 +184,11 @@ text-embedding-3-small input $0.02/M. [공식 embedding 모델 페이지](https:
 
 ## Related Prior Work
 
-직접 관련된 primary sources 3개만 검토했다. 각 시스템의 절감률을 우리 simulation에 그대로 전이하지 않는다.
+직접 관련된 primary sources 3개만 검토했다. 각 시스템의 절감률을 본 simulation에 그대로 전이하지 않는다.
 
 | Study/System | Optimization | Token/Call impact | Relevance |
 |---|---|---|---|
-| Generative Agents 공개 구현 | memory node embeddings를 `embeddings` dictionary에 저장; retrieve는 focal query에 `get_embedding` 호출 | memory vector 저장/재사용 구조 확인. 이 코드에서 exact query cache의 절감률은 보고하지 않음 | agent memory에서 vector 재사용과 매번 relevance 계산을 구분하는 사례. 우리 H3와 동일한 query cache 구현이라고 주장하지 않음 |
+| Generative Agents 공개 구현 | memory node embeddings를 `embeddings` dictionary에 저장; retrieve는 focal query에 `get_embedding` 호출 | memory vector 저장/재사용 구조 확인. 이 코드에서 exact query cache의 절감률은 보고하지 않음 | agent memory에서 vector 재사용과 매번 relevance 계산을 구분하는 사례. 본 연구의 H3와 동일한 query cache 구현이라고 주장하지 않음 |
 | LangChain CacheBackedEmbeddings | text hash key, model namespace; query_embedding_cache 별도 opt-in | exact hit는 underlying embedding 계산을 피함. simulation별 수치 없음 | H3와 직접 같은 engineering 원리. document cache가 있어도 query cache는 별도 연결 필요 |
 | SGLang / RadixAttention | 동일 token prefix의 KV 상태 재사용 | 반복 prefill compute를 피함. API 청구 token 수 감소와 동일 의미 아님 | H1의 반복 입력을 축약하기 전 provider prefix/cache 실측이 필요한 이유. H3 vector cache와 다른 계층 |
 
@@ -196,7 +196,7 @@ text-embedding-3-small input $0.02/M. [공식 embedding 모델 페이지](https:
 
 [LangChain 공식 cache 설명](https://docs.langchain.com/oss/python/integrations/embeddings#caching), [SGLang 저자 설명](https://www.lmsys.org/blog/2024-01-17-sglang/).
 
-결론: deterministic embedding/KV 계산을 재사용하는 것은 일반적인 효율화 원리다. 우리 20-agent simulation에서의 효과는 query 빈도, warm-up, concurrency, provider usage를 직접 재야 한다. sparse activation/retrieval-result cache는 이번 구현·검증 범위가 아니다.
+결론: deterministic embedding/KV 계산을 재사용하는 것은 일반적인 효율화 원리다. 본 20-agent simulation에서의 효과는 query 빈도, warm-up, concurrency, provider usage를 직접 재야 한다. sparse activation/retrieval-result cache는 이번 구현·검증 범위가 아니다.
 
 ## Final Recommendation
 
@@ -220,6 +220,6 @@ H1 pruning, H2 retry, event-driven activation, memory/reflection/conversation �
 
 **추천 범위:** s0_smoke, 20 agents × 8 ticks (0–7), seed 1413, workers 4, GPT-6 Luna / text-embedding-3-small, OFF → cold-cache ON. completion/write는 RAM replay로 고정한다. 계획 예상 약 **$0.05–0.18**, 보수적 client 예약 한도 **두 arm 합계 $0.50**. 기존 usage split이 없어 조건부 추정이며 실제 provider hard billing cap은 아니다.
 
-**판정:** preparation GO, paid execution NO-GO — 새로운 명시적 사용자 승인 전에는 실행하지 않는다.
+**판정:** preparation GO, paid execution NO-GO — 새로운 명시적 비용 승인 전에는 실행하지 않는다.
 
 **Paid API executed: NO**

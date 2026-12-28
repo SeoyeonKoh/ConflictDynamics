@@ -1,6 +1,6 @@
 # v25 최종 preflight — 당시 승인 대기 기록
 
-> 이후 사용자가55M 전체 상한/v25 4M/$1/180분 및 embedding 표준 예외를 명시 승인했다. [후속 실행 기록](v25_approved_execution.md)을 현재 상태로 읽는다. 아래 내용은 승인 전 preflight의 원기록이다.
+> 이후55M 전체 상한/v25 4M/$1/180분 및 embedding 표준 예외가 명시 승인됐다. [후속 실행 기록](v25_approved_execution.md)을 현재 상태로 읽는다. 아래 내용은 승인 전 preflight의 원기록이다.
 
 **판정: 기능 검증 통과. 유료 본실험은 NO-GO/승인 대기.** 실제 API0회, 베이스라인 진행0틱. 기존 전체5천만 토큰 상한을 유지하면 계획한 세 처치의 완전한 관찰을 감당할 수 없다. embedding을 Flex라고 간주하지 않는다. 이번 작업에서 유료 worker를 시작하지 않았다.
 
@@ -69,7 +69,7 @@ C0는 재실행하지 않는다. 역사적 C0에는 새 회의·QA 접촉·기�
 
 공식 가격 기준 short context gpt-6-luna Flex 입력$0.05/캐시입력$0.005/출력$0.25 per1M. 명시적 cache write가 적용되면30분$0.0625,12시간$0.125 per1M를 보수적으로 고려한다. 공용 rate gate/정확히 같은 embedding 캐시/동일 조건·동일 시점·동일 요청의 완료 응답 재사용을 유지하되 서로 다른 조건의 completion 응답을 공유하지 않는다.
 
-공식 근거: [가격](https://developers.openai.com/api/docs/pricing), [Flex 처리·SDK retries와 timeout](https://developers.openai.com/api/docs/guides/flex-processing). Codex 사용량/추가 결제 크레딧/시뮬레이션 API 토큰을 혼합하지 않는다. Codex 잔량 및 API 계정 잔액은 이번 검증에서 확인할 수 없었다.
+공식 근거: [가격](https://developers.openai.com/api/docs/pricing), [Flex 처리·SDK retries와 timeout](https://developers.openai.com/api/docs/guides/flex-processing). 개발 도구 사용량/추가 결제 크레딧/시뮬레이션 API 토큰을 혼합하지 않는다. 개발 도구 잔량 및 API 계정 잔액은 이번 검증에서 확인할 수 없었다.
 
 ### 기존 예산과 충돌
 
@@ -85,7 +85,7 @@ C0는 재실행하지 않는다. 역사적 C0에는 새 회의·QA 접촉·기�
 4. 개별 조건의 선택 검증 실패/처리 오류는 해당 조건만 실패로 기록하고 독립 조건은 공용 예산·시간 안에서 계속한다. 전체 예산/보안/전송 범위 문제는 전체를 중단한다. 응답 불확실성은 예약을 보존한다.
 5. 매 틱 완료 후 메모리 commit→최종 상태/원장 관측→엔진/원장/SQLite 해시 묶음 발행. 중단 시 마지막 유효 세대에서만 복구한다. 부분 pending 세대를 완료로 간주하지 않는다. 로그는 next_tick 이상을 별도 보존한 뒤 제거/재생하고, 이미 완료된 정확히 동일한 요청만 재사용한다. 모호한 실패 호출을 재전송해 중복 과금/새 표본을 만들지 않는다.
 
-기존 v24 실행기를 그대로 호출하면 새 모듈·fence·복구 묶음·새 상한이 자동 적용되지 않는다. 승인 후 v25 실행 경로에 위 요소를 연결하고 강제 무료 launch gate를 통과시킨 다음 독립 worker를 시작해야 한다. 현재의 유료 CLI/PID가 준비·실행됐다고 주장하지 않는다. Codex 중단에 대한 지속성도 실제 분리 실행/PID/log 확인 전에는 보장하지 않는다.
+기존 v24 실행기를 그대로 호출하면 새 모듈·fence·복구 묶음·새 상한이 자동 적용되지 않는다. 승인 후 v25 실행 경로에 위 요소를 연결하고 강제 무료 launch gate를 통과시킨 다음 독립 worker를 시작해야 한다. 현재의 유료 CLI/PID가 준비·실행됐다고 주장하지 않는다. 시작 도구의 중단에 대한 지속성도 실제 분리 실행/PID/log 확인 전에는 보장하지 않는다.
 
 ## 승인 대기 범위
 

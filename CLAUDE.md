@@ -13,9 +13,8 @@ Instructions for Claude Code in this repository.
   user-facing commands and options. Both in Korean.
 
 **Status.** Experiments v23 to v26 and experiment 1 are finished: never rerun them on your own.
-On 고서연's machine the live status board is `../실험현황.md` beside this repository; when it exists,
-read it before working and update only your own line. Do not write new handoff documents;
-`docs/research/HANDOFF_CONFLICTDYNAMICS.md` is a record up to v24.
+If a local status board `../실험현황.md` exists beside this repository, read it before working and
+update only the line for the current task. Do not write new handoff documents.
 
 ## Claude-specific notes
 

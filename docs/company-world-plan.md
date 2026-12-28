@@ -2,7 +2,7 @@ Conflict Dynamics · 엔진 시뮬레이션 구현 설계
 
 # 회사 월드 시뮬레이션 확장 계획
 
-**초안** 2026-09-15 · **개정** 2026-09-16 — 코드 대조 · 표출 감정 · 페르소나 원칙 · 3단계 순서 · 브랜치 · 틱 흐름 · 과설계 감사 반영 · 턴/락/블로킹 · DM 두 상태 · 객체 경계 · **기준 커밋** `76d6e9e` · **담당** 환경 트랙 · 페르소나 트랙(고서연)
+**초안** 2026-09-15 · **개정** 2026-09-16 — 코드 대조 · 표출 감정 · 페르소나 원칙 · 3단계 순서 · 브랜치 · 틱 흐름 · 과설계 감사 반영 · 턴/락/블로킹 · DM 두 상태 · 객체 경계 · **기준 커밋** `76d6e9e` · **범위** 환경 트랙 · 페르소나 트랙
 
 | 결정 | 값 | 비고 |
 |---|---|---|
@@ -62,12 +62,12 @@ Conflict Dynamics · 엔진 시뮬레이션 구현 설계
 - 메인 2: **Smallville**, **ConvoKit**
 - 측정: CRAFT (EMNLP 2019). ConvAbuse·CAD는 데이터셋이라 별도 학습이 필요하고 도메인(챗봇·Reddit)이 달라 제외.
 
-### 0-5 트랙 분담
+### 0-5 작업 트랙
 
-| 트랙 | 담당 | 범위 |
-|---|---|---|
-| 환경 (회사 도메인) | 본인 | 출근 → 업무(+식사·휴식) → 퇴근 |
-| 에이전트 페르소나 20명 | 고서연 | 내부: DISC 행동 유형(통계 반영) / 외부: 직급, 취미 +α |
+| 트랙 | 범위 |
+|---|---|
+| 환경 (회사 도메인) | 출근 → 업무(+식사·휴식) → 퇴근 |
+| 에이전트 페르소나 20명 | 내부: DISC 행동 유형(통계 반영) / 외부: 직급, 취미 +α |
 
 페르소나 트랙 조사 항목: ① 20명 Persona Table (DISC × 직급 × 직무 × 부서 × 취미) ② Organization Chart ③ Job / Authority Table ④ Work Flow ⑤ Interaction / Conflict Event List.
 
@@ -196,7 +196,7 @@ git push origin wiki wiki-fork
 - **`listener`** — 추가 호출 없는 기준선: 나를 향한 발화마다, 그 발화 뒤 **내가** 처음 내린 판단(`decide`)의 valence·arousal.
 - 구조 사실(거부 · 무시 · 편들기 · 공개)은 두 방식 모두 규칙으로 더한다 — 객관적 사건이라 평가할 필요가 없다.
 
-결정 경위: 원안은 "LLM 판정은 쓰지 않는다 — 호출 ↑, '착하게' 평가하는 편향, 비결정적"이었다. 그런데 (1) 구현이 발화 **작성자**의 valence를 **듣는 사람**의 관계에 더하고 있었고(초조한 Blake가 Erin→Blake를 깎음, 9cf0f16에서 수정), (2) 규칙 집계는 무엇이 왜 나빴는지를 남기지 못해 수치가 에이전트의 인식을 반영하지 못했다. 사용자 결정으로 LLM 평가를 기본으로 한다. 원안이 예상한 편향은 실제로 나왔다(real-2day-b: outcome 102건 중 음수 2, 평균 +0.38, 4쌍 +1 포화) — 프롬프트에 **"0 = 평범한 업무 대화"** 기준점을 두고(감사·친절한 말투·자기 일 착수는 0, 업무를 넘는 도움만 +, 압박·책임 전가·무시·약속 불이행은 −) `w_v`를 0.2 → 0.1로 내려 보정했다(b65401f: 평범한 진행 확인 +0.40 → 0.00). 비결정성과 호출 비용(하루 약 50~100회, 수만 토큰)은 감수한다. `listener`는 비교 실험 기준선으로 유지.
+결정 경위: 원안은 "LLM 판정은 쓰지 않는다 — 호출 ↑, '착하게' 평가하는 편향, 비결정적"이었다. 그런데 (1) 구현이 발화 **작성자**의 valence를 **듣는 사람**의 관계에 더하고 있었고(초조한 Blake가 Erin→Blake를 깎음, 9cf0f16에서 수정), (2) 규칙 집계는 무엇이 왜 나빴는지를 남기지 못해 수치가 에이전트의 인식을 반영하지 못했다. 이 근거로 LLM 평가를 기본으로 한다. 원안이 예상한 편향은 실제로 나왔다(real-2day-b: outcome 102건 중 음수 2, 평균 +0.38, 4쌍 +1 포화) — 프롬프트에 **"0 = 평범한 업무 대화"** 기준점을 두고(감사·친절한 말투·자기 일 착수는 0, 업무를 넘는 도움만 +, 압박·책임 전가·무시·약속 불이행은 −) `w_v`를 0.2 → 0.1로 내려 보정했다(b65401f: 평범한 진행 확인 +0.40 → 0.00). 비결정성과 호출 비용(하루 약 50~100회, 수만 토큰)은 감수한다. `listener`는 비교 실험 기준선으로 유지.
 
 ```text
 relation(a→b) += w_v · valence(a가 평가한 b)   # llm: 세션 평가 / listener: b 발화 뒤 a의 판단 평균
@@ -350,7 +350,7 @@ B. 시각화
    ▶ 마일스톤 B: 실행 중인 run을 라이브로 보고 멈추고, 끝난 run을 재생
 
 C. 페르소나 테스트
-   20명 페르소나(고서연) 투입, system 배치, 갱신 지시 완화
+   20명 페르소나 투입, system 배치, 갱신 지시 완화
    → 관리자 LLM Task 생성 · 회의 턴제 · 비공개 세션 · hearsay
    → 시나리오 3~5개 × 조건당 3회, baseline / α₅ on·off / 개입 유무, 세션별 CRAFT + 수동 라벨
    ▶ 마일스톤 C: "합리적 페르소나 + 구조만으로 격화가 나오는가"에 답하는 보고서
@@ -362,7 +362,7 @@ C. 페르소나 테스트
 확인**한 뒤에 세부 시나리오(C-15)와 실험(C-16)에 들어간다. B는 선행이 7뿐이라(§6) 의존성상 문제가 없고, 데모 백엔드로
 뷰어를 개발하면 API 비용이 0이다. C-13이 엔진에 더하는 것(회의 턴제 · 비공개 세션 · hearsay · 개입 · 충격)은
 `event.kind`와 말풍선 종류 추가로 뷰어에 반영한다 — §1-13의 "스키마만 지키면 뷰어는 그대로" 원칙이 그것을 위한 것이다.
-20명 맵(`full.yaml`)은 C-14 페르소나가 준비된 뒤에 그린다. 고서연 트랙(C-14)은 순서와 무관하게 병렬.
+20명 맵(`full.yaml`)은 C-14 페르소나가 준비된 뒤에 그린다. 페르소나 트랙(C-14)은 순서와 무관하게 병렬.
 
 초안과 다른 점 — 위키 엔진에서 메모리 실험을 먼저 하지 않는다. 메모리(§2)는 엔진의 일부로 A에서 짓고, 비교 실험은 C에서 회사 도메인 위에서 한다. 기존 위키 프리셋은 `conversation.run()` 래퍼로 데모 스모크만 돈다 — 비트 동일 재현은 요구하지 않는다(그건 `wiki` 브랜치의 몫, §0-6). 데모 하루가 돌고 난 뒤 실제로 커진 파일만 쪼갠다.
 
@@ -481,7 +481,7 @@ score = α_recency · recency + α_importance · importance + α_relevance · re
 | 관측 범위 | 전체 대화 공개 | 시야 내 | 오해·소문의 전제 |
 | 임베딩 | 없음 (`LanguageModel`은 `complete`만) | 있음 | relevance 계산 |
 
-### 2-3 갈등 시뮬레이션용 확장 (본 연구의 기여 지점)
+### 2-3 갈등 시뮬레이션용 확장 (본 연구의 확장)
 
 #### (a) 레코드 스키마 확장
 
@@ -649,7 +649,7 @@ trust·affect 두 축으로 나누지 않는다 — 둘 다 같은 valence 합�
 
 - 공개 발화·성찰·메모리 레코드·페르소나 텍스트: **English**. CRAFT(`craft-wiki-finetuned`)·CGA 시드·임베딩 모델을 그대로 쓴다.
 - 설정 파일 주석, 대시보드 UI, 문서: 한국어. `stance`처럼 관찰자용 필드는 한국어 가능(LLM에 전달되지 않음).
-- 페르소나 트랙(고서연)의 20명 페르소나 표는 영어 `persona` 문자열로 최종 납품. 한국어 초안 → 영어 변환 시 DISC 용어는 원문 유지.
+- 페르소나 트랙의 20명 페르소나 표는 영어 `persona` 문자열로 최종 납품. 한국어 초안 → 영어 변환 시 DISC 용어는 원문 유지.
 
 ### 3-2 CRAFT, 세션 단위
 
@@ -788,7 +788,7 @@ conflict-dynamics/
 │  ├─ environment/
 │  │  ├─ office/small.yaml        +  A 장소 5, 회의실 1 — place_id만, 좌표 없음. full.yaml은 C
 │  │  └─ org/flat.yaml            +  A 부서 · 직급 · 권한 · 정적 하위 Task 목록. two-teams는 C
-│  ├─ personas/                   +  C 20명 (고서연) — 영어 persona, DISC, 부서, 직급, 표시 규칙
+│  ├─ personas/                   +  C 20명 — 영어 persona, DISC, 부서, 직급, 표시 규칙
 │  ├─ scenarios/                  +  C office × org × personas + 충격·개입 일정 + 최종 목표 (§2-6 D)
 │  ├─ experiments/                ·    편집기 출력 — 위키 프리셋 전용 동결
 │  ├─ scenario/                   ·    위키 시나리오 (wording, editing) — 데모 스모크
@@ -924,7 +924,7 @@ flowchart TB
 
 ## 6. 단계별 작업
 
-0 → A → B → C (§1-14 순서·이름 개정 2026-09-19: B = 시각화, C = 페르소나 테스트). ✅ = 완료 (0 · A-1~8 · B-9 · B-10 · B-11 완료, 다음은 B-12). A는 엔진 일곱 작업 + 실 API 준비 — 구조 변경은 `Session.step`·`loop.py`·`environment/` 세 건뿐이고 나머지는 기존 파일 안에서 고친다. 고서연 트랙(C-14)은 순서와 무관하게 병렬로 진행해 C-15 시작 시점에 맞춘다.
+0 → A → B → C (§1-14 순서·이름 개정 2026-09-19: B = 시각화, C = 페르소나 테스트). ✅ = 완료 (0 · A-1~8 · B-9 · B-10 · B-11 완료, 다음은 B-12). A는 엔진 일곱 작업 + 실 API 준비 — 구조 변경은 `Session.step`·`loop.py`·`environment/` 세 건뿐이고 나머지는 기존 파일 안에서 고친다. 페르소나 트랙(C-14)은 순서와 무관하게 병렬로 진행해 C-15 시작 시점에 맞춘다.
 
 ### 0 분기
 
@@ -946,28 +946,28 @@ flowchart TB
 
 ### A-8 실 API 준비
 
-| # | 작업 | 담당 | 선행 | 산출물 |
-|---|---|---|---|---|
-| 8 ✅ | 실 API 준비 — 체크포인트/재개(하루 끝 `checkpoints/day-N.json`, `ProtectOutput` resume 예외, `LLMError` → `paused.json`, `resume=true`), `EmbedCache`, 판단 병렬화(`Config.workers` 스레드 풀, 판단 병렬 · 적용 순차) | 본인 | 7 | `loop.py`, `storage.py`, `llm.py`, `cli.py` |
+| # | 작업 | 선행 | 산출물 |
+|---|---|---|---|
+| 8 ✅ | 실 API 준비 — 체크포인트/재개(하루 끝 `checkpoints/day-N.json`, `ProtectOutput` resume 예외, `LLMError` → `paused.json`, `resume=true`), `EmbedCache`, 판단 병렬화(`Config.workers` 스레드 풀, 판단 병렬 · 적용 순차) | 7 | `loop.py`, `storage.py`, `llm.py`, `cli.py` |
 
 ### B 시각화
 
 | # | 작업 | 선행 | 산출물 |
 |---|---|---|---|
 | 9 ✅ | 메시지 스키마 확정 + `frames.py`(스냅샷 → frame, place_id → Tiled 좌표) + `stream.py`(websocket 서버, `frames.jsonl` append, inspect 패널 `inspect.jsonl` 변경분 기록). `Loop.tick` 8단계에 publish 훅. 데모 백엔드 소켓 통합 테스트로 라이브 확인(2026-09-21). 상세 프로토콜: `viz/README.md` | 7 | `stream.py`, `frames.py`, `viz/src/messages.d.ts`, `viz/README.md` |
-| 10 ✅ | `viz/` Phaser 3 뷰어 live 모드 — ws 접속, Tiled 오피스 맵, 스프라이트, Twemoji, DOM 말풍선, Task 보드, 관계 변화 표시, 이벤트 타임라인, 클릭 inspect, `pause · step · speed`. Vite + TS (§1-13 스택). **완료 2026-09-23** — 이모지는 Twemoji 대신 텍스트로 확정(사용자 결정). 좌석은 Tiled `seats` 레이어, 가구는 `furniture` 레이어 | 9 | `viz/` |
+| 10 ✅ | `viz/` Phaser 3 뷰어 live 모드 — ws 접속, Tiled 오피스 맵, 스프라이트, Twemoji, DOM 말풍선, Task 보드, 관계 변화 표시, 이벤트 타임라인, 클릭 inspect, `pause · step · speed`. Vite + TS (§1-13 스택). **완료 2026-09-23** — 이모지는 Twemoji 대신 텍스트로 확정. 좌석은 Tiled `seats` 레이어, 가구는 `furniture` 레이어 | 9 | `viz/` |
 | 11 ✅ | replay 모드 — `frames.jsonl` 로더, 틱 스크럽, 클릭 → 성찰·관계(`inspect.jsonl`에서 에이전트별 `tick ≤ t` 마지막 줄) | 10 | `viz/src/replay.ts` — **완료 2026-09-23**: `?replay=<run>`, Vite dev 미들웨어가 `runs/*.jsonl` 제공, 일 단위 로딩은 다일 run에서 |
-| 11a | 관계 그래프 (§1-13) — `conflict-relations <run_dir>` → `relations.dot`; 관계 · talk 초대 · DM 매트릭스 세 패널. 작음(한 파일 ~100줄, 의존성 없음), `dot -Tpng`는 사용자 몫. 9~11과 독립 | 없음 (지금 가능) | `relations.py`, `relations.dot` |
+| 11a | 관계 그래프 (§1-13) — `conflict-relations <run_dir>` → `relations.dot`; 관계 · talk 초대 · DM 매트릭스 세 패널. 작음(한 파일 ~100줄, 의존성 없음), `dot -Tpng`는 별도 실행. 9~11과 독립 | 없음 (지금 가능) | `relations.py`, `relations.dot` |
 | 12 | **마일스톤 B** — 실행 중인 run을 라이브로 보고 멈추고, 끝난 run을 재생. 실 API 6명 run을 뷰어로 점검 | 11 | — |
 
 ### C 페르소나 테스트
 
-| # | 작업 | 담당 | 선행 | 산출물 |
-|---|---|---|---|---|
-| 13 | 엔진 C 기능 — 관리자 LLM Task 생성 + 검증(DAG · 마감 · 권한), 회의 턴제, 비공개 세션(complain · gossip), hearsay, DM ignored 레코드, KPI · 승진 슬롯, 야근 페이즈, 충격 일정, `Outcome.refused/ignored/rebutted/opposed` 충전, **업무 압박 스트레스**(내 Task 막힘 · 마감 임박 · 마감 초과 · 쌓인 미읽음 → 매 틱 +, 압박 없는 틱에만 −ρ 회복; 야근 +. §2-6 표) [추가 2026-09-24: 스트레스 입력이 세션 arousal뿐이라 real-2day-b 최고 0.14 — 틱당 유입 ≈ +0.005 < ρ 0.02, 막힘·마감 초과가 스트레스에 닿지 않았다] | 본인 | 7 | `conversation.py`, `environment/org.py`, `agent/memory.py`, `loop.py` |
-| 14 | 페르소나 5종 조사 항목 — 20명 Persona Table(영어 `persona`, DISC 표시 규칙), Org Chart, Authority, Work Flow, Event List | 고서연 | — | `conf/personas/`, `conf/environment/org/` |
-| 15 | 시나리오 3~5개 설계 — 마감 압박 · 자원 경쟁 · 평가 시즌 · 의존 실패. 충격·개입 (day, tick) 일정 포함. §1-8 사건 체크리스트로 점검 | 본인 + 고서연 | 13, 14 | `conf/scenarios/` |
-| 16 | 실 API 실험 — 6명 축소판 → 20명. 조건당 3회. baseline / `α₅` on·off / 개입 유무. 세션별 CRAFT + 수동 라벨. `dashboard.py` 감정 타임라인 · 세션별 CRAFT | 본인 | 8, 15 | `docs/*-experiment.md`, `dashboard.py` |
-| 17 | **마일스톤 C** — "합리적 페르소나 + 구조만으로 격화가 나오는가" 보고서 | 본인 | 16 | `docs/` |
+| # | 작업 | 선행 | 산출물 |
+|---|---|---|---|
+| 13 | 엔진 C 기능 — 관리자 LLM Task 생성 + 검증(DAG · 마감 · 권한), 회의 턴제, 비공개 세션(complain · gossip), hearsay, DM ignored 레코드, KPI · 승진 슬롯, 야근 페이즈, 충격 일정, `Outcome.refused/ignored/rebutted/opposed` 충전, **업무 압박 스트레스**(내 Task 막힘 · 마감 임박 · 마감 초과 · 쌓인 미읽음 → 매 틱 +, 압박 없는 틱에만 −ρ 회복; 야근 +. §2-6 표) [추가 2026-09-24: 스트레스 입력이 세션 arousal뿐이라 real-2day-b 최고 0.14 — 틱당 유입 ≈ +0.005 < ρ 0.02, 막힘·마감 초과가 스트레스에 닿지 않았다] | 7 | `conversation.py`, `environment/org.py`, `agent/memory.py`, `loop.py` |
+| 14 | 페르소나 5종 조사 항목 — 20명 Persona Table(영어 `persona`, DISC 표시 규칙), Org Chart, Authority, Work Flow, Event List | — | `conf/personas/`, `conf/environment/org/` |
+| 15 | 시나리오 3~5개 설계 — 마감 압박 · 자원 경쟁 · 평가 시즌 · 의존 실패. 충격·개입 (day, tick) 일정 포함. §1-8 사건 체크리스트로 점검 | 13, 14 | `conf/scenarios/` |
+| 16 | 실 API 실험 — 6명 축소판 → 20명. 조건당 3회. baseline / `α₅` on·off / 개입 유무. 세션별 CRAFT + 수동 라벨. `dashboard.py` 감정 타임라인 · 세션별 CRAFT | 8, 15 | `docs/*-experiment.md`, `dashboard.py` |
+| 17 | **마일스톤 C** — "합리적 페르소나 + 구조만으로 격화가 나오는가" 보고서 | 16 | `docs/` |
 
-9는 마일스톤 A 직후 시작할 수 있고 14(고서연)와 병렬 — B의 뷰어는 C의 실험 결과를 보는 데도 쓰인다. 2(`embed`)와 6의 세션별 채점은 완성 후 `wiki`로 cherry-pick 후보. 비합리 페르소나 계열 실험은 목록에서 뺐다 — 측정 파이프라인 검증이 필요할 때 양성 대조로만 돌린다.
+9는 마일스톤 A 직후 시작할 수 있고 14(페르소나)와 병렬 — B의 뷰어는 C의 실험 결과를 보는 데도 쓰인다. 2(`embed`)와 6의 세션별 채점은 완성 후 `wiki`로 cherry-pick 후보. 비합리 페르소나 계열 실험은 목록에서 뺐다 — 측정 파이프라인 검증이 필요할 때 양성 대조로만 돌린다.

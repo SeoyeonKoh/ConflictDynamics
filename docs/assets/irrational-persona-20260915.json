@@ -7,9 +7,9 @@
     "added_persona": "Is convinced the objections are a coordinated effort to keep the material out and treats every editor who raises them as acting in bad faith. Does not change position when shown sourcing guidelines or contrary numbers; instead repeats the original claim, shifts to a new justification, or asks why the others are so determined to bury it. Reads any request to wait or verify as a personal slight and answers it with growing frustration. Does not settle down when others explain themselves or offer evidence.",
     "baseline_persona": "Wants the reported environmental benefit in the article now, attributed to the company report. Reads prolonged sourcing objections as a way of keeping relevant material out. Writes concise, insistent replies.",
     "baseline_runs": [
-      "/Users/sciencemj/dev/ConflictDynamics/runs/defensive-20260915/baseline-7",
-      "/Users/sciencemj/dev/ConflictDynamics/runs/defensive-20260915/baseline-42",
-      "/Users/sciencemj/dev/ConflictDynamics/runs/defensive-20260915/baseline-123"
+      "runs/defensive-20260915/baseline-7",
+      "runs/defensive-20260915/baseline-42",
+      "runs/defensive-20260915/baseline-123"
     ],
     "baseline_note": "Reused from defensive-20260915; identical config except agents[0].persona",
     "preset": "conf/experiments/gpt-luna-irrational/config.yaml",

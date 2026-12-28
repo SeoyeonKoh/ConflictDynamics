@@ -1,7 +1,7 @@
 # ruff: noqa: E501
 """v26 batches: C0/T1/T2/T3 x replicates from the C0 tick-64 checkpoint, detached and bounded.
 
-Approved by the user on 2026-12-28: 100M tokens in total for the project, at most $10 for this
+Approved on 2026-12-28: 100M tokens in total for the project, at most $10 for this
 work, Flex first; after an hour without Flex capacity standard processing, back to Flex as soon as
 it answers. Source data in the main research copy is only read.
 """

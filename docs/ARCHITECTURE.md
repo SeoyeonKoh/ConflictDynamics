@@ -96,7 +96,7 @@ existing.
 
 Latest completed research: v23 (four20-tick arms) and v24 (new T1/T2/T3 for16 ticks,
 a historical C0 prefix,12-tick primary endpoint) have finished. Read
-`docs/research/HANDOFF_CONFLICTDYNAMICS.md` and `docs/research/HANDOFF_READING_GUIDE.md` first.
+`docs/research/research_reading_guide.md` first.
 Actual work/deadline changes, resistance and managerial reversal were observed;
 intervention superiority and post-work psychological causality remain unproven.
 The opt-in follow-up below was free-tested only and was not applied to those runs.
@@ -111,7 +111,7 @@ plan when the slots planned to finish a task ran out and work is left; `level_se
 label_deadlines=True)` marks each due date as recorded, proposed or implemented. Both are
 free-checked only: `docs/research/v24_followup_deadline_and_replan.md`. Real v22 ran before these repairs; free replay/tests are not
 post-repair LLM behavior. The separate appraisal-factor probe remains blocked pending
-explicit approval; see its frozen protocol and the handoff for budget/authorization state.
+explicit approval; see its frozen protocol for budget/authorization state.
 
 
 **Recent (2026-11-17 to 11-20): cost, batches, prompts, results, viewer.** The rules for running

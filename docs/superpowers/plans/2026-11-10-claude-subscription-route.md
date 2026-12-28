@@ -22,7 +22,7 @@
 - 한도에 닿으면 기다리지 않고 `LLMError`로 멈춘다.
 - 검증 명령: `uv run --all-extras pytest`, `uv run ruff check .`, `viz/`에서 `npx tsc --noEmit`.
 - 커밋 메시지는 영어 conventional 형식(`feat(llm): …`)이고 AI 표기 트레일러를 붙이지 않는다(저장소 규칙).
-- 실제 구독을 쓰는 단계(Task 0, Task 9)는 사용자의 구독 한도를 쓴다. 시작 전에 사용자에게 알린다.
+- 실제 구독을 쓰는 단계(Task 0, Task 9)는 사용자의 구독 한도를 쓴다. 시작 전에 사용량을 확인한다.
 
 ## Review Focus
 
@@ -59,7 +59,7 @@
 **Interfaces:**
 - Produces: 아래 S1~S10의 답. 뒤 Task들이 "S번호 기본값"으로 적은 결정을 이 답으로 확정하거나 고친다.
 
-- [ ] **Step 1: 사용자에게 알린다** — 구독으로 짧은 호출 수십 번을 보낸다는 것, 필요한 준비(`claude` 로그인, `pip install claude-agent-sdk`).
+- [ ] **Step 1: 사용량 확인** — 구독으로 짧은 호출 수십 번을 보낸다는 것, 필요한 준비(`claude` 로그인, `pip install claude-agent-sdk`).
 - [ ] **Step 2: 스크립트로 S1~S10을 잰다**
 
 | # | 확인할 것 | 이 계획의 기본값 |
@@ -76,7 +76,7 @@
 | S10 | 40만 자 입력을 `prompt`로 넘길 수 있는가 | 가능 |
 
 - [ ] **Step 3: `spike-results.md`에 답과 측정값을 적고, 스펙 §4.2 · §9와 이 계획의 해당 값을 고친다**
-- [ ] **Step 4: 사용자에게 보고하고 확인을 받는다** — S4의 예상 시간, 기본값과 달라진 항목. S4가 "10명 · 하루에 여러 시간"이면 여기서 멈추고 방향을 다시 정한다(스펙 §9).
+- [ ] **Step 4: 결과를 확인한다** — S4의 예상 시간, 기본값과 달라진 항목. S4가 "10명 · 하루에 여러 시간"이면 여기서 멈추고 방향을 다시 정한다(스펙 §9).
 - [ ] **Step 5: Commit** — `docs: claude sdk spike results`
 
 ---
@@ -534,7 +534,7 @@ export function confirmPaid(paid: boolean, estimate: string, cap: number | null,
 - Modify: `AGENT.md`(명령 · provider 설명), `README.md`(설치 extra, 범위 한 줄), 스펙 §8 · §9
 - Create: `docs/superpowers/specs/2026-11-10-claude-subscription-route/live-check.md`
 
-- [ ] **Step 1: 사용자에게 알린다** — 구독 한도를 쓰는 실제 실행이다.
+- [ ] **Step 1: 사용량 확인** — 구독 한도를 쓰는 실제 실행이다.
 - [ ] **Step 2: 확인한다** (결과를 `live-check.md`에 적는다)
   - `ANTHROPIC_API_KEY`를 셸에 넣은 채로 Claude + 로컬 임베딩 실행을 시작한다 → 매니페스트 `llm.auth`가 구독이고, Anthropic Console 사용량에 호출이 없다. (Review Focus 1)
   - 가장 작은 시나리오를 하루 돌린다 → 완료, 걸린 시간, 호출 수, `usage.json`.

@@ -1,6 +1,6 @@
 # ruff: noqa: E501
 """Finish the approved v25 batch in a copy. Same frozen code, prompts, state and 4M-token/$1 caps;
-only the wall limit and the Flex waiting rule change, as approved by the user on 2026-12-28."""
+only the wall limit and the Flex waiting rule change, as approved on 2026-12-28."""
 
 import contextlib
 import json

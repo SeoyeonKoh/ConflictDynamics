@@ -4,7 +4,7 @@
 
 **RUN, NOT COMPLETED - token-budget safety stop**
 
-The user approved a limited real-API pilot on 2026-10-01. Model access to `gpt-6-luna` succeeded.
+A limited real-API pilot was approved on 2026-10-01. Model access to `gpt-6-luna` succeeded.
 Runtime speakers use `HDS-###` identifiers and English goals/personas; Korean display names remain
 documentation metadata and do not enter the generation or CRAFT corpus path.
 
