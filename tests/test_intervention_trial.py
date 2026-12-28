@@ -188,6 +188,7 @@ def test_t3_assignment_mutates_real_task_state(tmp_path):
 
 
 def test_cluster_analysis_five_blocks_and_fifteen_pairs(tmp_path):
+    pytest.importorskip("matplotlib")
     for state in range(1, 6):
         for repeat in range(1, 4):
             for arm in ("C0", "T1"):

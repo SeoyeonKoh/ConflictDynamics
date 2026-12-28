@@ -22,6 +22,11 @@ def runner(monkeypatch):
     return importlib.import_module("run_v25_interventions")
 
 
+def needs_v24_records(runner):
+    if not (runner.STUDY / "resolved_config.json").exists():
+        pytest.skip("needs the unpublished v24 run records in runs/")
+
+
 def mock_raw(folder, seen):
     def handle(request):
         seen.append(json.loads(request.content))
@@ -89,6 +94,7 @@ def test_wire_deadline_http_ceiling_and_no_standard_fallback(runner, monkeypatch
 
 
 def test_prepare_identical_clones_and_reject_tampering(runner, tmp_path):
+    needs_v24_records(runner)
     root = tmp_path / "trial"
     runner.prepare(root)
     assert json.loads((root / "LAUNCH_GATE.json").read_text())["passed"]
@@ -105,6 +111,7 @@ def test_mock_worker_continues_independent_arms_and_automatically_reports(
 ):
     import audit_actionable_candidates as audit
 
+    needs_v24_records(runner)
     root = tmp_path / "trial"
     runner.prepare(root)
     (root / "LAUNCH_INTENT.json").write_text(json.dumps(dict(deadline_unix=time.time() + 60)))

@@ -518,6 +518,8 @@ def test_offline_validation_uses_independent_state_and_correct_source_digest(tmp
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
     import validate_intervention_redesign as validation
 
+    if not (validation.SOURCE / "FINAL.json").exists():
+        pytest.skip("needs the unpublished v23 run records in runs/")
     state = json.loads((validation.SOURCE / "FINAL.json").read_text())
     expected = digest(deepcopy(state))
     output = tmp_path / "validation"

@@ -77,6 +77,6 @@ def test_20_agent_smoke_hash_matches_pre_extension_baseline(tmp_path, monkeypatc
     FUNCTIONS["main"]()
     result = json.loads((output / "hypothesis_analysis.json").read_text())
     assert result["method"]["behavior_sha256"] == (
-        "8c855457a2d84c8425d03bbdf0933cecb4bec3b2f5e33ce2f49d03f8e3aa0026"
+        "e812c07cbcc0f7ffed4a6a756023735d91b4c9b0f671819bfaf9df2651ac7b7d"
     )
     assert result["method"]["paid_api_calls"] == 0

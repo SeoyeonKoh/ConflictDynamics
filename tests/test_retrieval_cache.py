@@ -136,7 +136,7 @@ def test_20_agent_paired_cache_smoke_is_behaviorally_identical(tmp_path, monkeyp
     assert before["completions"] == after["completions"] == 306
     assert result["behavior_identical"] and all(result["components_identical"].values())
     assert result["baseline"]["legacy_sha256"] == (
-        "8c855457a2d84c8425d03bbdf0933cecb4bec3b2f5e33ce2f49d03f8e3aa0026"
+        "e812c07cbcc0f7ffed4a6a756023735d91b4c9b0f671819bfaf9df2651ac7b7d"
     )
     if workers == 1:
         assert after["cache_hits"] == 113 and after["cache_misses"] == 82

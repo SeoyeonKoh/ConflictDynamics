@@ -336,7 +336,8 @@ def tmp_conf(tmp_path, monkeypatch):
     import conflict_sim.company_runtime as runtime
 
     conf = tmp_path / "conf"
-    shutil.copytree(company.CONF_DIR, conf)
+    # scenarios a user has already generated in conf/ are not part of the test
+    shutil.copytree(company.CONF_DIR, conf, ignore=shutil.ignore_patterns("gen_*"))
     monkeypatch.setattr(company, "CONF_DIR", conf)
     monkeypatch.setattr(runtime, "CONF_DIR", conf)
     monkeypatch.setattr("conflict_sim.runs._CATALOG", {})

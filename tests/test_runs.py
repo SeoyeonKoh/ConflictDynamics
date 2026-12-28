@@ -90,7 +90,7 @@ def test_generated_scenarios_appear_in_the_catalog(tmp_path, monkeypatch):
     import conflict_sim.company_runtime as runtime
 
     conf = tmp_path / "conf"
-    shutil.copytree(company.CONF_DIR, conf)
+    shutil.copytree(company.CONF_DIR, conf, ignore=shutil.ignore_patterns("gen_*"))
     monkeypatch.setattr(company, "CONF_DIR", conf)
     monkeypatch.setattr(runtime, "CONF_DIR", conf)
     monkeypatch.setattr("conflict_sim.runs._CATALOG", {})

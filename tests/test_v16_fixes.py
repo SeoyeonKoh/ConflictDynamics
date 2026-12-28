@@ -268,6 +268,7 @@ def test_v16_full_demo_has_choice_work_without_fixed_speech_or_hostility(tmp_pat
 
 
 def test_public_craft_observer_excludes_private_agendas_and_orders_time(tmp_path, monkeypatch):
+    pytest.importorskip("convokit")
     from conflict_sim import score
 
     corpus = tmp_path / "corpus"
