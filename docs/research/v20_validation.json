@@ -1,0 +1,61 @@
+{
+  "suite": "14 affected regression test modules including v16-v20, loop, storage, conversation, budgets and interventions",
+  "tests": 305,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 81.44,
+  "historical_source_hashes_verified": 35,
+  "source_replay": {
+    "old_assessments": 1411,
+    "new_assessments": 1403,
+    "agenda_only_assessments_removed": 8,
+    "real_speech_assessments_changed": 0,
+    "unreplayable": 0
+  },
+  "engine_smoke": {
+    "backend": "fixture/demo",
+    "versions": [
+      "v19",
+      "v20"
+    ],
+    "seeds": [
+      1400,
+      1401
+    ],
+    "runs": 4,
+    "ticks_each": 96,
+    "behavioral_effect_claim": false
+  },
+  "new_paid_calls": 0,
+  "known_limitations": [
+    "No new LLM behavioral experiment",
+    "No human semantic calibration",
+    "Evidence identity does not guarantee reason semantics"
+  ],
+  "initial_new_test_failures": {
+    "fixture_input": 5,
+    "checkpoint_dict_alias": 1,
+    "resolved": true
+  },
+  "lint": "All checks passed",
+  "diff_check": "passed",
+  "final_local_decision_observation_check": {
+    "tests": 1,
+    "passed": 1
+  },
+  "final_saved_replay_reproduced": true,
+  "code_sha256": {
+    "src/conflict_sim/agent/grounding.py": "c0aa7c10bccf22c2db80a57da398ca48cbc5ad9bee89c15f4d1f0e7e8dd628e4",
+    "src/conflict_sim/agent/agent.py": "42b6c77fae9eab904a1b64c4cdd5547e8109eff0a3404589a8205544369502a6",
+    "src/conflict_sim/agent/human.py": "f28fc20d3d27d1f78e9777c896eea9ab34d398b77a3e2b60779db6b6c34a63b4",
+    "src/conflict_sim/agent/workflow.py": "e4e8bc3764268b56e710597f8af605950471fa736e9fdd5b162600df91335da0",
+    "src/conflict_sim/loop.py": "e1578dda23ad729ce1a251445e0adea9591ca49e68ec281d295f171fbf223b96",
+    "src/conflict_sim/local_decisions.py": "9ee293293ad78660b0b2a2f5122b81d80145d357fa424ffcb86b80617ee0cb55",
+    "src/conflict_sim/models.py": "e21b4d80e9b77894f61742005094bce4cc0de0f5970469a602b6fa323ebccef6",
+    "src/conflict_sim/storage.py": "c14e82ddd5dc677b8078ff453a88d8f07ef10e77bdce765b191b98f61dbc3a71",
+    "scripts/analyze_causal_logs.py": "e8754f365cabaaa372f10dee199dbbd37af28fe865aed01ce3237737b86e3080",
+    "scripts/replay_source_audit.py": "c75b2dd0ff7d315a110ab12fa4706ffcb4e1d0f474a6be422d2d92549c3c473e",
+    "scripts/run_adaptive_baseline.py": "9b0e687ee28042de1c3333056c72f660ff90dadab40d4957cb055bf822e77f43",
+    "tests/test_v20_grounding.py": "34befb1524d8a72ebe82ddc0d5e874081c34ce24ad8c2076d1baf8804724654d"
+  }
+}

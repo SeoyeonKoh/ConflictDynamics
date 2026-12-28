@@ -1,0 +1,128 @@
+{
+ "version": "본 실행",
+ "frozen_at": "2026-12-28T03:16:12+09:00",
+ "intervention_commit": "67d7e64552d455e2b01a6f0b66cd5c6823178896",
+ "intervention_sha256": "1cc8aeea62c5ef7197f3ba23d2a2e751ac3826863a3860006be28685b4d78ade",
+ "question": "같은 해결안을 관리자가 권고할 때(T2)와 직접 정할 때(T3), 두 리드가 관리자를 대하는 관계가 달라지는가",
+ "unit": "실행 1회. 회차마다 64~67틱을 한 번만 돌려 네 조건이 정확히 같은 68틱 상태에서 갈라진다",
+ "n_per_arm": 6,
+ "n_reason": "탐색 실행의 T3-T2 차이는 표준편차의 약 2~4배였다. 2.0배로 낮춰 잡으면 조건당 6회에서 검정력 80%(양측 .05, 순열검정). 토큰 상한 1억에서 가능한 최대 횟수이기도 하다. 2.0배보다 작은 차이는 놓칠 수 있다",
+ "window": "68~94틱(개입 회의 시작부터 사흘째 끝 무렵)",
+ "exclusion": "API나 프로그램의 기술 실패만 제외하고 같은 조건으로 다시 돌린다. 결과의 방향이나 합의 여부로 제외하지 않는다. 앞선 1차, 2차, 문구 시험은 확증 분석에 넣지 않는다",
+ "test": "양측 순열검정, 주 분석 .05. 보조 분석은 전체를 한 묶음으로 Holm 보정",
+ "outcomes": {
+  "primary": {
+   "role": "primary",
+   "label": "관리자에 대한 관계 변화(두 리드 평균)",
+   "columns": [
+    "manager_relation"
+   ],
+   "contrasts": [
+    [
+     "T2",
+     "T3"
+    ]
+   ]
+  },
+  "manager_other": {
+   "role": "secondary",
+   "label": "관리자에 대한 관계 변화: 나머지 비교",
+   "columns": [
+    "manager_relation"
+   ],
+   "contrasts": [
+    [
+     "C0",
+     "T1"
+    ],
+    [
+     "C0",
+     "T2"
+    ],
+    [
+     "C0",
+     "T3"
+    ],
+    [
+     "T1",
+     "T2"
+    ],
+    [
+     "T1",
+     "T3"
+    ]
+   ]
+  },
+  "lead_relation": {
+   "role": "secondary",
+   "label": "두 리드 사이의 관계 변화",
+   "columns": [
+    "lead_relation"
+   ],
+   "contrasts": [
+    [
+     "T2",
+     "T3"
+    ]
+   ]
+  },
+  "burden": {
+   "role": "secondary",
+   "label": "'내 부담이 공정하다' 응답 변화(3명 평균)",
+   "columns": [
+    "change94_002_burden_fair",
+    "change94_005_burden_fair",
+    "change94_006_burden_fair"
+   ],
+   "contrasts": [
+    [
+     "T2",
+     "T3"
+    ]
+   ]
+  },
+  "trust": {
+   "role": "secondary",
+   "label": "'관리자에게 또 맡기겠다' 응답 변화(3명 평균)",
+   "columns": [
+    "change94_002_trust_manager",
+    "change94_005_trust_manager",
+    "change94_006_trust_manager"
+   ],
+   "contrasts": [
+    [
+     "T2",
+     "T3"
+    ]
+   ]
+  },
+  "frustrated": {
+   "role": "secondary",
+   "label": "'답답하다' 응답 변화(3명 평균)",
+   "columns": [
+    "change94_002_frustrated",
+    "change94_005_frustrated",
+    "change94_006_frustrated"
+   ],
+   "contrasts": [
+    [
+     "T2",
+     "T3"
+    ]
+   ]
+  },
+  "started": {
+   "role": "secondary",
+   "label": "검증 준비에 실제로 쓴 틱",
+   "columns": [
+    "target_work"
+   ],
+   "contrasts": [
+    [
+     "T2",
+     "T3"
+    ]
+   ]
+  }
+ }
+}

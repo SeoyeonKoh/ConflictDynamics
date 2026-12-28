@@ -5,6 +5,7 @@ creates or ends sessions, and the only writer of events and memory rows — it s
 `TickWriter` once per tick and keeps nothing but the conversations themselves.
 """
 
+import json
 import random
 from collections import Counter
 from collections.abc import Callable
@@ -28,6 +29,7 @@ from .llm import LanguageModel
 from .models import (
     LUNCH_TICKS,
     Action,
+    AllocationOption,
     Config,
     Event,
     MemoryRecord,
@@ -107,6 +109,7 @@ class Loop:
     outstanding: dict[tuple[str, str], int] = field(default_factory=dict)  # (from, to) → tick
     rejected: dict[str, Rejected] = field(default_factory=dict)
     tick_now: int = 0
+    calendar_reviewed: dict[str, int] = field(default_factory=dict)
     before_tick: Callable[[], None] | None = None
     on_tick: Callable | None = None  # (loop, events, retrievals), on the engine thread
     _events: list[Event] = field(default_factory=list, init=False)  # this tick's, until flushed
@@ -114,6 +117,7 @@ class Loop:
     meeting_notes: dict[str, list[str]] = field(default_factory=dict, init=False)  # last meeting
     scheduled_end: dict[str, int] = field(default_factory=dict)
     requests: dict[str, dict] = field(default_factory=dict)
+    local_choices: dict[str, dict] = field(default_factory=dict)
 
     def __post_init__(self):
         self.by_name = {agent.name: agent for agent in self.agents}
@@ -133,7 +137,7 @@ class Loop:
         first = [copy_context().run(jobs[0])] if warm and len(jobs) > 1 else []
         return first + [
             future.result()
-            for future in [self.pool.submit(copy_context().run, job) for job in jobs[len(first):]]
+            for future in [self.pool.submit(copy_context().run, job) for job in jobs[len(first) :]]
         ]
 
     def agent(self, name: str) -> Agent:
@@ -143,7 +147,11 @@ class Loop:
 
     @property
     def last_tick(self) -> int:
-        return self.cfg.max_days * self.day_span - 1
+        return (
+            self.cfg.end_tick_exclusive
+            if self.cfg.end_tick_exclusive is not None
+            else self.cfg.max_days * self.day_span
+        ) - 1
 
     @property
     def day_span(self) -> int:
@@ -187,6 +195,10 @@ class Loop:
         for task_id, change in self.env.advance(tick):
             self._log(tick, "task", actor=task_id, payload={"change": change})
             self._notice(task_id, change, tick)
+        if self.cfg.local_decisions_enabled:
+            from .local_decisions import decide_local_work
+
+            decide_local_work(self, tick)
         self._record_ignored(tick)
         if phase == "arrival":
             if not self.cfg.weekly_operations:
@@ -277,6 +289,10 @@ class Loop:
                     )
         if day_end:  # leaving work: each looks back on the day (one call each, in parallel)
             self._judge([lambda a=a: a.end_day(tick, views[a.name]) for a in self.agents])
+        if self.cfg.experience_protocol:
+            from .nightly_design import record_experience
+
+            record_experience(self)
         self._embed()  # after reflections, so every record is written with its vector
         events = list(self._events)
         retrievals = self._flush()
@@ -360,7 +376,7 @@ class Loop:
             ],
         }
 
-    def checkpoint(self) -> dict:
+    def checkpoint(self, *, include_live: bool = False) -> dict:
         """Everything needed to continue from the next tick; taken at a day end, so no session is
         live. Memory records and vectors are already in `memory.sqlite`."""
         return {
@@ -372,19 +388,54 @@ class Loop:
                 sid: [u.model_dump() for u in t.utterances] for sid, t in self.threads.items()
             },
             "sessions": self.sessions,
-            "live": {},
-            "busy": {},
+            "live": {
+                sid: {
+                    "kind": s.kind,
+                    "participants": [[p.agent.name, p.last_seen] for p in s.participants],
+                    "instructions": {
+                        "decide": s.instructions.decide,
+                        "speak": s.instructions.speak,
+                    },
+                    "rule": s.rule,
+                    "turns_per_tick": s.turns_per_tick,
+                    "max_utterances": s.max_utterances,
+                    "decisions": s.decisions,
+                    "ticks": s.ticks,
+                    "finished": s.finished,
+                    "keep_open": s.keep_open,
+                    "public_override": s.public_override,
+                    "turn_cursor": s.turn_cursor,
+                    "seed_count": s.seed_count,
+                    "facilitation_stages": list(s.facilitation_stages),
+                }
+                for sid, s in self.live.items()
+            }
+            if include_live
+            else {},
+            "busy": dict(self.busy) if include_live else {},
+            "meeting_notes": dict(self.meeting_notes),
+            **(
+                {"calendar_reviewed": dict(self.calendar_reviewed)}
+                if self.calendar_reviewed
+                else {}
+            ),
             "inbox": {n: [m.model_dump() for m in ms] for n, ms in self.inbox.items()},
             "outbox": {n: [m.model_dump() for m in ms] for n, ms in self.outbox.items()},
             "outstanding": [[a, b, t] for (a, b), t in self.outstanding.items()],
             "rejected": {n: r.model_dump() for n, r in self.rejected.items()},
             "scheduled_end": dict(self.scheduled_end),
             **({"requests": self.requests} if self.cfg.weekly_operations else {}),
+            **(
+                {"local_choices": dict(self.local_choices)}
+                if self.cfg.local_decisions_enabled
+                else {}
+            ),
         }
 
     def restore(self, data: dict, memory: dict[str, tuple[list[MemoryRecord], dict]]) -> None:
         """Continue from a checkpoint; `memory` is `storage.read_memory`'s per-agent records."""
         self.tick_now = data["tick"]
+        self.calendar_reviewed = dict(data.get("calendar_reviewed", {}))
         self.rng.setstate(_rng_state_from(data["rng"]))
         self.env.restore(data["env"])
         for agent in self.agents:
@@ -403,6 +454,27 @@ class Loop:
         self.rejected = {n: Rejected.model_validate(r) for n, r in data["rejected"].items()}
         self.scheduled_end = dict(data.get("scheduled_end", {}))
         self.requests = dict(data.get("requests", {}))
+        self.local_choices = dict(data.get("local_choices", {}))
+        self.meeting_notes = dict(data.get("meeting_notes", {}))
+        self.live = {}
+        self.busy = dict(data.get("busy", {}))
+        from .conversation import Instructions
+
+        for sid, saved in data.get("live", {}).items():
+            row = dict(saved)
+            participants = [Participant(self.agent(n), seen) for n, seen in row.pop("participants")]
+            seed_count = row.pop("seed_count")
+            row["instructions"] = Instructions(**row["instructions"])
+            session = Session(
+                id=sid,
+                participants=participants,
+                thread=self.threads[sid],
+                rng=self.rng,
+                pool=self.pool,
+                **row,
+            )
+            session.seed_count = seed_count
+            self.live[sid] = session
 
     def close(self) -> None:
         """Stop the judgement threads; in-flight jobs are abandoned, queued ones cancelled."""
@@ -415,6 +487,62 @@ class Loop:
         self, agent: Agent, tick: int, day: int, phase: Phase, with_inbox: bool = True
     ) -> View:
         env = self.env.env_view(agent.name)
+        allocation_options = []
+        if self.cfg.received_allocation_actions:
+            for r in agent._task_receipts.values():
+                tid = r.get("task")
+                observed_at = r.get("status_as_of_tick", r.get("tick"))
+                task = self.env.org.tasks.get(tid)
+                if (
+                    task is not None
+                    and observed_at is not None
+                    and observed_at <= tick
+                    and not r.get("completed")
+                    and r.get("lifecycle") not in ("done", "review")
+                    and self.env.org.can(agent.name, "assign", task.spec.authority_scope)
+                ):
+                    allocation_options.append(
+                        AllocationOption(
+                            task=tid,
+                            observed_owner=r.get("owner"),
+                            as_of_tick=observed_at,
+                            observed_lifecycle=r.get("lifecycle", "unknown"),
+                        )
+                    )
+            for pid, p in agent._allocation_proposals.items():
+                task = self.env.org.tasks.get(p["task"])
+                if (
+                    not p.get("resolution")
+                    and task is not None
+                    and self.env.org.can(agent.name, "assign", task.spec.authority_scope)
+                ):
+                    allocation_options = [o for o in allocation_options if o.task != p["task"]]
+                    allocation_options.append(
+                        AllocationOption(
+                            task=p["task"],
+                            observed_owner=p["observed_owner"],
+                            as_of_tick=p["tick"],
+                            observed_lifecycle=p["observed_lifecycle"],
+                            proposal_id=pid,
+                            proposed_owner=p["proposed_owner"],
+                        )
+                    )
+        proposable_tasks = []
+        if self.cfg.received_allocation_actions:
+            proposable_tasks = [
+                t.id
+                for t in env.tasks
+                if t.role in ("owner", "contributor", "helper")
+                and t.lifecycle not in ("done", "review")
+            ]
+            proposable_tasks += [
+                r["task"]
+                for r in agent._task_receipts.values()
+                if r.get("owner")
+                and self.env.org.manager.get(r["owner"]) == agent.name
+                and not r.get("completed")
+                and r.get("lifecycle") not in ("done", "review")
+            ]
         # Shown once, the tick the silence reaches `no_reply_ticks`, like the demo's blocked rule.
         unanswered = [
             Unanswered(to=to, since_tick=since)
@@ -431,6 +559,8 @@ class Loop:
             places=env.places,
             present={other: self.agent(other).state.expression for other in env.present},
             tasks=list(env.tasks),
+            allocation_options=allocation_options,
+            proposable_tasks=list(dict.fromkeys(proposable_tasks)),
             blocked=list(env.blocked),
             help_wanted=list(env.help_wanted),
             workable=list(env.workable),
@@ -438,7 +568,7 @@ class Loop:
             # Only someone with work to hand out gets the transcript (it is long).
             last_meeting=(
                 self.meeting_notes.get(agent.name, [])
-                if any(t.role == "assigner" for t in env.tasks)
+                if any(t.role == "assigner" for t in env.tasks) or allocation_options
                 else []
             ),
             resources=env.resources,
@@ -461,6 +591,16 @@ class Loop:
             refused_agent = task.request or (task.owner if task.lifecycle == "review" else None)
             if task.request is None and task.lifecycle == "review":
                 returned = (task.id, action.text)
+        previous_workers = set()
+        previous_owner = None
+        if (
+            self.cfg.received_allocation_actions
+            and action.kind == "assign"
+            and action.task in self.env.org.tasks
+        ):
+            before = self.env.org.tasks[action.task]
+            previous_workers = set(before.workers)
+            previous_owner = before.owner
         rate = agent.work_rate()
         if action.kind == "work" and name in self.busy:  # spoken to while at it
             rate *= self.cfg.interrupted_work_rate
@@ -478,6 +618,66 @@ class Loop:
             self._notice(task_id, change, tick)
             if change in ("review", "done"):
                 self._to_summarize.append(task_id)
+        if self.cfg.received_allocation_actions and action.kind == "propose_allocation":
+            task = self.env.org.tasks[action.task]
+            pid = f"allocation-proposal:{tick}:{name}:{task.id}"
+            proposal = {
+                "id": pid,
+                "by": name,
+                "tick": tick,
+                "task": task.id,
+                "observed_owner": task.owner,
+                "observed_lifecycle": task.lifecycle,
+                "proposed_owner": action.target,
+                "reason": action.text,
+                "resolution": None,
+            }
+            receivers = {name, action.target, self.cfg.allocation_authority}
+            for receiver in receivers & self.by_name.keys():
+                self.agent(receiver)._allocation_proposals[pid] = dict(proposal)
+                self.agent(receiver).observe(
+                    "Allocation proposal; not an assignment: " + json.dumps(proposal),
+                    tick=tick,
+                    type="observation",
+                    importance=7,
+                    subjects=[name],
+                    valence=0,
+                    arousal=0,
+                )
+            self._log(
+                tick, "allocation_proposal", actor=name, target=action.target, payload=proposal
+            )
+        if self.cfg.received_allocation_actions and action.kind == "assign":
+            stakeholders = set(previous_workers)
+            linked = []
+            for observer in self.agents:
+                for pid, p in observer._allocation_proposals.items():
+                    if p["task"] == action.task and not p.get("resolution"):
+                        p["resolution"] = {"by": name, "owner": action.target, "tick": tick}
+                        stakeholders.add(observer.name)
+                        linked.append(pid)
+            self._task_receipt(action.task, tick, extra_recipients=stakeholders)
+            self._log(
+                tick,
+                "allocation",
+                actor=name,
+                target=action.target,
+                payload={
+                    "task": action.task,
+                    "previous_owner": previous_owner,
+                    "proposal_ids": sorted(set(linked)),
+                    "accepted_owner": self.env.org.tasks[action.task].owner,
+                    "proposal": action.model_dump(),
+                    "source": "accepted Environment.apply assign action; not spoken consent",
+                },
+            )
+        if (
+            self.cfg.task_cost_evidence_enabled
+            and action.kind == "work"
+            and action.task in self.env.org.tasks
+            and self.env.org.tasks[action.task].spec.track_revision_cost
+        ):
+            self._task_receipt(action.task, tick)
         if action.kind == "evaluate":
             self._log(
                 tick,
@@ -524,8 +724,117 @@ class Loop:
             )
         return None
 
+    def _task_receipt(self, task_id: str, tick: int, extra_recipients=None) -> None:
+        if not self.cfg.task_receipts_enabled:
+            return
+        task = self.env.org.tasks[task_id]
+        recipients = (
+            set(task.workers)
+            | set(task.spec.reviewers)
+            | set(task.spec.handoff_to)
+            | set(extra_recipients or [])
+        )
+        if task.owner in self.env.org.manager:
+            recipients.add(self.env.org.manager[task.owner])
+        recipients |= {
+            later.owner
+            for later in self.env.org.tasks.values()
+            if task_id in later.spec.depends_on and self.env.org.arrived(later)
+        }
+        receipt = {
+            "task": task.id,
+            "owner": task.owner,
+            "tick": tick,
+            "lifecycle": task.lifecycle,
+            "approved_by": task.approved_by,
+            "summary": task.summary,
+            "review_round": task.review_round,
+            "rejections": json.loads(json.dumps(task.rejections)),
+            "meaning": (
+                "Document available/review status only; "
+                "not staffing, performance proof or customer acceptance."
+            ),
+        }
+        if self.cfg.cognitive_bias and task.approval_note:
+            receipt["approval_note"] = task.approval_note
+        if self.cfg.task_cost_evidence_enabled and task.spec.track_revision_cost:
+            receipt.update(
+                document_available=task.document is not None,
+                actual_work_ticks=sum(task.worked_by.values()),
+                actual_revision_work_ticks=sum(
+                    row.get("actual_revision_work_ticks", 0) for row in task.rejections
+                ),
+                minutes_per_tick=15,
+                record_source="accepted engine work ticks, not proposals or allocation changes",
+                meaning="Revision consumes real work time even without staffing/ownership changes. "
+                "A justified return may be legitimate; "
+                "cost alone does not imply blame or bad intent.",
+            )
+        if self.cfg.person_attribution_context and task.spec.track_revision_cost:
+            receipt["meaning"] = (
+                "Accepted work and review facts; distinguish requester, assigned worker and "
+                "actual performer. Intent and interpersonal meaning remain for the observer "
+                "to assess from this and other received evidence."
+            )
+        if self.cfg.cost_attribution_grounding:
+            by = {}
+            for rejection in task.rejections:
+                for person, count in rejection.get("actual_revision_work_by", {}).items():
+                    by[person] = by.get(person, 0) + count
+            receipt.update(
+                actual_work_by=dict(task.worked_by),
+                actual_revision_work_by=by,
+                unattributed_revision_ticks=max(
+                    0, receipt.get("actual_revision_work_ticks", 0) - sum(by.values())
+                ),
+            )
+            if task.activation:
+                receipt["activation"] = dict(task.activation)
+        if self.cfg.decision_scope_grounding:
+            receipt.update(
+                status_as_of_tick=tick,
+                effort_estimate_ticks=task.spec.effort_ticks,
+                accepted_work_ticks=sum(task.worked_by.values()),
+                completed=task.done,
+                scope=task.spec.description,
+                actual_work_by=dict(task.worked_by),
+            )
+        if self.cfg.operational_decision_context:
+            receipt["artifact_type"] = task.spec.artifact_type
+            receipt["approval_scope"] = (
+                "proposal document only; no staffing, measurement or customer consent"
+                if task.spec.artifact_type == "proposal"
+                else "recorded task scope only"
+            )
+        if self.cfg.received_allocation_actions and task.allocation_history:
+            receipt["allocation_history"] = json.loads(json.dumps(task.allocation_history))
+            receipt["allocation_boundary"] = (
+                "Actual allocation decisions, separate from task activation and performed work. "
+                "Work before a transition is not attributed to the new allocator. "
+                "An internal assignment is not worker consent, measured performance "
+                "or support coverage."
+            )
+        for name in sorted(n for n in recipients if n in self.env.org.agents):
+            self.agent(name).receive_task_receipt(receipt)
+        self._log(
+            tick,
+            "task",
+            actor=task.id,
+            payload={
+                "change": "workflow_receipt",
+                "recipients": sorted(n for n in recipients if n in self.env.org.agents),
+                **receipt,
+            },
+        )
+
     def _notice(self, task_id: str, change: str, tick: int) -> None:
         """A finished task's team lets those working on the tasks after it know."""
+        if change == "arrived" and self.cfg.workflow_receipt_catchup:
+            for dependency in self.env.org.tasks[task_id].spec.depends_on:
+                if self.env.org.tasks[dependency].document is not None:
+                    self._task_receipt(dependency, tick)
+        if change in ("approved", "revision"):
+            self._task_receipt(task_id, tick)
         if change not in ("done", "approved"):
             return
         for task in self.env.org.tasks.values():
@@ -631,6 +940,39 @@ class Loop:
         from .operations import active_blocks
 
         blocks = active_blocks(policy, day, tick % self.day_span)
+        eligible = []
+        for block in blocks:
+            if block.task and (block.release_when_unavailable or block.kind == "task_review"):
+                task = self.env.org.tasks[block.task]
+                if block.kind == "task_review":
+                    key = f"{day}:{block.id}:{task.id}"
+                    ready = (
+                        task.lifecycle == "review"
+                        and block.participants[0] in self.env.org.signers(task)
+                        and self.calendar_reviewed.get(key) != task.review_round
+                    )
+                else:
+                    ready = (
+                        self.env.org.arrived(task)
+                        and not task.done
+                        and task.lifecycle != "review"
+                        and not self.env.org.unfinished_prerequisites(task, tick)
+                    )
+                if not ready:
+                    self._log(
+                        tick,
+                        "task",
+                        actor=task.id,
+                        payload={
+                            "change": "calendar_slot_released",
+                            "block": block.id,
+                            "reason": "not_ready_or_already_reviewed",
+                            "participants": block.participants,
+                        },
+                    )
+                    continue
+            eligible.append(block)
+        blocks = eligible
         reserved = {n for b in blocks for n in b.participants}
         self.env.unavailable = reserved
         worked = set()
@@ -655,11 +997,68 @@ class Loop:
                 )
                 if b.task:
                     task = self.env.org.tasks[b.task]
+                    if b.release_when_unavailable or b.kind == "task_review":
+                        location = self.env.office.location.get(name)
+                        if location not in ("office", "desk", "focus_room"):
+                            self._apply(
+                                self.agent(name),
+                                Action(
+                                    kind="move",
+                                    place="office",
+                                    expression="neutral",
+                                    reflection=b.text,
+                                    importance=3,
+                                    valence=0,
+                                    arousal=0,
+                                ),
+                                tick,
+                                day,
+                            )
+                            continue  # moving consumes this tick; do the review/work next tick
+                    if b.kind == "task_review":
+                        key = f"{day}:{b.id}:{task.id}"
+                        decision = self.agent(name).review_task(
+                            self.env.task_view(name, task.id), tick
+                        )
+                        self.calendar_reviewed[key] = task.review_round
+                        self._log(
+                            tick,
+                            "task",
+                            actor=task.id,
+                            target=name,
+                            payload={
+                                "change": "scheduled_review_decision",
+                                "block": b.id,
+                                "review_round": task.review_round,
+                                **decision.model_dump(),
+                            },
+                        )
+                        if decision.decision != "defer":
+                            self._apply(
+                                self.agent(name),
+                                Action(
+                                    kind=decision.decision,
+                                    task=task.id,
+                                    text=decision.reason,
+                                    expression="neutral",
+                                    reflection="Scheduled peer proposal review",
+                                    importance=5,
+                                    valence=0,
+                                    arousal=0,
+                                ),
+                                tick,
+                                day,
+                            )
+                        continue
                     if not task.done and task.lifecycle != "review":
                         action = Action(
                             kind="work",
                             task=b.task,
-                            place="office",
+                            place=(
+                                self.env.office.location.get(name)
+                                if b.release_when_unavailable
+                                else "office"
+                            ),
                             expression="neutral",
                             reflection=b.text,
                             importance=3,
@@ -889,6 +1288,7 @@ class Loop:
                 task.document = document
                 payload["document"] = document
             self._log(tick, "task", actor=task.id, target=writer, payload=payload)
+            self._task_receipt(task.id, tick)
 
     def _open_scheduled_meeting(self, meeting, tick: int) -> None:
         if self.cfg.weekly_operations:
@@ -930,6 +1330,7 @@ class Loop:
             text=meeting.agenda,
             reply_to=None,
             timestamp=tick,
+            source_kind="agenda" if self.cfg.source_grounding else "generated_speech",
         )
         self.threads[sid] = Thread([root])
         self.sessions[sid] = _meta(sid, kind, names, meeting.place, tick, public=meeting.public) | {
@@ -1073,6 +1474,11 @@ class Loop:
     def _close(self, sid: str, tick: int) -> None:
         session = self.live.pop(sid)
         self.scheduled_end.pop(sid, None)
+        if self.cfg.source_grounding and "agenda" in self.sessions[sid]:
+            # Also support legacy checkpoints whose Utterance lacked source metadata.
+            root = session.thread.utterances[0]
+            if root.id == sid:
+                session.thread.utterances[0] = root.model_copy(update={"source_kind": "agenda"})
         outcomes = session.outcomes()
         if self.cfg.relation_appraisal == "llm":  # each looks back on the others, in parallel
             thread, names = session.thread, list(outcomes)
@@ -1085,7 +1491,11 @@ class Loop:
             for row in self.agent(name).apply_outcome(outcome, tick):
                 self._log(tick, "outcome", actor=name, target=row["b"], session=sid, payload=row)
         if session.kind == "meeting":  # what was said, for whoever acts on it (an assigner)
-            notes = [f"{u.speaker}: {u.text[:400]}" for u in session.thread.utterances]
+            notes = [
+                f"{u.speaker}: {u.text[:400]}"
+                for u in session.thread.utterances
+                if not self.cfg.source_grounding or u.source_kind == "generated_speech"
+            ]
             for participant in session.participants:
                 self.meeting_notes[participant.agent.name] = notes
         if session.kind != "message":

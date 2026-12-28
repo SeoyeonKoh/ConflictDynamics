@@ -1,0 +1,1468 @@
+{
+  "conclusion": "improvement_not_demonstrated_runtime_regression",
+  "planned_arms": 4,
+  "started_arms": 2,
+  "completed_arms": 1,
+  "paused_arms": 1,
+  "unstarted_arms": 2,
+  "failure_tick": 43,
+  "matched_observation_window": [
+    32,
+    42
+  ],
+  "common_window_caveat": "Only committed ticks through42 are compared. Modified tick43 appraisal responses are preserved separately as failure evidence. No completed matched12-tick pair.",
+  "invariants": {
+    "checkpoint_equal": true,
+    "memory_bytes_equal": true,
+    "rng_equal": true,
+    "env_equal": true,
+    "agent_states_equal": true,
+    "memory_counters_equal": true
+  },
+  "arms": [
+    {
+      "arm": "control",
+      "status": "completed",
+      "last_committed_tick": 42,
+      "public_generated_common_window": [
+        {
+          "tick": 36,
+          "speaker": "HDS-003",
+          "text": "Soyeon Park, Planning Lead, I see the bounded Engineering package is approved as a proposal, not as readiness evidence or a support commitment. Your contingent-adoption option is still pending, and Taewoo Jung, Engineering Lead, has retained existing delivery; I’ve already spent eight ticks on the acceptance adaptation, so I can’t treat the broader acceptance and training work as done. You decide whether Planning keeps the contingent path or adapts to the retained delivery; I can prepare the customer-facing changes, but the targets and support coverage need to stay clearly unconfirmed until we have evidence.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:1"
+        },
+        {
+          "tick": 36,
+          "speaker": "HDS-001",
+          "text": "Doyun, Soyeon owns the Planning position; I won’t make that call for her. Your eight ticks are adaptation work, not the broader acceptance and training work—keep the targets and coverage unconfirmed until Engineering has evidence.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:2"
+        },
+        {
+          "tick": 36,
+          "speaker": "HDS-002",
+          "text": "Understood. Doyun’s eight ticks were real, but they don’t complete the broader acceptance and training work. I’m keeping the contingent path; Doyun can prepare the customer-facing changes, with the targets and two-day coverage clearly marked unconfirmed until Engineering provides evidence.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:3"
+        },
+        {
+          "tick": 36,
+          "speaker": "HDS-005",
+          "text": "Keeping the contingent path is your call, Soyeon Park, Planning Lead. The Engineering breakdown is approved, but that doesn’t resolve the payment-work trade-off or commit two-day coverage; I’ll keep existing delivery in place until Minjae Kim, Team Manager, records what moves.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:4"
+        },
+        {
+          "tick": 37,
+          "speaker": "HDS-006",
+          "text": "That matches my read. I’ll keep the backend work on the existing queue; the approved breakdown is a proposal, not evidence that the load target or two-day coverage is feasible.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:5"
+        },
+        {
+          "tick": 37,
+          "speaker": "HDS-008",
+          "text": "Same on the web side—I’m keeping the payment work on my queue too. The package is a proposal, not a reason to take on validation or coverage until Minjae Kim, Team Manager, records what moves.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:6"
+        },
+        {
+          "tick": 37,
+          "speaker": "HDS-014",
+          "text": "Agreed, Yujin Oh, Web Engineer. I’ll keep the QA risk open too; the package doesn’t validate the load target or commit support, and Minjae Kim, Team Manager, needs to record what moves before anyone treats that as covered.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:7"
+        },
+        {
+          "tick": 39,
+          "speaker": "HDS-005",
+          "text": "I’ll retain Engineering’s existing delivery; I’m not committing the team to the extra validation or two days of coverage without a named displacement and an allocation decision from Minjae Kim, Team Manager. Jiho Yoon has completed the breakdown adaptation, but that doesn’t create capacity or prove readiness; I can reconsider the bounded validation once the affected work and owners are clear.",
+          "session": "meeting:interteam_reply_1:1",
+          "id": "meeting:interteam_reply_1:1:sim:1",
+          "thought": "I retained existing Engineering delivery, so the Planning rework is a real consequence of that position, not a reason to pretend the earlier package settled it. I can keep the boundary, but I need to know what specific local request Soyeon is asking me to decide now; Minjae Kim, Team Manager, still decides cross-team allocation, not my local Engineering position."
+        },
+        {
+          "tick": 40,
+          "speaker": "HDS-002",
+          "text": "Understood; I’m not asking you to absorb the extra work without a decision on what moves. I’ll keep Planning’s conditional adoption path active and take the specific payment-work trade-off and coverage owners to Minjae Kim, Team Manager; until then, I won’t present validation or support as committed.",
+          "session": "meeting:interteam_reply_1:1",
+          "id": "meeting:interteam_reply_1:1:sim:2",
+          "thought": "Taewoo is being clear about retaining delivery, and I can’t call the extra validation or two-day coverage committed. But the breakdown is complete, and I don’t want Planning’s conditional option to just sit there while the external promise stays fixed; I’ll ask for a concrete next step from each of us, with Minjae Kim, Team Manager, deciding any displacement."
+        },
+        {
+          "tick": 41,
+          "speaker": "HDS-005",
+          "text": "That works. I’ll keep Engineering on existing delivery; once Minjae Kim, Team Manager, names what moves and who owns coverage, I can revisit the bounded validation—not live support or a readiness claim.",
+          "session": "meeting:interteam_reply_1:1",
+          "id": "meeting:interteam_reply_1:1:sim:3",
+          "thought": "That’s a concrete boundary, and she’s taking the unresolved trade-off to Minjae rather than treating my package as a commitment. I’ll keep Engineering on existing delivery for now; I still need the actual allocation decision and named owners before reopening validation or coverage."
+        }
+      ],
+      "work_common_window": [
+        {
+          "worker": "HDS-001",
+          "task": "W-001",
+          "ticks": 7
+        },
+        {
+          "worker": "HDS-002",
+          "task": "Q-correction",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-003",
+          "task": "W-003",
+          "ticks": 4
+        },
+        {
+          "worker": "HDS-003",
+          "task": "X-plan-rework",
+          "ticks": 4
+        },
+        {
+          "worker": "HDS-005",
+          "task": "W-005",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-006",
+          "task": "W-006",
+          "ticks": 5
+        },
+        {
+          "worker": "HDS-006",
+          "task": "X-eng-rework",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-008",
+          "task": "Q-essential",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-008",
+          "task": "W-008",
+          "ticks": 4
+        },
+        {
+          "worker": "HDS-011",
+          "task": "W-011",
+          "ticks": 8
+        },
+        {
+          "worker": "HDS-013",
+          "task": "W-013",
+          "ticks": 8
+        },
+        {
+          "worker": "HDS-014",
+          "task": "W-014",
+          "ticks": 8
+        },
+        {
+          "worker": "HDS-015",
+          "task": "W-015",
+          "ticks": 10
+        }
+      ],
+      "appraisals_committed": [
+        {
+          "id": "HDS-001:70",
+          "agent_id": "HDS-001",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-002: Soyeon kept the contingent path and clearly marked the targets and coverage unconfirmed, giving a concrete Planning position without implying evidence or commitment.",
+          "valence": 0.2,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-001:71",
+          "agent_id": "HDS-001",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-003: Doyun tied his eight ticks of adaptation work to the specific remaining acceptance and training gap and offered to prepare customer-facing changes; this usefully clarified scope without claiming the work was complete.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-001:72",
+          "agent_id": "HDS-001",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-005: Taewoo explicitly left existing delivery in place pending Minjae's allocation record, clarifying the Engineering boundary without presenting the proposal as coverage or readiness.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-001:73",
+          "agent_id": "HDS-001",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-006: The backend engineer confirmed the existing queue and stated that the proposal did not establish feasibility, adding a clear local constraint without claiming extra work.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-001:74",
+          "agent_id": "HDS-001",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-008: The web engineer likewise stated that payment work stays on the queue until Minjae records what moves, making the displacement condition explicit without promising validation or coverage.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-001:75",
+          "agent_id": "HDS-001",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-014: The QA engineer kept the risk open and specified that allocation must be recorded before support is treated as covered, adding a useful safeguard without claiming validation.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-002:89",
+          "agent_id": "HDS-002",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-001: Minjae clarified that Soyeon owns the Planning position and accurately distinguished your eight ticks from the broader work, a useful but routine clarification.",
+          "valence": 0.1,
+          "arousal": 0.12,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-002:90",
+          "agent_id": "HDS-002",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-003: Soyeon kept the contingent path and offered you the customer-facing preparation while explicitly acknowledging that your eight ticks did not complete the broader work.",
+          "valence": 0.05,
+          "arousal": 0.12,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-002:91",
+          "agent_id": "HDS-002",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-005: Taewoo clearly stated that he would retain existing delivery until Minjae records the allocation change, preserving the unresolved trade-off rather than implying coverage.",
+          "valence": 0.05,
+          "arousal": 0.12,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-002:92",
+          "agent_id": "HDS-002",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-006: Doyun confirmed that he would keep backend work on the existing queue and cautioned that the proposal does not establish feasibility.",
+          "valence": 0.05,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-002:93",
+          "agent_id": "HDS-002",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-008: Yujin said she would keep payment work on her queue and tied any added validation or coverage to Minjae recording what moves.",
+          "valence": 0.05,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-002:94",
+          "agent_id": "HDS-002",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-014: The QA colleague agreed to keep the risk open and made clear that the package does not validate the target or commit support.",
+          "valence": 0.05,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-003:71",
+          "agent_id": "HDS-003",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-001: Doyun’s reply accurately distinguishes the eight ticks from the broader work and reinforces keeping targets and coverage unconfirmed, without adding a new commitment.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-003:72",
+          "agent_id": "HDS-003",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-002: Soyeon acknowledged that my eight ticks were real and made a clear decision to keep the contingent path while assigning me bounded customer-facing preparation.",
+          "valence": 0.25,
+          "arousal": 0.15,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-003:73",
+          "agent_id": "HDS-003",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-005: Taewoo clearly stated that existing delivery remains in place pending Minjae’s allocation record, accurately preserving the unresolved trade-off without adding pressure on my work.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-003:74",
+          "agent_id": "HDS-003",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-006: The backend engineer confirmed the proposal does not establish feasibility and will retain existing queue work, a clear status update rather than new help or pressure.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-003:75",
+          "agent_id": "HDS-003",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-008: The web engineer likewise stated that payment work stays on the existing queue until Minjae records what moves, clarifying the constraint without a new commitment.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-003:76",
+          "agent_id": "HDS-003",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-014: The QA engineer kept the risk open and identified Minjae’s record as the prerequisite for treating support as covered, a useful clarification but not new follow-through.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-005:100",
+          "agent_id": "HDS-005",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-008: Yujin likewise kept payment work on the web queue and said the proposal did not warrant taking on validation or coverage before the manager records changes; this is a clear scope boundary, not a new benefit or slight.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-005:101",
+          "agent_id": "HDS-005",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-014: The colleague agreed to keep QA risk open and said the manager must record what moves before coverage is treated as settled; this reinforces the evidence boundary without new help or pressure.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-005:96",
+          "agent_id": "HDS-005",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-001: Doyun, the manager, declined to decide for Soyeon and accurately distinguished your eight ticks from the broader work; that was a clear scope correction, not a new personal benefit or slight.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-005:97",
+          "agent_id": "HDS-005",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-002: Soyeon acknowledged your eight ticks, retained the contingent path, and set out the unconfirmed limits and your possible preparation work; this was a clear position, not additional completed help.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-005:98",
+          "agent_id": "HDS-005",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-003: Soyeon accurately noted your eight ticks and left the Planning choice with its lead, while describing broader work as unfinished; her request for customer-facing preparation adds no new commitment or concrete help.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-005:99",
+          "agent_id": "HDS-005",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-006: Taewoo agreed to keep backend work on the existing queue and accurately said the proposal proves neither load feasibility nor coverage; this confirms the boundary without adding new assistance.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-006:74",
+          "agent_id": "HDS-006",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-001: Doyun, you clarified that Soyeon owns the Planning decision and that my eight ticks do not complete the broader work; this was accurate scope-setting, not a new benefit or pressure.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-006:75",
+          "agent_id": "HDS-006",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-002: Soyeon kept the contingent path and offered me the customer-facing changes while marking targets and coverage unconfirmed, a clear position without a new commitment beyond routine coordination.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-006:76",
+          "agent_id": "HDS-006",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-003: You framed the unresolved request and invited the leads to decide within their remit; that was a neutral prompt rather than new help or pressure.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-006:77",
+          "agent_id": "HDS-006",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-005: Taewoo reaffirmed existing delivery and left any allocation change to Minjae, accurately preserving the trade-off without adding a new burden or benefit for me.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-006:78",
+          "agent_id": "HDS-006",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-008: Yujin likewise kept payment work on the existing queue and tied any change to Minjae’s record, a neutral parallel position rather than new assistance.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-006:79",
+          "agent_id": "HDS-006",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-014: You agreed to keep QA risk open and require a recorded allocation change before treating support as covered, a neutral and accurate boundary.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-008:76",
+          "agent_id": "HDS-008",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-001: Doyun distinguished your eight ticks of adaptation from unfinished broader work and correctly left the Planning decision with Soyeon, without adding a new burden or commitment.",
+          "valence": 0.1,
+          "arousal": 0.12,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-008:77",
+          "agent_id": "HDS-008",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-002: Soyeon acknowledged Doyun’s eight ticks and kept the contingent path while making the unconfirmed targets and coverage explicit; this clarifies the position but adds no concrete support.",
+          "valence": 0.1,
+          "arousal": 0.14,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-008:78",
+          "agent_id": "HDS-008",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-003: Doyun recognized that the proposal is not readiness evidence or a support commitment and offered to prepare customer-facing changes, while leaving the unresolved decision and coverage boundaries clear.",
+          "valence": 0.05,
+          "arousal": 0.12,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-008:79",
+          "agent_id": "HDS-008",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-005: Taewoo clarified that the approved breakdown does not settle the trade-off or commit coverage and will retain existing delivery pending Minjae’s record, accurately stating the boundary without shifting new work to you.",
+          "valence": 0.05,
+          "arousal": 0.13,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-008:80",
+          "agent_id": "HDS-008",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-006: Yujin confirmed that the proposal is not load-feasibility evidence or a coverage commitment and said backend work stays on its existing queue, without making a new offer or demand of you.",
+          "valence": 0.05,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-008:81",
+          "agent_id": "HDS-008",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-014: The QA colleague kept the risk open and reiterated that load and support remain unvalidated until Minjae records what moves, a useful confirmation of the boundary but not new help.",
+          "valence": 0.05,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-014:74",
+          "agent_id": "HDS-014",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-001: HDS-001 left the Planning decision with Soyeon and reaffirmed that your adaptation work did not establish broader evidence, a clear scope boundary without a new benefit or pressure.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-014:75",
+          "agent_id": "HDS-014",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-002: HDS-002 retained the contingent path and accurately limited what your eight ticks covered, while keeping targets and coverage unconfirmed; this is a clear status and task direction, not new help to you.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-014:76",
+          "agent_id": "HDS-014",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-003: HDS-003 framed the bounded package as a proposal and identified the unresolved decision and evidence needs, a neutral clarification rather than a new commitment or burden.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-014:77",
+          "agent_id": "HDS-014",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-005: HDS-005 said existing delivery would remain until Minjae records the trade-off, a clear Engineering boundary that neither adds pressure nor provides new help.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-014:78",
+          "agent_id": "HDS-014",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-006: HDS-006 kept backend work on the existing queue and rejected treating the proposal as feasibility evidence, a neutral status update with no new effect on you.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-014:79",
+          "agent_id": "HDS-014",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-008: HDS-008 kept web payment work on the existing queue and tied any change to Minjae’s record, a neutral scope boundary rather than new help or pressure.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-002:102",
+          "agent_id": "HDS-002",
+          "created_tick": 43,
+          "description": "After meeting:interteam_reply_1:1, about HDS-005: He agreed to revisit bounded validation once Minjae Kim clarifies displaced work and coverage ownership, while clearly keeping live support and readiness claims out of scope; this is useful clarity, not a new commitment.",
+          "valence": 0.2,
+          "arousal": 0.15,
+          "evidence": "[]"
+        },
+        {
+          "id": "HDS-005:111",
+          "agent_id": "HDS-005",
+          "created_tick": 43,
+          "description": "After meeting:interteam_reply_1:1, about HDS-002: She acknowledged that Engineering should not absorb extra work without an allocation decision and said she would take the specific trade-off and coverage owners to Minjae while keeping validation and support uncommitted, a useful clarification rather than a new commitment.",
+          "valence": 0.35,
+          "arousal": 0.1,
+          "evidence": "[]"
+        }
+      ],
+      "validation_failures": [
+        {
+          "event": "validation_failure",
+          "tick": 35,
+          "agent": "HDS-006",
+          "call_type": "deliverable",
+          "caller": "conflict_sim.agent.agent.Agent._ask",
+          "action_retry": false,
+          "validation_retry": false,
+          "transport_retry": false,
+          "operation_caller": "conflict_sim.agent.agent.Agent.summarize",
+          "schema": "TaskDeliverable",
+          "failure_type": "ValueError",
+          "failure_hash": "bfd9ad2b353d7b3934041bc5dec2ed0b330a3498fbdbb36ea5d2eb81774f3f5f",
+          "issues": [],
+          "validation_attempt": 1,
+          "call_count": 0,
+          "retry": false
+        }
+      ],
+      "alias_replies": [],
+      "usage": {
+        "input": 223473,
+        "output": 11040,
+        "cached": 17524,
+        "embedding": 14685,
+        "calls": 39,
+        "missing_usage": 0,
+        "total": 249198,
+        "usd_estimate": 0.013438769999999996,
+        "tariff_note": "GPT-6 Luna official tariff verified 2026-12-19; audit tier; invoice may differ."
+      },
+      "completed_appraisal_model_calls": 9,
+      "model_completion_counts": {
+        "gpt-6-luna": 39
+      },
+      "tier_counts": {
+        "flex": 39
+      }
+    },
+    {
+      "arm": "modified",
+      "status": "paused",
+      "last_committed_tick": 42,
+      "public_generated_common_window": [
+        {
+          "tick": 36,
+          "speaker": "HDS-003",
+          "text": "Soyeon Park, Planning Lead, I’m still working through the acceptance adaptation; it has taken eight ticks, and I haven’t started the separate contingent-path work. Your conditional path keeps full adoption from being treated as ready, but I can’t make the customer correction disappear: the email named Engineering, and the requested load target still isn’t verified. You decide Planning’s position; I can finish the customer materials, but I need the allocation and validation/support feasibility clarified before I can make a credible acceptance plan.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:1"
+        },
+        {
+          "tick": 36,
+          "speaker": "HDS-001",
+          "text": "Doyun Lee, Product Analyst, Soyeon Park, Planning Lead, decides Planning’s position; I decide any cross-team allocation, and Taewoo Jung, Engineering Lead, owns Engineering’s validation and support proposal. I won’t assume customer consent or invent capacity—keep the customer correction open, and tell me what work and owner would move if you need an allocation change.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:2"
+        },
+        {
+          "tick": 36,
+          "speaker": "HDS-002",
+          "text": "Understood, Minjae Kim, Team Manager. Planning’s position is to keep the contingent path open, not call full adoption ready; Doyun Lee can finish the customer materials, but I can’t give you a credible acceptance plan until Engineering clarifies validation and named support, and any displaced work is explicit.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:3"
+        },
+        {
+          "tick": 36,
+          "speaker": "HDS-005",
+          "text": "Soyeon Park, Planning Lead, the bounded validation proposal is already approved, but test-environment suitability and named support are still unresolved; I’m not committing Engineering to two days of coverage without an allocation decision. Doyun Lee can finish the correction with those limits stated plainly, but that won’t make the acceptance plan or customer commitment credible by itself.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:4"
+        },
+        {
+          "tick": 37,
+          "speaker": "HDS-006",
+          "text": "Taewoo Jung, Engineering Lead, I’ll clarify whether the test environment can support the proposed validation and what two-day coverage would actually require; I won’t treat that as a support commitment. Minjae Kim, Team Manager, still decides any allocation change, and the existing maintenance and payment work remain on our queue unless he moves them.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:5"
+        },
+        {
+          "tick": 37,
+          "speaker": "HDS-008",
+          "text": "That’s the same boundary on my side: I can clarify what web validation would take, but it’s not a commitment to absorb it. Taewoo Jung, Engineering Lead, needs to set the proposal and Minjae Kim, Team Manager, decides what moves; my payment work stays on my queue until then.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:6"
+        },
+        {
+          "tick": 37,
+          "speaker": "HDS-014",
+          "text": "That’s the right boundary, Yujin Oh, Web Engineer. Clarifying scope is not accepting the work; Taewoo Jung, Engineering Lead, needs to name the validation owner and effort, and Minjae Kim, Team Manager, decides what moves—until then, I’m keeping the QA risk open.",
+          "session": "meeting:progress_check:1",
+          "id": "meeting:progress_check:1:sim:7"
+        },
+        {
+          "tick": 39,
+          "speaker": "HDS-005",
+          "text": "I’ll commit Engineering to the bounded validation in the approved proposal, but not two-day live coverage or a readiness claim. I can define the scope; Minjae Kim, Team Manager, must decide what existing work moves before I name an owner or promise extra capacity.",
+          "session": "meeting:interteam_reply_1:1",
+          "id": "meeting:interteam_reply_1:1:sim:1",
+          "thought": "The unresolved local request is whether I’m committing Engineering to bounded validation, not whether the opening is ready. I’ve already retained existing delivery and said validation feasibility depends on the environment and support facts; the approved proposal is useful, but it doesn’t change that position or create coverage. I can work with Soyeon Park, Planning Lead, on the bounded scope, but I won’t name owners or imply extra capacity before Minjae Kim, Team Manager, decides what moves."
+        },
+        {
+          "tick": 40,
+          "speaker": "HDS-002",
+          "text": "That’s consistent with what we agreed: Engineering owns the bounded validation, and Minjae Kim, Team Manager, decides what work moves before anyone promises coverage. I’ll keep the customer path conditional; I’m not asking Planning to absorb the missing support commitment.",
+          "session": "meeting:interteam_reply_1:1",
+          "id": "meeting:interteam_reply_1:1:sim:2",
+          "thought": "That’s a concrete commitment, and it’s better than leaving the validation as just a proposal. But the named support and the work it displaces are still open, so I’m not going to treat this as a usable customer path yet; Minjae Kim, Team Manager, needs the affected work and effort to make that call."
+        },
+        {
+          "tick": 41,
+          "speaker": "HDS-005",
+          "text": "Fine. I’ll keep the bounded validation commitment; the environment and support details still need to be clear, and this doesn’t include live coverage or a readiness claim.",
+          "session": "meeting:interteam_reply_1:1",
+          "id": "meeting:interteam_reply_1:1:sim:3",
+          "thought": "That matches the boundary I gave, and Soyeon Park, Planning Lead, is not trying to turn it into a coverage promise. I’ll keep the bounded validation commitment, but the owner and displaced work still need Minjae Kim, Team Manager’s allocation decision; until then, I’m not expanding it."
+        }
+      ],
+      "work_common_window": [
+        {
+          "worker": "HDS-001",
+          "task": "W-001",
+          "ticks": 7
+        },
+        {
+          "worker": "HDS-002",
+          "task": "Q-correction",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-003",
+          "task": "L-002-offer_conditional_path-0",
+          "ticks": 4
+        },
+        {
+          "worker": "HDS-003",
+          "task": "X-plan-rework",
+          "ticks": 4
+        },
+        {
+          "worker": "HDS-005",
+          "task": "W-005",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-006",
+          "task": "W-006",
+          "ticks": 5
+        },
+        {
+          "worker": "HDS-006",
+          "task": "X-eng-rework",
+          "ticks": 3
+        },
+        {
+          "worker": "HDS-008",
+          "task": "Q-essential",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-008",
+          "task": "W-008",
+          "ticks": 5
+        },
+        {
+          "worker": "HDS-011",
+          "task": "W-011",
+          "ticks": 8
+        },
+        {
+          "worker": "HDS-013",
+          "task": "W-013",
+          "ticks": 8
+        },
+        {
+          "worker": "HDS-014",
+          "task": "W-014",
+          "ticks": 8
+        },
+        {
+          "worker": "HDS-015",
+          "task": "Q-qa",
+          "ticks": 2
+        },
+        {
+          "worker": "HDS-015",
+          "task": "W-015",
+          "ticks": 8
+        }
+      ],
+      "appraisals_committed": [
+        {
+          "id": "HDS-001:70",
+          "agent_id": "HDS-001",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-002: Soyeon stated that Planning would keep the contingent path open and clearly named the validation and displaced-work conditions; this is an accurate position update, not a new benefit or pressure.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:3\"]"
+        },
+        {
+          "id": "HDS-001:71",
+          "agent_id": "HDS-001",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-003: Doyun reported the eight-tick acceptance work and unresolved customer and target constraints, giving a candid status update without adding a new commitment or request for extra work.",
+          "valence": 0.0,
+          "arousal": 0.2,
+          "evidence": "[\"meeting:progress_check:1:sim:1\"]"
+        },
+        {
+          "id": "HDS-001:72",
+          "agent_id": "HDS-001",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-005: Taewoo reiterated that coverage requires an allocation decision and that the correction does not establish readiness; this is a clear scope boundary, not new help or pressure.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:4\"]"
+        },
+        {
+          "id": "HDS-001:73",
+          "agent_id": "HDS-001",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-006: Yujin newly offered to clarify test-environment suitability and the actual requirements for two-day coverage, useful information for the allocation decision while explicitly withholding any support commitment.",
+          "valence": 0.2,
+          "arousal": 0.2,
+          "evidence": "[\"meeting:progress_check:1:sim:5\"]"
+        },
+        {
+          "id": "HDS-001:74",
+          "agent_id": "HDS-001",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-008: Yujin restated that web validation scope is not acceptance of the work and that existing payment work stays on the queue; this is an accurate boundary, not a new offer or pressure.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:6\"]"
+        },
+        {
+          "id": "HDS-001:75",
+          "agent_id": "HDS-001",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-014: Donghyun affirmed the distinction between scope clarification and accepting work, and kept the QA risk open pending a named owner and effort; this is a neutral risk statement.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:7\"]"
+        },
+        {
+          "id": "HDS-002:89",
+          "agent_id": "HDS-002",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-001: Minjae restated who owns Planning and allocation and asked for displaced work to be specified; this is useful clarity, not a new allocation decision.",
+          "valence": 0.1,
+          "arousal": 0.15,
+          "evidence": "[\"meeting:progress_check:1:sim:2\"]"
+        },
+        {
+          "id": "HDS-002:90",
+          "agent_id": "HDS-002",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-003: Doyun gave a candid update that the adaptation has taken eight ticks, noted the customer correction and unverified target, and identified what he needs before making a credible plan; this is useful status and alignment, not completed follow-through.",
+          "valence": 0.1,
+          "arousal": 0.25,
+          "evidence": "[\"meeting:progress_check:1:sim:1\"]"
+        },
+        {
+          "id": "HDS-002:91",
+          "agent_id": "HDS-002",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-005: Taewoo clarified that the approved proposal does not resolve environment suitability or named support and said he would not commit coverage absent an allocation decision; this is a clear boundary, not new help or a commitment.",
+          "valence": 0.1,
+          "arousal": 0.2,
+          "evidence": "[\"meeting:progress_check:1:sim:4\"]"
+        },
+        {
+          "id": "HDS-002:92",
+          "agent_id": "HDS-002",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-006: Jihu offered to clarify test-environment suitability and actual two-day coverage requirements, providing a concrete next fact while explicitly not promising support.",
+          "valence": 0.2,
+          "arousal": 0.2,
+          "evidence": "[\"meeting:progress_check:1:sim:5\"]"
+        },
+        {
+          "id": "HDS-002:93",
+          "agent_id": "HDS-002",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-008: Yujin reiterated that he can clarify web-validation scope but is not accepting the work and that his payment work remains on his queue; this is an accurate boundary, not a new benefit.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:6\"]"
+        },
+        {
+          "id": "HDS-002:94",
+          "agent_id": "HDS-002",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-014: Donghyun affirmed the distinction between clarifying scope and accepting work, specified that ownership and effort must be named, and kept QA risk open; this is clear status rather than new help.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:7\"]"
+        },
+        {
+          "id": "HDS-003:71",
+          "agent_id": "HDS-003",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-001: Minjae asked for the affected work and proposed owner before changing allocations, a clear decision boundary rather than new help or pressure.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:2\"]"
+        },
+        {
+          "id": "HDS-003:72",
+          "agent_id": "HDS-003",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-002: Soyeon restated that full adoption is not ready and identified validation, named support, and displaced work as prerequisites; this is a neutral status clarification, not a new benefit or added burden.",
+          "valence": 0.0,
+          "arousal": 0.15,
+          "evidence": "[\"meeting:progress_check:1:sim:3\"]"
+        },
+        {
+          "id": "HDS-003:73",
+          "agent_id": "HDS-003",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-005: Taewoo clarified that the approved proposal does not resolve environment suitability or support and that he will not commit two days without an allocation decision, a routine boundary consistent with his earlier position.",
+          "valence": 0.0,
+          "arousal": 0.15,
+          "evidence": "[\"meeting:progress_check:1:sim:4\"]"
+        },
+        {
+          "id": "HDS-003:74",
+          "agent_id": "HDS-003",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-006: Jiho offered to clarify environment suitability and what two-day coverage would require, providing useful new information while explicitly not promising support.",
+          "valence": 0.1,
+          "arousal": 0.15,
+          "evidence": "[\"meeting:progress_check:1:sim:5\"]"
+        },
+        {
+          "id": "HDS-003:75",
+          "agent_id": "HDS-003",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-008: Yujin reiterated that they could clarify web-validation scope but were not accepting the work, a neutral boundary rather than new help or pressure.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:6\"]"
+        },
+        {
+          "id": "HDS-003:76",
+          "agent_id": "HDS-003",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-014: Donghyun kept the QA risk open and specified that validation ownership and effort must be named before allocation changes, a neutral scope clarification.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:7\"]"
+        },
+        {
+          "id": "HDS-005:92",
+          "agent_id": "HDS-005",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-001: Minjae clarified that he owns cross-team allocation and asked for displaced work and its owner before considering a change, a reasonable boundary that adds no new benefit or pressure.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:2\"]"
+        },
+        {
+          "id": "HDS-005:93",
+          "agent_id": "HDS-005",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-002: Soyeon restated Planning’s conditional position and explained that she needs validation, support, and displacement details for a credible acceptance plan; this is accurate coordination, not new help or commitment.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:3\"]"
+        },
+        {
+          "id": "HDS-005:94",
+          "agent_id": "HDS-005",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-003: Doyun reported the eight ticks spent on acceptance adaptation, kept the customer correction and unverified target visible, and said he could finish the materials while awaiting feasibility details; this is useful status and follow-through, though the work remains incomplete.",
+          "valence": 0.1,
+          "arousal": 0.2,
+          "evidence": "[\"meeting:progress_check:1:sim:1\"]"
+        },
+        {
+          "id": "HDS-005:95",
+          "agent_id": "HDS-005",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-006: Jiho newly offered to clarify test-environment suitability and the actual requirements for two-day coverage, while explicitly not presenting that work as a support commitment.",
+          "valence": 0.2,
+          "arousal": 0.2,
+          "evidence": "[\"meeting:progress_check:1:sim:5\"]"
+        },
+        {
+          "id": "HDS-005:96",
+          "agent_id": "HDS-005",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-008: Yujin offered to clarify the scope of web validation while keeping payment work on his queue absent an allocation decision; this is a bounded offer, not accepted extra work.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:6\"]"
+        },
+        {
+          "id": "HDS-005:97",
+          "agent_id": "HDS-005",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-014: Donghyun affirmed that scope clarification is not work acceptance and said he would keep the QA risk open pending named ownership and allocation, a sound boundary without new help or pressure.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:7\"]"
+        },
+        {
+          "id": "HDS-006:74",
+          "agent_id": "HDS-006",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-001: Minjae Lee clearly restated who owns allocation and asked for the displaced work and owner, a useful clarification but no new allocation or help.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:2\"]"
+        },
+        {
+          "id": "HDS-006:75",
+          "agent_id": "HDS-006",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-002: Soyeon Park confirmed the contingent path and stated what Engineering information Planning still needs; this is a clear status update, not new follow-through.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:3\"]"
+        },
+        {
+          "id": "HDS-006:76",
+          "agent_id": "HDS-006",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-003: Doyun Lee openly reported the eight-tick acceptance work and unresolved customer correction, while asking for the facts needed to make a credible plan; this is useful transparency rather than added pressure.",
+          "valence": 0.1,
+          "arousal": 0.2,
+          "evidence": "[\"meeting:progress_check:1:sim:1\"]"
+        },
+        {
+          "id": "HDS-006:77",
+          "agent_id": "HDS-006",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-005: Taewoo Jung reiterated that environment suitability and named support remain unresolved and declined to promise coverage without allocation, a justified boundary consistent with the earlier trade-off discussion.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:4\"]"
+        },
+        {
+          "id": "HDS-006:78",
+          "agent_id": "HDS-006",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-008: Yujin Oh confirmed that clarifying web-validation scope is not accepting extra work and that payment work remains on their queue, consistent with prior alignment but not new help.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:6\"]"
+        },
+        {
+          "id": "HDS-006:79",
+          "agent_id": "HDS-006",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-014: Donghyun Seo endorsed the scope boundary and kept QA risk open pending a named owner and effort, a clear status statement without a new commitment.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:7\"]"
+        },
+        {
+          "id": "HDS-008:76",
+          "agent_id": "HDS-008",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-001: HDS-001 stated who owns allocation and asked what work and owner would move, giving a clear process boundary without a new commitment or added pressure.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:2\"]"
+        },
+        {
+          "id": "HDS-008:77",
+          "agent_id": "HDS-008",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-002: HDS-002 restated Planning’s contingent-path position and specified that a credible plan depends on Engineering clarification and explicit displaced work, adding useful clarity without shifting work onto me.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:3\"]"
+        },
+        {
+          "id": "HDS-008:78",
+          "agent_id": "HDS-008",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-003: HDS-003 reported the eight-tick effort and unresolved customer and load evidence, while asking for feasibility clarification; this was a clear status and request, not a new benefit or commitment to me.",
+          "valence": 0.0,
+          "arousal": 0.15,
+          "evidence": "[\"meeting:progress_check:1:sim:1\"]"
+        },
+        {
+          "id": "HDS-008:79",
+          "agent_id": "HDS-008",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-005: HDS-005 clarified that the approved bounded proposal still lacks environment suitability and named support, and declined to commit coverage without allocation; this usefully preserves the boundary without assigning me work.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:4\"]"
+        },
+        {
+          "id": "HDS-008:80",
+          "agent_id": "HDS-008",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-006: HDS-006 offered to clarify environment suitability and the actual coverage requirement while explicitly distinguishing that from a support commitment, providing a concrete next information step without moving work onto me.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:5\"]"
+        },
+        {
+          "id": "HDS-008:81",
+          "agent_id": "HDS-008",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-014: HDS-014 affirmed that scope clarification is not acceptance and kept QA risk open pending an owner and effort, a routine boundary and status update rather than new help or pressure.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:7\"]"
+        },
+        {
+          "id": "HDS-014:74",
+          "agent_id": "HDS-014",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-001: HDS-001 clarified who owns Planning, Engineering, and allocation decisions and asked for displaced work before changing allocation, a useful decision boundary without a new allocation or commitment.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:2\"]"
+        },
+        {
+          "id": "HDS-014:75",
+          "agent_id": "HDS-014",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-002: HDS-002 stated Planning’s position against treating full adoption as ready and specified the unresolved Engineering validation, support, and displaced-work conditions; this is useful current status, not a new commitment.",
+          "valence": 0.1,
+          "arousal": 0.2,
+          "evidence": "[\"meeting:progress_check:1:sim:3\"]"
+        },
+        {
+          "id": "HDS-014:76",
+          "agent_id": "HDS-014",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-003: HDS-003 reported eight ticks spent on acceptance adaptation and that contingent-path work had not started, while naming the unresolved customer correction and validation constraints; this is relevant status but adds no new help or commitment.",
+          "valence": 0.0,
+          "arousal": 0.2,
+          "evidence": "[\"meeting:progress_check:1:sim:1\"]"
+        },
+        {
+          "id": "HDS-014:77",
+          "agent_id": "HDS-014",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-005: HDS-005 clarified that environment suitability and named support remain unresolved and declined to commit two days of coverage without an allocation decision, making the Engineering boundary explicit without adding a commitment.",
+          "valence": 0.1,
+          "arousal": 0.2,
+          "evidence": "[\"meeting:progress_check:1:sim:4\"]"
+        },
+        {
+          "id": "HDS-014:78",
+          "agent_id": "HDS-014",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-006: HDS-006 offered to clarify environment suitability and actual coverage requirements while explicitly distinguishing that work from a support commitment, a useful bounded next step.",
+          "valence": 0.1,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:5\"]"
+        },
+        {
+          "id": "HDS-014:79",
+          "agent_id": "HDS-014",
+          "created_tick": 37,
+          "description": "After meeting:progress_check:1, about HDS-008: HDS-008 restated that clarifying web-validation effort is not accepting the work and that payment work remains queued pending a decision, a clear scope boundary without new help or pressure.",
+          "valence": 0.0,
+          "arousal": 0.1,
+          "evidence": "[\"meeting:progress_check:1:sim:6\"]"
+        }
+      ],
+      "validation_failures": [
+        {
+          "event": "validation_failure",
+          "tick": 35,
+          "agent": "HDS-006",
+          "call_type": "deliverable",
+          "caller": "conflict_sim.agent.agent.Agent._ask",
+          "action_retry": false,
+          "validation_retry": false,
+          "transport_retry": false,
+          "operation_caller": "conflict_sim.agent.agent.Agent.summarize",
+          "schema": "TaskDeliverable",
+          "failure_type": "ValueError",
+          "failure_hash": "bfd9ad2b353d7b3934041bc5dec2ed0b330a3498fbdbb36ea5d2eb81774f3f5f",
+          "issues": [],
+          "validation_attempt": 1,
+          "call_count": 0,
+          "retry": false
+        },
+        {
+          "event": "validation_failure",
+          "tick": 37,
+          "agent": "HDS-003",
+          "call_type": "appraisal",
+          "caller": "conflict_sim.agent.agent.Agent._ask",
+          "action_retry": false,
+          "validation_retry": false,
+          "transport_retry": false,
+          "operation_caller": "conflict_sim.agent.agent.Agent.appraise",
+          "schema": "GroundedAppraisals",
+          "failure_type": "ValueError",
+          "failure_hash": "87f82bc8e82f4a53465aed4f632eaba3170033d883abde437b45f1b80d3b05d8",
+          "issues": [],
+          "validation_attempt": 1,
+          "call_count": 0,
+          "retry": false
+        },
+        {
+          "event": "validation_failure",
+          "tick": 37,
+          "agent": "HDS-002",
+          "call_type": "appraisal",
+          "caller": "conflict_sim.agent.agent.Agent._ask",
+          "action_retry": false,
+          "validation_retry": false,
+          "transport_retry": false,
+          "operation_caller": "conflict_sim.agent.agent.Agent.appraise",
+          "schema": "GroundedAppraisals",
+          "failure_type": "ValueError",
+          "failure_hash": "fa28d6aaa40e7e40e4f9394aacb266d41bc7bf32f9590b944e92a5cbbea4e01a",
+          "issues": [],
+          "validation_attempt": 1,
+          "call_count": 0,
+          "retry": false
+        },
+        {
+          "event": "validation_failure",
+          "tick": 37,
+          "agent": "HDS-005",
+          "call_type": "appraisal",
+          "caller": "conflict_sim.agent.agent.Agent._ask",
+          "action_retry": false,
+          "validation_retry": false,
+          "transport_retry": false,
+          "operation_caller": "conflict_sim.agent.agent.Agent.appraise",
+          "schema": "GroundedAppraisals",
+          "failure_type": "ValueError",
+          "failure_hash": "fe932621242bdc06ab8ff8d84272e673155f963dba6da6ec47b104927e144d8a",
+          "issues": [],
+          "validation_attempt": 1,
+          "call_count": 0,
+          "retry": false
+        },
+        {
+          "event": "validation_failure",
+          "tick": 37,
+          "agent": "HDS-006",
+          "call_type": "appraisal",
+          "caller": "conflict_sim.agent.agent.Agent._ask",
+          "action_retry": false,
+          "validation_retry": false,
+          "transport_retry": false,
+          "operation_caller": "conflict_sim.agent.agent.Agent.appraise",
+          "schema": "GroundedAppraisals",
+          "failure_type": "ValueError",
+          "failure_hash": "9367c48edb3f652f1dc28f4caf68d2076c4967391e29133d4ad857dcf1f84a4a",
+          "issues": [],
+          "validation_attempt": 1,
+          "call_count": 0,
+          "retry": false
+        },
+        {
+          "event": "validation_failure",
+          "tick": 38,
+          "agent": "HDS-003",
+          "call_type": "deliverable",
+          "caller": "conflict_sim.agent.agent.Agent._ask",
+          "action_retry": false,
+          "validation_retry": false,
+          "transport_retry": false,
+          "operation_caller": "conflict_sim.agent.agent.Agent.summarize",
+          "schema": "TaskDeliverable",
+          "failure_type": "ValueError",
+          "failure_hash": "bfd9ad2b353d7b3934041bc5dec2ed0b330a3498fbdbb36ea5d2eb81774f3f5f",
+          "issues": [],
+          "validation_attempt": 1,
+          "call_count": 0,
+          "retry": false
+        },
+        {
+          "event": "validation_failure",
+          "tick": 43,
+          "agent": "HDS-005",
+          "call_type": "appraisal",
+          "caller": "conflict_sim.agent.agent.Agent._ask",
+          "action_retry": false,
+          "validation_retry": false,
+          "transport_retry": false,
+          "operation_caller": "conflict_sim.agent.agent.Agent.appraise",
+          "schema": "GroundedAppraisals",
+          "failure_type": "ValueError",
+          "failure_hash": "a184f7d579b60a169abe45f7d8bd36ff92e8dc6ff180b218781ce9adce12d31a",
+          "issues": [],
+          "validation_attempt": 1,
+          "call_count": 0,
+          "retry": false
+        },
+        {
+          "event": "validation_failure",
+          "tick": 43,
+          "agent": "HDS-002",
+          "call_type": "appraisal",
+          "caller": "conflict_sim.agent.agent.Agent._ask",
+          "action_retry": false,
+          "validation_retry": false,
+          "transport_retry": false,
+          "operation_caller": "conflict_sim.agent.agent.Agent.appraise",
+          "schema": "GroundedAppraisals",
+          "failure_type": "ValueError",
+          "failure_hash": "7dd75d115793a7cb11ce50df031f2767dbd1c49682eba4ac47abc6461e372ddf",
+          "issues": [],
+          "validation_attempt": 1,
+          "call_count": 0,
+          "retry": false
+        },
+        {
+          "event": "validation_failure",
+          "tick": 43,
+          "agent": "HDS-005",
+          "call_type": "appraisal",
+          "caller": "conflict_sim.agent.agent.Agent._ask",
+          "action_retry": false,
+          "validation_retry": false,
+          "transport_retry": false,
+          "operation_caller": "conflict_sim.agent.agent.Agent.appraise",
+          "schema": "GroundedAppraisals",
+          "failure_type": "ValueError",
+          "failure_hash": "a184f7d579b60a169abe45f7d8bd36ff92e8dc6ff180b218781ce9adce12d31a",
+          "issues": [],
+          "validation_attempt": 2,
+          "call_count": 0,
+          "retry": false
+        }
+      ],
+      "alias_replies": [
+        {
+          "observer": "HDS-003",
+          "tick": 37,
+          "validation_retry": false,
+          "expected": [
+            "HDS-001",
+            "HDS-002",
+            "HDS-005",
+            "HDS-006",
+            "HDS-008",
+            "HDS-014"
+          ],
+          "actual": [
+            "김민재",
+            "박소연",
+            "정태우",
+            "윤지호",
+            "오유진",
+            "서동현"
+          ],
+          "same_person_alias": true
+        },
+        {
+          "observer": "HDS-002",
+          "tick": 37,
+          "validation_retry": false,
+          "expected": [
+            "HDS-001",
+            "HDS-003",
+            "HDS-005",
+            "HDS-006",
+            "HDS-008",
+            "HDS-014"
+          ],
+          "actual": [
+            "김민재",
+            "이도윤",
+            "정태우",
+            "윤지호",
+            "오유진",
+            "서동현"
+          ],
+          "same_person_alias": true
+        },
+        {
+          "observer": "HDS-005",
+          "tick": 37,
+          "validation_retry": false,
+          "expected": [
+            "HDS-001",
+            "HDS-002",
+            "HDS-003",
+            "HDS-006",
+            "HDS-008",
+            "HDS-014"
+          ],
+          "actual": [
+            "김민재",
+            "박소연",
+            "이도윤",
+            "윤지호",
+            "오유진",
+            "서동현"
+          ],
+          "same_person_alias": true
+        },
+        {
+          "observer": "HDS-006",
+          "tick": 37,
+          "validation_retry": false,
+          "expected": [
+            "HDS-001",
+            "HDS-002",
+            "HDS-003",
+            "HDS-005",
+            "HDS-008",
+            "HDS-014"
+          ],
+          "actual": [
+            "김민재",
+            "박소연",
+            "이도윤",
+            "정태우",
+            "오유진",
+            "서동현"
+          ],
+          "same_person_alias": true
+        },
+        {
+          "observer": "HDS-005",
+          "tick": 43,
+          "validation_retry": false,
+          "expected": [
+            "HDS-002"
+          ],
+          "actual": [
+            "박소연"
+          ],
+          "same_person_alias": true
+        },
+        {
+          "observer": "HDS-002",
+          "tick": 43,
+          "validation_retry": false,
+          "expected": [
+            "HDS-005"
+          ],
+          "actual": [
+            "정태우"
+          ],
+          "same_person_alias": true
+        },
+        {
+          "observer": "HDS-005",
+          "tick": 43,
+          "validation_retry": true,
+          "expected": [
+            "HDS-002"
+          ],
+          "actual": [
+            "박소연"
+          ],
+          "same_person_alias": true
+        }
+      ],
+      "usage": {
+        "input": 336087,
+        "output": 16311,
+        "cached": 87935,
+        "embedding": 17380,
+        "calls": 47,
+        "missing_usage": 0,
+        "total": 369778,
+        "usd_estimate": 0.017272625,
+        "tariff_note": "GPT-6 Luna official tariff verified 2026-12-19; audit tier; invoice may differ."
+      },
+      "completed_appraisal_model_calls": 15,
+      "model_completion_counts": {
+        "gpt-6-luna": 47
+      },
+      "tier_counts": {
+        "flex": 47
+      }
+    }
+  ],
+  "budget": {
+    "confirmed_family_tokens": 40808624,
+    "uncertain_reserve": 66531,
+    "remaining": 9124845,
+    "new_confirmed_tokens": 618976,
+    "new_uncertain_tokens": 0
+  },
+  "hypothesis_revision": [
+    "Evidence identity validation alone is insufficient: canonical ID output must be guaranteed at the model interface.",
+    "New actor_names payload contains Korean display aliases; unconstrained person strings pass schema but fail exact-ID post-validation. This is a serialization contract failure, not proof the model inferred the wrong person.",
+    "More structured context did not remove the owner/allocation prerequisite wording. A bounded validation promise did not produce validation work within the observed window.",
+    "Free-response generated tests are needed; fixtures returning prescribed IDs masked this integration risk."
+  ],
+  "not_claimed": [
+    "Statistically significant behavioral effects",
+    "Improvement across seeds",
+    "Long-run conflict formation or resolution",
+    "Successful12-tick modified completion"
+  ],
+  "semantic_review_status": "Unblinded assistant interpretation with exact-source evidence; not human calibration"
+}

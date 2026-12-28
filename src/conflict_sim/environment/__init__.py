@@ -39,11 +39,15 @@ class Environment:
     def __init__(self, config: EnvironmentConfig, agents: list[AgentSpec]):
         self.office = Office(config.office, [agent.name for agent in agents])
         self.org = Org(config.org, agents)
+        self.allow_owned_reassignment = config.allow_owned_reassignment
         self.chase_cooldown = config.chase_cooldown_ticks
         self.chase_counts: dict[str, int] = {}
         self.chased: dict[str, int] = {}  # "asker>owner": tick the asker last chased the owner
         self.departments = {a.name: a.department for a in agents}
         self.skills = {a.name: a.skills for a in agents}
+        self.protected_deadlines = set(config.protected_deadlines)
+        self.skill_checked_tasks = set(config.skill_checked_tasks)
+        self.uncapped_review_tasks = set(config.uncapped_review_tasks)
         self.operations = config.weekly_operations
         self.normal_ticks, self.day_span = config.normal_ticks, config.day_span
         self.deferred: set[str] = set()
@@ -126,6 +130,23 @@ class Environment:
                 return f"unknown place {action.place}"
             if office.location[actor] != action.place and office.free(action.place) == 0:
                 return f"{action.place} is full"
+        if action.task in self.skill_checked_tasks and action.kind in ("work", "help", "assign"):
+            task = org.tasks[action.task]
+            targets = [action.target, *action.targets] if action.kind == "assign" else [actor]
+            if any(
+                not set(self.skills.get(person, [])) & set(task.spec.skills) for person in targets
+            ):
+                return (
+                    "this technical task requires a matching existing skill; "
+                    "no extra staff invented"
+                )
+        if (
+            action.task in self.protected_deadlines
+            and action.kind == "approve"
+            and action.task in org.tasks
+            and org.tasks[action.task].lifecycle != "review"
+        ):
+            return "external commitment cannot be extended by internal approval; document tradeoff"
         here = office.places[action.place].kind if action.place else office.kind(actor)
         match action.kind:
             case "work":
@@ -175,14 +196,29 @@ class Environment:
                     return f"{actor} has no manager to report to"
                 if action.target != manager:
                     return f"reports go to {manager}, not {action.target}"
+            case "propose_allocation":
+                task = org.tasks.get(action.task)
+                if not self.allow_owned_reassignment:
+                    return "operational proposals are not enabled"
+                if task is None or not org.arrived(task) or task.done or task.lifecycle == "review":
+                    return "proposal requires a received open operational task"
+                if actor not in task.workers and org.manager.get(task.owner) != actor:
+                    return "propose only your own or directly supervised work"
+                if action.target not in office.location:
+                    return "proposal must name existing staff"
             case "assign":
                 task = org.tasks.get(action.task)
                 if task is None:
                     return f"unknown task {action.task}"
                 if not org.can(actor, "assign", task.spec.authority_scope):
                     return f"{actor} may not assign {task.spec.authority_scope or task.id}"
-                if task.owner is not None:  # handed out already, maybe this very tick by another
-                    return f"{task.id} belongs to {task.owner}"
+                if task.owner is not None:
+                    if not self.allow_owned_reassignment:
+                        return f"{task.id} belongs to {task.owner}"
+                    if task.done or task.lifecycle == "review":
+                        return f"{task.id} is complete or under review; no ownership reset"
+                    if task.owner == action.target and set(task.assigned) == set(action.targets):
+                        return f"{task.id} already has that owner and team"
                 if action.target not in office.location:
                     return f"no agent named {action.target}"
                 # Team members besides the owner: real people, each once, within the task's cap.
@@ -214,7 +250,11 @@ class Environment:
                             return f"{task.id} is {actor}'s own work; someone else signs it off"
                         scope = task.spec.authority_scope or task.id
                         return f"{actor} may not {action.kind} {scope}"
-                    if action.kind == "reject" and len(task.rejections) >= MAX_RETURNS:
+                    if (
+                        action.kind == "reject"
+                        and len(task.rejections) >= MAX_RETURNS
+                        and task.id not in self.uncapped_review_tasks
+                    ):
                         times = len(task.rejections)
                         return f"{task.id} was returned {times} times; it can only be approved now"
                     return None
@@ -283,9 +323,25 @@ class Environment:
                 self.org.work(self.org.tasks[action.task], tick, actor, work_rate)
             case "assign":
                 task = self.org.tasks[action.task]
+                was_unowned = task.owner is None
+                if self.allow_owned_reassignment:
+                    task.allocation_history.append(
+                        {
+                            "id": f"allocation:{tick}:{actor}:{task.id}",
+                            "by": actor,
+                            "tick": tick,
+                            "previous_owner": task.owner,
+                            "accepted_owner": action.target,
+                            "previous_workers": list(task.workers),
+                            "assigned_team": list(action.targets),
+                            "actual_work_by_at_transition": dict(task.worked_by),
+                            "source": "accepted Environment.apply assign action",
+                        }
+                    )
                 task.owner = action.target
                 task.assigned = list(action.targets)
-                task.lifecycle = "ready"
+                if was_unowned:
+                    task.lifecycle = "ready"
                 self.org._changes.append((task.id, "assigned"))
             case "request":
                 self.org.tasks[action.task].request = actor
@@ -426,6 +482,8 @@ class Environment:
                 if not task.done and role in ("owner", "contributor", "helper", "reviewer")
                 else []
             ),
+            required_document_facts=list(task.spec.required_document_facts),
+            forbidden_document_patterns=list(task.spec.forbidden_document_patterns),
             rejections=list(task.rejections),
             project=task.spec.group,
             cross=task.spec.cross,

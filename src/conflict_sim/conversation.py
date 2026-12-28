@@ -14,6 +14,7 @@ from typing import Any
 
 from .agent import Agent
 from .agent import human as hm
+from .llm import LLMError
 from .models import Decision, Outcome, Received, SessionKind, Thread, Utterance
 from .usage_audit import traced
 
@@ -185,6 +186,7 @@ class Session:
     keep_open: bool = False  # scheduled meetings last for their configured duration
     public_override: bool | None = None
     turn_cursor: int = 0
+    facilitation_stages: list[str] = field(default_factory=list)
     seed_count: int = field(init=False)
 
     def __post_init__(self):
@@ -239,6 +241,8 @@ class Session:
 
     @traced(None)
     def _round(self, tick: int) -> bool:
+        if self.rule == "facilitated":
+            return self._facilitated_turn(tick)
         if self.rule == "everyone":
             return self._take_turn(tick)
         thread = self.thread
@@ -318,8 +322,40 @@ class Session:
         if participant.agent.availability == 0:
             event["reason"] = "unavailable"
             return False
-        self._say(participant, self.thread.utterances[-1].id, event, tick)
-        return True
+        return self._say(participant, self.thread.utterances[-1].id, event, tick)
+
+    def _facilitated_turn(self, tick: int) -> bool:
+        """An invited floor, not a spontaneous-chat probability draw; declining is allowed."""
+        index = self.turn_cursor
+        self.turn_cursor += 1
+        participant = self.participants[index % len(self.participants)]
+        stage = min(index // len(self.participants), len(self.facilitation_stages) - 1)
+        invitation = (self.facilitation_stages[stage] if self.facilitation_stages else
+                      "State your position and constraints, or explicitly decline.")
+        extra = ("\nYou have an explicit speaking invitation in this facilitated session. "
+                 "This is not a test of whether a new post spontaneously catches your attention. "
+                 "You may decline; do not invent agreement, wrongdoing, or feelings. "
+                 "Current round: "
+                 + invitation)
+        original = self.instructions
+        self.instructions = Instructions(
+            decide=original.decide + extra, speak=original.speak + extra)
+        event = {"tick": tick, "session": self.id, "agent": participant.agent.name,
+                 "posted": False, "facilitated_invitation": True, "stage": stage}
+        self.decisions.append(event)
+        try:
+            if participant.agent.availability == 0:
+                event["reason"] = "unavailable"
+                return False
+            decision = participant.agent.decide(self.thread, self.instructions.decide,
+                seen=participant.last_seen, tick=tick)
+            event.update(decision.model_dump())
+            if decision.urge == 0:
+                event["reason"] = "declined_invitation"
+                return False
+            return self._say(participant, self.thread.utterances[-1].id, event, tick)
+        finally:
+            self.instructions = original
 
     def _chance(self, agent, decision: Decision) -> float:
         """The chance a judgement becomes speech. Spoken to by the one other person in a two-person
@@ -336,24 +372,35 @@ class Session:
             event["reason"] = "probability_gate"
             return False
         target = decision.reply_to if decision.reply_to is not None else thread.utterances[0].id
-        self._say(participant, target, event, tick)
-        return True
+        return self._say(participant, target, event, tick)
 
     @traced(None)
-    def _say(self, participant: Participant, target: str, event: dict, tick: int) -> None:
+    def _say(self, participant: Participant, target: str, event: dict, tick: int) -> bool:
         agent, thread = participant.agent, self.thread
         # A namespace based on the root prevents collisions across different conversations.
         utterance_id = f"{thread.utterances[0].id}:sim:{len(thread.utterances)}"
         while any(u.id == utterance_id for u in thread.utterances):
             utterance_id += ":next"
         self._update(f"Tick {tick} · {agent.name} is writing a reply")
+        try:
+            text = agent.speak(thread, target, self.instructions.speak, seen=participant.last_seen)
+        except LLMError as exc:
+            cfg = getattr(agent, "config", None)
+            empty = getattr(cfg, "trial_allow_speech_gaps", False) and "empty content" in str(exc)
+            refused = (getattr(cfg, "trial_allow_provider_refusal_gaps", False)
+                       and '"code": "pc_blocked"' in str(exc))
+            if not (empty or refused):
+                raise
+            event.update(posted=False, reason=("provider_refused_speech" if refused else
+                         "technical_empty_speech"), missing_observation=True,
+                         not_voluntary_silence=True)
+            participant.last_seen = len(thread.utterances)
+            return False
         thread.add(
             Utterance(
                 id=utterance_id,
                 speaker=agent.name,
-                text=agent.speak(
-                    thread, target, self.instructions.speak, seen=participant.last_seen
-                ),
+                text=text,
                 reply_to=target,
                 timestamp=tick,
             )
@@ -361,6 +408,7 @@ class Session:
         participant.last_seen = len(thread.utterances)
         event.update(posted=True, reason="posted", utterance_id=utterance_id)
         self._update(f"Tick {tick} · {agent.name} posted a reply")
+        return True
 
     def outcomes(self) -> dict[str, Outcome]:
         """Session facts per participant, rule-based (plan §1-7): every generated post aimed at

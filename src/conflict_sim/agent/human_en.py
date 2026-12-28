@@ -164,7 +164,9 @@ LUNCHTIME = " Lunch is {start}~{end}."
 REPLAN = "\nYou are re-planning the rest of the day now. Why: {reason}."
 AFTERNOON = "the afternoon has started"
 REPLAN_WHY = {" newly mine": "newly yours", " can be worked on now": "can be worked on now",
-              " came back from review": "came back from review"}  # fmt: skip
+              " came back from review": "came back from review",
+              " still unfinished after its planned time":
+              "the time you planned to finish it has passed and work is still left"}  # fmt: skip
 
 # --- engine text in words (Directory.humanize, Directory.reason) ---
 

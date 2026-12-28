@@ -1,0 +1,68 @@
+{
+  "api_calls": 0,
+  "off": {
+    "remaining_work_replan": false,
+    "recorded_responses_served": 76,
+    "recorded_responses_unused": 0,
+    "ticks_completed_through": 75,
+    "ticks_with_different_state": [],
+    "requests_not_in_the_study": [],
+    "stopped_at": null,
+    "checker_plans_used": 0,
+    "task": {
+      "worked": 1.937777,
+      "done_tick": null,
+      "due": 88
+    }
+  },
+  "on": {
+    "remaining_work_replan": true,
+    "recorded_responses_served": 61,
+    "recorded_responses_unused": 15,
+    "ticks_completed_through": 67,
+    "ticks_with_different_state": [],
+    "requests_not_in_the_study": [
+      {
+        "tick": 68,
+        "agent": "HDS-005",
+        "call_type": "plan_day",
+        "replan": "Why: 'Lead evidence clarification for a deferred local decision — decision round 2 [L-005-defer_for_evidence-1]': the time you planned to finish it has passed and work is still left."
+      }
+    ],
+    "stopped_at": "{\"tick\": 68, \"agent\": \"HDS-005\", \"call_type\": \"plan_day\", \"replan\": \"Why: 'Lead evidence clarification for a deferred local decision — decision round 2 [L-005-defer_for_evidence-1]': the time you planned to finish it has passed and work is still left.\"}",
+    "checker_plans_used": 0,
+    "task": {
+      "worked": 1.937777,
+      "done_tick": null,
+      "due": 88
+    }
+  },
+  "on_with_checker_plan": {
+    "remaining_work_replan": true,
+    "recorded_responses_served": 61,
+    "recorded_responses_unused": 15,
+    "ticks_completed_through": 67,
+    "ticks_with_different_state": [],
+    "requests_not_in_the_study": [
+      {
+        "tick": 68,
+        "agent": "HDS-005",
+        "call_type": "plan_day",
+        "replan": "Why: 'Lead evidence clarification for a deferred local decision — decision round 2 [L-005-defer_for_evidence-1]': the time you planned to finish it has passed and work is still left.",
+        "answered_by": "checker"
+      },
+      {
+        "tick": 68,
+        "agent": "HDS-005",
+        "call_type": "task_summary"
+      }
+    ],
+    "stopped_at": "{\"tick\": 68, \"agent\": \"HDS-005\", \"call_type\": \"task_summary\"}",
+    "checker_plans_used": 1,
+    "task": {
+      "worked": 2.883549,
+      "done_tick": 68,
+      "due": 88
+    }
+  }
+}

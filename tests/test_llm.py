@@ -583,3 +583,57 @@ def test_which_429_is_flex_capacity():
     assert not _flex_capacity(error("rate_limit_exceeded", "Rate limit reached for tokens per min"))
     assert not _flex_capacity(error(message="Resource Unavailable",
                                     headers={"x-ratelimit-remaining-tokens": "0"}))  # fmt: skip
+
+
+def test_empty_api_response_is_diagnosed_without_exposing_content(monkeypatch):
+    import conflict_sim.llm as module
+    logged = []
+    monkeypatch.setattr(module, 'log_call', lambda event, **fields: logged.append({'event': event, **fields}))
+    with client_for(lambda r: httpx.Response(200, json=completion(''))) as client:
+        with pytest.raises(LLMError, match='empty content'):
+            OpenAIBackend(client).complete(system='Editor', prompt='Reply', model='m',
+                                           temperature=0.8, json_mode=False)
+    row = next(r for r in logged if r['event'] == 'completion')
+    assert row['finish_reason'] == 'stop'
+    assert row['response_content_chars'] == row['response_nonwhitespace_chars'] == 0
+    assert row['response_refusal'] is False and row['response_tool_calls'] is False
+    assert 'content' not in row and 'prompt' not in row
+
+
+def test_budget_guard_retries_exact_empty_request_once_and_keeps_flex(tmp_path):
+    from conflict_sim.company_runtime import build_company_config
+    from conflict_sim.intervention_trial import SharedBudget
+    requests = []
+    def respond(request):
+        requests.append(json.loads(request.content))
+        return httpx.Response(200, json=completion('' if len(requests) == 1 else 'A generated response.'))
+    cfg = build_company_config('release_quality_v12_reciprocal_decisions_en', backend='openai')
+    with client_for(respond) as client:
+        raw = OpenAIBackend(client, flex=True, flex_fallback=False)
+        guarded = SharedBudget(tmp_path, 9_000_000, 9_000_000).wrap(raw, cfg, tmp_path)
+        answer = guarded.complete(system='Employee', prompt='Conversation', model='m',
+                                  temperature=0.8, json_mode=False)
+    assert answer == 'A generated response.' and len(requests) == 2
+    assert requests[0] == requests[1] and requests[0]['service_tier'] == 'flex'
+    assert raw.usage['speak']['calls'] == 2
+
+
+@pytest.mark.parametrize('kind', ['empty', 'refusal'])
+def test_budget_guard_stops_after_bound_and_does_not_retry_refusal(tmp_path, kind):
+    from conflict_sim.company_runtime import build_company_config
+    from conflict_sim.intervention_trial import SharedBudget
+    requests = []
+    def respond(request):
+        requests.append(json.loads(request.content))
+        body = completion('')
+        if kind == 'refusal':
+            body['choices'][0]['message']['refusal'] = 'Declined.'
+        return httpx.Response(200, json=body)
+    cfg = build_company_config('release_quality_v12_reciprocal_decisions_en', backend='openai')
+    with client_for(respond) as client:
+        guarded = SharedBudget(tmp_path, 9_000_000, 9_000_000).wrap(
+            OpenAIBackend(client, flex=True, flex_fallback=False), cfg, tmp_path)
+        with pytest.raises(LLMError):
+            guarded.complete(system='Employee', prompt='Conversation', model='m',
+                             temperature=0.8, json_mode=False)
+    assert len(requests) == (2 if kind == 'empty' else 1)

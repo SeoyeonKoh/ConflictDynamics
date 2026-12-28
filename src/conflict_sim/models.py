@@ -34,6 +34,7 @@ EXPRESSION_VALENCE: dict[Expression, float] = {
 ActionKind = Literal[
     "move", "work", "rest", "eat", "talk", "message", "chat", "gossip",
     "assign", "request", "approve", "reject", "evaluate", "report", "help", "ask_help", "leave",
+    "propose_allocation",
 ]  # fmt: skip
 Authority = Literal["assign", "approve", "reject", "evaluate"]
 SessionKind = Literal["talk", "message", "meeting", "private"]
@@ -53,6 +54,7 @@ ACTION_ARGUMENTS: dict[str, tuple[str, ...]] = {
     "gossip": ("target", "subject", "text"),
     "chat": ("target",),
     "assign": ("task", "target"),
+    "propose_allocation": ("task", "target", "text"),
     "request": ("task",),
     "approve": ("task",),
     "reject": ("task",),
@@ -73,6 +75,9 @@ class Utterance(ValidatedModel):
     text: NonEmptyText
     reply_to: str | None
     timestamp: Tick
+    source_kind: Literal[
+        "generated_speech", "agenda", "administrative_record", "intervention_statement"
+    ] = "generated_speech"
 
 
 class Decision(ValidatedModel):
@@ -190,11 +195,18 @@ class TaskSpec(ValidatedModel):
     skills: list[NonEmptyText] = []
     contributors: list[NonEmptyText] = []
     reviewers: list[NonEmptyText] = []
+    named_review_only: bool = False  # peer content review; manager escalation still applies
+    revision_effort_ticks: int = Field(default=1, ge=1)
+    track_revision_cost: bool = False
+    track_cost_workers: bool = False
     handoff_to: list[NonEmptyText] = []
     authority_scope: NonEmptyText | None = None
     # A deliverable: the document finishing the task produces (its form) and what review checks.
+    artifact_type: Literal["proposal", "decision_record", "execution_result"] | None = None
     deliverable: NonEmptyText | None = None
     criteria: NonEmptyText | None = None
+    required_document_facts: list[str] = []
+    forbidden_document_patterns: list[str] = []
     # What the office has on the task to work from: facts, figures, constraints (scenario text).
     materials: NonEmptyText | None = None
     group: NonEmptyText | None = None  # the department project it belongs to, if any
@@ -269,9 +281,10 @@ class CalendarBlock(ValidatedModel):
     tick: Tick
     duration_ticks: int = Field(ge=1)
     participants: list[NonEmptyText] = Field(min_length=1)
-    kind: Literal["preparation", "external_meeting", "transition", "briefing"]
+    kind: Literal["preparation", "external_meeting", "transition", "briefing", "task_review"]
     text: NonEmptyText
     task: NonEmptyText | None = None
+    release_when_unavailable: bool = False
 
 
 class PriorityRevision(ValidatedModel):
@@ -295,6 +308,10 @@ class WeeklyOperations(ValidatedModel):
 
 
 class EnvironmentConfig(ValidatedModel):
+    allow_owned_reassignment: bool = False
+    protected_deadlines: list[str] = []
+    skill_checked_tasks: list[str] = []
+    uncapped_review_tasks: list[str] = []
     weekly_operations: WeeklyOperations | None = None
     normal_ticks: int = Field(default=32, ge=1)
     day_span: int = Field(default=32, ge=1)
@@ -380,6 +397,29 @@ class MemoryConfig(ValidatedModel):
     observation_importance: Importance = 3
 
 
+class CognitiveBiasSpec(ValidatedModel):
+    initial_activation: Probability = 0.0
+    hostile_attribution: Probability = 0.6
+    confirmation: Probability = 0.6
+    self_protection: Probability = 0.5
+    minimum_returns: int = Field(default=1, ge=1)
+    minimum_actual_revision_ticks: int = Field(default=2, ge=1)
+    fulfillment_multiplier: Probability = 0.5
+    observed_pressure_enabled: bool = False
+    exposure_units_for_full: float = Field(default=4, gt=0)
+
+
+class TaskReviewDecision(ValidatedModel):
+    decision: Literal["approve", "reject", "defer"]
+    reason: NonEmptyText
+
+
+class WorkflowSpeechRule(ValidatedModel):
+    task: NonEmptyText
+    condition: Literal["receipt", "review_decision", "document", "revision_work"]
+    pattern: NonEmptyText
+
+
 class Config(ValidatedModel):
     """The whole resolved run. Hydra composes it; Pydantic validates it."""
 
@@ -392,6 +432,11 @@ class Config(ValidatedModel):
     seed_file: NonEmptyText | None = None
     agents: list[AgentSpec]
     backend: Literal["demo", "openai", "claude"] = "demo"
+    trial_allow_provider_refusal_gaps: bool = False  # preserve refusal as missing observation
+    trial_allow_speech_gaps: bool = False  # record unavailable speech; never invent words
+    end_tick_exclusive: int | None = Field(default=None, ge=1)
+    trial_strict_work_adjustment: bool = False
+    trial_safe_plans: bool = False  # opt-in validation of impossible top-manager reports
     live: bool = False
     stream_port: int = Field(default=8765, ge=0, le=65535)
     stream_paused: bool = False
@@ -428,6 +473,30 @@ class Config(ValidatedModel):
     # "engine": JSON views and engine field names (the default). "human": what the person knows,
     # told in Korean with names and task titles (agent/human.py, docs/agent-context-research.md).
     prompt_style: Literal["engine", "human"] = "engine"
+    task_receipts_enabled: bool = False
+    task_cost_evidence_enabled: bool = False
+    workflow_receipt_catchup: bool = False
+    cognitive_bias: dict[str, CognitiveBiasSpec] = {}
+    experience_protocol: bool = False
+    cost_attribution_grounding: bool = False
+    local_decisions_enabled: bool = False
+    decision_scope_grounding: bool = False
+    person_attribution_context: bool = False
+    incremental_appraisal_calibration: bool = False
+    source_grounding: bool = False
+    appraisal_evidence_grounding: bool = False
+    operational_decision_context: bool = False
+    integrated_operational_context: bool = False
+    independent_decision_recheck: bool = False
+    received_allocation_actions: bool = False
+    causal_state_context: bool = False  # own current state, not inferred colleague states
+    remaining_work_replan: bool = False  # re-plan when time planned to finish a task fell short
+    allocation_authority: str = "HDS-001"
+    decision_recheck_min_tick: int = Field(default=38, ge=20, le=64)
+    organizational_kpis: dict[str, list[str]] = {}
+    workflow_speech_rules: list[WorkflowSpeechRule] = []
+    conversation_recall_days: int = Field(default=1, ge=1, le=7)
+    conversation_recall_chars: int = Field(default=70, ge=70, le=500)
 
     # Company world (plan §1-1, §1-7, §2-6). None environment means a wiki run.
     environment: EnvironmentConfig | None = None
@@ -559,7 +628,7 @@ class MemoryRecord(ValidatedModel):
     self_relevance: Probability  # my stake in it
     subjects: list[NonEmptyText] = []
     session_id: str | None = None
-    evidence: list[NonEmptyText] = []  # record ids a reflection cites; the reflection tree
+    evidence: list[NonEmptyText] = []  # memory IDs for reflections; utterance IDs for appraisals
 
 
 class Insight(ValidatedModel):
@@ -607,6 +676,8 @@ class TaskView(ValidatedModel):
     summary: str | None = None  # the owner's account of the work, once it reached review or done
     deliverable: str | None = None  # the form of the document this task produces, if any
     criteria: str | None = None  # what review checks the document against
+    required_document_facts: list[str] = []
+    forbidden_document_patterns: list[str] = []
     materials: str | None = None  # the facts the office has on it, while it is open
     document: str | None = None  # the document itself, once written
     inputs: list[dict] = []  # prerequisites' documents or summaries, for those working on it
@@ -667,6 +738,15 @@ class Rejected(ValidatedModel):
     reason: NonEmptyText
 
 
+class AllocationOption(ValidatedModel):
+    task: NonEmptyText
+    observed_owner: NonEmptyText | None
+    as_of_tick: Tick
+    observed_lifecycle: str
+    proposal_id: str | None = None
+    proposed_owner: str | None = None
+
+
 class View(ValidatedModel):
     """Everything one agent may see this tick; the loop assembles it, the agent only reads it."""
 
@@ -682,6 +762,8 @@ class View(ValidatedModel):
     help_wanted: list[HelpWanted] = []
     workable: list[NonEmptyText] = []  # my tasks I may work on now, soonest due first
     task_board: list[str] = []  # every finished task, one line each: the official record
+    allocation_options: list[AllocationOption] = []
+    proposable_tasks: list[str] = []
     last_meeting: list[str] = []  # what was said at my last meeting, while I have work to hand out
     resources: dict[NonEmptyText, int] = {}  # free units per shared resource
     inbox: list[Message] = []
@@ -699,6 +781,31 @@ class Appraisal(ValidatedModel):
     valence: Valence
     arousal: Probability
     reason: NonEmptyText
+
+
+class AppraisalTaskEvidence(ValidatedModel):
+    task_id: NonEmptyText
+    affected_worker: NonEmptyText
+    as_of_tick: Tick
+
+
+class GroundedAppraisal(Appraisal):
+    evidence_ids: list[NonEmptyText] = Field(min_length=1)
+    task_evidence: list[AppraisalTaskEvidence]
+    new_effect_type: Literal[
+        "none",
+        "new_information",
+        "promise",
+        "performed_help",
+        "pressure",
+        "acknowledgment",
+        "other",
+    ]
+    previously_credited_memory_id: NonEmptyText | None
+
+
+class GroundedAppraisals(ValidatedModel):
+    appraisals: list[GroundedAppraisal]
 
 
 class Appraisals(ValidatedModel):
@@ -741,6 +848,9 @@ class Event(ValidatedModel):
         "evaluation",
         "intervention",
         "overtime",
+        "organizational_experience",
+        "allocation_proposal",
+        "allocation",
     ]
     actor: NonEmptyText
     target: NonEmptyText | None = None

@@ -1,0 +1,101 @@
+# Intervention protocol only; not a baseline Config preset or a paid launcher.
+version: intervention_only_redesign_v25_offline
+baseline_config_sha256: 6380fc251b7564e26a7e3cdcf7ffae4eeb33dc5fc7f9c38de7d901a4bd8c8fbd
+source_checkpoint_sha256: 709cc3097b5c9647cbd105d4963c10e6c5839d248830a68ead389d341e9d4b56
+source_checkpoint: /Users/user/.codex/visualizations/2026/11/06/01a1b1bc-4538-7d61-af9f-427433c38b59/ConflictDynamics/runs/autonomous-interventions-20261227/bridge/FINAL.json
+start_tick: 60
+end_tick_exclusive: 76
+primary_end_exclusive: 72
+participants:
+- HDS-001
+- HDS-002
+- HDS-005
+- HDS-014
+voters:
+- HDS-002
+- HDS-005
+- HDS-014
+common_candidate: bounded_HDS-014
+candidates:
+- id: original_allocation
+  task: L-005-defer_for_evidence-1
+  owner: HDS-005
+  due: 88
+  rationale: Explicit original allocation; not a claim that it is still current after
+    a revision.
+- id: bounded_HDS-005
+  task: L-005-defer_for_evidence-1
+  owner: HDS-005
+  due: 74
+  safe_completion_tick: 71
+  existing_queue_effort: 54.8515
+  nominal_effort: 2
+  worst_rate_work_slots: 6
+  existing_free_slots:
+  - 62
+  - 65
+  - 66
+  - 67
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  rationale: Existing evidence coordination only; uses existing queue time. No test
+    result, customer agreement or staffing capacity is created. UNKNOWN stays UNKNOWN.
+- id: bounded_HDS-014
+  task: L-005-defer_for_evidence-1
+  owner: HDS-014
+  due: 74
+  safe_completion_tick: 71
+  existing_queue_effort: 53.009100000000004
+  nominal_effort: 2
+  worst_rate_work_slots: 6
+  existing_free_slots:
+  - 62
+  - 65
+  - 66
+  - 67
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  rationale: Existing evidence coordination only; uses existing queue time. No test
+    result, customer agreement or staffing capacity is created. UNKNOWN stays UNKNOWN.
+initial_hearing_ticks:
+- 60
+- 61
+decision_tick: 62
+review_ticks:
+- 68
+review_decision_ticks:
+- 69
+venue: office
+common_meeting_staff_ticks: 12
+invitations_per_person:
+  initial: 4
+  post_event: 2
+work_or_emotional_outcomes_forced: false
+environment_lock_added: false
+baseline_rerun: false
+paid_execution: false
+flex_only_if_separately_authorized: true
+common_elements:
+- source state,environment,models,memory and original call policy
+- all affected stakeholders,agenda,candidates and speaking opportunities
+- persistent recorded/proposed/implemented state and reasoned revision record
+- post-event meeting at68; actual work and non-target burden review
+unique_elements:
+  T1: No manager prescription; affected-party agreement
+  T2: Common nonbinding recommendation; parties accept/refuse/modify
+  T3: Same initial common plan; native authority checks; explicit managerial revisions
+exclusions:
+- No baseline/environment/model/memory-parameter modification
+- Do not enable global remaining_work_replan
+- No locking the owner,forcing work,adding people/tasks/evidence,or changing scores
+interpretation: New intervention package; historical C0 lacks its meetings and information.
+  T1/T2/T3 mechanism comparisons are primary; C0 is descriptive, one frozen historical
+  trajectory.

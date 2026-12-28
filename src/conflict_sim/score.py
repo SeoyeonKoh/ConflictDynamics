@@ -9,6 +9,7 @@ separate so the scorer can be replaced without re-running any simulation.
 import argparse
 import json
 import math
+import os
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -115,7 +116,29 @@ def load_forecaster(weights: str, device: str):
     from convokit import Forecaster
     from convokit.forecaster.CRAFTModel import CRAFTModel
 
-    model = CRAFTModel(initial_weights=weights, torch_device=device)
+    base = Path.home() / ".convokit/saved-models" / weights
+    if weights == DEFAULT_WEIGHTS:
+        names = ("craft_full.tar", "word2index.json", "index2word.json")
+        if not all((base / name).is_file() for name in names):
+            raise FileNotFoundError("Local CRAFT model/vocabulary missing; no automatic download")
+        # Existing trusted Cornell checkpoint needs the legacy torch loader.
+        previous = os.environ.get("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD")
+        os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = "1"
+        try:
+            model = CRAFTModel(
+                initial_weights=str(base / "craft_full.tar"),
+                vocab_index2word=str(base / "index2word.json"),
+                vocab_word2index=str(base / "word2index.json"),
+                decision_threshold=0.570617,
+                torch_device=device,
+            )
+        finally:
+            if previous is None:
+                os.environ.pop("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", None)
+            else:
+                os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = previous
+    else:
+        model = CRAFTModel(initial_weights=weights, torch_device=device)
     # The labeler is only read when fitting; scoring uses the published weights as they are.
     return Forecaster(forecaster_model=model, labeler=lambda _convo: 0)
 
@@ -229,6 +252,60 @@ def score_run(run_dir: Path, weights: str = DEFAULT_WEIGHTS, device: str = "cpu"
     return save_report(run_dir, result, sessions=read_sessions(corpus_dir))
 
 
+def score_public_run(
+    run_dir: Path, weights: str = DEFAULT_WEIGHTS, device: str = "cpu", forecaster=None
+):
+    """Score generated public company dialogue only; preserve original full-corpus output."""
+    from convokit import Corpus, Speaker, Utterance
+
+    corpus_dir = completed_corpus(run_dir)
+    meta = json.loads((corpus_dir / "conversations.json").read_text())
+    public = []
+    for row in _read_rows(corpus_dir):
+        info = meta.get(row["conversation_id"], {}).get("meta", {})
+        if not info.get("public", True):
+            continue
+        if info.get("kind") == "meeting" and row.get("reply-to") is None:
+            continue
+        public.append(row)
+    if not public:
+        raise ValueError("No generated public dialogue")
+    rank = {row["id"]: i for i, row in enumerate(public)}
+    public.sort(key=lambda row: (row["timestamp"], rank[row["id"]]))
+    previous = {}
+    utterances = []
+    sessions = {}
+    for row in public:
+        sid = row["conversation_id"]
+        utterances.append(
+            Utterance(
+                id=row["id"],
+                speaker=Speaker(id=row["speaker"]),
+                conversation_id=previous.get(sid, row["id"]),
+                reply_to=previous.get(sid),
+                timestamp=row["timestamp"],
+                text=row["text"],
+            )
+        )
+        # A conversation's root is its first retained generated utterance.
+        previous[sid] = row["id"]
+        sessions.setdefault(sid, []).append(row["id"])
+    roots = {sid: ids[0] for sid, ids in sessions.items()}
+    for u, row in zip(utterances, public):
+        u.conversation_id = roots[row["conversation_id"]]
+    result = forecast(
+        Corpus(utterances=utterances),
+        forecaster or load_forecaster(weights, device),
+        weights,
+        device,
+    )
+    result["series"] = order_series(result["series"], [r["id"] for r in public])
+    result["model"]["scope"] = (
+        "generated_public_only; meeting agendas and private dialogue excluded"
+    )
+    return save_report(run_dir, result, "public-scores.json", sessions)
+
+
 def forecast_public(rows: list[dict], forecaster, weights: str, device: str) -> dict:
     """Build an in-memory corpus from public fields only, never private reflections.
 
@@ -310,6 +387,7 @@ def main() -> None:
     )
     parser.add_argument("--weights", default=DEFAULT_WEIGHTS)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--public-only", action="store_true")
     args = parser.parse_args()
     if args.live is not None:
         if args.runs or args.all:
@@ -329,9 +407,14 @@ def main() -> None:
         raise SystemExit("error: name at least one run directory, or pass --all runs")
 
     failures = 0
+    public_forecaster = load_forecaster(args.weights, args.device) if args.public_only else None
     for run_dir in targets:
         try:
-            report = score_run(run_dir, weights=args.weights, device=args.device)
+            report = (
+                score_public_run(run_dir, args.weights, args.device, public_forecaster)
+                if args.public_only
+                else score_run(run_dir, weights=args.weights, device=args.device)
+            )
         except Exception as exc:
             # A batch keeps processing other runs, including when a scoring dependency fails.
             failures += 1

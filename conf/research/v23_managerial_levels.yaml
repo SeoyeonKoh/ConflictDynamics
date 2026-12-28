@@ -1,0 +1,35 @@
+schema_version: 1
+runner: scripts/run_autonomous_interventions.py
+independent_variable: manager_solution_prescription_level
+arms:
+  C0: ordinary_operations_without_special_intervention
+  T1: facilitative_mediation_no_prescription_party_decision
+  T2: advisory_nonbinding_common_solution_party_choice
+  T3: binding_adjudication_same_common_solution_checked_execution
+removed_treatment: forced_or_prescribed_responsibility_repair
+voluntary_responsibility_and_repair: permitted_in_all_arms
+shared_controls:
+  manager: HDS-001
+  parties: [HDS-002, HDS-005]
+  hearing_procedure: identical_four_stages
+  opportunities_per_person: 4
+  session_ticks: 2
+  followup_ticks: 20
+  initial_state_memory_rng_models_call_policy: identical
+  solution_candidates: [status_quo, precommitted_common_candidate, party_modification]
+  manager_solution_T2_T3: identical_frozen_content
+  fixed_manager_turns: tagged_intervention_statement_not_spontaneous
+natural_conflict_trigger_required: false
+selection: exogenous_scheduled_unresolved_work_tradeoff
+repeats_each: 1
+budget:
+  family_cap: 50000000
+  aggregate_cap: 5500000
+  common_bridge_cap: 600000
+  common_solution_cap: 100000
+  per_arm_cap: 1200000
+  completion_calls: 800
+  embedding_calls: 400
+  http_requests_including_retry: 1600
+deadline_kst: '2026-12-27T13:00:00+09:00'
+report_deadline_kst: '2026-12-27T14:00:00+09:00'

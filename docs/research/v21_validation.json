@@ -1,0 +1,24 @@
+{
+  "baseline_git": "ce3f1cb",
+  "free_tests": 206,
+  "failures": 0,
+  "errors": 0,
+  "lint": "passed",
+  "historical_hashes_verified": 35,
+  "new_paid_calls": 0,
+  "paid_status": "blocked_by_automatic_approval_review",
+  "approval_rejections": 2,
+  "confirmed_family_tokens": 40808624,
+  "uncertain_reserve": 66531,
+  "remaining": 9124845,
+  "behavioral_improvement": "not_observed_for_this_patch",
+  "code_sha256": {
+    "src/conflict_sim/agent/grounding.py": "1df7c80460275f586d3288b7a314b5ee78bd61555c7bfd6825479665f48e35d8",
+    "src/conflict_sim/agent/agent.py": "7c09ec456e38a616c441749a000fda4cf2b799d7617eacc0e7a6f0d704c47c2e",
+    "src/conflict_sim/agent/workflow.py": "cd85edb5af6f5c8bcde2a91ebe7ebee2a36b48d220d4dbcdd0b40ad4046fcc9c",
+    "src/conflict_sim/local_decisions.py": "f11892475512cc23c470764d6721a1701c8a96c1e868afd4b3b62504328b723c",
+    "src/conflict_sim/models.py": "cda54097e0cbe6d7eef3b04759f967da79ed154be553950726588433de58781a",
+    "tests/test_v21_integrated.py": "6603d4c59a207f391e314c6d048a13ea5801698d2e903ea6a2e2a96daa203853",
+    "scripts/run_integrated_paired_window.py": "a800d2a88db722c54c3cfbfd534a65fe0c8a6547a4a1258c37b61bd6c9850d27"
+  }
+}

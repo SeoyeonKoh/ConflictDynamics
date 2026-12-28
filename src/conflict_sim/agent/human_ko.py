@@ -147,7 +147,9 @@ LUNCHTIME = " 점심시간은 {start}~{end}."
 REPLAN = "\n지금 남은 하루를 다시 계획한다. 이유: {reason}."
 AFTERNOON = "오후가 시작됐다"
 REPLAN_WHY = {" newly mine": "새로 내 일이 됐다", " can be worked on now": "이제 할 수 있게 됐다",
-              " came back from review": "검토에서 돌려받았다"}  # fmt: skip
+              " came back from review": "검토에서 돌려받았다",
+              " still unfinished after its planned time":
+              "끝내려고 잡은 시간이 지났는데 일이 아직 남아 있다"}  # fmt: skip
 
 # --- engine text in words (Directory.humanize, Directory.reason) ---
 

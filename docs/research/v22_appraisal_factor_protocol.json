@@ -1,0 +1,255 @@
+{
+  "type": "recorded_context_2x2_measurement_probe",
+  "source": "runs/executable-v22-20261227/seed-1401/modified",
+  "source_requests_sha256": "3cc90163372eabdf7d76dd92b656e5ee2b2ed8cf0f6088e69d392b269367985c",
+  "cases": [
+    {
+      "index": 24,
+      "agent": "HDS-002",
+      "tick": 34,
+      "payload_sha256": "3515349f4928988d6e75ad456a5e99e858e6a6fd43c22b309022d586db88b11d",
+      "system_sha256": "ca180756f25c5527f7b8a3e0690ad3c1e117ec10622cc216a5d3831313fdac76"
+    },
+    {
+      "index": 38,
+      "agent": "HDS-005",
+      "tick": 35,
+      "payload_sha256": "8d70dc6fb2da86aceac664d2602b099bf4b992f1a977fe4d635c9c7eb703c69a",
+      "system_sha256": "39f4ddbf4b6c58f0b63e53a1a1faedfb1a72f663cae8594afda720f5d2161fe5"
+    },
+    {
+      "index": 47,
+      "agent": "HDS-001",
+      "tick": 37,
+      "payload_sha256": "413e27b64f6a32ba703cee1c3d880e254aaaac0b25d0c3c50ba2e1c2f8cb2729",
+      "system_sha256": "eb606212d187f66f48c7946020415b970bbef06819eb42dd55eed4bb838bd2ca"
+    },
+    {
+      "index": 82,
+      "agent": "HDS-005",
+      "tick": 45,
+      "payload_sha256": "c78d7d9cd8019ac067c8febe0e0dec96a81cd53a608550b3f7234626fc04974d",
+      "system_sha256": "39f4ddbf4b6c58f0b63e53a1a1faedfb1a72f663cae8594afda720f5d2161fe5"
+    }
+  ],
+  "order": [
+    {
+      "case": 1,
+      "clarified": true,
+      "history": false,
+      "repeat": 1
+    },
+    {
+      "case": 3,
+      "clarified": true,
+      "history": true,
+      "repeat": 1
+    },
+    {
+      "case": 3,
+      "clarified": true,
+      "history": true,
+      "repeat": 0
+    },
+    {
+      "case": 0,
+      "clarified": false,
+      "history": false,
+      "repeat": 0
+    },
+    {
+      "case": 2,
+      "clarified": false,
+      "history": true,
+      "repeat": 1
+    },
+    {
+      "case": 0,
+      "clarified": true,
+      "history": true,
+      "repeat": 0
+    },
+    {
+      "case": 0,
+      "clarified": true,
+      "history": false,
+      "repeat": 0
+    },
+    {
+      "case": 3,
+      "clarified": false,
+      "history": true,
+      "repeat": 0
+    },
+    {
+      "case": 1,
+      "clarified": false,
+      "history": false,
+      "repeat": 1
+    },
+    {
+      "case": 1,
+      "clarified": true,
+      "history": true,
+      "repeat": 0
+    },
+    {
+      "case": 0,
+      "clarified": false,
+      "history": true,
+      "repeat": 0
+    },
+    {
+      "case": 2,
+      "clarified": false,
+      "history": false,
+      "repeat": 0
+    },
+    {
+      "case": 1,
+      "clarified": false,
+      "history": true,
+      "repeat": 0
+    },
+    {
+      "case": 2,
+      "clarified": true,
+      "history": true,
+      "repeat": 1
+    },
+    {
+      "case": 0,
+      "clarified": false,
+      "history": false,
+      "repeat": 1
+    },
+    {
+      "case": 1,
+      "clarified": false,
+      "history": false,
+      "repeat": 0
+    },
+    {
+      "case": 2,
+      "clarified": false,
+      "history": false,
+      "repeat": 1
+    },
+    {
+      "case": 0,
+      "clarified": true,
+      "history": true,
+      "repeat": 1
+    },
+    {
+      "case": 3,
+      "clarified": true,
+      "history": false,
+      "repeat": 0
+    },
+    {
+      "case": 0,
+      "clarified": true,
+      "history": false,
+      "repeat": 1
+    },
+    {
+      "case": 3,
+      "clarified": false,
+      "history": true,
+      "repeat": 1
+    },
+    {
+      "case": 1,
+      "clarified": true,
+      "history": false,
+      "repeat": 0
+    },
+    {
+      "case": 3,
+      "clarified": false,
+      "history": false,
+      "repeat": 0
+    },
+    {
+      "case": 0,
+      "clarified": false,
+      "history": true,
+      "repeat": 1
+    },
+    {
+      "case": 3,
+      "clarified": false,
+      "history": false,
+      "repeat": 1
+    },
+    {
+      "case": 1,
+      "clarified": false,
+      "history": true,
+      "repeat": 1
+    },
+    {
+      "case": 2,
+      "clarified": false,
+      "history": true,
+      "repeat": 0
+    },
+    {
+      "case": 2,
+      "clarified": true,
+      "history": true,
+      "repeat": 0
+    },
+    {
+      "case": 2,
+      "clarified": true,
+      "history": false,
+      "repeat": 0
+    },
+    {
+      "case": 3,
+      "clarified": true,
+      "history": false,
+      "repeat": 1
+    },
+    {
+      "case": 1,
+      "clarified": true,
+      "history": true,
+      "repeat": 1
+    },
+    {
+      "case": 2,
+      "clarified": true,
+      "history": false,
+      "repeat": 1
+    }
+  ],
+  "calls": 32,
+  "cap": 250000,
+  "combined_v22_cap": 1000000,
+  "v22_used_before_probe": 744993,
+  "model": "gpt-6-luna",
+  "endpoint": "api.openai.com",
+  "flex": true,
+  "flex_fallback": false,
+  "history_factor": "private reflections + prior directed relationship + prior appraisal bundle, not all memory",
+  "criterion_factor": "original incremental instruction vs explicit none/performed-help category contract",
+  "transmission": "Existing virtual personas, generated dialogue, received task/cost/decision facts and optional generated interpretation-history bundle; fixed calibration instructions and response schema. No credentials or repository source files in payload.",
+  "predefined_measures": [
+    "invalid_identity_or_evidence",
+    "none_nonzero_consistency",
+    "effect_category_relabeling",
+    "valence_shift_with_fixed_utterances_and_facts",
+    "within_case_repeat_disagreement",
+    "history_bundle_sensitivity"
+  ],
+  "success_rule": "Contract coherence is a measurement property, not evidence that neutral or negative outcomes are more human-valid. Do not seek more conflict or lower scores.",
+  "limitations": [
+    "Four purposive contexts and two repeats do not establish population effects.",
+    "Ablation identifies this history bundle, not independent components of memory.",
+    "One fixed model cannot isolate model-intrinsic tendencies or human validity.",
+    "No original simulation state updates; no post-fix behavioral claim."
+  ]
+}

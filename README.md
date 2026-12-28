@@ -7,6 +7,32 @@ LLM 에이전트들의 업무 의존성, 대화, 기억과 관계 변화를 살�
 
 이 저장소는 시뮬레이션 엔진과 실험 재현성을 우선합니다. 실행마다 Hydra 설정, 로그, corpus를 분리 저장하고, API 사용량·출력 한도·실패 조건을 명시적으로 기록합니다.
 
+## 출시 책임 갈등 실험 진행
+
+**최신 완료 상태(2026-12-27):** v23은 네 조건 각20틱을 완료했으나 공통안이 현행 유지여서 실질적 재배분 효과를 검증하지 못했다. v24는 실제 업무·제약으로 후보를 구성해 새 T1/T2/T3 각16틱을 완료했고, 기존 C0와 주요12틱·부차16틱을 비교했다. 기한 변경·재배분·수행·반대·관리자 철회를 관찰했지만 개입 우열과 전체 심리 인과를 입증하지는 않았다.
+
+[최신 인수인계 안내](docs/research/HANDOFF_READING_GUIDE.md), [v23 완료 보고](docs/research/v23_autonomous_interventions.md), [v24 완료 보고](docs/research/v24_actionable_interventions.md)를 먼저 읽는다. 완료 후 [기한 구분·재계획 수정](docs/research/v24_followup_deadline_and_replan.md)은 기본 OFF인 무료 검증 단계다. 아래 v9~v15 설명은 당시 이력이며 새 실행 지시가 아니다.
+
+
+`experiment/handoff-baseline` 브랜치에서 기획·개발 간 출시 범위와 품질 책임 갈등을 연구합니다.
+[핵심 설계·정책·YAML·실행기 목록](docs/research/design_and_artifact_index.md)과
+[v9–v12 실행 결과와 제한](docs/research/baseline_v9_v12_status_20261220.md)에 변경·검증·중단 원인을 정리했습니다.
+v9–v12는 3일 실행을 완료했지만 공개적인 관계 갈등 기준에 미도달했습니다.
+v12는 API 빈 발화 진단·재개 후 실제 반려 2건과 수정 작업 3시간 15분을 기록했습니다.
+[v13 후속 검토](docs/research/v13_final_review_20261220.md)에서는 상태·실제 비용을 기억과 관계 평가에 연결했고,
+3일 실행에서 반려 1건과 실제 수정 15분을 확인했습니다. 공개 관계 갈등 기준은 여전히 미통과했습니다.
+[v14 검토](docs/research/v14_final_review_20261220.md)에서는 양쪽 제안이 1일차 틱13에 검토에 진입했으나,
+모두 승인돼 반려 부담·비용 기반 편향 강화가 생기지 않았고 공개 관계 갈등 기준도 미통과했습니다.
+[동일 체크포인트 분기 실행기](docs/research/checkpoint_pilot_protocol.md)는 당시 준비·오프라인 검증 단계였으며, 이후 v23/v24 개입 유료 실행은 위 최신 보고서에 별도로 기록했습니다.
+[기여 자료 지도](docs/research/contribution_map.md)와 [GitHub 표시 진단](docs/research/github_contribution_visibility.md)도 정리했습니다.
+관계 갈등 안정화 또는 개입 효과 검증이 완료된 상태는 아닙니다.
+
+## 야간 자동 반복 실행
+
+[v15 2×2 설계·실행·중단·재개 안내](docs/research/overnight_factorial_protocol.md)를 추가했습니다.
+베이스라인12회와 검토 통과 상태가 있을 때만 개입60회를 실행하며, Flex 전용·기존 총 예산 상한을 공유합니다.
+실행 결과는 배치 폴더의 STATUS.json·RESULTS.md·RESULTS.csv·COMPARISONS.json에 모입니다.
+
 ## 주요 구성
 
 | 영역 | 내용 |

@@ -1,0 +1,60 @@
+{
+  "scope": "analysis_only",
+  "priorities": [
+    {
+      "priority": 1,
+      "title": "증거 획득 경로와 재검토 조건 구조화",
+      "change": "defer의 missing_fact/evidence_owner/acquisition_task/revisit_trigger를 기록하고 기존 두 선택 호출의 재검토 시점을 재배치",
+      "budget": "추가 모델 호출·run·tick 없음",
+      "metrics": [
+        "self-output-as-prerequisite rate",
+        "clarification-to-revisit latency",
+        "evidence-acquisition activation rate"
+      ],
+      "preserve": [
+        "정당한 보류",
+        "유효한 조건부 합의",
+        "무배정 결정"
+      ]
+    },
+    {
+      "priority": 2,
+      "title": "로컬 준비와 포트폴리오 배정 권한 분리",
+      "change": "기존 action card에 구체적 task·소비시간·권한을 제시하고 실제 승인된 배정만 queue에 반영",
+      "budget": "기존 staffing task/회의/선택만 사용",
+      "metrics": [
+        "authority confusion count",
+        "choice-to-work causal trace completeness",
+        "actual queue delta accuracy"
+      ]
+    },
+    {
+      "priority": 3,
+      "title": "상태·라운드·실비의 결정론적 근거 표시",
+      "change": "발화 관련 최신 receipt에 stable ID/cycle/status_as_of/effort/accepted_work_by/scope를 분리 표시하고 사실 주장만 대조",
+      "budget": "기존142 대사 offline 점검; 새 API 없음",
+      "metrics": [
+        "numeric factual error rate",
+        "completion scope error rate",
+        "round confusion rate"
+      ],
+      "fixtures": [
+        "case02 tick23/39 package7 not4",
+        "case01 tick39 round1ready vs round0done3",
+        "case02 tick92 adaptationdone56 vs broaderW003unfinished",
+        "case01 tick89 clarification3 correct",
+        "case03 tick92 adaptationreview correct"
+      ]
+    }
+  ],
+  "prohibited": [
+    "forced hostility",
+    "forced rejection",
+    "invalid agreement blocking",
+    "false completion"
+  ],
+  "limitations": [
+    "private received receipts unavailable",
+    "no causal efficacy claim from three runs"
+  ]
+}

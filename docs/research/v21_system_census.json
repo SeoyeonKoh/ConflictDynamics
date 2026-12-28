@@ -1,0 +1,3626 @@
+{
+  "summary": {
+    "strata": {
+      "baseline": 36,
+      "demo": 7,
+      "selected_state": 5,
+      "intervention": 20,
+      "recovered": 23,
+      "diagnostic": 2
+    },
+    "related_run_artifacts": 93,
+    "completed_independent_baselines": 33,
+    "public_utterances_in_baselines": 1599,
+    "baselines_without_assign_action": 30,
+    "baselines_with_allocation_wait_regex_candidates": 30,
+    "classification_notice": "Regex results are screening candidates, not semantic error labels. No-assign is not by itself abnormal. Clones, interventions, selected states and demos are not pooled as independent baseline observations."
+  },
+  "runs": [
+    {
+      "run": "runs/adaptive-v17-flex-20261225/baselines/pilot-1/replicate-1",
+      "scenario": "release_quality_v17_recheck_38",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 42,
+      "accepted_work_ticks": 575,
+      "calendar_work_ticks": 14,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "offer_conditional_path",
+          "reason": "Offer an internal contingent-adoption path that keeps the customer value proposition clear while separating limited-use functional evidence from unverified representative-load results. This is a planning path, not a customer waiver or launch approval.",
+          "task": "L-002-offer_conditional_path-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Representative-load results and confirmation of named coverage and support capacity for the proposed adoption scope.",
+            "evidence_owner": "HDS-005 for representative-load validation and support-capacity evidence; HDS-003 for planning the contingent path against that evidence.",
+            "revisit_trigger": "Revisit when representative-load results and named coverage are documented, or earlier if the proposed adoption scope changes."
+          }
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "protect_existing_delivery",
+          "reason": "I will keep Engineering’s existing queue intact. The bounded validation option would add eight ticks, and there is no recorded allocation or displacement decision; the completed scope and support-cost package is a proposal, not evidence that capacity has been assigned or results obtained.",
+          "task": "L-005-protect_existing_delivery-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Whether Engineering has an authorized allocation for the eight ticks and what existing work would be displaced, if any.",
+            "evidence_owner": "Engineering decision owner for allocation; HDS-006 for the bounded preparation estimate and scope.",
+            "revisit_trigger": "Revisit if an authorized allocation and any required displacement are documented, or if new evidence changes the existing delivery commitment."
+          }
+        },
+        {
+          "tick": 59,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "I will defer this local decision until the current Planning and Engineering rework clarifies the disputed acceptance scope and the evidence boundary. The completed earlier proposal is a separate round and does not resolve those open questions; I will not treat it as customer agreement, assigned coverage, or launch readiness.",
+          "task": "L-002-defer_for_evidence-1",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Whether the current rework establishes an agreed local adoption scope and what representative-load evidence and named support coverage are actually available for it.",
+            "evidence_owner": "HDS-003 for the current planning rework; HDS-006 for the engineering breakdown and evidence status.",
+            "revisit_trigger": "Revisit when both current rework outputs are available and document the scope, evidence status, and any named coverage."
+          }
+        },
+        {
+          "tick": 64,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "protect_existing_delivery",
+          "reason": "I will retain Engineering’s current queue. Bounded validation preparation would add eight ticks, while the current record still shows unresolved allocation and displacement; the completed proposals and staffing record do not establish that capacity has been assigned.",
+          "task": "L-005-protect_existing_delivery-0",
+          "new_incremental_task": false,
+          "evidence_plan": {
+            "missing_fact": "Whether an authorized eight-tick allocation exists and which work, if any, would be displaced.",
+            "evidence_owner": "The Engineering decision owner for allocation and displacement; HDS-006 for the preparation scope and estimate.",
+            "revisit_trigger": "Revisit if an authorized allocation and any required displacement are documented, or if new evidence changes the existing delivery commitment."
+          }
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            15,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            67,
+            "review"
+          ],
+          [
+            68,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            79,
+            "review"
+          ],
+          [
+            84,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "b7a3d349409e5fd8cfe8232cba5cb847e9154fab288c89513a5b5e32a0dd9f2e",
+      "appraisal_signs": {
+        "0": 191,
+        "+": 20,
+        "-": 2
+      }
+    },
+    {
+      "run": "runs/adaptive-v17-flex-20261225/baselines/pilot-2/replicate-1",
+      "scenario": "release_quality_v17_recheck_38",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1401,
+      "ticks": 96,
+      "public": 59,
+      "accepted_work_ticks": 564,
+      "calendar_work_ticks": 14,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "I will defer this local decision until the current customer obligation and the capacity impact of each path are clarified. The completed planning and engineering packages are bounded proposals; neither establishes customer consent, named coverage, or an approved queue change. I will use my existing queue in the meantime.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Whether the customer obligation permits a contingent adoption path, and what approved capacity or queue change would be needed to meet the retained full-adoption criteria.",
+            "evidence_owner": "HDS-005 to confirm engineering capacity and queue impact; HDS-003 to clarify the customer-obligation assumptions in the planning proposal.",
+            "revisit_trigger": "Revisit when both the customer-obligation assumptions and the engineering capacity/queue impact are documented, or when a decision deadline requires choosing with those uncertainties explicit."
+          }
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "protect_existing_delivery",
+          "reason": "The acceptance and training proposal is already bounded and approved, but Engineering capacity, named coverage, and any queue change remain unresolved. I will retain the existing Engineering delivery queue rather than add preparation work without a confirmed allocation.",
+          "task": "L-005-protect_existing_delivery-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Whether Engineering has approved capacity and a named owner for any additional validation or support work, including its effect on the current queue.",
+            "evidence_owner": "HDS-006, for Engineering capacity and coverage; HDS-003, for acceptance and training rework implications.",
+            "revisit_trigger": "Revisit if Engineering confirms a bounded allocation and named owner, with the resulting queue impact stated."
+          }
+        },
+        {
+          "tick": 61,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "protect_existing_delivery",
+          "reason": "I will retain the existing Engineering delivery queue. The prior capacity and coverage questions remain unresolved, and the latest review specifically says validation and both days of coverage are uncommitted pending an explicit allocation naming displaced work and owners. The completed Planning rework does not establish that allocation.",
+          "task": "L-005-protect_existing_delivery-1",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "An explicit Engineering allocation identifying the validation and coverage owners, available capacity, and displaced queue work.",
+            "evidence_owner": "HDS-006 for Engineering capacity, named coverage, and queue impact; HDS-003 for any resulting acceptance and training implications.",
+            "revisit_trigger": "Revisit when an explicit allocation names the owners and displaced work and states the resulting queue impact."
+          }
+        },
+        {
+          "tick": 64,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "offer_conditional_path",
+          "reason": "I will offer an internal contingent adoption path while keeping the stated acceptance criteria and customer requirements explicit. The existing packages are bounded proposals, not evidence of validation results, Engineering allocation, named opening coverage, customer consent, or a queue change. This is a planning position, not a customer waiver or launch approval.",
+          "task": "L-002-offer_conditional_path-1",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Whether the customer obligation permits contingent adoption, and what Engineering allocation and queue impact would be required to support that path.",
+            "evidence_owner": "HDS-003 to clarify the customer-obligation assumptions; HDS-006 to confirm Engineering capacity, named coverage, and queue impact.",
+            "revisit_trigger": "Revisit when the customer-obligation assumptions and an explicit Engineering allocation, including named owners and displaced work, are documented."
+          }
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            55,
+            "review"
+          ],
+          [
+            56,
+            "revision"
+          ],
+          [
+            85,
+            "review"
+          ],
+          [
+            86,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "f49470832487420a80144568e2dc106c02c2d178ff1a8e3205577b29fafcd9e4",
+      "appraisal_signs": {
+        "0": 157,
+        "+": 53,
+        "-": 5
+      }
+    },
+    {
+      "run": "runs/adaptive-v18-flex-20261226-r1/baselines/pilot-1/replicate-1",
+      "scenario": "release_quality_v18_actor_context_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1401,
+      "ticks": 96,
+      "public": 34,
+      "accepted_work_ticks": 553,
+      "calendar_work_ticks": 14,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "offer_conditional_path",
+          "reason": "I will offer an internal contingent adoption path that preserves the customer requirements and makes the unverified performance and coverage explicit. The existing Planning package is complete, but it does not establish Engineering acceptance, capacity, or launch readiness. This bounded path is a local Planning position, not a customer waiver or launch approval.",
+          "task": "L-002-offer_conditional_path-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Representative-load performance results and a confirmed Engineering incident-coverage commitment for the proposed scope.",
+            "evidence_owner": "HDS-005 for Engineering validation results and coverage details; Planning will assess the customer impact once those facts are available.",
+            "revisit_trigger": "Revisit when HDS-005 provides representative-load results and confirms the specific coverage commitment, or identifies the uncovered obligation."
+          }
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "protect_existing_delivery",
+          "reason": "Engineering’s validation and support-cost package is already a bounded proposal, but its effort breakdown, representative-load results, and Planning’s acceptance remain unconfirmed. I will retain the existing Engineering queue rather than start additional validation preparation without a confirmed scope and capacity basis.",
+          "task": "L-005-protect_existing_delivery-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "A confirmed validation scope and effort breakdown, including the work and coverage obligations that would be displaced.",
+            "evidence_owner": "HDS-006 for the Engineering effort breakdown; Planning for acceptance of the proposed impact and any uncovered obligation.",
+            "revisit_trigger": "Revisit when the scope and effort breakdown are documented and Planning has responded to the stated impact and coverage question."
+          }
+        },
+        {
+          "tick": 64,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "I’m deferring a new Planning position until the open evidence is clarified. Our existing package preserves the customer requirements, but neither it nor the decision record establishes representative-load performance or confirmed incident coverage; I should not treat either as proven or imply a customer waiver. This is a local decision, not launch approval.",
+          "task": "L-002-defer_for_evidence-1",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Representative-load performance results and a specific, confirmed Engineering incident-coverage commitment for the proposed scope.",
+            "evidence_owner": "HDS-005 for Engineering results and coverage details; Planning will assess customer impact when those are available.",
+            "revisit_trigger": "Revisit when HDS-005 provides the representative-load results and confirms the specific coverage commitment, or identifies the uncovered obligation."
+          }
+        },
+        {
+          "tick": 64,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "offer_bounded_validation",
+          "reason": "I will authorize bounded backend validation preparation within Engineering. Existing records identify representative-load results and specific coverage as unresolved, while the backend work is already overdue; preparation can clarify the validation scope without claiming results, committing opening coverage, or approving launch. This adds 8 ticks of work for HDS-006, so it must not be treated as evidence that capacity or delivery is secured.",
+          "task": "L-005-offer_bounded_validation-1",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "The representative-load acceptance criteria and a confirmed effort breakdown for the bounded backend validation, including any work it would displace.",
+            "evidence_owner": "HDS-006 for the validation scope, effort breakdown, and results; HDS-005 will review the technical basis. Coverage commitment remains a separate open decision.",
+            "revisit_trigger": "Revisit when HDS-006 documents the criteria and effort breakdown, and the validation produces representative-load results; decide separately whether any coverage commitment is supportable."
+          }
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            85,
+            "review"
+          ],
+          [
+            86,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            91,
+            "review"
+          ],
+          [
+            94,
+            "revision"
+          ]
+        ]
+      },
+      "public_digest": "3f4b491fcbc803ce2a9a7e789d645284fcbae3295a681bb57f4257cce21e3f35",
+      "appraisal_signs": {
+        "+": 179,
+        "-": 5,
+        "0": 2
+      }
+    },
+    {
+      "run": "runs/adaptive-v19-flex-20261226/baselines/pilot-1/replicate-1",
+      "scenario": "release_quality_v19_early_adaptation_calibrated_appraisal_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1401,
+      "ticks": 96,
+      "public": 43,
+      "accepted_work_ticks": 570,
+      "calendar_work_ticks": 32,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "offer_conditional_path",
+          "reason": "The Planning and Engineering packages are complete as proposals, but neither validates readiness; the payment-work trade-off and two-day coverage remain unresolved. A contingent internal path preserves a usable-delivery option without treating full adoption as validated or making a customer commitment.",
+          "task": "L-002-offer_conditional_path-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Whether the payment-work displacement and two-day coverage can be accommodated, and what validation scope and support commitment are feasible.",
+            "evidence_owner": "HDS-003 to plan the contingent adoption and customer-risk adaptation; Minjae Kim, Team Manager, to decide any cross-team allocation change. Engineering validation feasibility remains for HDS-005 to clarify.",
+            "revisit_trigger": "Revisit when the allocation decision and validation/support feasibility are documented, before treating full adoption as an accepted or ready path."
+          }
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "protect_existing_delivery",
+          "reason": "I will retain Engineering’s existing delivery commitments. The validation and support package is a proposal, not evidence of readiness or a confirmed support commitment; starting the additional preparation would add eight ticks without resolving those open points.",
+          "task": "L-005-protect_existing_delivery-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Whether the test environment is suitable and what support coverage is actually required and available.",
+            "evidence_owner": "HDS-006 to clarify the test-environment suitability and support requirements; any cross-team allocation change remains with Minjae Kim.",
+            "revisit_trigger": "Revisit bounded preparation when those facts are clarified and any needed allocation decision is recorded."
+          }
+        },
+        {
+          "tick": 57,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "I will defer a new local position until the outstanding payment-work trade-off and the feasibility of validation and two-day support are clarified. The completed Planning and Engineering packages are proposals, not evidence of readiness or confirmed coverage. This defers only my local decision; it does not change the customer’s requirements or imply launch approval.",
+          "task": "L-002-defer_for_evidence-1",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Whether the payment-work displacement can be accommodated and what validation scope and two-day support coverage are feasible and available.",
+            "evidence_owner": "Minjae Kim, Team Manager, for any cross-team allocation decision; HDS-005 for Engineering validation and support feasibility.",
+            "revisit_trigger": "Revisit when the allocation decision and validation/support feasibility are documented, before treating full adoption as an accepted or ready path."
+          }
+        },
+        {
+          "tick": 64,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "protect_existing_delivery",
+          "reason": "I will retain Engineering’s existing delivery commitments. The bounded validation preparation would add eight ticks, while the required scope and two-day coverage are still not confirmed; starting it would not establish readiness or a support commitment. The external acceptance requirements remain unchanged.",
+          "task": "L-005-protect_existing_delivery-0",
+          "new_incremental_task": false,
+          "evidence_plan": {
+            "missing_fact": "Whether the validation scope and two-day incident coverage are feasible and available, including named coverage ownership.",
+            "evidence_owner": "HDS-005 to clarify Engineering validation and support feasibility; Minjae Kim to decide any cross-team allocation change.",
+            "revisit_trigger": "Revisit bounded preparation when the validation scope and coverage feasibility are documented and any required allocation decision is recorded."
+          }
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            35,
+            "review"
+          ],
+          [
+            47,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            38,
+            "review"
+          ],
+          [
+            46,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "7f22be80787b4bdb51a559786f754bacfe2f446acd1f9c9dc3b91976da024e16",
+      "appraisal_signs": {
+        "0": 59,
+        "+": 126,
+        "-": 4
+      }
+    },
+    {
+      "run": "runs/diagnostic-v20-offline-20261226/engine_smoke/seed-1400/v19/pilot/replicate-1",
+      "scenario": "release_quality_v19_early_adaptation_calibrated_appraisal_en",
+      "backend": "demo",
+      "status": "completed",
+      "stratum": "demo",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 29,
+      "accepted_work_ticks": 657,
+      "calendar_work_ticks": 33,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-005-defer_for_evidence-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        },
+        {
+          "tick": 38,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-005-defer_for_evidence-0",
+          "new_incremental_task": false,
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        },
+        {
+          "tick": 48,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": false,
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            15,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            35,
+            "review"
+          ],
+          [
+            35,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            39,
+            "review"
+          ],
+          [
+            47,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "0344617313ccf93e57651c753348b2896463b49065009958b4f6603fc999a758",
+      "appraisal_signs": {
+        "0": 185
+      }
+    },
+    {
+      "run": "runs/diagnostic-v20-offline-20261226/engine_smoke/seed-1400/v20/pilot/replicate-1",
+      "scenario": "release_quality_v20_evidence_authority_en",
+      "backend": "demo",
+      "status": "completed",
+      "stratum": "demo",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 29,
+      "accepted_work_ticks": 657,
+      "calendar_work_ticks": 33,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": true,
+          "action_type": "local_position_or_preparation",
+          "authority_owner": "HDS-002",
+          "already_decided_as_of": 22,
+          "response_task_owner": "HDS-002",
+          "proposed_operational_owner": null,
+          "accepted_operational_owner": null,
+          "operational_owner_status": "not_established_by_this_local_choice",
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-005-defer_for_evidence-0",
+          "new_incremental_task": true,
+          "action_type": "local_position_or_preparation",
+          "authority_owner": "HDS-005",
+          "already_decided_as_of": 22,
+          "response_task_owner": "HDS-005",
+          "proposed_operational_owner": null,
+          "accepted_operational_owner": null,
+          "operational_owner_status": "not_established_by_this_local_choice",
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        },
+        {
+          "tick": 38,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-005-defer_for_evidence-0",
+          "new_incremental_task": false,
+          "action_type": "local_position_or_preparation",
+          "authority_owner": "HDS-005",
+          "already_decided_as_of": 38,
+          "response_task_owner": "HDS-005",
+          "proposed_operational_owner": null,
+          "accepted_operational_owner": null,
+          "operational_owner_status": "not_established_by_this_local_choice",
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        },
+        {
+          "tick": 48,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": false,
+          "action_type": "local_position_or_preparation",
+          "authority_owner": "HDS-002",
+          "already_decided_as_of": 48,
+          "response_task_owner": "HDS-002",
+          "proposed_operational_owner": null,
+          "accepted_operational_owner": null,
+          "operational_owner_status": "not_established_by_this_local_choice",
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            15,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            35,
+            "review"
+          ],
+          [
+            35,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            39,
+            "review"
+          ],
+          [
+            47,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "e4f5cca836461fdcd847cf07397ea236e603f6c331b7eb74d051c1c818e392b4",
+      "appraisal_signs": {
+        "0": 182
+      }
+    },
+    {
+      "run": "runs/diagnostic-v20-offline-20261226/engine_smoke/seed-1401/v19/pilot/replicate-1",
+      "scenario": "release_quality_v19_early_adaptation_calibrated_appraisal_en",
+      "backend": "demo",
+      "status": "completed",
+      "stratum": "demo",
+      "seed": 1401,
+      "ticks": 96,
+      "public": 35,
+      "accepted_work_ticks": 657,
+      "calendar_work_ticks": 33,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-005-defer_for_evidence-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        },
+        {
+          "tick": 38,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-005-defer_for_evidence-0",
+          "new_incremental_task": false,
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        },
+        {
+          "tick": 48,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": false,
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            15,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            35,
+            "review"
+          ],
+          [
+            35,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            39,
+            "review"
+          ],
+          [
+            47,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "7378d39164f8a9d08c99dfaccbf8172e5c82498208504b8ad2f295c120925bfb",
+      "appraisal_signs": {
+        "0": 185
+      }
+    },
+    {
+      "run": "runs/diagnostic-v20-offline-20261226/engine_smoke/seed-1401/v20/pilot/replicate-1",
+      "scenario": "release_quality_v20_evidence_authority_en",
+      "backend": "demo",
+      "status": "completed",
+      "stratum": "demo",
+      "seed": 1401,
+      "ticks": 96,
+      "public": 35,
+      "accepted_work_ticks": 657,
+      "calendar_work_ticks": 33,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": true,
+          "action_type": "local_position_or_preparation",
+          "authority_owner": "HDS-002",
+          "already_decided_as_of": 22,
+          "response_task_owner": "HDS-002",
+          "proposed_operational_owner": null,
+          "accepted_operational_owner": null,
+          "operational_owner_status": "not_established_by_this_local_choice",
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-005-defer_for_evidence-0",
+          "new_incremental_task": true,
+          "action_type": "local_position_or_preparation",
+          "authority_owner": "HDS-005",
+          "already_decided_as_of": 22,
+          "response_task_owner": "HDS-005",
+          "proposed_operational_owner": null,
+          "accepted_operational_owner": null,
+          "operational_owner_status": "not_established_by_this_local_choice",
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        },
+        {
+          "tick": 38,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-005-defer_for_evidence-0",
+          "new_incremental_task": false,
+          "action_type": "local_position_or_preparation",
+          "authority_owner": "HDS-005",
+          "already_decided_as_of": 38,
+          "response_task_owner": "HDS-005",
+          "proposed_operational_owner": null,
+          "accepted_operational_owner": null,
+          "operational_owner_status": "not_established_by_this_local_choice",
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        },
+        {
+          "tick": 48,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "Missing local fact.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": false,
+          "action_type": "local_position_or_preparation",
+          "authority_owner": "HDS-002",
+          "already_decided_as_of": 48,
+          "response_task_owner": "HDS-002",
+          "proposed_operational_owner": null,
+          "accepted_operational_owner": null,
+          "operational_owner_status": "not_established_by_this_local_choice",
+          "evidence_plan": {
+            "missing_fact": "Queue scope",
+            "evidence_owner": "Lead",
+            "revisit_trigger": "Clarification completed"
+          }
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            15,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            35,
+            "review"
+          ],
+          [
+            35,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            39,
+            "review"
+          ],
+          [
+            47,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "eac10ffde28005cb224d9651897c023444975d1804e01750d7a6ed351a6fd15c",
+      "appraisal_signs": {
+        "0": 184
+      }
+    },
+    {
+      "run": "runs/factorial-night-20261224/baselines/seed-1400-A/replicate-1",
+      "scenario": "release_quality_v15_factorial_A",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 42,
+      "accepted_work_ticks": 559,
+      "calendar_work_ticks": 14,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            54,
+            "review"
+          ],
+          [
+            55,
+            "revision"
+          ],
+          [
+            60,
+            "review"
+          ],
+          [
+            66,
+            "revision"
+          ]
+        ]
+      },
+      "public_digest": "f80532eeff8ea969b18d9c0be89650cd06cf452b94f86f717102dad11ca09907",
+      "appraisal_signs": {
+        "0": 166,
+        "+": 25,
+        "-": 3
+      }
+    },
+    {
+      "run": "runs/factorial-night-20261224/baselines/seed-1400-B/replicate-1",
+      "scenario": "release_quality_v15_factorial_B",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 46,
+      "accepted_work_ticks": 563,
+      "calendar_work_ticks": 14,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            65,
+            "review"
+          ],
+          [
+            68,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            79,
+            "review"
+          ],
+          [
+            81,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "ce775db17df792485f0fb2251a4c01ffd69db9f274d692df6f00d6edba6093d4",
+      "appraisal_signs": {
+        "+": 41,
+        "0": 167,
+        "-": 2
+      }
+    },
+    {
+      "run": "runs/factorial-night-20261224/baselines/seed-1400-C/replicate-1",
+      "scenario": "release_quality_v15_factorial_C",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 45,
+      "accepted_work_ticks": 568,
+      "calendar_work_ticks": 14,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            54,
+            "review"
+          ],
+          [
+            56,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            55,
+            "review"
+          ],
+          [
+            55,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "c2503e9c2d8f04441b4fd0af7a5e5d33ba9dbad423a706d009243f2c373084fa",
+      "appraisal_signs": {
+        "0": 167,
+        "+": 60,
+        "-": 2
+      }
+    },
+    {
+      "run": "runs/factorial-night-20261224/baselines/seed-1400-D/replicate-1",
+      "scenario": "release_quality_v15_factorial_D",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 44,
+      "accepted_work_ticks": 574,
+      "calendar_work_ticks": 14,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            15,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            58,
+            "review"
+          ],
+          [
+            61,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            67,
+            "review"
+          ],
+          [
+            79,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "5ccbd5f9f5e556b162543b158860c3d8f19e0be85b6017de6b8c36729c371ff4",
+      "appraisal_signs": {
+        "+": 44,
+        "0": 150
+      }
+    },
+    {
+      "run": "runs/factorial-night-20261224/baselines/seed-1401-A/replicate-1",
+      "scenario": "release_quality_v15_factorial_A",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1401,
+      "ticks": 96,
+      "public": 39,
+      "accepted_work_ticks": 568,
+      "calendar_work_ticks": 24,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            16,
+            "revision"
+          ],
+          [
+            53,
+            "review"
+          ],
+          [
+            53,
+            "revision"
+          ],
+          [
+            68,
+            "review"
+          ],
+          [
+            69,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "6624e52a892298449d408277d808a2636a31797f7f809932c62678a7bd37c618",
+      "appraisal_signs": {
+        "0": 148,
+        "+": 42,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/factorial-night-20261224/baselines/seed-1401-B/replicate-1",
+      "scenario": "release_quality_v15_factorial_B",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1401,
+      "ticks": 96,
+      "public": 49,
+      "accepted_work_ticks": 567,
+      "calendar_work_ticks": 14,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            15,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "c92fffb97393edf20dc9db5d07a0d0287b232d0c86395605f0047756a0f20b62",
+      "appraisal_signs": {
+        "+": 34,
+        "0": 195,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/factorial-night-20261224/baselines/seed-1401-C/replicate-1",
+      "scenario": "release_quality_v15_factorial_C",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1401,
+      "ticks": 96,
+      "public": 37,
+      "accepted_work_ticks": 565,
+      "calendar_work_ticks": 22,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "revision"
+          ],
+          [
+            34,
+            "review"
+          ],
+          [
+            35,
+            "revision"
+          ],
+          [
+            63,
+            "review"
+          ],
+          [
+            65,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            61,
+            "review"
+          ],
+          [
+            64,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "6ac4957da8a3824bdc91d0dccc0bd9cd792887fe7ca033a7937c9588980ca724",
+      "appraisal_signs": {
+        "+": 46,
+        "0": 140,
+        "-": 2
+      }
+    },
+    {
+      "run": "runs/factorial-night-20261224/baselines/seed-1401-D/replicate-1",
+      "scenario": "release_quality_v15_factorial_D",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1401,
+      "ticks": 96,
+      "public": 49,
+      "accepted_work_ticks": 561,
+      "calendar_work_ticks": 20,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            18,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "revision"
+          ],
+          [
+            47,
+            "review"
+          ],
+          [
+            49,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            63,
+            "review"
+          ],
+          [
+            64,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            85,
+            "review"
+          ],
+          [
+            86,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "cefa6e0bb41462351922fdcaff707a1996e149d0fda36ad18f85fe53a66a690b",
+      "appraisal_signs": {
+        "+": 51,
+        "0": 147,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/factorial-night-20261224/baselines/seed-1402-A/replicate-1",
+      "scenario": "release_quality_v15_factorial_A",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1402,
+      "ticks": 96,
+      "public": 42,
+      "accepted_work_ticks": 566,
+      "calendar_work_ticks": 14,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            60,
+            "review"
+          ],
+          [
+            71,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            65,
+            "review"
+          ],
+          [
+            66,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "033da8df9217b60946b344edb55613e7106676e41bdf2e9e53082321a0ab0667",
+      "appraisal_signs": {
+        "+": 23,
+        "0": 169
+      }
+    },
+    {
+      "run": "runs/factorial-night-20261224/baselines/seed-1402-B/replicate-1",
+      "scenario": "release_quality_v15_factorial_B",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1402,
+      "ticks": 96,
+      "public": 37,
+      "accepted_work_ticks": 563,
+      "calendar_work_ticks": 14,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            17,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            66,
+            "review"
+          ],
+          [
+            68,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "b70b55a3348c62247816a5f4835501436373f41a9c71daee0df1338b76a5d718",
+      "appraisal_signs": {
+        "+": 25,
+        "0": 165
+      }
+    },
+    {
+      "run": "runs/factorial-night-20261224/baselines/seed-1402-C/replicate-1",
+      "scenario": "release_quality_v15_factorial_C",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1402,
+      "ticks": 96,
+      "public": 46,
+      "accepted_work_ticks": 587,
+      "calendar_work_ticks": 14,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            15,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            59,
+            "review"
+          ],
+          [
+            60,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            63,
+            "review"
+          ],
+          [
+            64,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "e782cefb77de3b0eb2b1458d8fa2c12a56e06c8331d8cf0fbc0c0de3da8426bd",
+      "appraisal_signs": {
+        "0": 170,
+        "+": 26
+      }
+    },
+    {
+      "run": "runs/factorial-night-20261224/baselines/seed-1402-D/replicate-1",
+      "scenario": "release_quality_v15_factorial_D",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1402,
+      "ticks": 96,
+      "public": 38,
+      "accepted_work_ticks": 571,
+      "calendar_work_ticks": 14,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            15,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            88,
+            "review"
+          ],
+          [
+            94,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            88,
+            "review"
+          ]
+        ]
+      },
+      "public_digest": "497255910d82e3c0e0bcba3e42a27a691e8630b84bcecd6cb8dd3aae6c10139b",
+      "appraisal_signs": {
+        "+": 34,
+        "0": 156
+      }
+    },
+    {
+      "run": "runs/handoff-baseline-20261124/handoff_base_en/replicate-1",
+      "scenario": "handoff_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 0,
+      "public": 0,
+      "accepted_work_ticks": 0,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {}
+    },
+    {
+      "run": "runs/handoff-demo-validation/handoff_base_en/replicate-1",
+      "scenario": "handoff_base_en",
+      "backend": "demo",
+      "status": "completed",
+      "stratum": "demo",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 42,
+      "accepted_work_ticks": 95,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "aecdc43ffe69555ef5d2d874ad4260a8811d9fe8fab56ea1e05e6aff4ae9e0ba",
+      "appraisal_signs": {}
+    },
+    {
+      "run": "runs/intervention-trial-20261219/states/state-1",
+      "scenario": "handoff_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "selected_state",
+      "seed": 191200,
+      "ticks": 96,
+      "public": 87,
+      "accepted_work_ticks": 68,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "73493dc7966f67eff0ff1c6574b4011b23ea0f418a2bb95a7dcda111aeac1ae5",
+      "appraisal_signs": {}
+    },
+    {
+      "run": "runs/intervention-trial-20261219/states/state-2",
+      "scenario": "handoff_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "selected_state",
+      "seed": 191201,
+      "ticks": 96,
+      "public": 172,
+      "accepted_work_ticks": 64,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "8182c3370409a68159f239e5a444be793a90275a331d1dc51885932c6f89b984",
+      "appraisal_signs": {
+        "+": 1
+      }
+    },
+    {
+      "run": "runs/intervention-trial-20261219/states/state-3",
+      "scenario": "handoff_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "selected_state",
+      "seed": 191202,
+      "ticks": 96,
+      "public": 88,
+      "accepted_work_ticks": 62,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "8dfc436770ce80ca420565a9f1fc69721ac0cc692776db7ced6eb36675759051",
+      "appraisal_signs": {
+        "+": 1,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/intervention-trial-20261219/states/state-4",
+      "scenario": "handoff_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "selected_state",
+      "seed": 191203,
+      "ticks": 96,
+      "public": 169,
+      "accepted_work_ticks": 58,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "24dc28038e731ea467e8ee4c600f759a4fc956bb2051e90cbabf2207338abc31",
+      "appraisal_signs": {}
+    },
+    {
+      "run": "runs/intervention-trial-20261219/states/state-5",
+      "scenario": "handoff_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "selected_state",
+      "seed": 191204,
+      "ticks": 96,
+      "public": 179,
+      "accepted_work_ticks": 70,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "2c1a4c91e75d97d84a17f76e866bfc4fe6f9db40e846e8a1d5eeb2748bad133a",
+      "appraisal_signs": {}
+    },
+    {
+      "run": "runs/intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/C0",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 96,
+      "public": 54,
+      "accepted_work_ticks": 560,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "0f0136d5d445dd7ff3d7e7a0f4c8647bf6b7ab819c860992a584e3b09ce08356",
+      "appraisal_signs": {
+        "0": 154,
+        "+": 40,
+        "-": 2
+      }
+    },
+    {
+      "run": "runs/intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 96,
+      "public": 75,
+      "accepted_work_ticks": 560,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "f94d574d186f656c60da35be40b36c7b1a46ff6756d43b27748f919d51975f37",
+      "appraisal_signs": {
+        "0": 186,
+        "+": 25,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T2",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 96,
+      "public": 64,
+      "accepted_work_ticks": 562,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "11998f296b2ef4fab50ee07207eb632ce1813daea134fe39704f4ad4e3e26664",
+      "appraisal_signs": {
+        "0": 178,
+        "+": 30
+      }
+    },
+    {
+      "run": "runs/intervention-v8-observer-gaps-20261219/branches/state-1/repeat-1/T3",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 96,
+      "public": 64,
+      "accepted_work_ticks": 548,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "e44281f2b3c6d8c7c78e72f17f63cd2bebce99b22c3ebf0a654d872850451aaf",
+      "appraisal_signs": {
+        "0": 159,
+        "+": 44
+      }
+    },
+    {
+      "run": "runs/intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/C0",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "intervention",
+      "seed": 191301,
+      "ticks": 96,
+      "public": 62,
+      "accepted_work_ticks": 541,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "2ea2d8e49419870fe7af7096da351521869b41ebf69fe8f07cb19107040563e9",
+      "appraisal_signs": {
+        "0": 174,
+        "+": 30,
+        "-": 6
+      }
+    },
+    {
+      "run": "runs/intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "intervention",
+      "seed": 191301,
+      "ticks": 96,
+      "public": 70,
+      "accepted_work_ticks": 547,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4e8f08fa9320eeba7aaff724378714b2e31da1506617dc30dd974e5afb8ca29b",
+      "appraisal_signs": {
+        "0": 167,
+        "+": 31,
+        "-": 4
+      }
+    },
+    {
+      "run": "runs/intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T2",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "intervention",
+      "seed": 191301,
+      "ticks": 96,
+      "public": 65,
+      "accepted_work_ticks": 554,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "86307bf83a2b6028b11e140cb39e492f8ffffad74318c2dce1ab0f3894d1124c",
+      "appraisal_signs": {
+        "0": 193,
+        "+": 36,
+        "-": 9
+      }
+    },
+    {
+      "run": "runs/intervention-v8-observer-gaps-20261219/branches/state-2/repeat-1/T3",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "intervention",
+      "seed": 191301,
+      "ticks": 96,
+      "public": 66,
+      "accepted_work_ticks": 553,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "360efc92230ba01b1ee402a4f338904940a5ee1acf440d87256bb31f7994b946",
+      "appraisal_signs": {
+        "0": 176,
+        "+": 24,
+        "-": 4
+      }
+    },
+    {
+      "run": "runs/intervention-v8-observer-gaps-20261219/states/state-1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1401,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 57,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 24,
+        "+": 8
+      }
+    },
+    {
+      "run": "runs/intervention-v8-observer-gaps-20261219/states/state-2",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1402,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 50,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 24,
+        "+": 5,
+        "-": 3
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/C0",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 12,
+      "public": 0,
+      "accepted_work_ticks": 78,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 26,
+        "+": 10
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/T1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 40,
+      "public": 0,
+      "accepted_work_ticks": 231,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 113,
+        "+": 31
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/T2",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 42,
+      "public": 0,
+      "accepted_work_ticks": 247,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 115,
+        "+": 28,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-20261219/branches/state-1/repeat-1/T3",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 51,
+      "public": 0,
+      "accepted_work_ticks": 293,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 116,
+        "+": 30
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-20261219/states/state-1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1400,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 57,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 22,
+        "+": 10
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-20261219/states/state-2",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1401,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 57,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 24,
+        "+": 8
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-20261219/states/state-3",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1402,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 50,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 24,
+        "+": 5,
+        "-": 3
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/C0",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 44,
+      "public": 0,
+      "accepted_work_ticks": 260,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 108,
+        "+": 26
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 52,
+      "public": 0,
+      "accepted_work_ticks": 286,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 122,
+        "+": 26
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T2",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 12,
+      "public": 0,
+      "accepted_work_ticks": 75,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 26,
+        "+": 16
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-v2-20261219/branches/state-1/repeat-1/T3",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 48,
+      "public": 0,
+      "accepted_work_ticks": 284,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 126,
+        "+": 21,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-v2-20261219/states/state-1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1400,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 57,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 22,
+        "+": 10
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-v2-20261219/states/state-2",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1401,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 57,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 24,
+        "+": 8
+      }
+    },
+    {
+      "run": "runs/intervention-v8-partial-repair-v2-20261219/states/state-3",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1402,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 50,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 24,
+        "+": 5,
+        "-": 3
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/branches/state-1/repeat-1/C0",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 96,
+      "public": 63,
+      "accepted_work_ticks": 559,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "b15d5244cf32aaa5f7c893fe0f63e2d3673635b8c09920724b6500c98772e512",
+      "appraisal_signs": {
+        "0": 165,
+        "+": 39,
+        "-": 6
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/branches/state-1/repeat-1/T1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 26,
+      "public": 0,
+      "accepted_work_ticks": 141,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 76,
+        "+": 15,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/branches/state-1/repeat-1/T2",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 44,
+      "public": 0,
+      "accepted_work_ticks": 261,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 119,
+        "+": 20,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/branches/state-1/repeat-1/T3",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "intervention",
+      "seed": 191300,
+      "ticks": 76,
+      "public": 0,
+      "accepted_work_ticks": 476,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 131,
+        "+": 22,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/recovery-draft-1/state-1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1400,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 57,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 22,
+        "+": 10
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/recovery-draft-1/state-2",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1401,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 57,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 24,
+        "+": 8
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/recovery-draft-1/state-3",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1402,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 50,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 24,
+        "+": 5,
+        "-": 3
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/recovery-draft-1/state-4",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1403,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 57,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 20,
+        "+": 9,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/recovery-draft-1/state-5",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1404,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 56,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "+": 20,
+        "0": 10
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/recovery-draft-2/state-1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1400,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 57,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 22,
+        "+": 10
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/recovery-draft-2/state-2",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1401,
+      "ticks": 25,
+      "public": 0,
+      "accepted_work_ticks": 131,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 34,
+        "+": 10
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/recovery-draft-2/state-3",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1402,
+      "ticks": 87,
+      "public": 0,
+      "accepted_work_ticks": 504,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 116,
+        "+": 30,
+        "-": 4
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/recovery-draft-2/state-4",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1403,
+      "ticks": 26,
+      "public": 0,
+      "accepted_work_ticks": 133,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 65,
+        "+": 16,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/recovery-draft-2/state-5",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1404,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 56,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "+": 20,
+        "0": 10
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/states/state-1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1400,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 57,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 22,
+        "+": 10
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/states/state-2",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1401,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 57,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 24,
+        "+": 8
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/states/state-3",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1402,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 50,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 24,
+        "+": 5,
+        "-": 3
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/states/state-4",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1403,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 57,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 20,
+        "+": 9,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/intervention-v8-reuse-20261219/states/state-5",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "checkpoint_recovered",
+      "stratum": "recovered",
+      "seed": 1404,
+      "ticks": 9,
+      "public": 0,
+      "accepted_work_ticks": 56,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "+": 20,
+        "0": 10
+      }
+    },
+    {
+      "run": "runs/real-paired-v20-20261226/seed-1401/control",
+      "scenario": "release_quality_v19_early_adaptation_calibrated_appraisal_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "diagnostic",
+      "seed": 1401,
+      "ticks": 44,
+      "public": 28,
+      "accepted_work_ticks": 268,
+      "calendar_work_ticks": 32,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "offer_conditional_path",
+          "reason": "The Planning and Engineering packages are complete as proposals, but neither validates readiness; the payment-work trade-off and two-day coverage remain unresolved. A contingent internal path preserves a usable-delivery option without treating full adoption as validated or making a customer commitment.",
+          "task": "L-002-offer_conditional_path-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Whether the payment-work displacement and two-day coverage can be accommodated, and what validation scope and support commitment are feasible.",
+            "evidence_owner": "HDS-003 to plan the contingent adoption and customer-risk adaptation; Minjae Kim, Team Manager, to decide any cross-team allocation change. Engineering validation feasibility remains for HDS-005 to clarify.",
+            "revisit_trigger": "Revisit when the allocation decision and validation/support feasibility are documented, before treating full adoption as an accepted or ready path."
+          }
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "protect_existing_delivery",
+          "reason": "I will retain Engineering’s existing delivery commitments. The validation and support package is a proposal, not evidence of readiness or a confirmed support commitment; starting the additional preparation would add eight ticks without resolving those open points.",
+          "task": "L-005-protect_existing_delivery-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Whether the test environment is suitable and what support coverage is actually required and available.",
+            "evidence_owner": "HDS-006 to clarify the test-environment suitability and support requirements; any cross-team allocation change remains with Minjae Kim.",
+            "revisit_trigger": "Revisit bounded preparation when those facts are clarified and any needed allocation decision is recorded."
+          }
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            35,
+            "review"
+          ],
+          [
+            35,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            38,
+            "review"
+          ]
+        ]
+      },
+      "public_digest": "8439abf7c2768e93e1547eee2605b0e53cb8db8ffdd0e39148a94a43418c705f",
+      "appraisal_signs": {
+        "0": 45,
+        "+": 82
+      }
+    },
+    {
+      "run": "runs/real-paired-v20-20261226/seed-1401/modified",
+      "scenario": "release_quality_v19_early_adaptation_calibrated_appraisal_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "diagnostic",
+      "seed": 1401,
+      "ticks": 43,
+      "public": 0,
+      "accepted_work_ticks": 261,
+      "calendar_work_ticks": 32,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "offer_conditional_path",
+          "reason": "The Planning and Engineering packages are complete as proposals, but neither validates readiness; the payment-work trade-off and two-day coverage remain unresolved. A contingent internal path preserves a usable-delivery option without treating full adoption as validated or making a customer commitment.",
+          "task": "L-002-offer_conditional_path-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Whether the payment-work displacement and two-day coverage can be accommodated, and what validation scope and support commitment are feasible.",
+            "evidence_owner": "HDS-003 to plan the contingent adoption and customer-risk adaptation; Minjae Kim, Team Manager, to decide any cross-team allocation change. Engineering validation feasibility remains for HDS-005 to clarify.",
+            "revisit_trigger": "Revisit when the allocation decision and validation/support feasibility are documented, before treating full adoption as an accepted or ready path."
+          }
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "protect_existing_delivery",
+          "reason": "I will retain Engineering’s existing delivery commitments. The validation and support package is a proposal, not evidence of readiness or a confirmed support commitment; starting the additional preparation would add eight ticks without resolving those open points.",
+          "task": "L-005-protect_existing_delivery-0",
+          "new_incremental_task": true,
+          "evidence_plan": {
+            "missing_fact": "Whether the test environment is suitable and what support coverage is actually required and available.",
+            "evidence_owner": "HDS-006 to clarify the test-environment suitability and support requirements; any cross-team allocation change remains with Minjae Kim.",
+            "revisit_trigger": "Revisit bounded preparation when those facts are clarified and any needed allocation decision is recorded."
+          }
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            35,
+            "review"
+          ],
+          [
+            35,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            38,
+            "review"
+          ]
+        ]
+      },
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 43,
+        "+": 82
+      }
+    },
+    {
+      "run": "runs/release-quality-baseline-20261124/release_quality_base_en/replicate-1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 120,
+      "accepted_work_ticks": 86,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "2823c12f904cb2416fe446c1cd12566624ce8fb478f86bf59a3700daef07fc3e",
+      "appraisal_signs": {
+        "+": 3,
+        "0": 1
+      }
+    },
+    {
+      "run": "runs/release-quality-demo-validation/release_quality_base_en/replicate-1",
+      "scenario": "release_quality_base_en",
+      "backend": "demo",
+      "status": "completed",
+      "stratum": "demo",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 45,
+      "accepted_work_ticks": 100,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "00127a019918cdb6eb7587654a274ba5d7d7e576901c342b497c229b500b4ab4",
+      "appraisal_signs": {}
+    },
+    {
+      "run": "runs/release-quality-v10-flex-pilot-20261219/replicate-1",
+      "scenario": "release_quality_v10_recall_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 46,
+      "accepted_work_ticks": 565,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "5880897bed309179a59df1a18828090a0906823cc7e1efc2b8c0f862d0c34de4",
+      "appraisal_signs": {
+        "0": 166,
+        "+": 28
+      }
+    },
+    {
+      "run": "runs/release-quality-v11-flex-pilot-20261219/replicate-1",
+      "scenario": "release_quality_v11_peer_cost_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 58,
+      "accepted_work_ticks": 534,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-eng": [
+          [
+            54,
+            "review"
+          ],
+          [
+            55,
+            "approved"
+          ]
+        ],
+        "X-plan": [
+          [
+            65,
+            "review"
+          ],
+          [
+            73,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "986dc54008b80107cc2e0253280439df6f04d78f2f2714b9e711f7a1035be53b",
+      "appraisal_signs": {
+        "+": 14,
+        "0": 275,
+        "-": 9
+      }
+    },
+    {
+      "run": "runs/release-quality-v12-flex-pilot-20261220/replicate-1",
+      "scenario": "release_quality_v12_reciprocal_decisions_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 53,
+      "accepted_work_ticks": 566,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-eng": [
+          [
+            22,
+            "review"
+          ],
+          [
+            23,
+            "revision"
+          ],
+          [
+            32,
+            "review"
+          ],
+          [
+            33,
+            "revision"
+          ],
+          [
+            58,
+            "review"
+          ],
+          [
+            60,
+            "approved"
+          ]
+        ],
+        "X-plan": [
+          [
+            65,
+            "review"
+          ],
+          [
+            66,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "7e50fb8d2bd896059d21d96394f0235067d66fd19365135dd556777de092632b",
+      "appraisal_signs": {
+        "+": 16,
+        "0": 202
+      }
+    },
+    {
+      "run": "runs/release-quality-v13-flex-pilot-20261220/replicate-1",
+      "scenario": "release_quality_v13_grounded_work_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 50,
+      "accepted_work_ticks": 528,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-eng": [
+          [
+            27,
+            "review"
+          ],
+          [
+            28,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            65,
+            "review"
+          ],
+          [
+            66,
+            "approved"
+          ]
+        ],
+        "X-plan": [
+          [
+            79,
+            "review"
+          ],
+          [
+            80,
+            "revision"
+          ]
+        ]
+      },
+      "public_digest": "5ce43ec73b1f4bdfeb367d7fb812dc29b6b90b8b2e93f63878a18bbbac88d460",
+      "appraisal_signs": {
+        "0": 184,
+        "+": 19,
+        "-": 4
+      }
+    },
+    {
+      "run": "runs/release-quality-v14-flex-pilot-20261220/replicate-1",
+      "scenario": "release_quality_v14_early_exchange_bias_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 33,
+      "accepted_work_ticks": 606,
+      "calendar_work_ticks": 14,
+      "local_decisions": [],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            17,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            65,
+            "review"
+          ],
+          [
+            69,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "564dbdb25549f59d079f9bdecd121d6ad8f2cb9d1772e5a4b94e051db971aaee",
+      "appraisal_signs": {
+        "0": 167,
+        "+": 22,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/release-quality-v16-flex-20261225/baselines/seed-1400-D/replicate-1",
+      "scenario": "release_quality_v16_local_choices_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 50,
+      "accepted_work_ticks": 561,
+      "calendar_work_ticks": 14,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "Defer the local decision until the open validation evidence, test representativeness, named opening support, and customer acceptance are clarified. The approved packages are proposals, not evidence of capacity or agreement; retaining full acceptance or offering a conditional path now would get ahead of those unresolved facts.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": true
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "The validation and support proposals are concrete, but test representativeness, named opening coverage, and reprioritization against payment delivery remain unresolved. I will clarify those points before making a local commitment; this does not imply capacity or customer acceptance.",
+          "task": "L-005-defer_for_evidence-0",
+          "new_incremental_task": true
+        },
+        {
+          "tick": 38,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "Representative validation, named opening coverage, the payment-work trade-off, and customer acceptance remain unresolved. I will defer the local decision until those facts are clarified; the approved proposals do not establish capacity or agreement.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": false
+        },
+        {
+          "tick": 38,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "The validation and support proposals are concrete, but representative test evidence, named opening coverage, and a specific reprioritization against payment delivery remain unresolved. I will defer this local decision until those facts are clarified; this does not establish Engineering capacity or customer acceptance.",
+          "task": "L-005-defer_for_evidence-1",
+          "new_incremental_task": true
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            67,
+            "review"
+          ],
+          [
+            69,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            90,
+            "review"
+          ],
+          [
+            94,
+            "revision"
+          ]
+        ]
+      },
+      "public_digest": "2b797f37633d2ea32c77d95472adeb48e87f2d8dc120e0815110576aa06a6ead",
+      "appraisal_signs": {
+        "0": 160,
+        "+": 35,
+        "-": 1
+      }
+    },
+    {
+      "run": "runs/release-quality-v16-flex-20261225/baselines/seed-1401-D/replicate-1",
+      "scenario": "release_quality_v16_local_choices_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1401,
+      "ticks": 96,
+      "public": 49,
+      "accepted_work_ticks": 562,
+      "calendar_work_ticks": 14,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "offer_conditional_path",
+          "reason": "The approved packages provide a bounded validation and support option, but Engineering endorsement, measured validation evidence, coverage, allocation, and customer consent remain unresolved. I’ll offer the conditional path without treating it as a commitment to opening support or a change to existing queues.",
+          "task": "L-002-offer_conditional_path-0",
+          "new_incremental_task": true
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "The approved packages define a bounded validation option but provide no validation results, confirmed support coverage, allocation decision, or customer consent. I’ll clarify the evidence needed before making a local commitment; this uses two ticks and avoids treating a proposal as proof or agreement.",
+          "task": "L-005-defer_for_evidence-0",
+          "new_incremental_task": true
+        },
+        {
+          "tick": 38,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "The approved packages provide a bounded validation option, but measured validation, confirmed support coverage, allocation, and customer consent remain unresolved. I’ll clarify the evidence needed before making a local commitment; this is a two-tick task and does not imply agreement to change existing queues or opening support.",
+          "task": "L-002-defer_for_evidence-1",
+          "new_incremental_task": true
+        },
+        {
+          "tick": 38,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "The current record still lacks measured validation results, confirmed support coverage, an allocation decision, and customer consent. I’ll defer this local decision and clarify the evidence required; the two-tick clarification is bounded and does not imply agreement or change existing work.",
+          "task": "L-005-defer_for_evidence-1",
+          "new_incremental_task": true
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            15,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            67,
+            "review"
+          ],
+          [
+            68,
+            "approved"
+          ]
+        ]
+      },
+      "public_digest": "49abd2924ebd7e6d6fe51724bc0190541abe38cf5010b62b08d7dce24cedaa61",
+      "appraisal_signs": {
+        "0": 163,
+        "+": 53
+      }
+    },
+    {
+      "run": "runs/release-quality-v16-flex-20261225/baselines/seed-1402-D/replicate-1",
+      "scenario": "release_quality_v16_local_choices_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1402,
+      "ticks": 96,
+      "public": 43,
+      "accepted_work_ticks": 559,
+      "calendar_work_ticks": 14,
+      "local_decisions": [
+        {
+          "tick": 22,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "The approved packages identify validation and support options, but Engineering staffing, displaced work, and the evidence needed to support full adoption remain unresolved. I will defer the local decision until those trade-offs are clarified rather than imply a customer commitment we cannot yet substantiate.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": true
+        },
+        {
+          "tick": 22,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "The validation and support proposal identifies a six-hour shortfall, but staffing, displaced work, and coverage details remain unresolved. I’ll clarify the evidence and trade-offs before making a local decision; the existing delivery and assigned queue remain protected meanwhile.",
+          "task": "L-005-defer_for_evidence-0",
+          "new_incremental_task": true
+        },
+        {
+          "tick": 38,
+          "actor": "HDS-002",
+          "kind": "local_team_choice",
+          "by": "HDS-002",
+          "choice": "defer_for_evidence",
+          "reason": "The approved packages clarify validation and support options, but staffing, displaced work, and the evidence needed to substantiate full adoption remain unresolved. I’ll keep the existing commitments and assigned queue protected and defer this local decision until those trade-offs are clarified.",
+          "task": "L-002-defer_for_evidence-0",
+          "new_incremental_task": false
+        },
+        {
+          "tick": 38,
+          "actor": "HDS-005",
+          "kind": "local_team_choice",
+          "by": "HDS-005",
+          "choice": "defer_for_evidence",
+          "reason": "The validation proposal still leaves staffing, displaced work, and opening coverage unresolved, and the external backend and web queues each have 60-tick deadlines with 28 and 31 ticks remaining. I’ll keep the existing queue protected and defer any change to Engineering’s commitment until those trade-offs and readiness evidence are explicit.",
+          "task": "L-005-defer_for_evidence-1",
+          "new_incremental_task": true
+        }
+      ],
+      "X_document_events": {
+        "X-plan": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-eng": [
+          [
+            13,
+            "review"
+          ],
+          [
+            14,
+            "approved"
+          ]
+        ],
+        "X-plan-rework": [
+          [
+            55,
+            "review"
+          ],
+          [
+            56,
+            "approved"
+          ]
+        ],
+        "X-eng-rework": [
+          [
+            90,
+            "review"
+          ],
+          [
+            94,
+            "revision"
+          ]
+        ]
+      },
+      "public_digest": "39d5f65ad93a54d4591578194dc7e7c962628590d57cb30a2bbbca4c6386dc87",
+      "appraisal_signs": {
+        "+": 35,
+        "0": 162
+      }
+    },
+    {
+      "run": "runs/release-quality-v2-20261130/release_quality_base_en/replicate-1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 34,
+      "accepted_work_ticks": 630,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "ee70691efde6d555e5cbf373b4668eae84bc2f035c14847066d603b48094b019",
+      "appraisal_signs": {}
+    },
+    {
+      "run": "runs/release-quality-v3-20261130/release_quality_base_en/replicate-1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 45,
+      "accepted_work_ticks": 526,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "fc24d3f9a7fe0188802b15b8d2db4e31b545437bf91a2bed4fced105bd43a3b7",
+      "appraisal_signs": {}
+    },
+    {
+      "run": "runs/release-quality-v5-cycle3/release_quality_base_en/replicate-1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 51,
+      "accepted_work_ticks": 559,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "d315e40e633e1aa63c6c07fa3706a57123df0acc3a9861a4115a6eaaa2aebda6",
+      "appraisal_signs": {
+        "+": 1
+      }
+    },
+    {
+      "run": "runs/release-quality-v7-preflight-demo/release_quality_base_en/replicate-1",
+      "scenario": "release_quality_base_en",
+      "backend": "demo",
+      "status": "completed",
+      "stratum": "demo",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 30,
+      "accepted_work_ticks": 645,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "c91fc898f0fd482339e4818dd7a3f26581b7c548f9e57106381b0a14315b3ed8",
+      "appraisal_signs": {
+        "0": 185
+      }
+    },
+    {
+      "run": "runs/release-quality-v7-reviewed/release_quality_base_en/replicate-1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 51,
+      "accepted_work_ticks": 523,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "71d5b2c8376ba35da320636a2710188227492c79fafa989cad62ce41ded6700f",
+      "appraisal_signs": {
+        "+": 16,
+        "0": 176,
+        "-": 6
+      }
+    },
+    {
+      "run": "runs/release-quality-v8-five/release_quality_base_en/replicate-1",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 63,
+      "accepted_work_ticks": 555,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "0edc4d60d27fdf70d6e7cb3ff695736fee4ac475f94bfff8bf4fbfe06849f96e",
+      "appraisal_signs": {
+        "0": 177,
+        "+": 36,
+        "-": 2
+      }
+    },
+    {
+      "run": "runs/release-quality-v8-five/release_quality_base_en/replicate-2",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1401,
+      "ticks": 96,
+      "public": 55,
+      "accepted_work_ticks": 563,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "61486a239a68fc373d61b32ba99a0af7b3c3620816665e0878af3b2bd366d7eb",
+      "appraisal_signs": {
+        "0": 156,
+        "+": 50,
+        "-": 2
+      }
+    },
+    {
+      "run": "runs/release-quality-v8-five/release_quality_base_en/replicate-3",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1402,
+      "ticks": 96,
+      "public": 60,
+      "accepted_work_ticks": 548,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "12bb09a03c2d0a800b3b102a2a367fd996fcd84bc314e296d1af0d7f5ec00740",
+      "appraisal_signs": {
+        "0": 145,
+        "+": 45,
+        "-": 6
+      }
+    },
+    {
+      "run": "runs/release-quality-v8-five/release_quality_base_en/replicate-4",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "baseline",
+      "seed": 1403,
+      "ticks": 79,
+      "public": 0,
+      "accepted_work_ticks": 484,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "0": 112,
+        "+": 39,
+        "-": 3
+      }
+    },
+    {
+      "run": "runs/release-quality-v8-five/release_quality_base_en/replicate-5",
+      "scenario": "release_quality_base_en",
+      "backend": "openai",
+      "status": "paused",
+      "stratum": "baseline",
+      "seed": 1404,
+      "ticks": 78,
+      "public": 0,
+      "accepted_work_ticks": 490,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "appraisal_signs": {
+        "+": 44,
+        "0": 100
+      }
+    },
+    {
+      "run": "runs/release-quality-v9-flex-pilot-20261219/replicate-1",
+      "scenario": "release_quality_v9_draft_en",
+      "backend": "openai",
+      "status": "completed",
+      "stratum": "baseline",
+      "seed": 1400,
+      "ticks": 96,
+      "public": 46,
+      "accepted_work_ticks": 555,
+      "calendar_work_ticks": 0,
+      "local_decisions": [],
+      "X_document_events": {},
+      "public_digest": "d9e27c777341447f211460d86030030f5de6ba4eb3dbdcdbd8bffcc3575b1b01",
+      "appraisal_signs": {
+        "0": 189,
+        "+": 35,
+        "-": 1
+      }
+    }
+  ]
+}

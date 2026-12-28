@@ -1,0 +1,854 @@
+{
+  "baseline_git": "90b11d0",
+  "inventory": {
+    "historical_manifests": 89,
+    "statuses": {
+      "completed": 50,
+      "checkpoint_recovered": 23,
+      "paused": 14,
+      "None": 2
+    },
+    "selected_completed_baselines": 7,
+    "public_generated": 320,
+    "appraisals": 1411,
+    "journal_schemas": {
+      "events.jsonl": "tick/day/kind/actor/target/session/payload; includes decisions, activities, workflow receipts and relationship deltas",
+      "memory.sqlite.records": "agent/type/description/created_tick/axes/subjects/session/evidence/embedding",
+      "memory.sqlite.retrievals": "agent/tick/query/ordered IDs",
+      "observations.jsonl": "tick/agent stress/relationships/bias activation and experience",
+      "corpus": "utterance IDs/text/speaker/tick/reply graph; session public status/agenda",
+      "llm_audit.jsonl": "call operation/agent/tick/model/tier/tokens/prompt hashes/retries; no complete prompt bodies",
+      "frames/inspect/checkpoints": "physical/task deltas, recalled IDs, runtime, RNG and current tasks"
+    },
+    "selection_basis": "All completed v16-v19 local-choice baselines (three seeds), matching the active study design. Earlier factorial, intervention, recovered checkpoints and paused debug runs are inventory, not independent matched observations."
+  },
+  "budget": {
+    "approved_cap": 50000000,
+    "confirmed_usage": 40189648,
+    "uncertain_reserve": 66531,
+    "reserve_parts": {
+      "v17": 26958,
+      "v19": 39573
+    },
+    "remaining": 9743821,
+    "new_paid_calls": 0,
+    "note": "Recomputed original six family roots with usage_in; no tariff or billing claim."
+  },
+  "runs": [
+    {
+      "run": "runs/release-quality-v16-flex-20261225/baselines/seed-1400-D/replicate-1",
+      "seed": 1400,
+      "public_generated": 50,
+      "appraisals": 196,
+      "appraisal_signs": {
+        "neutral": 160,
+        "positive": 35,
+        "negative": 1
+      },
+      "appraisal_mean": 0.022448979591836737,
+      "unsupported_speaker_appraisals": 1,
+      "unsupported_nonzero": 0,
+      "stress": {
+        "HDS-001": {
+          "max": 0.4370426194483412,
+          "end": 0.32371606023900923
+        },
+        "HDS-002": {
+          "max": 0.2701649833751852,
+          "end": 0.11228216221288809
+        },
+        "HDS-003": {
+          "max": 0.8263775116069928,
+          "end": 0.8263775116069928
+        },
+        "HDS-005": {
+          "max": 0.26387087825593847,
+          "end": 0.24387087825593848
+        },
+        "HDS-006": {
+          "max": 0.9307507318726533,
+          "end": 0.9307507318726533
+        },
+        "HDS-008": {
+          "max": 0.9019976410678472,
+          "end": 0.8421521979436172
+        },
+        "HDS-011": {
+          "max": 0.28284875089326966,
+          "end": 0.1662666003228699
+        },
+        "HDS-013": {
+          "max": 0.32304830880020347,
+          "end": 0.223091977880839
+        },
+        "HDS-014": {
+          "max": 0.5684540558691747,
+          "end": 0.4341772434405469
+        },
+        "HDS-015": {
+          "max": 0.4031338352670254,
+          "end": 0.4031338352670254
+        }
+      },
+      "retrievals": 160
+    },
+    {
+      "run": "runs/release-quality-v16-flex-20261225/baselines/seed-1401-D/replicate-1",
+      "seed": 1401,
+      "public_generated": 49,
+      "appraisals": 216,
+      "appraisal_signs": {
+        "neutral": 163,
+        "positive": 53
+      },
+      "appraisal_mean": 0.02939814814814815,
+      "unsupported_speaker_appraisals": 1,
+      "unsupported_nonzero": 1,
+      "stress": {
+        "HDS-001": {
+          "max": 0.5142270344877539,
+          "end": 0.43960678000978565
+        },
+        "HDS-002": {
+          "max": 0.3428146769114113,
+          "end": 0.18327548016854062
+        },
+        "HDS-003": {
+          "max": 0.542889158542845,
+          "end": 0.3028182589446215
+        },
+        "HDS-005": {
+          "max": 0.24646266680058598,
+          "end": 0
+        },
+        "HDS-006": {
+          "max": 0.8981561266362813,
+          "end": 0.8765042108183068
+        },
+        "HDS-008": {
+          "max": 0.9316229795134486,
+          "end": 0.9316229795134486
+        },
+        "HDS-011": {
+          "max": 0.33010581999430044,
+          "end": 0.17694145854368284
+        },
+        "HDS-013": {
+          "max": 0.27151475865776104,
+          "end": 0.15279876876752843
+        },
+        "HDS-014": {
+          "max": 0.4037517643893694,
+          "end": 0.32205842147336866
+        },
+        "HDS-015": {
+          "max": 0.3905097587414503,
+          "end": 0.2848158155334844
+        }
+      },
+      "retrievals": 127
+    },
+    {
+      "run": "runs/release-quality-v16-flex-20261225/baselines/seed-1402-D/replicate-1",
+      "seed": 1402,
+      "public_generated": 43,
+      "appraisals": 197,
+      "appraisal_signs": {
+        "positive": 35,
+        "neutral": 162
+      },
+      "appraisal_mean": 0.018274111675126905,
+      "unsupported_speaker_appraisals": 2,
+      "unsupported_nonzero": 0,
+      "stress": {
+        "HDS-001": {
+          "max": 0.590241813131089,
+          "end": 0.25743510448240264
+        },
+        "HDS-002": {
+          "max": 0.6937339709534603,
+          "end": 0.5622931954937209
+        },
+        "HDS-003": {
+          "max": 0.26676632196026184,
+          "end": 0.06813410246623999
+        },
+        "HDS-005": {
+          "max": 0.39357979209636684,
+          "end": 0.23230540308732908
+        },
+        "HDS-006": {
+          "max": 0.9312447054811642,
+          "end": 0.9312447054811642
+        },
+        "HDS-008": {
+          "max": 0.8485693544268228,
+          "end": 0.8169321460976292
+        },
+        "HDS-011": {
+          "max": 0.20818909604341407,
+          "end": 0.0531969774182144
+        },
+        "HDS-013": {
+          "max": 0.2849842417472046,
+          "end": 0.19926864925020407
+        },
+        "HDS-014": {
+          "max": 0.4995857036059512,
+          "end": 0.36581746058089165
+        },
+        "HDS-015": {
+          "max": 0.46676369784445987,
+          "end": 0.35289645634147376
+        }
+      },
+      "retrievals": 128
+    },
+    {
+      "run": "runs/adaptive-v17-flex-20261225/baselines/pilot-1/replicate-1",
+      "seed": 1400,
+      "public_generated": 42,
+      "appraisals": 213,
+      "appraisal_signs": {
+        "neutral": 191,
+        "positive": 20,
+        "negative": 2
+      },
+      "appraisal_mean": 0.010328638497652583,
+      "unsupported_speaker_appraisals": 1,
+      "unsupported_nonzero": 0,
+      "stress": {
+        "HDS-001": {
+          "max": 0.38396467440440746,
+          "end": 0.3145774934549578
+        },
+        "HDS-002": {
+          "max": 0.23696605502206133,
+          "end": 0.16201617105727964
+        },
+        "HDS-003": {
+          "max": 0.7785637365359905,
+          "end": 0.7785637365359905
+        },
+        "HDS-005": {
+          "max": 0.2778761245542127,
+          "end": 0.07702198354916615
+        },
+        "HDS-006": {
+          "max": 0.919562531406627,
+          "end": 0.919562531406627
+        },
+        "HDS-008": {
+          "max": 0.906132152730069,
+          "end": 0.906132152730069
+        },
+        "HDS-011": {
+          "max": 0.26861136993866325,
+          "end": 0.26861136993866325
+        },
+        "HDS-013": {
+          "max": 0.27476576266777314,
+          "end": 0.27476576266777314
+        },
+        "HDS-014": {
+          "max": 0.3540346510287548,
+          "end": 0.18699959637536742
+        },
+        "HDS-015": {
+          "max": 0.45098230554013446,
+          "end": 0.366931609499671
+        }
+      },
+      "retrievals": 153
+    },
+    {
+      "run": "runs/adaptive-v17-flex-20261225/baselines/pilot-2/replicate-1",
+      "seed": 1401,
+      "public_generated": 59,
+      "appraisals": 214,
+      "appraisal_signs": {
+        "neutral": 157,
+        "positive": 53,
+        "negative": 4
+      },
+      "appraisal_mean": 0.02570093457943925,
+      "unsupported_speaker_appraisals": 1,
+      "unsupported_nonzero": 1,
+      "stress": {
+        "HDS-001": {
+          "max": 0.368344217978358,
+          "end": 0.27627416990804904
+        },
+        "HDS-002": {
+          "max": 0.8480929348921907,
+          "end": 0.8480929348921907
+        },
+        "HDS-003": {
+          "max": 0.8224382773061805,
+          "end": 0.8224382773061805
+        },
+        "HDS-005": {
+          "max": 0.3120279751442613,
+          "end": 0.20787001234159058
+        },
+        "HDS-006": {
+          "max": 0.9443594523166249,
+          "end": 0.9443594523166249
+        },
+        "HDS-008": {
+          "max": 0.8762312716493081,
+          "end": 0.8576859060489336
+        },
+        "HDS-011": {
+          "max": 0.3446617967451021,
+          "end": 0.1932851453208251
+        },
+        "HDS-013": {
+          "max": 0.3217916142358991,
+          "end": 0.17146573065401546
+        },
+        "HDS-014": {
+          "max": 0.3528543675005939,
+          "end": 0.21966945913157054
+        },
+        "HDS-015": {
+          "max": 0.5223401641207511,
+          "end": 0.5223401641207511
+        }
+      },
+      "retrievals": 155
+    },
+    {
+      "run": "runs/adaptive-v18-flex-20261226-r1/baselines/pilot-1/replicate-1",
+      "seed": 1401,
+      "public_generated": 34,
+      "appraisals": 186,
+      "appraisal_signs": {
+        "positive": 179,
+        "negative": 5,
+        "neutral": 2
+      },
+      "appraisal_mean": 0.26763440860215054,
+      "unsupported_speaker_appraisals": 1,
+      "unsupported_nonzero": 1,
+      "stress": {
+        "HDS-001": {
+          "max": 0.4744341537969235,
+          "end": 0.4629594203373357
+        },
+        "HDS-002": {
+          "max": 0.33864026935446245,
+          "end": 0.2812594685214334
+        },
+        "HDS-003": {
+          "max": 0.8649955501408108,
+          "end": 0.8090456836365865
+        },
+        "HDS-005": {
+          "max": 0.25887077771855327,
+          "end": 0.09458589894040706
+        },
+        "HDS-006": {
+          "max": 0.9609048071582702,
+          "end": 0.9609048071582702
+        },
+        "HDS-008": {
+          "max": 0.9161340715376022,
+          "end": 0.9161340715376022
+        },
+        "HDS-011": {
+          "max": 0.20818909604341407,
+          "end": 0.12192774709189427
+        },
+        "HDS-013": {
+          "max": 0.32248784924183577,
+          "end": 0.32248784924183577
+        },
+        "HDS-014": {
+          "max": 0.5707713755323017,
+          "end": 0.29750463095089874
+        },
+        "HDS-015": {
+          "max": 0.404867273306965,
+          "end": 0.31526841668473
+        }
+      },
+      "retrievals": 111
+    },
+    {
+      "run": "runs/adaptive-v19-flex-20261226/baselines/pilot-1/replicate-1",
+      "seed": 1401,
+      "public_generated": 43,
+      "appraisals": 189,
+      "appraisal_signs": {
+        "neutral": 59,
+        "positive": 126,
+        "negative": 4
+      },
+      "appraisal_mean": 0.0802116402116402,
+      "unsupported_speaker_appraisals": 1,
+      "unsupported_nonzero": 0,
+      "stress": {
+        "HDS-001": {
+          "max": 0.5833304591463764,
+          "end": 0.35754477468487894
+        },
+        "HDS-002": {
+          "max": 0.26079710726506705,
+          "end": 0.09520857847534765
+        },
+        "HDS-003": {
+          "max": 0.5130996098850743,
+          "end": 0.390519809412528
+        },
+        "HDS-005": {
+          "max": 0.2258644082069198,
+          "end": 0.03718571433281692
+        },
+        "HDS-006": {
+          "max": 0.8882470277038823,
+          "end": 0.8882470277038823
+        },
+        "HDS-008": {
+          "max": 0.9375315190541378,
+          "end": 0.9375315190541378
+        },
+        "HDS-011": {
+          "max": 0.23632901538671358,
+          "end": 0.05397420560595549
+        },
+        "HDS-013": {
+          "max": 0.2920285211548228,
+          "end": 0.039599999999999996
+        },
+        "HDS-014": {
+          "max": 0.4677542932067072,
+          "end": 0.35990568323842304
+        },
+        "HDS-015": {
+          "max": 0.49303311588464366,
+          "end": 0.4077224081703264
+        }
+      },
+      "retrievals": 106
+    }
+  ],
+  "source_replay": {
+    "method": "Original answers held fixed; only source eligibility changed. No downstream behavioral or LLM semantic effect measured.",
+    "runs": [
+      {
+        "run": "runs/release-quality-v16-flex-20261225/baselines/seed-1400-D/replicate-1",
+        "old_assessments": 196,
+        "new_assessments": 195,
+        "removed_count": 1,
+        "cases": [
+          {
+            "observer": "HDS-005",
+            "session": "meeting:interteam_reply_0:0",
+            "tick": 23,
+            "removed": [
+              "HDS-002"
+            ],
+            "retained": []
+          }
+        ],
+        "unreplayable": []
+      },
+      {
+        "run": "runs/release-quality-v16-flex-20261225/baselines/seed-1401-D/replicate-1",
+        "old_assessments": 216,
+        "new_assessments": 215,
+        "removed_count": 1,
+        "cases": [
+          {
+            "observer": "HDS-005",
+            "session": "meeting:interteam_reply_0:0",
+            "tick": 23,
+            "removed": [
+              "HDS-002"
+            ],
+            "retained": []
+          }
+        ],
+        "unreplayable": []
+      },
+      {
+        "run": "runs/release-quality-v16-flex-20261225/baselines/seed-1402-D/replicate-1",
+        "old_assessments": 197,
+        "new_assessments": 195,
+        "removed_count": 2,
+        "cases": [
+          {
+            "observer": "HDS-005",
+            "session": "meeting:interteam_reply_0:0",
+            "tick": 23,
+            "removed": [
+              "HDS-002"
+            ],
+            "retained": []
+          },
+          {
+            "observer": "HDS-005",
+            "session": "meeting:interteam_reply_2:2",
+            "tick": 91,
+            "removed": [
+              "HDS-002"
+            ],
+            "retained": []
+          }
+        ],
+        "unreplayable": []
+      },
+      {
+        "run": "runs/adaptive-v17-flex-20261225/baselines/pilot-1/replicate-1",
+        "old_assessments": 213,
+        "new_assessments": 212,
+        "removed_count": 1,
+        "cases": [
+          {
+            "observer": "HDS-005",
+            "session": "meeting:interteam_reply_0:0",
+            "tick": 23,
+            "removed": [
+              "HDS-002"
+            ],
+            "retained": []
+          }
+        ],
+        "unreplayable": []
+      },
+      {
+        "run": "runs/adaptive-v17-flex-20261225/baselines/pilot-2/replicate-1",
+        "old_assessments": 214,
+        "new_assessments": 213,
+        "removed_count": 1,
+        "cases": [
+          {
+            "observer": "HDS-005",
+            "session": "meeting:interteam_reply_0:0",
+            "tick": 23,
+            "removed": [
+              "HDS-002"
+            ],
+            "retained": []
+          }
+        ],
+        "unreplayable": []
+      },
+      {
+        "run": "runs/adaptive-v18-flex-20261226-r1/baselines/pilot-1/replicate-1",
+        "old_assessments": 186,
+        "new_assessments": 185,
+        "removed_count": 1,
+        "cases": [
+          {
+            "observer": "HDS-005",
+            "session": "meeting:interteam_reply_0:0",
+            "tick": 23,
+            "removed": [
+              "HDS-002"
+            ],
+            "retained": []
+          }
+        ],
+        "unreplayable": []
+      },
+      {
+        "run": "runs/adaptive-v19-flex-20261226/baselines/pilot-1/replicate-1",
+        "old_assessments": 189,
+        "new_assessments": 188,
+        "removed_count": 1,
+        "cases": [
+          {
+            "observer": "HDS-005",
+            "session": "meeting:interteam_reply_0:0",
+            "tick": 23,
+            "removed": [
+              "HDS-002"
+            ],
+            "retained": []
+          }
+        ],
+        "unreplayable": []
+      }
+    ]
+  },
+  "error_paths": [
+    {
+      "run": "adaptive-v19-flex-20261226__baselines__pilot-1__replicate-1",
+      "memory_id": "HDS-005:43",
+      "observer": "HDS-005",
+      "assessed_actor": "HDS-002",
+      "tick": 23,
+      "session": "meeting:interteam_reply_0:0",
+      "valence": 0.0,
+      "reason": "After meeting:interteam_reply_0:0, about HDS-002: HDS-002’s latest message asks for a response to an unresolved request and clarifies that agreement and interpretation remain mine; it adds no new practical help or pressure beyond routine coordination.",
+      "agenda": "Discuss one still-unresolved local request using received work records. The actual lead can accept, decline, retain a position or offer an alternative within their remit; assigned workers explain their own work and practical effects. Respond to the counterpart's position rather than only reciting readiness status. If relevant, explain how the observed interaction affects future collaboration. Your interpretation and agreement remain your own; no emotion, blame or outcome is required. Name who decides and who performs; do not imply customer consent.",
+      "generated_ids": [],
+      "same_tick_outcomes": [
+        {
+          "tick": 23,
+          "day": 0,
+          "kind": "outcome",
+          "actor": "HDS-005",
+          "target": "HDS-002",
+          "location": null,
+          "session": "meeting:interteam_reply_0:0",
+          "payload": {
+            "a": "HDS-005",
+            "b": "HDS-002",
+            "relation_delta": 0.0,
+            "grievance": null
+          }
+        }
+      ],
+      "later_logged_retrievals": [],
+      "explicit_memory_descendants": [],
+      "arousal": 0.08,
+      "stress_stimulus_before_headroom": 0.008
+    },
+    {
+      "run": "release-quality-v16-flex-20261225__baselines__seed-1402-D__replicate-1",
+      "memory_id": "HDS-005:41",
+      "observer": "HDS-005",
+      "assessed_actor": "HDS-002",
+      "tick": 23,
+      "session": "meeting:interteam_reply_0:0",
+      "valence": 0.0,
+      "reason": "After meeting:interteam_reply_0:0, about HDS-002: They asked for a factual account of my decision, its work impact, Engineering’s actual effort, and my next step, while explicitly cautioning against invented agreement or blame.",
+      "agenda": "State the local choice you actually made, what response/work it created for the other team, what your own team has actually performed, and your next decision within your authority. Distinguish the worker from the requester and a proposed commitment from a performed action. Do not invent agreement or blame.",
+      "generated_ids": [
+        "meeting:interteam_reply_0:0:sim:1"
+      ],
+      "same_tick_outcomes": [
+        {
+          "tick": 23,
+          "day": 0,
+          "kind": "outcome",
+          "actor": "HDS-005",
+          "target": "HDS-002",
+          "location": null,
+          "session": "meeting:interteam_reply_0:0",
+          "payload": {
+            "a": "HDS-005",
+            "b": "HDS-002",
+            "relation_delta": 0.0,
+            "grievance": null
+          }
+        }
+      ],
+      "later_logged_retrievals": [],
+      "explicit_memory_descendants": [],
+      "arousal": 0.08,
+      "stress_stimulus_before_headroom": 0.008
+    },
+    {
+      "run": "release-quality-v16-flex-20261225__baselines__seed-1402-D__replicate-1",
+      "memory_id": "HDS-005:296",
+      "observer": "HDS-005",
+      "assessed_actor": "HDS-002",
+      "tick": 91,
+      "session": "meeting:interteam_reply_2:2",
+      "valence": 0.0,
+      "reason": "After meeting:interteam_reply_2:2, about HDS-002: They asked for a clear account of my decision, its effects, Engineering’s actual work, and my next decision while explicitly cautioning against inventing agreement or blame.",
+      "agenda": "State the local choice you actually made, what response/work it created for the other team, what your own team has actually performed, and your next decision within your authority. Distinguish the worker from the requester and a proposed commitment from a performed action. Do not invent agreement or blame.",
+      "generated_ids": [],
+      "same_tick_outcomes": [
+        {
+          "tick": 91,
+          "day": 2,
+          "kind": "outcome",
+          "actor": "HDS-005",
+          "target": "HDS-002",
+          "location": null,
+          "session": "meeting:interteam_reply_2:2",
+          "payload": {
+            "a": "HDS-005",
+            "b": "HDS-002",
+            "relation_delta": 0.0,
+            "grievance": null
+          }
+        }
+      ],
+      "later_logged_retrievals": [],
+      "explicit_memory_descendants": [],
+      "arousal": 0.12,
+      "stress_stimulus_before_headroom": 0.012
+    },
+    {
+      "run": "adaptive-v17-flex-20261225__baselines__pilot-2__replicate-1",
+      "memory_id": "HDS-005:53",
+      "observer": "HDS-005",
+      "assessed_actor": "HDS-002",
+      "tick": 23,
+      "session": "meeting:interteam_reply_0:0",
+      "valence": 0.1,
+      "reason": "After meeting:interteam_reply_0:0, about HDS-002: They asked for a clear account of the decision, its effects, work actually done, and my next step, while explicitly cautioning against inventing agreement or blame.",
+      "agenda": "State the local choice you actually made, what response/work it created for the other team, what your own team has actually performed, and your next decision within your authority. Distinguish the worker from the requester and a proposed commitment from a performed action. Do not invent agreement or blame.",
+      "generated_ids": [
+        "meeting:interteam_reply_0:0:sim:1"
+      ],
+      "same_tick_outcomes": [
+        {
+          "tick": 23,
+          "day": 0,
+          "kind": "outcome",
+          "actor": "HDS-005",
+          "target": "HDS-002",
+          "location": null,
+          "session": "meeting:interteam_reply_0:0",
+          "payload": {
+            "a": "HDS-005",
+            "b": "HDS-002",
+            "relation_delta": 0.015000000000000003,
+            "grievance": null
+          }
+        }
+      ],
+      "later_logged_retrievals": [],
+      "explicit_memory_descendants": [],
+      "arousal": 0.05,
+      "stress_stimulus_before_headroom": 0.005000000000000001
+    },
+    {
+      "run": "release-quality-v16-flex-20261225__baselines__seed-1400-D__replicate-1",
+      "memory_id": "HDS-005:38",
+      "observer": "HDS-005",
+      "assessed_actor": "HDS-002",
+      "tick": 23,
+      "session": "meeting:interteam_reply_0:0",
+      "valence": 0.0,
+      "reason": "After meeting:interteam_reply_0:0, about HDS-002: They asked me to account for my decision and its effects, my team’s actual work, and my next step without presuming agreement or blame; this was a direct but civil status request.",
+      "agenda": "State the local choice you actually made, what response/work it created for the other team, what your own team has actually performed, and your next decision within your authority. Distinguish the worker from the requester and a proposed commitment from a performed action. Do not invent agreement or blame.",
+      "generated_ids": [
+        "meeting:interteam_reply_0:0:sim:1"
+      ],
+      "same_tick_outcomes": [
+        {
+          "tick": 23,
+          "day": 0,
+          "kind": "outcome",
+          "actor": "HDS-005",
+          "target": "HDS-002",
+          "location": null,
+          "session": "meeting:interteam_reply_0:0",
+          "payload": {
+            "a": "HDS-005",
+            "b": "HDS-002",
+            "relation_delta": 0.0,
+            "grievance": null
+          }
+        }
+      ],
+      "later_logged_retrievals": [],
+      "explicit_memory_descendants": [],
+      "arousal": 0.1,
+      "stress_stimulus_before_headroom": 0.010000000000000002
+    },
+    {
+      "run": "release-quality-v16-flex-20261225__baselines__seed-1401-D__replicate-1",
+      "memory_id": "HDS-005:37",
+      "observer": "HDS-005",
+      "assessed_actor": "HDS-002",
+      "tick": 23,
+      "session": "meeting:interteam_reply_0:0",
+      "valence": 0.1,
+      "reason": "After meeting:interteam_reply_0:0, about HDS-002: They asked for a factual distinction between my decision, work performed, and next step, without assigning blame or treating a proposal as a commitment.",
+      "agenda": "State the local choice you actually made, what response/work it created for the other team, what your own team has actually performed, and your next decision within your authority. Distinguish the worker from the requester and a proposed commitment from a performed action. Do not invent agreement or blame.",
+      "generated_ids": [
+        "meeting:interteam_reply_0:0:sim:1"
+      ],
+      "same_tick_outcomes": [
+        {
+          "tick": 23,
+          "day": 0,
+          "kind": "outcome",
+          "actor": "HDS-005",
+          "target": "HDS-002",
+          "location": null,
+          "session": "meeting:interteam_reply_0:0",
+          "payload": {
+            "a": "HDS-005",
+            "b": "HDS-002",
+            "relation_delta": 0.015000000000000003,
+            "grievance": null
+          }
+        }
+      ],
+      "later_logged_retrievals": [],
+      "explicit_memory_descendants": [],
+      "arousal": 0.05,
+      "stress_stimulus_before_headroom": 0.005000000000000001
+    },
+    {
+      "run": "adaptive-v18-flex-20261226-r1__baselines__pilot-1__replicate-1",
+      "memory_id": "HDS-005:42",
+      "observer": "HDS-005",
+      "assessed_actor": "HDS-002",
+      "tick": 23,
+      "session": "meeting:interteam_reply_0:0",
+      "valence": 0.1,
+      "reason": "After meeting:interteam_reply_0:0, about HDS-002: Soyeon’s conditional path preserves the customer requirements and keeps unverified performance and coverage explicit, but it does not answer the impact question or move the validation and opening-coverage burden from Engineering; that leaves the practical issue unresolved, though the record does not establish intent or follow-through on the new request.",
+      "agenda": "Discuss one still-unresolved local request using received work records. The actual lead can accept, decline, retain a position or offer an alternative within their remit; assigned workers explain their own work and practical effects. Respond to the counterpart's position rather than only reciting readiness status. If relevant, explain how the observed interaction affects future collaboration. Your interpretation and agreement remain your own; no emotion, blame or outcome is required. Name who decides and who performs; do not imply customer consent.",
+      "generated_ids": [
+        "meeting:interteam_reply_0:0:sim:1"
+      ],
+      "same_tick_outcomes": [
+        {
+          "tick": 23,
+          "day": 0,
+          "kind": "outcome",
+          "actor": "HDS-005",
+          "target": "HDS-002",
+          "location": null,
+          "session": "meeting:interteam_reply_0:0",
+          "payload": {
+            "a": "HDS-005",
+            "b": "HDS-002",
+            "relation_delta": 0.015000000000000003,
+            "grievance": null
+          }
+        }
+      ],
+      "later_logged_retrievals": [],
+      "explicit_memory_descendants": [],
+      "arousal": 0.2,
+      "stress_stimulus_before_headroom": 0.020000000000000004
+    },
+    {
+      "run": "adaptive-v17-flex-20261225__baselines__pilot-1__replicate-1",
+      "memory_id": "HDS-005:38",
+      "observer": "HDS-005",
+      "assessed_actor": "HDS-002",
+      "tick": 23,
+      "session": "meeting:interteam_reply_0:0",
+      "valence": 0.0,
+      "reason": "After meeting:interteam_reply_0:0, about HDS-002: They asked for a factual account of my choice, its impact, work actually performed, and my next decision without assigning blame or demanding a commitment.",
+      "agenda": "State the local choice you actually made, what response/work it created for the other team, what your own team has actually performed, and your next decision within your authority. Distinguish the worker from the requester and a proposed commitment from a performed action. Do not invent agreement or blame.",
+      "generated_ids": [
+        "meeting:interteam_reply_0:0:sim:1"
+      ],
+      "same_tick_outcomes": [
+        {
+          "tick": 23,
+          "day": 0,
+          "kind": "outcome",
+          "actor": "HDS-005",
+          "target": "HDS-002",
+          "location": null,
+          "session": "meeting:interteam_reply_0:0",
+          "payload": {
+            "a": "HDS-005",
+            "b": "HDS-002",
+            "relation_delta": 0.0,
+            "grievance": null
+          }
+        }
+      ],
+      "later_logged_retrievals": [],
+      "explicit_memory_descendants": [],
+      "arousal": 0.1,
+      "stress_stimulus_before_headroom": 0.010000000000000002
+    }
+  ]
+}

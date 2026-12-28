@@ -6,6 +6,7 @@ export interface Stats { n: number; mean: number | null; std: number | null; min
 export type IdleKind = 'no_workable' | 'waiting_approval' | 'other_idle';
 export interface Summary {
   run: string; scenario: string | null; status: string; tick: number; day: number; day_span: number;
+  log: { tick: number; day: number; agent: string; name: string; action: string; text: string }[];
   agents: { id: string; name: string }[];
   tasks: {
     total: number; done: number; started: number; done_before_start: number; completion_pct: number;

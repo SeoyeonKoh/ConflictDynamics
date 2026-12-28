@@ -22,7 +22,7 @@ from typing import Literal
 from pydantic import BaseModel, create_model
 
 from ..models import LUNCH_TICKS, WORK_PLACES, Action, Config, Decision, PlanItem, Thread
-from . import human_en, human_ko
+from . import human_en, human_ko, workflow
 
 _SPOKEN = {"talk", "message", "gossip", "report", "evaluate", "ask_help", "approve", "reject"}
 FACES = ("neutral", "pleased", "amused", "surprised", "tired", "anxious", "annoyed", "angry")
@@ -33,14 +33,34 @@ def words(language: str):
     return human_ko if language == "Korean" else human_en
 
 
+def _action_kinds(d: "Directory") -> dict[str, str]:
+    kinds = dict(d.w.KIND)
+    if d.received_allocation_actions:
+        kinds["assign"] = (
+            "권한 범위 안에서 수신한 업무를 배정하거나 기존 담당자를 변경한다. "
+            "수행한 진척은 유지되며 배정만으로 인력·동의·검증 결과가 생기지 않는다."
+            if d.language == "Korean"
+            else "assign or transfer received work within your actual allocation authority; "
+            "preserve existing progress. Assignment does not create capacity, consent or results."
+        )
+        kinds["propose_allocation"] = (
+            "수신한 업무와 기존 직원 한 명을 후보로 제안한다. 실제 배분이나 동의가 아니며 "
+            "실행 시 현재 정보로 다시 판단한다."
+            if d.language == "Korean"
+            else "propose one existing staff candidate for received work; not an assignment "
+            "or consent. Reconsider the proposal from current facts when executing it."
+        )
+    return kinds
+
+
 def act_head(d: "Directory", evaluation: bool = False) -> str:
     """The act instructions; `evaluate` is a kind only in an evaluation season."""
-    kinds = {k: v for k, v in d.w.KIND.items() if evaluation or k != "evaluate"}
+    kinds = {k: v for k, v in _action_kinds(d).items() if evaluation or k != "evaluate"}
     return d.w.ACT_HEAD + "\n".join(f"- {k}: {v}" for k, v in kinds.items())
 
 
 def plan_head(d: "Directory") -> str:
-    kinds = {k: v for k, v in d.w.KIND.items() if k not in ("evaluate", "chat")}
+    kinds = {k: v for k, v in _action_kinds(d).items() if k not in ("evaluate", "chat")}
     return d.w.PLAN_HEAD + "\n".join(f"- {k}: {v}" for k, v in kinds.items())
 
 
@@ -77,6 +97,9 @@ class Directory:
     def __init__(self, config: Config):
         self.meetings = config.scenario.meetings
         self.operations = config.weekly_operations
+        self.received_allocation_actions = config.received_allocation_actions
+        self.recall_days = config.conversation_recall_days
+        self.recall_chars = config.conversation_recall_chars
         self.language = config.language
         self.w = words(config.language)
         self.weekday = config.start_weekday
@@ -88,6 +111,14 @@ class Directory:
         for t in tasks:
             group = t.group.split(" ", 1)[-1] if t.group else None
             self.title[t.id] = f"{group} - {t.description}" if group else t.description
+        # Display labels are reversible even when two tasks share a description.
+        counts = {}
+        for title in self.title.values():
+            counts[title] = counts.get(title, 0) + 1
+        self.title = {
+            tid: (f"{title} [{tid}]" if counts[title] > 1 else title)
+            for tid, title in self.title.items()
+        }
         self.by_name = {v: k for k, v in self.name.items()}
         self.by_title = {v: k for k, v in self.title.items()}
         # Any task id in engine text, with the particle after it (the scenario's own ids too,
@@ -128,8 +159,14 @@ class Directory:
         return f"{self.clock(first, now)}~{end}"
 
     def tick_of(self, hm: str, now: int) -> int:
+        day_offset = 0
+        for prefix, offset in ((self.w.YESTERDAY, -1), (self.w.TOMORROW, 1)):
+            if hm.startswith(prefix):
+                day_offset = offset
+                hm = hm[len(prefix) :]
+                break
         h, m = (int(x) for x in hm.split(":"))
-        return (now // self.day_span) * self.day_span + ((h * 60 + m) - 9 * 60) // 15
+        return (now // self.day_span + day_offset) * self.day_span + ((h * 60 + m) - 9 * 60) // 15
 
     def person_line(self, pid: str) -> str:
         s, w = self.spec[pid], self.w
@@ -282,6 +319,109 @@ def system(d: Directory, pid: str, head: str) -> str:
     return "\n\n".join([shared_prefix(d), head, persona_card(d, pid)])
 
 
+def task_receipts(d: Directory, agent) -> list[str]:
+    role = (
+        ["Role and action ledger: " + d.humanize(str(workflow.role_context(agent)))]
+        if agent.config.person_attribution_context or agent.config.operational_decision_context
+        else []
+    )
+    if not agent.config.task_receipts_enabled or not agent._task_receipts:
+        bias = workflow.bias_context(agent)
+        return role + (["Your conditional interpretation tendencies: " + str(bias)] if bias else [])
+    rows = (
+        workflow.evidence(agent)
+        if agent.config.task_cost_evidence_enabled
+        else sorted(agent._task_receipts.values(), key=lambda r: r["tick"])[-10:]
+    )
+    out = role + [
+        "Latest workflow notifications you actually received (supersede older recollections; "
+        "available document does not mean operational agreement):"
+    ]
+    if agent.config.experience_protocol:
+        out.append(
+            "Your team evaluation tasks: "
+            + str(agent.config.organizational_kpis.get(agent.name, []))
+        )
+        out.extend(
+            (
+                "Observed cost/risk; motives remain for you to assess: "
+                if agent.config.person_attribution_context
+                else "Observed team cost/risk, not hostile intent: "
+            )
+            + str(e)
+            for e in list(agent._experienced_events.values())[-8:]
+        )
+    if agent.config.decision_scope_grounding:
+        out.append(
+            "Current factual ledger. Estimated effort is not elapsed time; different task/round IDs are different scopes:"
+        )
+        for receipt in agent._task_receipts.values():
+            if receipt.get("accepted_work_ticks") is not None and (
+                receipt["task"].startswith(("L-", "X-"))
+                or receipt["task"] in {"W-003", "Q-staffing"}
+            ):
+                out.append(
+                    str(
+                        {
+                            k: receipt.get(k)
+                            for k in (
+                                "task",
+                                "owner",
+                                "status_as_of_tick",
+                                "scope",
+                                "effort_estimate_ticks",
+                                "accepted_work_ticks",
+                                "actual_work_by",
+                                "completed",
+                                "activation",
+                            )
+                        }
+                    )
+                )
+        out.append(
+            "Do not call a new pending clarification completed because an older round is done. "
+            "An older cost-threshold event is not the latest cumulative total. "
+            "Proposal adaptation and broader acceptance/training preparation are different tasks."
+        )
+    for row in rows:
+        status = f"{d.task(row['task'])}: {row['lifecycle']}"
+        if row.get("approved_by"):
+            status += f"; approved by {d.who(row['approved_by'])}"
+        if row.get("approval_note"):
+            status += "; approval reason: " + d.humanize(row["approval_note"])
+        if row.get("summary"):
+            status += "; " + _clip(d.humanize(row["summary"]), 400)
+        if row.get("rejections"):
+            status += "; actual returns: " + d.humanize(str(row["rejections"]))
+        if row.get("actual_revision_work_by") is not None:
+            by = row["actual_revision_work_by"]
+            team = {a.name for a in agent.config.agents if a.department == agent.spec.department}
+            out.append(
+                "Revision work performed by: "
+                + str({d.who(k): v for k, v in by.items()})
+                + f"; personally performed={by.get(agent.name, 0)} ticks; own team="
+                + str(sum(v for k, v in by.items() if k in team))
+                + " ticks. The reviewer requested correction; the reviewer did not necessarily perform it."
+            )
+        if row.get("activation"):
+            out.append(
+                "Incremental queue created by an actual local choice: "
+                + d.humanize(str(row["activation"]))
+            )
+        if "actual_work_ticks" in row:
+            status += (
+                f"; actual work={row['actual_work_ticks']} ticks; "
+                f"of which actual revision={row['actual_revision_work_ticks']} ticks "
+                "(15 minutes each). This is real time already spent, separate from staffing changes."
+            )
+        out.append(status)
+    if bias := workflow.bias_context(agent):
+        out.append(
+            "Your conditional interpretation tendencies (not evidence about others): " + str(bias)
+        )
+    return out
+
+
 def _feelings(d: Directory, agent, others) -> list[str]:
     w, out = d.w, []
     for pid, row in agent._relations(others).items():
@@ -325,6 +465,7 @@ def situation(d: Directory, agent, view, tick: int, memories: list[str]) -> str:
             for p, f in view.present.items()))  # fmt: skip
     else:
         L.append(w.S_ALONE)
+    L += task_receipts(d, agent)
     L += _strain(d, agent)
     if agent.state.mood <= -0.3:
         L.append(w.S_MOOD)
@@ -499,11 +640,38 @@ def _to_assign(d: Directory, view) -> list[str]:
     it is assigned, nobody can start it (r10_human 2026-10-08: the kickoff agreed every task, the
     manager took it as settled, assigned none, and the release path stopped)."""
     assignable = [t for t in view.tasks if t.role == "assigner"]
-    if not assignable:
+    if not assignable and not view.allocation_options and not view.proposable_tasks:
         return []
-    out = [d.w.G_HEAD + ", ".join(d.task(t.id) for t in assignable), d.w.G_RULE]
+    out = (
+        [d.w.G_HEAD + ", ".join(d.task(t.id) for t in assignable), d.w.G_RULE] if assignable else []
+    )
+    if view.allocation_options:
+        out.append(
+            "Known work within your allocation authority, from received records only. "
+            "You may explicitly assign a named task to existing staff, retain the current "
+            "queue, or ask for missing information. An assign action really transfers "
+            "responsibility; speech, a proposal or document approval alone does not. "
+            "These records may be stale; the environment checks the actual action. "
+            "Reallocation does not create capacity, prove performance or imply consent."
+        )
+        out.extend(
+            f"- {d.task(o.task)}: observed owner {d.who(o.observed_owner)}, "
+            f"{o.observed_lifecycle} as of tick {o.as_of_tick}; "
+            f"candidate {d.who(o.proposed_owner) if o.proposed_owner else 'not proposed'}; "
+            f"source {o.proposal_id or 'received task record'}."
+            for o in view.allocation_options
+        )
     out += [fill(d.w.G_ABOUT, task=d.task(t.id), x=_indent(d.humanize(t.materials), 6))
             for t in assignable if t.materials]  # fmt: skip
+    if view.proposable_tasks:
+        out.append(
+            "You may use propose_allocation with a received task and an existing staff "
+            "candidate. This submits a recorded candidate to the allocation authority; "
+            "it does not assign anyone, free time, or imply their agreement. Name the "
+            "specific work and practical displacement in say; thought stays private. Retain or ask for "
+            "information if appropriate. Proposal-eligible tasks: "
+            + ", ".join(d.task(t) for t in view.proposable_tasks)
+        )
     if view.last_meeting:
         out.append(d.w.G_MEETING + "\n".join(f"      {d.humanize(x)}" for x in view.last_meeting))
     return out
@@ -553,14 +721,15 @@ _SAID = re.compile(r"(?s)(?:I said(?: to (\S+))?|(\S+) said|(\S+) wrote to me): 
 
 def talked(d: Directory, agent, tick: int, people=(), skip: str | None = None,
            most: int = 4) -> list[str]:  # fmt: skip
-    """Today's conversations as one remembers them: with whom, and the last words said — what
+    """Recent personally observed conversations (one day by default): with whom, and the last words said — what
     was settled is in them. Without this the same plan was agreed again and again (r10_human-v2:
     two colleagues agreed six times to go over the screens together). With `people`, only the
     conversations with any of them; `skip` is the one going on now."""
     me, day, w = agent.name, tick // d.day_span, d.w
     sessions: dict[str, list[tuple[int, str, str | None, str]]] = {}
     for r in agent.memory.records:
-        if not r.session_id or r.session_id == skip or r.created_tick // d.day_span != day:
+        within_window = day - d.recall_days < r.created_tick // d.day_span <= day
+        if not r.session_id or r.session_id == skip or not within_window or r.created_tick > tick:
             continue
         if m := _SAID.fullmatch(r.description):
             to, said_by, wrote, text = m.groups()
@@ -572,8 +741,9 @@ def talked(d: Directory, agent, tick: int, people=(), skip: str | None = None,
         others = list(dict.fromkeys(x for _, s, to, _ in lines for x in (s, to) if x and x != me))
         if not others or (people and not set(others) & set(people)):
             continue
-        said = " → ".join(f'{w.ME if s == me else d.who(s)} "{_clip(d.humanize(t), 70)}"'
-                          for _, s, _, t in lines[-2:])  # fmt: skip
+        recalled = lines[-2:] if d.recall_days == 1 else lines[:1] + lines[max(1, len(lines) - 2) :]
+        said = " → ".join(f'{w.ME if s == me else d.who(s)} "{_clip(d.humanize(t), d.recall_chars)}"'
+                          for _, s, _, t in recalled)  # fmt: skip
         if all(s == me for _, s, _, _ in lines):
             # Nobody answered: not an open thread to pursue (r10_human-v5: a lunch-menu question
             # left unanswered was raised again at 15:15 and 16:30, and re-planned as a first task).
@@ -596,7 +766,14 @@ def _choosable(d: Directory, view) -> list[str]:
     """Task titles one can act on: open tasks, minus one's own finished work awaiting sign-off."""
     titles = [d.title[t.id] for t in view.tasks if t.id in d.title and t.lifecycle != "done"
               and not (t.lifecycle == "review" and not t.can_approve)]  # fmt: skip
-    return titles + [d.title.get(h.task, h.task) for h in view.help_wanted]
+    return list(
+        dict.fromkeys(
+            titles
+            + [d.title.get(h.task, h.task) for h in view.help_wanted]
+            + [d.title[o.task] for o in view.allocation_options if o.task in d.title]
+            + [d.title[t] for t in view.proposable_tasks if t in d.title]
+        )
+    )
 
 
 def _enum(values, none: str):
@@ -610,8 +787,12 @@ def act_schema(d: Directory, agent, view, evaluation: bool = False) -> type[Base
     the owner, could only name the owner again, and eleven assignments were refused); a talk to
     someone absent becomes a message (`to_action`)."""
     titles = _choosable(d, view)
-    people = [n for pid, n in d.name.items() if pid != agent.name]
-    kinds = [k for k in d.w.KIND if evaluation or k != "evaluate"]
+    people = [
+        n
+        for pid, n in d.name.items()
+        if pid != agent.name or agent.config.received_allocation_actions
+    ]
+    kinds = [k for k in _action_kinds(d) if evaluation or k != "evaluate"]
     places = [d.place(p) for p in view.places]
     T, P, W = (_enum(x, d.w.NONE) for x in (titles, people, places))
     return create_model(
@@ -659,7 +840,9 @@ def to_action(d: Directory, reply: dict, view) -> Action:
             targets = here
         else:  # nobody named is here: one writes to them instead
             kind, target, targets = "message", targets[0], []
-    if kind == "assign":
+    if kind == "propose_allocation":
+        target, targets = _allocation_candidate(d, reply), []
+    elif kind == "assign":
         target, targets = _team(target, targets)
     say = (reply.get("say") or "").strip() or None
     data = {
@@ -669,7 +852,7 @@ def to_action(d: Directory, reply: dict, view) -> Action:
         "targets": targets,
         "place": place_of.get(reply.get("place") or ""),
         "subject": d.by_name.get(reply.get("about") or ""),
-        "text": say if kind in _SPOKEN else None,
+        "text": say if kind in _SPOKEN or kind == "propose_allocation" else None,
         "rating": min(max(float(reply["rating"]), 0.0), 1.0)
         if reply.get("rating") is not None
         else None,
@@ -684,6 +867,17 @@ def to_action(d: Directory, reply: dict, view) -> Action:
     if kind == "eat" and not data["place"]:
         data["place"] = next((p for p in view.places if p == "cafeteria"), None)
     return Action.model_validate(data)
+
+
+def _allocation_candidate(d: Directory, reply: dict) -> str:
+    # Plans and actions expose the same two fields. Do not guess among multiple candidates.
+    named = ([reply["person"]] if reply.get("person") else []) + (reply.get("people") or [])
+    if any(name not in d.by_name for name in named):
+        raise ValueError("Allocation candidate must be a known person")
+    candidates = list(dict.fromkeys(d.by_name[name] for name in named))
+    if len(candidates) != 1:
+        raise ValueError("An allocation proposal needs exactly one candidate")
+    return candidates[0]
 
 
 def _team(owner: str | None, people: list[str]) -> tuple[str | None, list[str]]:
@@ -714,8 +908,14 @@ def remembered(d: Directory, action: Action) -> str:
 
 def plan_schema(d: Directory, agent, view, marks: list[str]) -> type[BaseModel]:
     titles = _choosable(d, view)
-    people = [n for pid, n in d.name.items() if pid != agent.name]
-    kinds = [k for k in d.w.KIND if k not in ("evaluate", "chat")]
+    people = [
+        n
+        for pid, n in d.name.items()
+        if pid != agent.name or agent.config.received_allocation_actions
+    ]
+    kinds = [k for k in _action_kinds(d) if k not in ("evaluate", "chat")]
+    if agent.config.trial_safe_plans and agent.spec.reports_to is None:
+        kinds = [k for k in kinds if k != "report"]
     places = [d.place(p) for p in view.places]
     T, P, W = (_enum(x, d.w.NONE) for x in (titles, people, places))
     block = create_model(
@@ -756,7 +956,9 @@ def to_plan(d: Directory, reply: dict, view, tick: int) -> list[PlanItem]:
             b, kind = b | {"kind": "rest", "task": None}, "rest"
         target = d.by_name.get(b.get("person") or "")
         targets = [d.by_name[n] for n in b.get("people") or [] if n in d.by_name]
-        if kind == "assign":
+        if kind == "propose_allocation":
+            target, targets = _allocation_candidate(d, b), []
+        elif kind == "assign":
             target, targets = _team(target, targets)
         place = place_of.get(b.get("place") or "")
         if kind == "eat" and not place:
@@ -811,6 +1013,7 @@ def thread_text(d: Directory, agent, thread: Thread, seen: int, kind: str, place
         L += _finished_today(d, agent, agent._view, at)
         L += [fill(w.C_REVIEW, who=d.who(t.owner), task=d.task(t.id)) for t in agent._view.tasks
               if t.lifecycle == "review" and t.can_approve and t.owner in people]  # fmt: skip
+    L += task_receipts(d, agent)
     L += _strain(d, agent)
     if feel := _feelings(d, agent, people):
         L.append(w.C_FEELINGS + "\n".join(feel))
@@ -828,6 +1031,13 @@ def thread_text(d: Directory, agent, thread: Thread, seen: int, kind: str, place
         label = f"#{i}"
         labels[label] = u.id
         who = w.ME if u.speaker == me else d.who(u.speaker)
+        # A manager's precommitted statement was said aloud in the meeting: it is that person's
+        # speech to everyone present (v23-v25 showed it as an administrative agenda line).
+        if agent.config.source_grounding and u.source_kind not in (
+            "generated_speech",
+            "intervention_statement",
+        ):
+            who = "Administrative agenda (context, not a person's spoken conduct)"
         new = w.C_NEW if i >= seen and u.speaker != me else ""
         L.append(f"{label} {who}: {d.humanize(u.text)}{new}")
     if target is not None:

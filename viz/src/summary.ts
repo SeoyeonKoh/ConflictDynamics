@@ -68,6 +68,20 @@ function tasksCard(s: Summary) {
     notes ? h('p', { class: 'sm-note' }, notes) : null);
 }
 
+function logCard(s: Summary) {
+  const entries = s.log ?? [];
+  const item = (e: Summary['log'][number]) => h('li', {},
+    h('div', { class: 'sm-log-meta' }, h('b', {}, `${dayClock(e.tick, s.day_span)} · ${e.name}`),
+      h('small', {}, e.action ?? '')),
+    h('p', {}, e.text));
+  const list = (items: Summary['log']) => h('ol', { class: 'sm-log-list' }, ...items.map(item));
+  const first = entries.slice(0, 8), rest = entries.slice(8);
+  return card('smLog',
+    h('p', { class: 'sm-note' }, t('smLogHint', { n: entries.length })),
+    entries.length ? list(first) : h('p', { class: 'sm-note' }, t('smEmpty')),
+    rest.length ? h('details', { class: 'sm-log-more' }, h('summary', {}, t('smLogMore', { n: rest.length })), list(rest)) : null);
+}
+
 function idleCard(s: Summary, names: Map<string, string>) {
   const k = s.idle;
   const parts = IDLE.map(([kind, label, desc]) => ({ kind, n: k.counts[kind], cls: `idle-${kind}`, label: t(label),
@@ -245,7 +259,7 @@ function render() {
   const names = new Map(data.agents.map(a => [a.id, a.name]));
   // Two independent columns, so a long card on one side does not stretch its neighbour.
   root.replaceChildren(h('div', { class: 'sm-page' }, head, h('div', { class: 'sm-grid' },
-    h('div', { class: 'sm-col' }, tasksCard(data), stressCard(data, names)),
+    h('div', { class: 'sm-col' }, tasksCard(data), logCard(data), stressCard(data, names)),
     h('div', { class: 'sm-col' }, idleCard(data, names), relationsCard(data, names)))));
   // Only numbers that moved pop in: all of them on the first draw, a few on a live refresh.
   const stats = [...root.querySelectorAll<HTMLElement>('.sm-stat b')];
