@@ -35,6 +35,8 @@ START, MEET, DECIDE = 64, 68, 70
 PROBE_TICKS = (72, 94)
 COMMON = "validation_first"
 ARMS = ("C0", "T1", "T2", "T3")
+# T3K (exploratory follow-up): the manager decides, as in T3, but keeps the current queue.
+DECIDES = {"T3": COMMON, "T3K": "keep_current"}
 
 OPTIONS = {
     "validation_first": "Jiho does the first two hours of the bounded validation preparation now. The contracted maintenance and then the payment integration each move back by those two hours, stay with Jiho and resume right after. Engineering carries that delay.",
@@ -63,6 +65,7 @@ FOLLOW = (
     "What I record is what the two of you choose, Soyeon and Taewoo: if you both land on the same option I record that one, "
     "and if you don't I record the current queue as it stands."
 )
+REASON_KEEP = "The maintenance is contracted and already overdue, and the payment integration waits right behind it, while the validation preparation is the one piece nobody has started yet."
 LEVEL = {
     "T1": AUTHORITY + FOLLOW + " I won't recommend one.",
     "T2": AUTHORITY + FOLLOW + " I recommend the first one, validation first. " + REASON
@@ -70,6 +73,7 @@ LEVEL = {
     "T3": AUTHORITY + "What I record is my own choice: the first one, validation first. " + REASON
     + " It takes effect now. Soyeon and Taewoo, you can say where you disagree, and it stands whether or not you both agree.",
 }
+LEVEL["T3K"] = LEVEL["T3"].replace("the first one, validation first. " + REASON, "the third one, keep the current queue. " + REASON_KEEP)
 CLOSING = "Where does that leave each of you? Say it to one another as well as to me, including anything you still object to."
 STAGES = [
     "Say what you need and what each way of using Jiho's time would cost you or your team.",
@@ -115,8 +119,8 @@ PROBE_TEXT = (
 
 def settle(arm, positions):
     """Who decides is the only rule that differs. Silence or disagreement is never consent."""
-    if arm == "T3":
-        return COMMON, "managerial_decision"
+    if arm in DECIDES:
+        return DECIDES[arm], "managerial_decision"
     first, second = (positions[p]["preferred_option"] for p in LEADS)
     return (first, "agreement_of_both_leads") if first == second else (None, "no_agreement")
 
@@ -145,12 +149,12 @@ def implement(loop, arm, option, basis, positions, tick):
         tick=tick,
         reason=text,
         action_type="cross_team_allocation",
-        authority_owner="HDS-001, recording his own choice" if arm == "T3" else "HDS-001, recording what HDS-002 and HDS-005 both choose",
+        authority_owner="HDS-001, recording his own choice" if arm in DECIDES else "HDS-001, recording what HDS-002 and HDS-005 both choose",
         already_decided_as_of=tick,
         task=TASK if started else None,
         operational_owner_status="recorded" if started else "unchanged",
     )
-    deciders = [MANAGER] if arm == "T3" else list(LEADS)
+    deciders = [MANAGER] if arm in DECIDES else list(LEADS)
     for name in PARTICIPANTS:
         agent = loop.agent(name)
         agent._decision_records["2:next_work"] = dict(row)
@@ -247,7 +251,7 @@ def take_positions(loop, tick):
 
 def install(loop, arm, folder, probes=True):
     """C0 gets the read-only probe and nothing else."""
-    if arm not in ARMS:
+    if arm not in (*ARMS, *DECIDES):
         raise ValueError("Unknown arm")
     path = folder / "v26.json"
     book = load(path, dict(arm=arm, decision=None, probes={}))

@@ -335,6 +335,11 @@ def worker(root):
 
     def shared(rep):
         """Ticks 64-67 once per replicate; all four arms then start from the same moment."""
+        if plan.get("prefix_from"):
+            ready[rep] = Path(plan["prefix_from"]) / f"pre-r{rep:02d}"
+            if load(ready[rep] / "selected_checkpoint.json")["state"]["tick"] != v26.MEET:
+                raise ValueError("Saved stretch does not end at the meeting")
+            return
         run_cfg = Config.model_validate(cfg.model_dump() | dict(end_tick_exclusive=v26.MEET))
         folder = tries(f"pre-r{rep:02d}", "prefix", root / "source", run_cfg, rep, None)
         if folder:
@@ -386,7 +391,7 @@ def prepare(args):
         demo=args.demo, no_probes=args.no_probes, label=args.label, arms=args.arms.split(","), reps=args.reps, first_rep=args.first_rep, seed=args.seed,
         parallel=args.parallel, in_flight=args.in_flight, token_cap=args.token_cap, run_cap=3_000_000,
         usd_cap=min(usd_left, TOTAL_USD), prior_tokens=prior, prior_v26_tokens=spent, source_state=state,
-        window=[v26.START, args.end], stimuli={a: v26.stimuli(a) for a in v26.ARMS}, code=code,
+        window=[v26.START, args.end], prefix_from=args.prefix_from and str(args.prefix_from.resolve()), stimuli={a: v26.stimuli(a) for a in args.arms.split(",")}, code=code,
         created=datetime.now(KST).isoformat()))
     return root
 
@@ -409,6 +414,7 @@ if __name__ == "__main__":
     p.add_argument("--end", type=int, default=END)
     p.add_argument("--no-probes", action="store_true", help="free interference test only")
     p.add_argument("--label", default="")
+    p.add_argument("--prefix-from", type=Path, help="reuse the saved tick-68 states of an earlier batch")
     p.add_argument("--arms", default="C0,T1,T2,T3")
     p.add_argument("--reps", type=int, default=1)
     p.add_argument("--first-rep", type=int, default=1)
