@@ -1,9 +1,0 @@
-experiment,date,runs,llm,setting,reported_result,evidence_in_repo_or_disk,raw_logs_on_this_computer,use_in_report
-wiki persona: baseline vs defensive,2026-09-15,6,gpt-5.6-luna,"6 editors; seeds 7/42/123; 3 per condition","personal attack 0 vs 0; 44 utterances; 248,935 tokens",docs/research and docs/assets (origin/wiki branch),no,document-only
-wiki persona: irrational in payload,2026-09-15,3,gpt-5.6-luna,same seeds,"personal attack 0; 22 utterances; 125,730 tokens",docs/assets,no,document-only
-wiki persona: irrational in system prompt,2026-09-15,6,gpt-5.6-luna,"baseline-system vs irrational-system; 3 per condition","personal attack 5/24 utterances in 2 of 3 seeds vs 0; CRAFT max 0.4430; 291,691 tokens",docs/assets,no,document-only (unblinded AI judgment)
-C-13 20-agent demo,2026-09-27,1,none (demo),"20 people; 32 ticks; 15 tasks","all tasks done by tick 22; 59 refused actions",docs/research/C13_20agent_smoke_report.md,no,engine check only
-C-16 API pilot,2026-10-01,3,OpenAI,"20 people; 500k token cap","stopped at tick 5; 0 completed; 9,895/100,767/503,945 tokens",docs/research/C16_real_api_pilot.md,no,document-only
-token efficiency,2026-10-05,-,none (replay),"embedding and prompt audit","retrieval embeddings 193 to 91 (-52.85%) in the demo",docs/research/token_efficiency_*.md; results/,partly (results/),engine check only
-enterprise weekly,2026-10-14,1,none (demo),"10 people; 6 days; 228 ticks; 50 tasks",617 refused actions,docs/research/enterprise_weekly_*,no,engine check only
-approval delegation S/D/M,2026-11-19..21,30,real LLM,"3 structures x 10 seeds; r10 one day (34 ticks); 38 tasks","manager approval share 97.6/36.7/1.5%; approval wait -36% and completion +11.3pp S to D; H3 opposite direction",presentation file (Downloads) and design doc; results not in repo,no,"slide-only, cannot be re-verified; ask the teammate for raw runs"

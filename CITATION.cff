@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite it as below."
+type: software
+title: "ConflictDynamics: LLM 멀티에이전트 가상 회사 기반 갈등 개입 효과 비교 실험"
+authors:
+  - family-names: "고"
+    given-names: "서연"
+  - family-names: "박"
+    given-names: "민준"
+version: 0.1.0
+date-released: 2026-12-29
+repository-code: "https://github.com/SeoyeonKoh/ConflictDynamics"
+keywords:
+  - multi-agent simulation
+  - large language models
+  - organizational conflict
+  - workplace intervention

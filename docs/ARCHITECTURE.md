@@ -1,708 +1,194 @@
-# Architecture and code map
+# 시스템 구조
 
-Detailed reference for the engine: settled design, module by module notes, ordering rules, scope.
-Moved out of `AGENT.md` on 2026-12-29 so that the entry file stays short; the text is unchanged
-apart from the paths. `AGENT.md` holds the rules, `CLAUDE.md` the rules for running experiments.
+회사 시뮬레이션의 구조, 틱의 처리 순서, 재현 방식, 코드 구성을 설명한다. 명령과 옵션은 [시뮬레이터 사용 설명서](engine_manual.md), 뷰어의 메시지 형식은 [viz/README](../viz/README.md)에 있다. 개발 단계별 설계 결정의 상세 기록은 [엔진 설계 노트](archive/engine_design_notes.md)와 [회사 모형 확장 계획](archive/company_world_design.md)에 보관한다.
 
-## Status and direction
+## 1. 전체 흐름
 
-`master` has reached **milestone A: the company simulation engine runs a demo day** (plan §6
-tasks 1–7 done; `uv run conflict-sim --config-name company`) and **A-8 is done** (real-API
-preparation: checkpoint/resume, embed cache, parallel judgements). **B-9 is implemented** (frames +
-WebSocket journal/control transport) and **B-10/B-11 are done** (live and replay Phaser viewer in `viz/`). Next: B-12 real-API check, then **C persona tests**
-(C-13 onwards). Plan §1-14 and §6 were revised on 2026-09-19: the viewer comes before the
-persona tests because it is how a real-LLM run gets checked before scenarios and experiments are
-built on it, and the phases were renamed to match (B = visualisation, C = persona tests).
-The wiki simulator as it stood at the fork is preserved on branch `wiki`
-(tag `wiki-fork`, commit `76d6e9e`). Wiki-direction research happens there; `master` never merges
-from `wiki`. Shared improvements go `master` → `wiki` by cherry-pick.
-
-The design source of truth is [docs/company-world-plan.md](company-world-plan.md). Decisions
-recorded there are settled — do not reopen them in code: English only; CRAFT scored per session;
-`persona_placement: system` becomes the default; no deliberately irrational personas (conflict
-comes from structure: scarce resources, zero-sum rewards, dependency failure, partial observation);
-memory nested under `agent/`; one `environment/` package; websocket between engine and the Phaser
-viewer; order A engine (incl. A-8 real-API prep) → B visualisation → C persona tests (renamed
-2026-09-19).
-
-**Phase A target** (plan §5, §6). Two packages and a few renamed files — no more than that:
-
-```
-src/conflict_sim/
-  models.py          every schema: Config · AgentSpec · Action · View · Task · MemoryRecord · Relationship
-  llm.py             + embed(); rule-based demo that can run a full day without an API
-  conversation.py    engine.py renamed: Session.step(tick) · ordering rules · session prompts · outcome hook · run() wrapper
-  agent/             agent.py (perceive · act · decide/speak · flat daily plan) · state.py (stress · mood · expression · relation) · memory.py
-  environment/       __init__ (Environment.apply · view · snapshot) · office.py · org.py
-  loop.py            tick loop · phases · shock schedule · action apply · session scheduling · end-of-tick writes
-  storage.py         multi-conversation corpus · events.jsonl        (in place)
-  score.py           per-session CRAFT                              (in place, no internal imports)
-  cli.py · settings.py (frozen, wiki presets only) · dashboard.py
+```text
+conf/*.yaml ──> 설정 검증(Pydantic) ──> Loop
+                                        │  틱마다 View 구성 → 에이전트 판단 → 환경에 적용
+                     ┌──────────────────┼──────────────────┐
+                 agent/             environment/       conversation.py
+          기억·성찰·계획·상태       장소·업무·권한        대화 세션
+                     └──────────────────┼──────────────────┘
+                                        ▼
+          events.jsonl · memory.sqlite · frames.jsonl · inspect.jsonl · tape.sqlite · corpus/
+                                        ▼
+                    run_summary(지표) · score(CRAFT) · viz(재생)
 ```
 
-Milestone A (reached): the demo backend runs 6 agents × 1 day (32 ticks of 15 min) end to end and
-writes `corpus/`, `events.jsonl`, `memory.sqlite`, and `conflict-score` writes `scores.json` per
-session; the wiki presets still run as a demo smoke test through `conversation.run()`
-(`tests/test_cli.py::test_company_demo_day_writes_corpus_events_memory_and_scores`).
+에이전트는 읽기 전용 `View`를 받아 `Action`을 반환하고, `Loop`가 이를 `Environment.apply`에 전달한다. 행동의 유효성은 환경에서만 판정한다. 거부된 행동은 이유와 함께 반환되며 같은 틱에서 최대 두 번 다시 선택한다.
 
-Rules while building A (plan §5-3, audit in §6):
+## 2. 에이전트
 
-- `environment/` and `agent/` never import each other. Types they exchange live in `models.py`.
-  Agents see a read-only `View` and return an `Action`; `loop.py` applies it.
-  Action validity (authority, place, capacity) is checked in `Environment.apply` only — no
-  precondition module or utility selector on the agent side; the Action is the LLM's output.
-  `talk · message · chat` are not physical: `apply` only validates them; session creation, DM
-  append and live switching are the loop's.
-- `models.py` holds **immutable IO schemas only** (`frozen=True` as today): `Config · AgentSpec ·
-  TaskSpec · Action · View · Outcome · Event · MemoryRecord`. Mutable runtime state is a dataclass
-  in its owning package — `environment/org.py: Task`, `agent/state.py: AgentState · Relationship`.
-  `MemoryRecord` has no `last_access` field; `MemoryStore.last_access{id→tick}` does.
-- The loop assembles `View`: `Environment.env_view(agent)` gives place, co-present **ids**, my
-  tasks, blocked, resources; the loop adds co-present agents' `expression` (read-only), inbox,
-  the latest rejected Action, and my `stress`/`mood`.
-- `Session.step` only calls `decide · speak`. At session end it returns `outcomes()`; the loop
-  dispatches `agent.apply_outcome()`. Sessions never mutate agents.
-- Embeddings are batched by the loop once per tick across all agents (`memory.pending_texts()` →
-  one `embed` → `memory.set_embeddings()`); `agent/memory.py` calls the LLM directly only for
-  reflection. `memory.sqlite`'s schema and writes belong to `storage.py`; `agent/memory.py`
-  hands back `pending_writes` and never opens the file.
-- `conversation.py` and `agent/` never import `storage.py`. `loop.py` owns persistence and writes
-  `events.jsonl` and `memory.sqlite` once per tick (single writer; agents hand back records).
-- `score.py` keeps importing nothing from the package. `storage.py` imports `agent.PROMPT_VERSION`,
-  so routing the scorer through storage would pull the engine into it.
-- No extra LLM calls for record scoring: utterance `importance · valence · arousal` ride in the
-  `decide` JSON; observation records use the expression table. No small "importance model".
-- The only free experimental parameter is `alpha_mood` (mood-congruent recall). Everything else in
-  plan §2-6 is a fixed default in `conf/config.yaml`.
-- Deferred to C (plan §6 row 13), do not build earlier: manager-LLM task generation (A uses the
-  scenario's static task list), meeting turn-taking, private/gossip sessions, hearsay, forgetting,
-  KPI/promotion slots, interventions, overtime, shock schedule. Checkpoint/resume, embed cache and
-  parallel LLM calls were A-8 and exist.
-- `Agent` = `spec` (immutable `AgentSpec`) + `state` (`stress · mood · expression · relations`) +
-  `memory` + `plan` + intent methods (`act · decide · speak · observe · apply_outcome · end_tick ·
-  snapshot`). Per-thread bookkeeping (`last_seen`) lives on `conversation.Participant`,
-  owned by the `Session`; scheduling state (current session, inbox) lives in `loop.py`. Today's
-  `Agent.last_seen` moves to `Participant` — do not turn it into a `dict[thread_id, int]`.
-- Nothing outside `agent/` mutates `agent.state`. A session produces an `Outcome` (facts: valence
-  toward me, rejected/ignored/sided, public); `Agent.apply_outcome()` owns the numeric rules.
-  `MemoryStore` takes the `llm` by injection and is the only place that calls it for reflection.
-- Do not split a file before it is actually large. `org.py` gets a `tasks.py` only when the Task
-  part outgrows it.
+에이전트의 구성은 Generative Agents(Park et al., 2023)의 기억·성찰·계획(Memory–Reflection–Planning)을 바탕으로 한다. 여기에 관계와 업무 압박 상태를 추가했다.
 
-Update the *Current code* section below as each piece lands; do not describe planned code as
-existing.
+### 2.1 기억
 
-## Current code
+관찰, 발화, 행동, 계획, 성찰을 변경할 수 없는 `MemoryRecord`로 저장한다. 각 기록에는 중요도(1~10), 정서가(−1~1), 관련 인물, 틱이 있다. 검색 점수는 다음 세 항을 각각 최소–최대 정규화해 더한 값이며 상위 `top_k`(기본 10)개를 사용한다.
 
-Latest completed research: v23 (four20-tick arms) and v24 (new T1/T2/T3 for16 ticks,
-a historical C0 prefix,12-tick primary endpoint) have finished. Read
-`docs/research/research_reading_guide.md` first.
-Actual work/deadline changes, resistance and managerial reversal were observed;
-intervention superiority and post-work psychological causality remain unproven.
-The opt-in follow-up below was free-tested only and was not applied to those runs.
+| 항 | 계산 |
+|---|---|
+| 최신성 | `0.995 ^ (현재 틱 − 마지막 접근 틱)` |
+| 중요도 | 기록의 중요도 |
+| 관련성 | 질의와 기록 임베딩의 코사인 유사도 |
 
+기분 일치 회상 항(`alpha_mood`)은 기본값이 0이며 두 실험 모두 사용하지 않는다.
 
-Earlier v22 causal repair work on `experiment/handoff-baseline` is documented in
-`docs/research/v22_causal_review.md`. The opt-in allocation path shares plan/action kinds,
-records accepted allocation provenance and neutral receipt milestones, and preserves
-pre-transfer work. `causal_state_context` (default false) supplies only the actor's current
-state to shared JSON requests. `remaining_work_replan` (default false) asks for one new
-plan when the slots planned to finish a task ran out and work is left; `level_setup(...,
-label_deadlines=True)` marks each due date as recorded, proposed or implemented. Both are
-free-checked only: `docs/research/v24_followup_deadline_and_replan.md`. Real v22 ran before these repairs; free replay/tests are not
-post-repair LLM behavior. The separate appraisal-factor probe remains blocked pending
-explicit approval; see its frozen protocol for budget/authorization state.
+### 2.2 성찰
 
+- 성찰을 제외한 기록의 누적 중요도가 `reflect_threshold`(150)에 도달하면 질문을 만들고, 질문별로 기억을 검색해 근거 기록의 ID를 포함한 해석을 저장한다.
+- 특정 인물에 관한 정서가의 누적값이 `relation_reflect_threshold`(−30) 이하가 되면 해당 관계에 대한 성찰을 별도로 수행한다.
 
-**Recent (2026-11-17 to 11-20): cost, batches, prompts, results, viewer.** The rules for running
-these are in `CLAUDE.md`; the code is as follows.
+### 2.3 계획과 행동
 
-- *OpenAI Flex and 429s* (`llm.py`). `Config.flex` (default true) sends Chat Completions with
-  `service_tier="flex"`, a 900 s per-request timeout and the SDK's own retries off
-  (`client.with_options(max_retries=0)`, made once under a lock); standard calls keep the
-  client's `max_retries=8`. `_waiting_out_rate_limits` tells 429s apart (`_flex_capacity`):
-  `insufficient_quota` raises at once; a per-minute TPM/RPM limit is waited out on Flex;
-  Flex out of capacity goes to standard after `FLEX_ATTEMPTS` (2), or with
-  `Config.flex_fallback=false` waits with backoff (cap `FLEX_BACKOFF_CAP` 60 s, `FLEX_WAITS` 240).
-  `prompt_cache_key` is `conflict-sim:<scenario id>:<model>` (`cache_key`). Every wait goes
-  through the run's stop event (`attach_stop`): a stopped run raises `CallStopped` (an
-  `LLMError`), so it pauses at once on the budget-stop path.
-- *Batches in one process* (`experiment.py`). `--scenarios … --parallel-runs N --max-in-flight M`
-  runs `run_batch` in replicate-major order with one `SharedRateGate` per process. The gate
-  allows at most M calls in flight; a per-minute 429 in any run sets a cooldown all runs
-  honour, re-checked after a slot is taken (Flex out of capacity holds only the refused call). Each run has its own stop event plus a batch-wide cancel that keeps
-  queued runs from starting. SIGTERM or a first Ctrl+C pauses all; a second exits (130,
-  `console_main` is the script entry). `_check_replicates` is the cost guard: paid backends get
-  one `--pilot` run unless `--allow-repeated` and `ALLOW_PAID_API_EXPERIMENTS=1` (1-100
-  replicates). `replay_config` re-applies only transport overrides (`max_total_tokens`,
-  `workers`, `flex`, `flex_fallback`, `claude_max_concurrent`) when a resume replays its tape;
-  models and prompts stay as recorded. `resolved_config.json` is not rewritten, so the flags
-  must be passed on every resume.
-- *Prompt layers for the provider's cache* (`agent/human.py`, `agent/agent.py`). Human style:
-  `shared_prefix(d)` = `PERSONA_ANCHOR` + norms (+ weekly-operations norms) + speech rules +
-  `roster(d)` (everyone, the speaker included). It opens both `system()` and
-  `conversation_system()`, then the call's head (conversations add the softened `CANDOR`), then
-  the persona card. Engine style: office norms, instructions, then the persona (system
-  placement); `_base_payload` puts fixed fields first and no longer carries `office_norms`.
-  `MemoryStore._ask` dumps with `ensure_ascii=False` (escaped Korean was 2.36× the tokens).
-  The arrival `plan_day` burst runs one call first when the loop has a pool
-  (`Loop._judge(warm=True)`). Decisions and measurements:
-  `docs/research/token_cost_investigation.md`.
-- *Run summary and export* (`run_summary.py`). `summarize(run_dir)` (cached by journal stamps)
-  gives tasks, idle causes, stress and relations; `to_markdown` renders the same for prompts.
-  It is served at `/api/runs/<run>/summary` (`?format=md`), shown at `viz/summary.html` (JSON
-  download, "copy for agent"), and printed by `python -m conflict_sim.run_summary`.
-- *Viewer*. `Stream.publish` adds a status line whenever usage changes, and the status carries
-  `max_total_tokens` (`Stream.budget`, paid runs only); `#tokens` in `view.html` shows spent
-  against cap. People appear by display name everywhere (`World.who`); ids are in titles and
-  next to the inspector's name.
-- *Approval-delegation scenarios*. `r10_auth_single` (S, HDS-001 signs everything),
-  `r10_auth_scoped` (D, the baseline preset) and `r10_auth_cross` (M, crossed lead approvers)
-  extend `r10_human` and change only `authorities`, via the
-  `korean_enterprise_10_ko_auth_{single,cross}` presets.
-  Design: `docs/research/approval_delegation_experiment_design.md`.
+출근 틱에 하루 계획을 세운다. 계획된 구간은 추가 호출 없이 수행하고, 메시지 수신, 행동 거부, 선행 업무 지연, 계획 소진이 발생하면 LLM이 행동을 다시 선택한다. 담당 업무가 바뀌거나 오후가 시작되면 남은 일정을 다시 세운다.
 
-**H3 exact retrieval embedding reuse is wired into C16.** New experiment runs share
-the existing `EmbedCache` for agent/reflect query scopes only; memory writes bypass
-it. `--no-retrieval-cache` provides the OFF baseline, and the manifest preserves
-the policy on resume. No query, retrieval ranking or prompt rules were changed.
-See `docs/research/token_efficiency_h3_cache.md` for paired no-cost smoke evidence
-and the remaining concurrent cold-miss limitation.
+행동은 18종이다. 이동·업무·휴식·식사·퇴근, 대화(대면, 메시지, 실시간 채팅, 전언), 업무 조정(배정, 요청, 도움, 도움 요청, 보고, 배분 제안), 결재(승인, 반려), 평가로 구분된다. 정의는 [`models.py`](../src/conflict_sim/models.py)의 `ActionKind`에 있다.
 
-**B-9 viewer transport is implemented.** Every company run writes `frames.jsonl` protocol v1;
-`live=true` also serves a loopback WebSocket (default port 8765). `stream_paused=true` starts
-before tick 0; pause/resume/step/speed are applied between ticks. `Loop.viewer_snapshot()`
-assembles detached state; `frames.py` maps places through packaged `maps/office.json` (Tiled
-object rectangles; occupants take `seat` points, index-keyed so seats stay put, overflow stands
-in a grid) and emits frame/task/resource deltas plus timeline events. `stream.py`
-only handles plain messages: journal, per-client history cursors, controls and cached inspect
-responses. Inspect panels are also journaled to `inspect.jsonl` (per agent, changes only) so
-replay inspect reads files, not `memory.sqlite`. Resume removes messages at or after the
-checkpoint tick in both journals. The protocol is documented in `viz/README.md` and
-`viz/src/messages.d.ts`. The live viewer (B-10) is `viz/` (Vite + TS + Phaser 3.90): `world.ts`
-reduces messages (replay reuses it), `scene.ts` draws the map, furniture layer and characters,
-`hud.ts` is the DOM controls/task board/inspect/timeline; `replay.ts` plays `runs/<dir>/frames.jsonl` (`?replay=<dir>`). Tests: 417 passed,
-1 skipped.
+### 2.4 관계와 업무 압박
 
-**`loop.py` is the tick loop (A-6 done) and the only module that touches `environment/`,
-`agent/` and `conversation.py` together.** `Loop(cfg, agents, env, llm, rng, writer)`;
-`run()` = `max_days × ticks_per_day` ticks, `run_until(tick)` for tests. The loop keeps no event
-history — every tick's events and memory rows go to the `TickWriter` and are dropped
-(`tests/test_loop.py::Recorder` stands in for storage). `phase_of(tick, ticks_per_day)`: tick 0
-of a day `arrival`, then `morning`, a 4-tick `lunch` from mid-day, `afternoon`, the last tick
-`closing`; no overtime in A. One tick: a phase change `finish`es every live session (outcomes
-dispatched) → last tick's `outbox` becomes this tick's `inbox` (a message is never read the tick
-it was sent, whatever the acting order) → `env.advance` (`task` events) → on `arrival` every
-agent `plan_day`s (an `action` event with `payload.kind = "plan"`) and `outstanding` is cleared →
-per agent, in config order: `_view` (env part + co-present faces read from
-`agent.state.expression` + inbox + unanswered + last rejection + stress/mood; an agent in a live
-session gets an empty inbox so queued messages are recorded once, when it is free again),
-`perceive`, and, unless busy, `act` → `env.apply`; `talk`/`chat` then open a session and
-`message`/`report` append to the pair's DM thread (`dm:<a>:<b>:<day>`) and the target's outbox;
-`outstanding[(from, to)]` shows a `View.unanswered` entry exactly once, the tick the silence
-reaches `no_reply_ticks` → every live session `step`s (`decision` events; each new utterance
-becomes an `utterance` record for every participant: the speaker's with the decision's axes, a
-listener's with the valence of the first judgement it made after hearing it, 0 if none — plan
-§2-3a names only the speaker's decide axes, so this is the loop's rule) → on the run's last tick
-every live session is finished with reason `end` → `end_tick` per agent → one `llm.embed` batch
-for every new record → `writer.write_tick`. Session ids are conversation ids and equal their root
-utterance id (`talk:<tick>:<opener>`, `dm:…`). A `talk` session takes the people its `targets`
-name and nobody else at the place (2026-09-21: it used to take everyone co-present, and on the
-fourth real-API day that kept agents busy 15–19 of 32 ticks); the environment has checked they
-are here, the loop leaves out those already in a session, and with none free it refuses
-(`X is in a session`), rule `event_driven`; a `chat` needs today's thread and a free partner and runs
-`bidding` on it (plan §1-7 would answer a busy partner asynchronously, but a `chat` carries no
-text, so the loop refuses it and the agent can choose `message` in a same-tick retry — a deliberate
-deviation);
-both use `cfg.turns_per_tick[kind]`. `Outcome.refused/ignored/rebutted/opposed` stay empty in A —
-the loop does not derive them from Actions yet. Loop-level refusals (partner busy, nobody free)
-look like environment ones (`Rejected` in the view, a `rejected` event). A refused Action gets
-up to two replacement attempts in the same tick; each retry sees the latest reason and is told
-to choose a different Action. If both retries fail, the last rejection remains for the next tick.
-`sessions` holds
-the meta (`kind · participants · place · start · end · public`) that `conversations.json`
-carries; `end` is set for `talk` only — a DM thread stays open for async messages after a live
-segment, whose start and end are `session` events.
+| 상태 | 갱신 규칙 | 기본값 |
+|---|---|---|
+| 관계값 (−1~1) | `w_valence × 상대에 대한 평가 − w_structural × [거절·반려·무응답 발생]` | 0.1, 0.15 |
+| 공개 상황 | 여러 사람 앞에서 발생한 변화에 `public_mult`를 곱함 | 1.5 |
+| 업무 압박 (0~1) | 마감, 지연, 밀린 요청, 업무 수행, 평가에서 계산한 압박과 각성도(`w_arousal`)를 더함. 증가분에는 `1 − 현재값`을 곱함 | 0.1 |
+| 압박의 감소 | 틱마다 `stress_decay`만큼 감소 | 0.02 |
 
-**Checkpoint and resume (A-8).** Every day's last tick closes all live sessions (`day_end`) and
-the loop hands `writer.write_checkpoint(day, loop.checkpoint())` a JSON-friendly dict: next
-`tick`, the `rng` state, `env.snapshot()`, every `agent.snapshot()` (state, `PlanItem` dumps,
-memory counters — records and vectors are already in `memory.sqlite`), threads, session meta,
-inbox/outbox/outstanding/rejected — not the backend's `usage`: the loop stays inside the
-`LanguageModel` protocol, so `max_total_tokens` is a **per-process** budget and a resumed run
-starts a fresh one. `RunWriter` writes `checkpoints/day-<n>.json`. `cli._company_run` catches
-*every* `LLMError` in a company run (budget, API error, refusal, empty reply) and every
-`ValueError` (a reply that passed the strict schema but not a model validator) and writes
-`paused.json` (`status · reason · tick · checkpoint`) with exit status 0 instead of failing;
-`resume: true` on the
-same `hydra.run.dir` (`Config.resume`, `ProtectOutput` lets it through when `checkpoints/` exists
-and `corpus/` does not) reads the latest checkpoint, `storage.truncate_run`s the partial day's
-rows from `events.jsonl` and `memory.sqlite`, `Loop.restore`s with `storage.read_memory`, and
-continues; `tests/test_loop.py::test_a_restored_loop_replays_the_second_day_exactly` proves the
-replay is bit-identical on the demo backend. `Environment`, `Task`, `AgentState`, `MemoryStore`
-and `Agent` all pair `snapshot()` with `restore()`.
+대화가 끝나면 `relation_appraisal`에 따라 관계 평가를 수행한다. `llm`은 참여자가 상대를 평가하고 이유를 기억에 남기며, `listener`는 추가 호출 없이 대화 중의 판단값을 사용한다. 구조적 개입 실험은 `listener`, 개인적 개입 실험은 `llm`을 사용했다.
 
-**Embedding cache (A-8).** `llm.EmbedCache(backend, path)` wraps any backend and answers `embed`
-from a sqlite table keyed by `sha256(model_embed + text)`, calling the backend only for misses;
-`complete` and `usage` pass through untouched — completions are never cached (plan §1-10: a
-cached `temperature 0.8` call would collapse "3 runs per condition" into one). `Config.embed_cache`
-is a path relative to the launch directory (`conf/company.yaml`: `runs/embed-cache.sqlite`, shared
-across runs); `cli.simulate` wraps the backend when it is set. Because runs side by side may open
-one file, the connection uses WAL, a 30 s `busy_timeout`, and one lock per file shared by every
-`EmbedCache` in the process (`_lock_for`).
+관계값과 업무 압박은 설정한 규칙과 LLM의 평가를 결합한 값이다. 결과를 해석할 때는 [규칙의 기여를 분리](research/structural_intervention/reanalysis/report.md)해야 한다.
 
-**Parallel judgements (A-8).** `Config.workers > 1` gives the loop a `ThreadPoolExecutor`
-(threads, not asyncio: the OpenAI client is sync and thread-safe). Judgements are independent
-per agent and run through `Loop._judge`: every free agent's `act` on the same tick-start views,
-`plan_day` on arrival, `end_tick` (reflections); a `bidding` session's fresh `decide`s run through
-`Session._judge_ahead` before the round proceeds (`round_robin · random · event_driven` let
-later participants read earlier posts, so they stay sequential). Applying — `env.apply`,
-session opening, posting, outcomes — is sequential: talks and chats first, then the rest, each
-group in config order. An agent a talk pulled into a session this tick still does what it chose,
-work at `interrupted_work_rate` (0.7); its own talk joins nothing new (one session per agent): to
-people already in it, it is the same talk, to anyone else it is sent as a message, and a chat is
-refused. Dropping the judged action had made one's place in the list decide, and the dropped
-action was remembered as done (r10_human-v4: a review sent back only in memory). So
-`tests/test_loop.py::test_parallel_judgements_reproduce_the_sequential_run_and_use_several_threads`
-holds. With a pool, the arrival `plan_day` runs one agent first (`Loop._judge(warm=True)`) so the
-others read the provider's cached prefix instead of all missing it at once; results stay in
-order and a run without a pool is unchanged. Agents mutate only themselves during a judgement; `EmbedCache` guards its sqlite
-connection with a lock and `OpenAIBackend` its usage counters with another; `Loop.close()`
-shuts the pool down and `cli._company_run` calls it in `finally`. `conf/company.yaml` sets
-`workers: 4`.
+### 2.5 페르소나와 정보 범위
 
-**Run files.** `storage.RunWriter(run_dir)` appends `events.jsonl` (one `Event` per line) and
-commits `memory.sqlite` (`records` with float64 embedding blobs, `retrievals`) once per tick; it
-owns the schema. `save_company_run` publishes `corpus/` with one ConvoKit conversation per session
-(utterance rows carry `conversation_id`, `conversations.json` carries the session meta) and
-`run.json` with `stop_reason: max_days · ticks · days`; decisions are `events.jsonl` rows, so
-there is no `decisions.jsonl` or `seed.json` (`score.CORPUS_FILES` is the shared set,
-`WIKI_CORPUS_FILES` adds those two). `save_run` (wiki) shares `_write_corpus` and counts
-generated posts from `RunResult.seed_count`. `score.score_run` still writes the whole-run
-`metrics` and now adds `sessions: {id: metrics}` (`read_sessions` groups by `conversation_id`;
-rows without one form a single session) and `summary` (`sessions · exceeded ·
-exceeded_fraction · first_exceeded {session, tick}`); `completed_corpus` accepts `max_days`;
-`forecast_public` still serves the wiki live snapshot only. `cli.simulate` branches on
-`cfg.environment`: set → `_company_run` (no `live.json`, dashboard live mode is wiki-only until B),
-None → `_wiki_run` (unchanged behaviour).
+페르소나는 직무, 직급, 업무 방식, 의사소통 방식(DISC)을 기술한다. 에이전트의 입력에는 본인이 관찰했거나 전달받은 정보만 포함하며, 다른 업무의 내부 상태와 측정 지표는 포함하지 않는다. `prompt_style: human`은 업무 ID 대신 이름과 서술형 상황을 제공하고, 한국어(`human_ko.py`)와 영어(`human_en.py`) 문안을 사용한다.
 
+## 3. 회사 환경
 
-Flow: `conf/*.yaml` + CLI overrides → `cli.parse_config` → `Config` → `storage.load_seed` →
-`conversation.run` → `storage.save_run` → `runs/<date>/<time>/corpus/` in ConvoKit format.
-`cli.main` installs the mandatory `ProtectOutput` Hydra callback and calls `cli.simulate`.
-The callback reserves run/sweep roots using `.run.lock` before Hydra writes configuration or logs.
-Only empty directories or the live UI's console.log-only directory may be claimed. Failed roots
-remain reserved. Sweeps require `${hydra.job.num}` subdirectories to prevent job-path collisions.
-`loop.py` runs company days; `ProtectOutput` stays and lets `resume=true` through when
-`checkpoints/` exists and `corpus/` does not (A-8).
+| 모듈 | 담당 |
+|---|---|
+| [`environment/office.py`](../src/conflict_sim/environment/office.py) | 장소, 수용 인원, 이동, 같은 공간에 있는 사람 |
+| [`environment/org.py`](../src/conflict_sim/environment/org.py) | 업무, 선행 관계, 마감, 배정, 결재 권한, 반려와 재작업 |
+| [`environment/__init__.py`](../src/conflict_sim/environment/__init__.py) | 행동의 유효성 판정과 적용, 에이전트별 `View` 생성 |
+| [`company.py`](../src/conflict_sim/company.py), [`company_runtime.py`](../src/conflict_sim/company_runtime.py) | 회사 프리셋과 시나리오의 검증, 실행 설정으로의 변환 |
 
-**`conf/` lives at the repo root, outside the package.** `cli.py` therefore passes an *absolute*
-`config_path=str(CONF_DIR)` to `@hydra.main`. A relative `config_path` will not work: Hydra
-resolves it as a Python package path. `conf/` is not in the wheel — the tool runs from a checkout
-via `uv run`. There are no `__init__.py` files; `conflict_sim` is an implicit namespace package.
-`agent/` and `environment/` are real packages with `__init__.py`; `environment/__init__.py`
-holds the `Environment` class. Config groups `conf/environment/office/` and
-`conf/environment/org/` compose into `Config.environment` (`conf/company.yaml`).
+업무는 착수, 검토, 승인 또는 반려의 상태를 거친다. 결재자는 업무 범위(scope)의 권한 보유자 가운데 담당자와 주요 작업자를 제외해 정한다. 남는 결재자가 없거나 반려가 두 번 누적되면 담당자의 상위 관리자가 결재자에 추가된다. 구조적 개입 실험은 이 권한 배치를 조작한다.
 
-**`models.py` holds the config schema, the conversation models and every phase-A IO schema
-(A-1 done).** Everything extends `ValidatedModel` (`strict=True, extra="forbid", frozen=True`);
-strict mode rejects string numbers and booleans, `int` → `float` is still accepted. Wiki models:
-`Config · AgentSpec · Utterance · Decision · Thread`. Company models:
-`Action` (kind + args, `ACTION_ARGUMENTS` says which args a kind needs; `talk` needs `targets`,
-a non-empty list of names, while a `PlanItem` talk block may leave `targets` empty and `act`
-then asks the LLM who is there), `TaskSpec`, `View`
-(`TaskView · BlockedTask · Message · Unanswered · Rejected`), `Outcome` (`Received`), `Event`,
-`MemoryRecord`, and nested `Config.environment: EnvironmentConfig{office: OfficeConfig(places),
-org: OrgConfig(departments, titles→authority, tasks)}` / `Config.memory: MemoryConfig`.
-`environment` is `None` for wiki runs; when set, `AgentSpec.department/title/reports_to` and
-`TaskSpec.owner/depends_on` must resolve. `Expression` is the closed 8-label set with
-`EXPRESSION_VALENCE`; `Decision` requires `expression · importance · valence · arousal`
-(the decide prompt asks for them since v3). Plan §2-6 C parameters are flat
-`Config` fields (`w_valence · w_structural · public_mult · w_arousal · stress_decay · mood_window ·
-turns_per_tick · blocked_nudge_ticks · blocked_report_ticks · no_reply_ticks`) plus
-`max_days · ticks_per_day`; all ticks are global (never reset at day end). `Config.n_agents` has
-no upper bound; `settings.py` keeps its wiki-editor cap of 6. Mutable runtime state (`Task`,
-`AgentState`, `Relationship`) is *not* here — it belongs to the owning package.
+## 4. 시뮬레이션 엔진
 
-**`environment/` is the world the loop applies Actions to (A-5 done).** `Environment(config.
-environment, config.agents)` wraps `office.Office` (places, `location{name→place}`, co-presence,
-free seats of capped places) and `org.Org` (titles→authority, `manager{name→reports_to}`,
-mutable `@dataclass Task` per `TaskSpec`: `owner · due · worked · done_tick · blocked_since ·
-overdue · request`). `apply(actor, action, tick) -> Rejected | None` is the one validity check:
-`_refusal` returns a reason string per kind (unknown place, full room, not my task, blocked by an
-unfinished prerequisite, no desk here, no food here, a named person not here for `talk`, no such
-agent for `message · chat`, `report` only to my `reports_to`, `assign · approve · reject` need
-the title's authority, `request` needs ownership and no pending request), `_perform` mutates only
-`move · work · assign · request · approve · reject`; `talk · message · chat · report` change
-nothing beyond that. A `place` on *any* kind means "go there first" (moving costs no tick, plan
-§1-1): capacity is checked, the agent is moved, then the kind is judged where it now stands, and
-`talk` co-presence is judged at the destination. One `work` = one tick of effort; `approve`
-moves `due` to `max(due, tick) + remaining`. Helping (2026-10-03, off unless `org.
-max_task_workers` > 0; the C-14 preset sets 4): `ask_help` marks a task I work on as
-`help_wanted`; `help` joins a ready, unblocked task as one of its `helpers` while owner +
-contributors + helpers stay under the cap, and helpers `work` it like its owner. A task in review
-is signed off by `Org.signers`: holders of its approval scope other than those too close to it
-(its owner, and anyone who did more of it than the owner, so a lead who helped a little may
-sign); without one, or after `MAX_RETURNS` returns, the first manager up the owner's line who is
-not too close; the owner only when nobody is beside or above (r10_human v4-v5: a lead named to
-help a report's task left the report signing their own work). `TaskView` shows
-`lifecycle` and `overdue` beside `status`, because an overdue task can still wait for review.
-`advance(tick)` sets `blocked_since` / `overdue` and returns `(task_id, "blocked" | "unblocked" |
-"overdue")` pairs for the loop to log; `env_view(name) -> EnvView` (frozen dataclass: `place ·
-present ids · TaskView tuple · BlockedTask tuple · resources`) reads `blocked_since`, so call
-`advance` first each tick. `snapshot()` is plain dicts. Never imports `agent`, `llm`, `storage`
-(a test greps for it). Config groups: `conf/environment/office/small.yaml` (5 places, meeting room
-capacity 4) and `conf/environment/org/flat.yaml` (one manager, `spec` gates `api` and `ui`,
-`docs` unowned for `assign`); `conf/company.yaml` composes them with 6 English personas.
+### 4.1 틱의 처리 순서
 
-**`conversation.py` (A-3, was `engine.py`) owns sessions; the loop owns ticks.**
-`Session(id, kind, participants, thread, rng, instructions, rule, turns_per_tick,
-max_utterances, on_update)` is config-agnostic and imports nothing from the config layer.
-`step(tick)` runs the ordering rule (everyone with unread posts judges → one gate draw → post) up
-to `turns_per_tick` rounds and returns that tick's decision events (the old `decisions.jsonl`
-rows plus a `session` key). **A judgement is one draw** (2026-09-21): nothing is kept to retry in
-a later round — the wiki engine's `pending` retry, carried into the inner rounds by plan §1, let a
-0.03-urge decision roll the dice 12 times a tick for ticks on end, and the first real-API day
-held five people in a `talk` for 8 ticks on 10 leaked posts. Without a retry, a round in which
-nobody posts leaves nobody with anything unread, so it ends the session (`silence`) whatever the
-kind — `talk` and a live `message` DM alike (the loop flips the DM thread back to async);
-`max_utterances` ends either. `silence_limit` is gone with it. `finished` holds the stop reason
-(`silence · max_utterances`, or whatever the loop passes to `finish(reason)` at a phase end) and
-`step` raises once it is set. `public` is derived from `kind`. A session may call only
-`agent.decide(thread, instructions, seen=…)` and `agent.speak(thread, target, instructions,
-seen=…)` and never assigns to an agent (the tests use a frozen scripted agent to prove it).
-`outcomes() → {name: Outcome}` is rule-based (plan §1-7): `received` lists, for every generated
-post that replied to or @-mentioned the participant, the `valence · arousal` of the participant's
-own next judgement after it (a post they never judged counts for nothing; seed posts carry no
-decision). With `relation_appraisal: llm` (the default) the loop then asks each participant
-`agent.appraise()` — one call judging every other speaker, with a reason kept as a memory — and
-those appraisals replace `received`; `listener` keeps the per-post judgements.
-`refused · ignored · rebutted · opposed` stay empty — a conversation alone has no request
-structure to derive them from; the loop fills them from Actions if it ever can.
-`run(agents, thread, rule=, max_ticks=, random_seed=, max_utterances=, on_update=)` is the
-wiki wrapper: one `talk` session with `WIKI` instructions, one round per
-tick, stepped `max_ticks` times from the seed's last timestamp + 1; `RunResult` is unchanged.
-Bit-identical reproduction of old wiki output is **not** required on `master` — that is what the
-`wiki` branch is for.
+1틱은 15분이다. `loop.py`가 다음 순서로 처리한다.
 
-**Session instructions live in `conversation.py`, not `agent.py`.** `Instructions(decide, speak)`
-comes in three flavours — `WIKI` (talk page, editor), `TALK` (co-present colleagues), `MESSAGE`
-(private DM) — sharing one JSON field spec and reflection rules. `agent.py` no longer mentions
-"Wikipedia" or "editor": the payload key is `speaker`, the system prefix is `You are <name>.
-<persona>`, and the prompt kind is whatever the session passes in.
+1. 근무 단계(출근, 오전, 점심, 오후, 마감)가 바뀌면 진행 중인 대화를 종료한다.
+2. 이전 틱에 보낸 메시지를 수신함으로 옮기고 업무와 자원의 상태를 갱신한다.
+3. 출근 틱에는 계획을 생성한다.
+4. 에이전트별 `View`를 만들고 관찰과 행동 판단을 수행한다.
+5. 대화를 먼저, 나머지 행동을 다음에 설정된 순서로 적용한다.
+6. 열린 대화 세션을 진행하고 종료된 세션의 결과를 상태에 반영한다.
+7. 압박과 기분을 갱신하고 성찰 조건을 확인한다.
+8. 새 기억의 임베딩을 한 번에 계산하고 틱의 기록을 저장한다.
 
-**`Participant.last_seen` is a count of utterances already read, not a tick.** It lets an agent
-see a reply posted earlier in the same tick and makes `event_driven` and the `no_new_posts`
-short-circuit correct. A failed gate or a lost bid is final: the agent judges again only when
-someone posts something it has not read, and a 15-minute tick holds several exchanges because
-`turns_per_tick` rounds each let everyone answer what was just said (plan §1-7). The field moved
-off `Agent`: the agent gets `seen` as an argument and stays free of per-thread state.
+### 4.2 대화 세션
 
-**`agent/` is spec + state + memory + plan + intent methods (A-4 done).** `Agent(spec, config,
-llm)` — the whole `Config` comes in, so prompt knobs, §2-6 weights and memory parameters are read
-from it and tests vary them by building a `Config`. `agent/state.py`: mutable `AgentState(stress ·
-mood · expression · relations{name → Relationship(relation · grievances · summary ·
-last_interaction_tick)})` with the §1-7 arithmetic: `apply_outcome(outcome, cfg, tick)` returns the
-relation delta per other (`w_valence · mean received valence − w_structural · [refused or
-ignored]`, `× public_mult` when public; stress `+= w_arousal · Σ arousal + w_structural · [refused]`;
-`rebutted`/`opposed` only create the relation entry — no weight for them in §2-6) and
-`end_tick(recent_valences, cfg)` decays stress by `stress_decay` and sets mood to the mean valence
-of records in the last `mood_window` ticks (0 when none). Work itself wears: a tick whose `work`
-action went through adds `p_work` (the loop passes `worked`), so it has no decay. Stress from outside the work: an open
-evaluation season adds `p_evaluation_season` per tick, and `apply_evaluation(rating)` adds
-`p_evaluated · (1 − rating)` to the rated agent once (the loop also leaves them an observation).
-Stress slows work instead of stopping it: `work_rate(cfg) = 1 − stress_work_penalty · stress`
-is the effort one `work` tick adds (`Task.worked` is a float; `remaining` rounds up). Stress never
-bursts: every rise goes through `_press`, which scales it by `1 − stress`, and one tick's work
-pressure is capped at `p_max`. It shows a little in talk: from 0.4 the conversation payload
-carries `stress: "medium"|"high"` (`stress_band()`, absent when calm), and the office
-`Instructions` (not `WIKI`) say it makes the speaker curter, never uncivil; the act prompt says
-the same of an action's `text` (messages, reports). Each act judgement also sees
-`recent_actions`: my last `RECENT_KEPT` actions, plan-followed or judged, a repeat merged into
-one entry with a tick range and a refusal's reason marked on it (persisted in the checkpoint). The
-day is planned at arrival and the rest of it re-planned (`plan_day(view, tick, reason)`, payload
-`replan` + `plan_so_far`, `lunch` only while ahead) when `replan_reason` says so: once at the
-first free afternoon tick, and when my own tasks changed since the last plan (newly mine, newly
-workable, back from review), at most every `REPLAN_COOLDOWN` ticks. The loop runs replans in
-parallel before act and logs them as `plan` actions with their `reason`. A scenario's
-`default_deliverable` gives every task without its own a document (`p0_documents`). In an agent's
-view a finished task carries only its `record`, without the document (that reaches dependants
-through `inputs`), and the plan payload leaves finished tasks out: the repeats cost +36% tokens. An agent sees
-only its own tasks (owner, contributor, helper), reviews waiting for its sign-off and unowned
-tasks it may assign; no `task_board`, and the environment's `blocked`/`workable` lists and each
-task's `status` stay out of every prompt (`_HIDDEN`). What it can work on is its own form memory,
-`task_notes` (`_notes`: `can_work`, `waits_on` with owners, `since`, `noted_tick`, `how` =
-assigned | notice | refused | worked, `why`): briefed from the view the first time a task is its
-own (`_known`), updated by `notice_done` (the loop's `_notice` when a prerequisite is done or
-approved), by a work refusal and by its own work, and persisted in the checkpoint. The agent's plan
-logic runs on `_known(view)`, its notes, while stress pressure still reads the environment. Act
-and conversation payloads carry `relations` for the people in them (relation when |r| >= 0.1, the
-last two grievances, the summary; neutral people left out). A scenario names its company
-`preset` and `language`: `p0_kickoff_ko` / `p0_documents_ko` run the Korean preset
-(`large_korean_enterprise_20_ko`: Korean personas, roles, task, project and step names,
-documents and agendas, same ids, graph and timing) with `language: Korean`. `r10_documents_ko`
-is the repeat-test cut: `p0_documents_ko` on `korean_enterprise_10_ko` (ten of the Korean
-personas: product strategy 001-003, software 005/006/008, experience 011/013, quality 014/015;
-the same 15 tasks with owners, reviewers and RACI redrawn over them), one day with a 16-tick
-critical path and four projects (P1, P3, P4, P12). A preset has 20 agents or a 10-agent cut;
-the DISC 5/5/5/5 lock holds for the 20, and `hds_initial` relations keep the pairs present.
-`r10_midweek` is r10_human as one day of a project already under way (Tuesday of week three,
-`start_weekday: 1`, release Thursday): r10's day ran the whole project from nothing, so at most a
-quarter of the office's time had work in it. A scenario's `initial` starts tasks finished (with
-document, summary, approver; `done_tick` -1, "yesterday") or partly worked; `extra_tasks` add a
-person's routine work (owned, no sign-off) and work that comes in during the run (`arrives`, a
-global tick: unknown and refused before it, then unowned for whoever may assign its
-`assign_scope`; an `assign` takes only unowned work, so a second assigner the same tick is told
-who has it); `backstory` lines are how things stood that morning, on the persona card. Department ids stay
-English (the office map and project rotation key on them); `department_names` gives the Korean
-names personas are told in (`PERSONA_FORMS`). Engine-written text (refusal reasons, "I chose
-to …" records, the day plan heading) stays English. A scenario's `materials` (task id → text)
-gives each task what the office has on it to work from (facts, figures, constraints;
-`TaskSpec.materials` → `TaskView.materials` while the task is open, and always in the summary
-call); `p0_kickoff_ko` has them for all 81 tasks. The view carries `clock` ("HH:MM", 09:00 plus 15
-minutes a tick). Prompts ask for concrete answers: a time estimate when asked when something will
-be done, a stated working assumption instead of "unconfirmed" (act, office speech via `_COMMIT`,
-documents and summaries may use figures from the materials). The act payload also carries
-`can_work_now` (from the notes; "work only for one of them") and the plan as blocks with their
-end tick, the current one marked and a blocked work block marked with what it waits on;
-prerequisite `inputs` carry their `lifecycle` (written work may still wait for approval), each
-`waits_on` entry its `ask_again_tick`, and a refused action is remembered (importance 6).
+대화는 `conversation.py`의 `Session`이 관리한다. 참여자는 발화 의사(`urge`)와 응답 대상을 판단한 뒤 발언을 생성한다.
 
-**`prompt_style: human`** (`Config.prompt_style`, a scenario field; `r10_human`): the LLM-facing
-layer of act, plan, decide and speak is replaced by `agent/human.py`, the engine untouched
-(`docs/agent-context-research.md`). `Directory(config)` holds the office's common knowledge
-(display names, team, role, position, tenure, task titles, who was given which task);
-`situation()` renders only what the person knows as narrative: my tasks with due clock
-times, remaining effort in minutes, what each waits on and whose (from the notes, never another
-task's lifecycle or progress), finished inputs only, reviews waiting for me, what I did and the
-gist of what I asked (not my words), refusals in words (`Directory.reason`), memories and engine
-text with names and titles for ids (`humanize`). The system prompt is human norms (only what you
-saw or were told, no re-asking every tick, idle like a person, answer, `CANDOR`), the kinds in
-words, speech rules (names, no codes or system words), a persona card (`AgentSpec` now carries
-`team`, `communication_style`, `pressure_response`, `conflict_style`, `relationship_notes`) and
-the directory. Since 2026-11-19 these are layered for the prompt cache: `shared_prefix` (the
-`PERSONA_ANCHOR` role-immersion rules, norms, speech rules, the whole company roster) opens every
-act, plan, decide and speak system prompt, then the call's head, then the persona card; the
-conversation `CANDOR` now says to stay within workplace bounds rather than "polite" (see
-*Recent* above). Replies choose from enums of open task titles (not my own work awaiting sign-off),
-names (a talk: only people here), places and, for a plan, clock times; `to_action`/`to_plan` map
-them to ids; `prepare` (look ahead at a waiting task) is a rest to the engine, and in a plan a
-work block on that task; `fit_lunch` moves an eat block onto lunch. The situation lists today's
-conversations by their last two lines (`talked`, from my utterance memories). Conversations are
-lines `#n 이름: 말` with a one-line brief of my work and the earlier talks with the same people
-(`human_instructions(language)` in conversation.py, chosen by the loop); `decision_from` maps the
-label to the utterance id. The words follow the scenario's `language`: `agent/human_ko.py` for
-Korean, `agent/human_en.py` otherwise (another language is named in the speech rules); both have
-the same names, and `human.fill` turns a Korean particle mark like `⟨이/가⟩` into the form that
-fits. `p0_human` is `p0_documents` (English) in this style. Reviews waiting for me come before my
-own work, with what waits on them (one I helped with is marked so and not listed again as my
-work; the owner who must close their own is told so); an assignment's people may be anyone (not only who is here)
-and the owner named again among them is dropped. A conversation prompt starts with the time and
-names any review the other person has asked of me.
-`ENGINE_PAYLOAD` carries the engine payload beside the narrative so the demo backend still
-answers, in the engine's shape, which the converters pass through. Memory records keep their
-engine templates and are humanized when rendered; a judged action is remembered in words
-(`remembered`). Summaries, documents, appraisals and reflections keep the engine prompts.
+| 순서 규칙 | 동작 |
+|---|---|
+| `bidding` | 같은 대화 상태에서 발화 의사가 가장 높은 1명을 선택 |
+| `event_driven` | 직접적인 답글이나 호명을 받은 참여자가 반응 |
+| `round_robin`, `random` | 고정 순서 또는 무작위 순서로 모두 평가 |
 
-**`conflict-probe`** (`probe.py`, cases in `probes/`): put one agent (a list, or `all`) in a
-tick you describe and ask the real model K times. A case names a world (`base: {run, day}` for a
-run's day-end checkpoint, or `{scenario, warmup}` fast-forwarded with the demo), `world.tasks`
-overrides, and `context` (place, inbox, rejected, notes, plan, recent_actions, relations,
-stress, memories); `expect` rules and `refused: false` (would the office refuse it?) score each
-answer. Only the judged call is paid (embeddings aside); `--dry` prints the exact prompt;
-`--variant` tries an engine change without editing it; `call: speak` with `speak: {meeting,
-agenda, before}` asks for one turn in a conversation instead (`probes/kickoff/`). Paid probes need
-`ALLOW_PAID_API_EXPERIMENTS=1`. `agent/memory.py`: `MemoryStore` keeps
-immutable `MemoryRecord`s in memory (`id = "<agent>:<n>"`, `self_relevance = 1` when I am a subject
-or `about_my_task`), queues `pending_writes` and a `retrieval_log` that the loop `drain()`s once per
-tick for `storage.py`; embeddings are the loop's (`pending_texts()` → `set_embeddings()`, kept as
-float64 numpy arrays — `storage.py` and `EmbedCache` pack blobs with `tobytes`/`frombuffer`);
-`retrieve(query, vector, tick, mood, k)` scores min-max-scaled recency (`recency_decay ^ (tick −
-last_access)`) + importance + cosine relevance (one matrix product over the records that have a
-vector) + `alpha_mood · |valence|` when mood and valence share a sign, takes the top k by
-`np.lexsort` (highest score, then newest record), bumps `last_access` and logs
-`{tick, query, ids}`; `reflections(k)` is the wiki
-`memory_mode` channel (`none | summary | full` → `k = 0 | 1 | None` over `type=reflection`
-records); `due_reflection()` (cumulative importance of non-reflection records ≥
-`reflect_threshold` — the trigger counts events perceived, not thoughts about them) and
-`due_relation_reflections()` (a subject's cumulative valence ≤ `relation_reflect_threshold`)
-trip `reflect(tick, mood, about=None)`: questions → per-question retrieval → `Insight`s stored as
-`reflection` records citing `evidence` ids (unknown ids dropped); a relation reflection asks one
-fixed question about that person. Only `reflect` calls the LLM here. `agent/agent.py`:
-`plan_day(view, tick)` (one LLM call → `PlanItem` blocks + a `plan` record), `perceive(view,
-tick)` (faces → `observation` records at `observation_importance` with the label's valence; inbox
-messages → records with valence 0; no LLM), `act(view, tick)` (follows the current plan block
-with no LLM call and `importance 1`; when `inbox · rejected · blocked · unanswered` is non-empty
-or the plan is exhausted it asks the LLM with `{"view", "manager", "plan", "memories"}` and
-records the reaction as an `action` record; a block the environment refused is dropped — its
-verdict stands — unless the refusal is only that the block's task still waits on a prerequisite,
-in which case the block stays and is followed when the task is free), `decide` (payload gains
-`memories`, the reflection becomes a `reflection` record whose subjects are the unread speakers),
-`speak` (reuses the last retrieval), `observe(...)` (the loop's hook for utterance records),
-`apply_outcome(outcome, tick)`
-(state rule + a grievance `observation` record whose id goes on `Relationship.grievances`; returns
-`outcome` event rows `{a, b, relation_delta, grievance}`), `end_tick(tick)` (state + reflections;
-a relation reflection's first insight becomes `Relationship.summary`), `snapshot()`. Retrieval
-embeds the query through `llm.embed` only when the store already has vectors — only the loop makes
-them, so wiki runs never embed and never carry `memories`. The act and plan instructions live
-here, session instructions in `conversation.py`. `PROMPT_VERSION` is `"4"` (2026-09-21): the
-first real-API day put task *descriptions* in `task` (30 of 57 refusals; a refused plan block is
-dropped, so Alex lost the day's work blocks and `spec` never finished) and never chose `talk`
-(0 of 198 actions — no live session, no outcomes). Both prompts now share `_KINDS`, one line per
-kind with its arguments and what it does (`task` = a task `"id"`, `target` = a name from the
-payload, `talk` = everyone `present`, `chat` = today's thread, `report` = the manager's name), the
-plan prompt says when lunch is (four ticks from mid-day) and that eating is silent, so company
-comes from a `talk` block, and the plan payload carries `manager`. Probed on the real backend:
-task ids and names all valid, five of six agents plan a lunch `talk`.
+### 4.3 병렬 실행
 
-**`persona_placement` decides where the persona text goes, not what it says.** `system`
-(default since A-1) prefixes both instruction strings with `You are the editor <name>. <persona>`;
-`payload` keeps the persona as a JSON field. Presets `gpt-luna` and `gpt-luna-irrational` pin
-`payload` to stay reproducible; `conf/scenario/*` follow the default. Since `"3"`
-(A-2) the decide prompt asks for the four session fields and no longer tells the agent to
-"revise earlier impressions" or that "prior impressions can be mistaken" — it keeps the concerns
-that still matter.
-Session-type instructions live in `conversation.py`; `agent/agent.py` does not hard-code
-"Wikipedia talk-page" / "editor".
+`workers`가 2 이상이면 같은 틱의 독립적인 판단을 스레드에서 동시에 생성한다. 판단은 틱 시작 시점의 상태만 사용하고 적용은 순차적으로 수행하므로 실행 순서가 결과에 영향을 주지 않는다. `tests/test_loop.py`가 규칙 기반 응답에서 병렬 실행과 순차 실행의 일치를 검증한다.
 
-**Seed path resolution** (`cli.simulate`): `seed_file: null` uses the bundled
-`conf/seeds/example.json`; other values resolve against `HydraConfig.runtime.cwd`. A seed holds
-one or more utterances (`storage.parse_seed`, A-3): a session starts from its first utterance or
-message, timestamps are the ticks those posts were made at, and the run continues from the last
-one. `cga.extract_seeds` still writes two-utterance, tick-0 seeds; the editor validates through
-the same `parse_seed`.
+`conflict-company-experiment`는 여러 조건과 회차를 한 프로세스에서 교차 순서로 실행한다. `SharedRateGate`가 전체 실행의 API 동시 호출 수를 제한하며, 분당 한도 오류가 발생하면 모든 실행이 함께 대기한다.
 
-**`cga.extract_seeds` reads a local CGA corpus without importing ConvoKit.** Preserves matched
-pairs within one split, excludes section headers, takes the chronological first two comments,
-refuses existing output. Keep raw CGA data outside any `runs/**/corpus/` directory. Unchanged in A.
+## 5. 재현과 분기
 
-**LLM failure is never recorded as silence.** API errors, malformed decision JSON and truncated
-replies raise `LLMError`/`ValueError`. In a wiki run `cli.simulate` turns them into
-`SystemExit`; a failed run leaves Hydra logs but no corpus. In a company run an `LLMError`
-pauses at the last day-end checkpoint instead (see *Checkpoint and resume*); a `ValueError`
-still fails. `save_run` stages into a sibling temporary directory then renames to `corpus/`.
-Scoring requires all corpus files and a completed stop reason; `max_days` is accepted since A-6.
+| 방식 | 저장 내용 | 용도 |
+|---|---|---|
+| 응답 기록(`tape.sqlite`) | 모든 LLM 응답과 임베딩, 요청 해시 | 틱 0부터 재생한 뒤 중단된 틱에서 재개 |
+| 일 단위 체크포인트 | 난수 상태, 환경, 에이전트, 대화 스레드 | 응답 기록이 없는 실행의 재개 |
+| 분기용 체크포인트 | 특정 틱의 전체 상태와 해시 | 같은 상태를 여러 개입 조건에 복제 |
 
-**Two backends behind one `LanguageModel` protocol: `complete` and `embed` (A-2).**
-`complete(system, prompt, model, temperature, json_mode, schema=None)`: every JSON reply names
-its pydantic model (`Action · Decision · DayPlan · Questions · Insights` — all root objects) and
-`OpenAIBackend` sends it as a strict `json_schema` response format (`llm.strict_schema`: every
-property required, optional ones nullable, no `default`/`title`; identical to the SDK's own
-converter minus those two keys), so the decoder cannot produce a wrong shape; the reply is still
-the JSON text and the caller still `model_validate_json`s it, because cross-field rules (`work`
-needs a task) are pydantic validators the schema cannot express. `Agent._ask` asks once more
-with the validator's complaint as `previous_reply_error` in the payload (real-day3 t0: the
-manager, who owns no task, planned `work` with `task: null`); a second invalid reply raises
-`ValueError`, and `cli._company_run` pauses on it like on an `LLMError`. `OpenAIBackend` wraps Chat Completions
-(plain JSON mode when no schema) and the Embeddings API for `embed` (`Config.model_embed`, optional — only memory retrieval embeds, so wiki runs and the old
-presets leave it unset and `embed` raises `LLMError` if called without it), reads
-`OPENAI_API_KEY` from the launch directory's `.env` at call time (Flex processing, 429 handling,
-the shared rate gate and stop handling: see *Recent* at the top of this section), accumulates
-usage per role
-(`decide · speak · embed`) into `usage.json` / `run.json.llm_usage`, enforces `max_total_tokens`
-(soft, may overshoot one response) and `max_input_chars` (hard, no truncation). `DemoBackend`
-is rule-based and never an observation: `embed` is a sha256 → 32-dim unit vector, and
-`complete` reads the prompt kind off the payload's **top-level keys** — this is the contract the
-real prompts (A-4) must keep: `view` present → **act** (`{"view": View.model_dump(),
-"manager": id | null, …}` → `Action` JSON); `tasks` present without `view` → **daily plan**
-(`{"speaker", "day", "tick", "last_tick", "place", "places", "tasks": [TaskView…], …}` →
-`{"plan": [PlanItem…]}`: move to the first desk/office, the two most urgent tasks split around a
-one-tick lunch `eat` then a `talk` block at the food place — lunch starts at `first + (last + 1
-− first) // 2`, the same tick as `loop.phase_of` — work until `last_tick`; the closing tick is
-left unplanned so the end of the day is a judgement); `question` present →
-reflection **insights** (one `Insight` citing the records about the person named in the question);
-`records` present without `question` → reflection **questions** (one per person seen, most
-negative first); `utterances` present → session **decide** (`json_mode=True`, replies to the last
-utterance, `expression` from optional `stress`/`mood` keys) or **speak** (`json_mode=False`, one
-fixed line). Act rules, in order:
-`lunch` → `talk` when at a pantry/cafeteria with someone `present`, else `eat` there (`place`
-set, so the environment moves the agent first); a `blocked` entry waited exactly
-`blocked_report_ticks` → `report` to `manager` (skipped when null), exactly
-`blocked_nudge_ticks` → `message` its `owner` (exact ticks, not ≥, so a stateless demo does not
-spam every tick); else `work` on the earliest-due unfinished task that is not itself blocked;
-else `rest`. `expression_for(stress, mood)` is the fixed band table, first row wins: stress ≥ 0.7
-anxious · mood ≤ −0.6 angry · mood ≤ −0.3 annoyed · stress ≥ 0.4 tired · mood ≥ 0.5 amused ·
-mood ≥ 0.2 pleased · else neutral; an act's `valence` is the label's table value and `arousal`
-its magnitude. `llm.py` stays one file; no call cache in A (caching `temperature 0.8`
-completions would collapse "3 runs per condition" into one).
+- `random_seed`는 엔진의 순서와 확률 추첨만 고정한다. 실제 LLM 응답은 비결정적이다.
+- 재개된 실행은 저장된 모델과 프롬프트를 사용한다. 토큰 상한, 병렬 수, 처리 등급만 새로 지정할 수 있다.
+- 분기 실행은 네 조건의 시작 상태 해시가 같은지 검사한다. 개인적 개입 실험의 분기는 [`intervention_v26.py`](../src/conflict_sim/intervention_v26.py)와 [`run_v26.py`](../scripts/run_v26.py)에 구현했다.
 
-**`dashboard.py` does not import the engine.** Live mode starts `python -m conflict_sim.cli` as
-a subprocess with `live=true`; Streamlit polls `live.json` every 0.5 s. `settings.py` is the
-named-settings editor over `conf/experiments/<name>/{config.yaml,seed.json}`; it shares
-`storage.parse_seed` with the CLI, freezes a draft under `runs/live/<id>/inputs/` before launch,
-and never starts generation on load/save. UI tests use Streamlit AppTest.
-`settings.py` is **frozen** — wiki presets only; company scenarios are YAML, not edited in
-the UI. Do not add new `AgentSpec` fields to the editor. `dashboard.py` changes come in C
-(session picker, expression timeline, per-session CRAFT via Altair) and it still never imports the
-engine; spatial replay is the Phaser viewer (B), which talks to the engine only over websocket.
+## 6. LLM 호출과 비용 관리
 
-**ConvoKit must be 3.x, and `torch` must be imported first.** 4.x's `forecaster/__init__.py`
-hard-requires `unsloth` (NVIDIA/Intel GPUs only), so CRAFT cannot load on Apple Silicon. In 3.x
-CRAFT is exported only when `"torch" in sys.modules`, so `score.forecast_corpus` imports torch
-before anything from `convokit.forecaster`. `craft_tokenize` is the 2.x API and no longer exists.
+### 6.1 백엔드
 
-**`score.py` reads finished corpora or live public snapshots and imports nothing from the
-package.** Generation and measurement stay separate (design §6): the scorer can be swapped without
-re-running, and no score feeds back into generation. `conflict-score --live RUN` builds an
-in-memory corpus from public fields only. The optional `craft` integration test needs
-`CONFLICT_CRAFT_INTEGRATION=1` and real cached weights.
-Since A-6 one corpus holds many conversations (one per session) and `scores.json` carries
-`sessions: {id: metrics}` + `summary` next to the whole-run `metrics`; `forecast_public` takes
-`conversation_id` (default: the first row's id, the wiki live case).
+`llm.py`의 `LanguageModel` 프로토콜은 `complete`와 `embed` 두 기능을 정의한다.
 
-**On-disk vs. in-memory field name:** ConvoKit's loader expects `reply-to` in
-`utterances.jsonl`, while the Python models use `reply_to`. `save_run` renames on write.
+| 백엔드 | 특징 |
+|---|---|
+| `demo` | 규칙 기반 응답. API 키가 필요 없으며 기능 검증에만 사용 |
+| `openai` | Chat Completions와 Embeddings API. JSON 스키마로 응답 형식을 제한 |
+| `claude` | Claude Agent SDK. 임베딩은 로컬 모델 또는 OpenAI 사용 |
 
-## Ordering rules
+API 오류, 형식 오류, 잘린 응답은 침묵으로 기록하지 않는다. 회사 실행은 원인을 `paused.json`에 남기고 중단한다.
 
-`bidding` evaluates every agent against the same conversation snapshot, picks the single highest
-`urge` (ties broken by the seeded RNG), then applies the probability gate — a loser of the gate
-means *nobody* posts that round. The gate is `urge × availability`, except in a two-person
-session (a talk or chat with one other person), where it is `urge` alone: availability is how
-free one is to join a group's talk, not whether one answers the person who spoke to you
-(r10_human-v2: 11 of 24 talks ended unanswered after replies with urge 0.99 lost the draw). `round_robin`, `random` and `event_driven` allow several posts
-per round, and later agents immediately read earlier ones. `event_driven` reads the seed on its
-first evaluation, then reacts only to a direct reply or an exact `@name` mention.
-`random_seed` fixes only ordering and probability draws; real LLM responses stay non-deterministic.
-A tick is 15 simulated minutes and `Session.step(tick)` repeats the rule `turns_per_tick`
-times (talk 12, DM live 12; meeting 16 in C). `max_ticks`/`max_utterances` keep their meaning
-inside the wiki wrapper.
+### 6.2 캐싱
 
-## Scope
+| 대상 | 방식 |
+|---|---|
+| 프롬프트 접두부 | 전체 공통 지시문과 구성원 명단, 호출별 지시문, 페르소나, 틱별 상황의 순서로 배치. 앞부분이 같은 요청은 제공자의 접두부 캐시를 사용 |
+| 임베딩 | `EmbedCache`가 모델과 원문의 SHA-256을 키로 SQLite에 저장. 실험 실행기는 기억 검색용 질의에만 적용 |
+| 생성 응답 | 캐싱하지 않음. 같은 입력의 반복 실행이 하나의 결과로 합쳐지는 것을 방지 |
 
-Wiki simulator: stages 1–5 of [docs/conflict-sim-design.md](conflict-sim-design.md), private
-reflection memory, persona placement, live scoring (pending-decision retries were removed on
-`master` on 2026-09-21; the `wiki` branch keeps them). Experiments so far
-(`docs/*-experiment.md`, 2026-09-15): attacks appear only with `persona_placement: system`, and
-CRAFT stayed below threshold — the rational-persona baseline with system placement is the control
-for everything that follows. The bundled seed is handwritten English, not CGA data; demo output is
-not evidence about conflict rates or LLM behaviour.
+측정 결과는 [비용 조사](research/efficiency/cost_investigation.md)와 [검색 캐시](research/efficiency/retrieval_cache.md)에 있다.
 
-Company simulation: phase A complete (plan §6 items 1–8). Known gaps to close in C-13, not now:
-the demo manager never `assign`s the unowned task; `Outcome.refused/ignored/rebutted/opposed`
-are never filled; no overtime phase; no shock schedule (`Event.kind = "shock"` exists, nothing
-emits it); `stress` rises only through outcomes (no deadline term); `dashboard.py` cannot show
-a company run; a `chat` to a busy partner is refused rather than answered asynchronously.
+### 6.3 토큰 예산
 
-## H3 final-validation preparation (2026-10-05)
+`max_total_tokens`는 보고된 입력·출력·임베딩 토큰의 합이 상한에 도달하면 다음 호출을 차단한다. 응답 후에 사용량을 확인하므로 진행 중인 호출만큼 초과할 수 있다. 기본값은 100,000이며 10명·하루 실험에는 3,000,000을 사용했다. 유료 실행기는 `ALLOW_PAID_API_EXPERIMENTS=1`을 추가로 요구한다.
 
-`token_efficiency_final_validation.py` isolates query-cache effects with RAM-only completion/
-memory-write replay; ON query embeddings still call the configured backend on misses.
-Retrieval scoring-context/vector/ranking/result metadata and completion prompt hashes support
-exact comparison. Demo 8/32-tick and local SDK fixtures pass; no paid API was executed.
-Paid execution requires explicit approval plus the environment gate, isolated cold caches,
-maximum ticks and a shared conservative reservation budget. Replay is an experiment device,
-not production completion caching or an independent stochastic-run outcome study.
-See `docs/research/token_efficiency_final_validation_plan.md` for interpretation and limitations.
+OpenAI 호출은 기본적으로 Flex 처리를 사용한다. 용량 부족과 분당 한도 초과를 구분해 대기하며, `flex_fallback=false`는 표준 처리로의 전환을 막는다.
 
-## Domain-informed weekly scenario (2026-10-14)
+## 7. 실행 기록과 측정
 
-`r10_enterprise_weekly` is an opt-in six-workday, ten-agent scenario: 09–18 work,
-13–14 lunch, daily standup, Friday weekly direction review, two offstage Monday
-executive reports, and a priority-change/WBS chain. `WeeklyOperations` reserves
-calendar obligations, limits simultaneous rests to three, and follows blocked-work
-requests in working time across days. Existing scenarios keep their prior defaults.
-`accepted_activity` records distinguish breaks from preparation and interrupted rests.
-Run `python scripts/weekly_operations_validation.py --output runs/new-week-preview`
-for a demo-only audit. Role ratios and formal-help reporting remain prompt norms,
-not enforced quotas or consent machinery. See `docs/research/enterprise_weekly_operations.md`.
+| 파일 | 내용 |
+|---|---|
+| `events.jsonl` | 행동, 판단, 업무 상태, 관계 변화, 거부 |
+| `memory.sqlite` | 기억, 임베딩, 검색 이력 |
+| `frames.jsonl`, `inspect.jsonl` | 뷰어 재생용 틱별 상태와 에이전트 패널 |
+| `manifest.json`, `resolved_config.json` | 상태, 시드, 커밋, 모델, 적용된 설정 전체 |
+| `llm_audit.jsonl` | 호출별 토큰, 응답 상태, 오류 |
+| `corpus/` | 세션별 ConvoKit 형식 대화 |
+| `summary.json` | 업무, 관계, 압박의 최종 상태 |
+
+- `run_summary.py`는 업무, 유휴 원인, 업무 압박, 관계 지표를 계산한다.
+- `score.py`는 완료된 대화에 CRAFT를 적용한다. CRAFT 값은 대화가 인신공격으로 이어질 가능성의 예측값이며 갈등 강도의 측정값으로 사용하지 않는다.
+- 측정 결과는 에이전트에게 전달하지 않는다.
+
+뷰어(`viz/`)는 Vite, TypeScript, Phaser로 구현했다. `conflict-server`가 실행 목록과 기록을 제공하고, 실시간 실행은 WebSocket으로 전송한다. 재생과 실시간 보기는 같은 메시지 형식을 사용한다.
+
+## 8. 코드 구성
+
+| 경로 (`src/conflict_sim/`) | 역할 |
+|---|---|
+| `models.py` | 변경 불가능한 입출력 스키마 |
+| `agent/` | 판단, 기억, 상태, 프롬프트 문안 |
+| `environment/` | 사무실, 조직, 행동 적용 |
+| `conversation.py`, `loop.py`, `operations.py` | 대화 세션, 틱 반복, 주간 업무 규칙 |
+| `llm.py`, `claude_backend.py`, `local_embed.py`, `tape.py` | 모델 백엔드, 임베딩, 응답 기록 |
+| `storage.py`, `frames.py`, `stream.py`, `server.py`, `live.py` | 저장, 뷰어 메시지, 실시간 전송 |
+| `cli.py`, `experiment.py`, `runs.py` | 단일 실행, 실험 배치, 실행 목록 |
+| `intervention_*.py`, `historical_checkpoint.py` | 상태 분기와 개입 조건. `intervention_v26.py`가 본 실험의 구현 |
+| `nightly.py`, `nightly_design.py`, `local_decisions.py` | v15 이후 베이스라인의 반복 실행, 토큰 예산, 업무 선택 |
+| `run_summary.py`, `score.py`, `usage_audit.py` | 지표, CRAFT, 토큰 사용량 |
+| `probe.py`, `interview.py`, `generator.py`, `scenario_draft.py`, `translation.py` | 단일 판단 검증, 사후 인터뷰, 시나리오 생성과 번역 |
+| `cga.py`, `dashboard.py`, `settings.py` | 초기 위키 토론 시뮬레이션의 시드 추출과 화면 |
+
+`nightly.py`를 포함한 일부 이름은 실험 당시의 명칭이다. 실행 기록과 분석 계획이 참조하므로 유지한다.
+
+## 9. 구조 제약
+
+- `environment/`와 `agent/`는 서로 import하지 않는다. 공유 타입은 `models.py`에 둔다.
+- 에이전트의 상태는 `agent/` 안에서만 변경한다.
+- `conversation.py`와 `agent/`는 `storage.py`를 import하지 않으며 파일 쓰기는 `loop.py`가 담당한다.
+- `score.py`는 패키지의 다른 모듈을 import하지 않는다.
+
+[`tests/test_architecture.py`](../tests/test_architecture.py)가 import 규칙을 검사한다.

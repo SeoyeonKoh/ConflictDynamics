@@ -1,16 +1,17 @@
 # AGENT.md
 
 Entry point for coding agents (Claude Code, Codex) working in this repository.
-The rules are here; the details they rest on are in the documents listed below.
+The working rules are below; the listed documents hold the details.
 
 ## Read first
 
 | Document | When |
 |---|---|
 | `CLAUDE.md` | before any paid, long or resumed run: cost guard, Flex, batches, stopping, prompt layers |
-| [docs/research/experiment_operating_policy.md](docs/research/experiment_operating_policy.md) | before designing, branching or judging an experiment |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | before changing engine behaviour: settled design, code map, ordering rules |
-| [docs/company-world-plan.md](docs/company-world-plan.md) | the design source of truth; its decisions are settled |
+| [docs/research/methods/experiment_operating_policy.md](docs/research/methods/experiment_operating_policy.md) | before designing, branching or judging an experiment |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | before changing engine behaviour: structure, ordering rules, code map |
+| [docs/archive/company_world_design.md](docs/archive/company_world_design.md) and [engine_design_notes.md](docs/archive/engine_design_notes.md) | the original design decisions and their reasons |
+| [docs/style_guide.md](docs/style_guide.md) | before writing a document, comment or UI text: terms, style, file names |
 | [docs/README.md](docs/README.md) | to find any other document |
 
 ## Working rules
@@ -21,7 +22,7 @@ The rules are here; the details they rest on are in the documents listed below.
   before it is actually large.
 - Commit messages carry no `Co-Authored-By` or other AI attribution trailer.
 - Paid runs, pushes and deletions need the user's approval first. Keys live only in `.env`.
-- Never rewrite recorded results, frozen analysis plans (`docs/research/v26_통계/analysis_plan*.json`)
+- Never rewrite recorded results, frozen analysis plans (`docs/research/personal_intervention/analysis_plan*.json`)
   or run records under `runs/`. A new analysis goes in a new file and says it is exploratory.
 - When a piece lands, update [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); do not describe planned
   code as existing.
@@ -35,7 +36,7 @@ The rules are here; the details they rest on are in the documents listed below.
 - Nothing outside `agent/` mutates `agent.state`. `score.py` imports nothing from the package, and
   measurements are never fed back to the agents.
 - `conversation.py` and `agent/` never import `storage.py`; `loop.py` is the single writer.
-- No scripted hostile lines or endings: conflict must come from structure.
+- No scripted hostile lines or endings: conflict arises from structure.
 
 `tests/test_architecture.py` checks the import rules.
 

@@ -3,18 +3,17 @@
 Instructions for Claude Code in this repository.
 
 - [AGENT.md](AGENT.md): entry point with the working rules, invariants and commands. Read it first.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): settled design and code map. Read it before changing
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): structure and code map. Read it before changing
   engine behaviour.
-- [docs/research/experiment_operating_policy.md](docs/research/experiment_operating_policy.md): how
+- [docs/research/methods/experiment_operating_policy.md](docs/research/methods/experiment_operating_policy.md): how
   experiments are designed, branched and judged.
-- `AGENTS.md` (local, gitignored, kept by graft): how to explore the code with graft. Its
-  `<!-- graft:start --> ... <!-- graft:end -->` block is generated: never edit it.
-- [README.md](README.md): the project and its results. [docs/엔진_사용설명서.md](docs/엔진_사용설명서.md):
+- [README.md](README.md): the project and its results. [docs/engine_manual.md](docs/engine_manual.md):
   user-facing commands and options. Both in Korean.
+- [docs/style_guide.md](docs/style_guide.md): the terms and the style for documents, comments and UI
+  text.
 
-**Status.** Experiments v23 to v26 and experiment 1 are finished: never rerun them on your own.
-If a local status board `../실험현황.md` exists beside this repository, read it before working and
-update only the line for the current task. Do not write new handoff documents.
+**Status.** The structural and the personal intervention experiments are finished. Do not rerun them
+without approval. Work reports and handoff notes do not belong in the repository.
 
 ## Claude-specific notes
 
@@ -22,11 +21,10 @@ update only the line for the current task. Do not write new handoff documents.
 - Sync with `uv sync --all-extras`: plain `uv sync` drops the `llm` extra and `tests/test_llm.py`
   then skips silently.
 - `make check` must pass before a commit. A clean clone has no failing test, so any failure is new.
-- For UI work, check the rendered pages in the Orca browser: open a **new** tab, and never take
-  over a tab the user is watching. A live viewer (`/view.html?live=...`) belongs to a running
-  experiment.
-- Paid runs and anything that stops, restarts or resumes someone else's run need the user's
-  go-ahead first.
+- For UI work, check the rendered pages in a browser. A live viewer (`/view.html?live=...`) belongs to
+  a running experiment.
+- Paid runs and anything that stops, restarts or resumes a run already in progress need
+  approval first.
 
 ## Running experiments — operating rules
 
