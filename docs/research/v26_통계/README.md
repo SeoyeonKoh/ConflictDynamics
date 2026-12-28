@@ -13,4 +13,4 @@
 | [report.py](report.py), [uniform_table.py](uniform_table.py), [t3k_stats.py](t3k_stats.py) | 원본 로그에서 지표, 보고서, 추가 조건의 통계를 만드는 코드. 원본 로그는 올리지 않아 여기서는 돌릴 수 없음 |
 | [power.py](power.py) | 실행 횟수를 정한 검정력 모의실험 |
 
-계획에 적힌 개입 코드의 지문(SHA-256)은 커밋 `67d7e64`의 `intervention_v26.py`와 같습니다. 그 뒤 바뀐 것은 추가 조건(T3K)뿐입니다.
+계획에 적힌 개입 코드의 지문(SHA-256)은 커밋 `67d7e64`(지금 해시는 [대조표](../commit_hash_map.md))의 `intervention_v26.py`와 같습니다. 그 뒤 바뀐 것은 추가 조건(T3K)뿐입니다.
