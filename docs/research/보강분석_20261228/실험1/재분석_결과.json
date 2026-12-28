@@ -1,0 +1,2836 @@
+{
+ "result": {
+  "checks": {
+   "rej_mismatch": 0,
+   "grievance_ne_rejection": 0,
+   "reject_vs_metrics": 0
+  },
+  "desc": {
+   "submissions": {
+    "S": [
+     16.0,
+     2.9439
+    ],
+    "D": [
+     22.2,
+     2.8206
+    ],
+    "M": [
+     22.7,
+     2.6687
+    ]
+   },
+   "decided": {
+    "S": [
+     10.9,
+     3.3149
+    ],
+    "D": [
+     20.7,
+     2.9833
+    ],
+    "M": [
+     20.0,
+     3.8006
+    ]
+   },
+   "rejections": {
+    "S": [
+     2.1,
+     1.5239
+    ],
+    "D": [
+     7.6,
+     1.8974
+    ],
+    "M": [
+     7.1,
+     1.2867
+    ]
+   },
+   "approvals": {
+    "S": [
+     8.8,
+     2.5734
+    ],
+    "D": [
+     13.1,
+     2.5582
+    ],
+    "M": [
+     12.9,
+     4.0401
+    ]
+   },
+   "reject_rate": {
+    "S": [
+     0.1804,
+     0.1162
+    ],
+    "D": [
+     0.3675,
+     0.081
+    ],
+    "M": [
+     0.3667,
+     0.0944
+    ]
+   },
+   "reject_per_submission": {
+    "S": [
+     0.1257,
+     0.0812
+    ],
+    "D": [
+     0.3432,
+     0.0813
+    ],
+    "M": [
+     0.3162,
+     0.0663
+    ]
+   },
+   "first_reject_rate": {
+    "S": [
+     0.1874,
+     0.1334
+    ],
+    "D": [
+     0.3649,
+     0.095
+    ],
+    "M": [
+     0.3488,
+     0.0747
+    ]
+   },
+   "wait_per_submission": {
+    "S": [
+     5.0545,
+     2.9493
+    ],
+    "D": [
+     1.9593,
+     0.3691
+    ],
+    "M": [
+     1.8164,
+     0.2644
+    ]
+   },
+   "wait_decided": {
+    "S": [
+     3.9635,
+     2.1255
+    ],
+    "D": [
+     1.948,
+     0.4216
+    ],
+    "M": [
+     1.7185,
+     0.342
+    ]
+   },
+   "wait_total": {
+    "S": [
+     75.3,
+     34.1209
+    ],
+    "D": [
+     43.1,
+     7.781
+    ],
+    "M": [
+     40.8,
+     4.8028
+    ]
+   },
+   "open_end": {
+    "S": [
+     5.1,
+     2.2336
+    ],
+    "D": [
+     1.5,
+     0.8498
+    ],
+    "M": [
+     2.7,
+     1.9465
+    ]
+   },
+   "core_done": {
+    "S": [
+     7.2,
+     2.044
+    ],
+    "D": [
+     8.4,
+     1.9551
+    ],
+    "M": [
+     8.1,
+     2.0248
+    ]
+   },
+   "project_done": {
+    "S": [
+     3.6,
+     1.3499
+    ],
+    "D": [
+     6.7,
+     1.6364
+    ],
+    "M": [
+     6.8,
+     2.5734
+    ]
+   },
+   "grievance_delta": {
+    "S": [
+     -0.315,
+     0.2286
+    ],
+    "D": [
+     -1.14,
+     0.2846
+    ],
+    "M": [
+     -1.065,
+     0.193
+    ]
+   },
+   "other_delta": {
+    "S": [
+     -1.9487,
+     0.8655
+    ],
+    "D": [
+     -1.928,
+     0.5749
+    ],
+    "M": [
+     -1.9161,
+     0.9159
+    ]
+   },
+   "waiting_approval_ticks": {
+    "S": [
+     80.8,
+     25.776
+    ],
+    "D": [
+     51.5,
+     10.1571
+    ],
+    "M": [
+     52.3,
+     6.1473
+    ]
+   },
+   "no_workable_ticks": {
+    "S": [
+     27.8,
+     14.0222
+    ],
+    "D": [
+     35.3,
+     6.7173
+    ],
+    "M": [
+     42.4,
+     5.8916
+    ]
+   },
+   "idle_pct": {
+    "S": [
+     43.0,
+     6.3335
+    ],
+    "D": [
+     35.3929,
+     3.1246
+    ],
+    "M": [
+     37.7143,
+     3.1461
+    ]
+   },
+   "review_wait_mean": {
+    "S": [
+     5.3733,
+     3.0256
+    ],
+    "D": [
+     2.3678,
+     0.58
+    ],
+    "M": [
+     2.2759,
+     0.8844
+    ]
+   },
+   "completion_pct": {
+    "S": [
+     28.4211,
+     6.772
+    ],
+    "D": [
+     39.7368,
+     6.7321
+    ],
+    "M": [
+     39.2105,
+     10.6318
+    ]
+   },
+   "on_time": {
+    "S": [
+     7.0,
+     2.1082
+    ],
+    "D": [
+     9.3,
+     3.653
+    ],
+    "M": [
+     11.4,
+     3.6576
+    ]
+   },
+   "conflict_pairs": {
+    "S": [
+     2.4,
+     1.5776
+    ],
+    "D": [
+     4.0,
+     1.4907
+    ],
+    "M": [
+     4.3,
+     1.7029
+    ]
+   },
+   "relation_mean": {
+    "S": [
+     -0.035,
+     0.0278
+    ],
+    "D": [
+     -0.058,
+     0.0151
+    ],
+    "M": [
+     -0.0559,
+     0.0228
+    ]
+   },
+   "total_idle_ticks": {
+    "S": [
+     120.4,
+     17.7338
+    ],
+    "D": [
+     99.1,
+     8.749
+    ],
+    "M": [
+     105.6,
+     8.8091
+    ]
+   }
+  },
+  "tests": {
+   "submissions D-S": {
+    "diff": 6.2,
+    "ci": [
+     3.9,
+     8.7
+    ],
+    "perm_p": 0.00015,
+    "welch_p": 0.00014,
+    "loo": [
+     5.6444,
+     6.6444
+    ]
+   },
+   "submissions M-S": {
+    "diff": 6.7,
+    "ci": [
+     4.4,
+     9.0
+    ],
+    "perm_p": 0.00014,
+    "welch_p": 5e-05,
+    "loo": [
+     6.1444,
+     7.2222
+    ]
+   },
+   "submissions M-D": {
+    "diff": 0.5,
+    "ci": [
+     -1.8,
+     2.7
+    ],
+    "perm_p": 0.74233,
+    "welch_p": 0.68868,
+    "loo": [
+     0.0222,
+     1.0222
+    ]
+   },
+   "decided D-S": {
+    "diff": 9.8,
+    "ci": [
+     7.2,
+     12.5
+    ],
+    "perm_p": 1e-05,
+    "welch_p": 0.0,
+    "loo": [
+     9.2111,
+     10.3667
+    ]
+   },
+   "decided M-S": {
+    "diff": 9.1,
+    "ci": [
+     6.2,
+     12.1
+    ],
+    "perm_p": 6e-05,
+    "welch_p": 2e-05,
+    "loo": [
+     8.4333,
+     9.7667
+    ]
+   },
+   "decided M-D": {
+    "diff": -0.7,
+    "ci": [
+     -3.5,
+     2.1
+    ],
+    "perm_p": 0.69373,
+    "welch_p": 0.65263,
+    "loo": [
+     -1.3667,
+     -0.0333
+    ]
+   },
+   "rejections D-S": {
+    "diff": 5.5,
+    "ci": [
+     4.1,
+     7.0
+    ],
+    "perm_p": 1e-05,
+    "welch_p": 0.0,
+    "loo": [
+     5.1222,
+     5.7889
+    ]
+   },
+   "rejections M-S": {
+    "diff": 5.0,
+    "ci": [
+     3.8,
+     6.2
+    ],
+    "perm_p": 1e-05,
+    "welch_p": 0.0,
+    "loo": [
+     4.7667,
+     5.2333
+    ]
+   },
+   "rejections M-D": {
+    "diff": -0.5,
+    "ci": [
+     -1.9,
+     0.8
+    ],
+    "perm_p": 0.58549,
+    "welch_p": 0.50037,
+    "loo": [
+     -0.7889,
+     -0.1222
+    ]
+   },
+   "approvals D-S": {
+    "diff": 4.3,
+    "ci": [
+     2.2,
+     6.4
+    ],
+    "perm_p": 0.0023,
+    "welch_p": 0.00147,
+    "loo": [
+     3.8667,
+     4.7667
+    ]
+   },
+   "approvals M-S": {
+    "diff": 4.1,
+    "ci": [
+     1.3,
+     6.9025
+    ],
+    "perm_p": 0.01835,
+    "welch_p": 0.01604,
+    "loo": [
+     3.4222,
+     4.6444
+    ]
+   },
+   "approvals M-D": {
+    "diff": -0.2,
+    "ci": [
+     -3.0,
+     2.6
+    ],
+    "perm_p": 0.94686,
+    "welch_p": 0.89651,
+    "loo": [
+     -0.8778,
+     0.3444
+    ]
+   },
+   "reject_rate D-S": {
+    "diff": 0.1871,
+    "ci": [
+     0.1066,
+     0.2753
+    ],
+    "perm_p": 0.00017,
+    "welch_p": 0.00071,
+    "loo": [
+     0.1668,
+     0.2004
+    ]
+   },
+   "reject_rate M-S": {
+    "diff": 0.1863,
+    "ci": [
+     0.1002,
+     0.2764
+    ],
+    "perm_p": 0.00065,
+    "welch_p": 0.00104,
+    "loo": [
+     0.1662,
+     0.2029
+    ]
+   },
+   "reject_rate M-D": {
+    "diff": -0.0008,
+    "ci": [
+     -0.0757,
+     0.0708
+    ],
+    "perm_p": 0.98402,
+    "welch_p": 0.98361,
+    "loo": [
+     -0.0189,
+     0.0195
+    ]
+   },
+   "reject_per_submission D-S": {
+    "diff": 0.2175,
+    "ci": [
+     0.1516,
+     0.2877
+    ],
+    "perm_p": 2e-05,
+    "welch_p": 1e-05,
+    "loo": [
+     0.1974,
+     0.2304
+    ]
+   },
+   "reject_per_submission M-S": {
+    "diff": 0.1905,
+    "ci": [
+     0.131,
+     0.2533
+    ],
+    "perm_p": 6e-05,
+    "welch_p": 2e-05,
+    "loo": [
+     0.1765,
+     0.2015
+    ]
+   },
+   "reject_per_submission M-D": {
+    "diff": -0.027,
+    "ci": [
+     -0.0907,
+     0.0337
+    ],
+    "perm_p": 0.43456,
+    "welch_p": 0.42666,
+    "loo": [
+     -0.0399,
+     -0.0069
+    ]
+   },
+   "first_reject_rate D-S": {
+    "diff": 0.1775,
+    "ci": [
+     0.0817,
+     0.2743
+    ],
+    "perm_p": 0.00339,
+    "welch_p": 0.00338,
+    "loo": [
+     0.1567,
+     0.1983
+    ]
+   },
+   "first_reject_rate M-S": {
+    "diff": 0.1614,
+    "ci": [
+     0.0729,
+     0.2517
+    ],
+    "perm_p": 0.00357,
+    "welch_p": 0.00482,
+    "loo": [
+     0.1406,
+     0.1822
+    ]
+   },
+   "first_reject_rate M-D": {
+    "diff": -0.0161,
+    "ci": [
+     -0.0868,
+     0.055
+    ],
+    "perm_p": 0.67183,
+    "welch_p": 0.67818,
+    "loo": [
+     -0.0329,
+     -0.0011
+    ]
+   },
+   "wait_per_submission D-S": {
+    "diff": -3.0952,
+    "ci": [
+     -5.0016,
+     -1.5454
+    ],
+    "perm_p": 0.00011,
+    "welch_p": 0.00895,
+    "loo": [
+     -3.4284,
+     -2.3949
+    ]
+   },
+   "wait_per_submission M-S": {
+    "diff": -3.2381,
+    "ci": [
+     -5.0903,
+     -1.6761
+    ],
+    "perm_p": 5e-05,
+    "welch_p": 0.00701,
+    "loo": [
+     -3.5713,
+     -2.5378
+    ]
+   },
+   "wait_per_submission M-D": {
+    "diff": -0.1429,
+    "ci": [
+     -0.4108,
+     0.1184
+    ],
+    "perm_p": 0.33128,
+    "welch_p": 0.33424,
+    "loo": [
+     -0.211,
+     -0.0851
+    ]
+   },
+   "wait_decided D-S": {
+    "diff": -2.0156,
+    "ci": [
+     -3.4094,
+     -0.871
+    ],
+    "perm_p": 0.00119,
+    "welch_p": 0.0152,
+    "loo": [
+     -2.2972,
+     -1.4745
+    ]
+   },
+   "wait_decided M-S": {
+    "diff": -2.245,
+    "ci": [
+     -3.6236,
+     -1.1027
+    ],
+    "perm_p": 0.00027,
+    "welch_p": 0.00866,
+    "loo": [
+     -2.5267,
+     -1.7039
+    ]
+   },
+   "wait_decided M-D": {
+    "diff": -0.2294,
+    "ci": [
+     -0.5417,
+     0.0945
+    ],
+    "perm_p": 0.1938,
+    "welch_p": 0.19872,
+    "loo": [
+     -0.3058,
+     -0.1619
+    ]
+   },
+   "wait_total D-S": {
+    "diff": -32.2,
+    "ci": [
+     -54.8,
+     -14.2
+    ],
+    "perm_p": 0.00091,
+    "welch_p": 0.01568,
+    "loo": [
+     -36.4556,
+     -22.9
+    ]
+   },
+   "wait_total M-S": {
+    "diff": -34.5,
+    "ci": [
+     -56.9025,
+     -17.1
+    ],
+    "perm_p": 0.00032,
+    "welch_p": 0.0109,
+    "loo": [
+     -38.7556,
+     -25.2
+    ]
+   },
+   "wait_total M-D": {
+    "diff": -2.3,
+    "ci": [
+     -7.6,
+     3.0
+    ],
+    "perm_p": 0.45512,
+    "welch_p": 0.43879,
+    "loo": [
+     -3.5333,
+     -0.8667
+    ]
+   },
+   "open_end D-S": {
+    "diff": -3.6,
+    "ci": [
+     -4.9,
+     -2.1
+    ],
+    "perm_p": 0.00053,
+    "welch_p": 0.00051,
+    "loo": [
+     -4.1667,
+     -3.2778
+    ]
+   },
+   "open_end M-S": {
+    "diff": -2.4,
+    "ci": [
+     -4.1,
+     -0.6
+    ],
+    "perm_p": 0.02765,
+    "welch_p": 0.01981,
+    "loo": [
+     -2.9667,
+     -2.0778
+    ]
+   },
+   "open_end M-D": {
+    "diff": 1.2,
+    "ci": [
+     0.0,
+     2.4
+    ],
+    "perm_p": 0.12299,
+    "welch_p": 0.09863,
+    "loo": [
+     0.8333,
+     1.5
+    ]
+   },
+   "core_done D-S": {
+    "diff": 1.2,
+    "ci": [
+     -0.4,
+     2.9
+    ],
+    "perm_p": 0.23596,
+    "welch_p": 0.19643,
+    "loo": [
+     0.8,
+     1.5111
+    ]
+   },
+   "core_done M-S": {
+    "diff": 0.9,
+    "ci": [
+     -0.8,
+     2.6
+    ],
+    "perm_p": 0.38574,
+    "welch_p": 0.33568,
+    "loo": [
+     0.5444,
+     1.2444
+    ]
+   },
+   "core_done M-D": {
+    "diff": -0.3,
+    "ci": [
+     -2.0,
+     1.3
+    ],
+    "perm_p": 0.82346,
+    "welch_p": 0.73998,
+    "loo": [
+     -0.6222,
+     0.1
+    ]
+   },
+   "project_done D-S": {
+    "diff": 3.1,
+    "ci": [
+     1.8,
+     4.3
+    ],
+    "perm_p": 0.00068,
+    "welch_p": 0.00023,
+    "loo": [
+     2.8444,
+     3.4
+    ]
+   },
+   "project_done M-S": {
+    "diff": 3.2,
+    "ci": [
+     1.5,
+     4.9
+    ],
+    "perm_p": 0.00435,
+    "welch_p": 0.00381,
+    "loo": [
+     2.7333,
+     3.5111
+    ]
+   },
+   "project_done M-D": {
+    "diff": 0.1,
+    "ci": [
+     -1.7,
+     1.9
+    ],
+    "perm_p": 1.0,
+    "welch_p": 0.91876,
+    "loo": [
+     -0.3667,
+     0.4111
+    ]
+   },
+   "grievance_delta D-S": {
+    "diff": -0.825,
+    "ci": [
+     -1.035,
+     -0.615
+    ],
+    "perm_p": 3e-05,
+    "welch_p": 0.0,
+    "loo": [
+     -0.8683,
+     -0.7683
+    ]
+   },
+   "grievance_delta M-S": {
+    "diff": -0.75,
+    "ci": [
+     -0.93,
+     -0.57
+    ],
+    "perm_p": 1e-05,
+    "welch_p": 0.0,
+    "loo": [
+     -0.785,
+     -0.715
+    ]
+   },
+   "grievance_delta M-D": {
+    "diff": 0.075,
+    "ci": [
+     -0.12,
+     0.285
+    ],
+    "perm_p": 0.59161,
+    "welch_p": 0.50037,
+    "loo": [
+     0.0183,
+     0.1183
+    ]
+   },
+   "other_delta D-S": {
+    "diff": 0.0207,
+    "ci": [
+     -0.5857,
+     0.6453
+    ],
+    "perm_p": 0.95107,
+    "welch_p": 0.95065,
+    "loo": [
+     -0.1611,
+     0.1744
+    ]
+   },
+   "other_delta M-S": {
+    "diff": 0.0326,
+    "ci": [
+     -0.7146,
+     0.7937
+    ],
+    "perm_p": 0.93483,
+    "welch_p": 0.93577,
+    "loo": [
+     -0.1492,
+     0.1863
+    ]
+   },
+   "other_delta M-D": {
+    "diff": 0.0119,
+    "ci": [
+     -0.6246,
+     0.6396
+    ],
+    "perm_p": 0.97134,
+    "welch_p": 0.9727,
+    "loo": [
+     -0.1098,
+     0.147
+    ]
+   },
+   "waiting_approval_ticks D-S": {
+    "diff": -29.3,
+    "ci": [
+     -46.5,
+     -13.9
+    ],
+    "perm_p": 0.00135,
+    "welch_p": 0.00602,
+    "loo": [
+     -33.6111,
+     -23.1667
+    ]
+   },
+   "waiting_approval_ticks M-S": {
+    "diff": -28.5,
+    "ci": [
+     -45.0,
+     -13.8
+    ],
+    "perm_p": 0.00063,
+    "welch_p": 0.00674,
+    "loo": [
+     -32.8111,
+     -22.3667
+    ]
+   },
+   "waiting_approval_ticks M-D": {
+    "diff": 0.8,
+    "ci": [
+     -6.3025,
+     7.5
+    ],
+    "perm_p": 0.85506,
+    "welch_p": 0.83417,
+    "loo": [
+     -0.4778,
+     2.9667
+    ]
+   },
+   "no_workable_ticks D-S": {
+    "diff": 7.5,
+    "ci": [
+     -1.8,
+     16.6
+    ],
+    "perm_p": 0.14877,
+    "welch_p": 0.15125,
+    "loo": [
+     5.1889,
+     10.1889
+    ]
+   },
+   "no_workable_ticks M-S": {
+    "diff": 14.6,
+    "ci": [
+     5.9,
+     23.6
+    ],
+    "perm_p": 0.00719,
+    "welch_p": 0.01029,
+    "loo": [
+     12.2889,
+     17.2889
+    ]
+   },
+   "no_workable_ticks M-D": {
+    "diff": 7.1,
+    "ci": [
+     1.9,
+     12.4
+    ],
+    "perm_p": 0.02275,
+    "welch_p": 0.0219,
+    "loo": [
+     5.7,
+     8.2889
+    ]
+   },
+   "idle_pct D-S": {
+    "diff": -7.6071,
+    "ci": [
+     -12.25,
+     -4.0714
+    ],
+    "perm_p": 0.0002,
+    "welch_p": 0.00462,
+    "loo": [
+     -8.119,
+     -5.7183
+    ]
+   },
+   "idle_pct M-S": {
+    "diff": -5.2857,
+    "ci": [
+     -9.8929,
+     -1.7143
+    ],
+    "perm_p": 0.00821,
+    "welch_p": 0.0341,
+    "loo": [
+     -5.7778,
+     -3.3968
+    ]
+   },
+   "idle_pct M-D": {
+    "diff": 2.3214,
+    "ci": [
+     -0.2143,
+     4.9286
+    ],
+    "perm_p": 0.12182,
+    "welch_p": 0.11514,
+    "loo": [
+     1.6032,
+     2.9405
+    ]
+   },
+   "review_wait_mean D-S": {
+    "diff": -3.0055,
+    "ci": [
+     -4.9582,
+     -1.3545
+    ],
+    "perm_p": 0.00049,
+    "welch_p": 0.012,
+    "loo": [
+     -3.3565,
+     -2.3406
+    ]
+   },
+   "review_wait_mean M-S": {
+    "diff": -3.0974,
+    "ci": [
+     -5.108,
+     -1.4019
+    ],
+    "perm_p": 0.00097,
+    "welch_p": 0.01048,
+    "loo": [
+     -3.4484,
+     -2.4325
+    ]
+   },
+   "review_wait_mean M-D": {
+    "diff": -0.0919,
+    "ci": [
+     -0.6905,
+     0.5585
+    ],
+    "perm_p": 0.78723,
+    "welch_p": 0.78715,
+    "loo": [
+     -0.3279,
+     0.0736
+    ]
+   },
+   "completion_pct D-S": {
+    "diff": 11.3158,
+    "ci": [
+     5.7895,
+     16.8421
+    ],
+    "perm_p": 0.00272,
+    "welch_p": 0.00147,
+    "loo": [
+     10.1754,
+     12.5439
+    ]
+   },
+   "completion_pct M-S": {
+    "diff": 10.7895,
+    "ci": [
+     3.6842,
+     18.1579
+    ],
+    "perm_p": 0.01917,
+    "welch_p": 0.01604,
+    "loo": [
+     9.0058,
+     12.2222
+    ]
+   },
+   "completion_pct M-D": {
+    "diff": -0.5263,
+    "ci": [
+     -7.8947,
+     6.8421
+    ],
+    "perm_p": 0.94769,
+    "welch_p": 0.89651,
+    "loo": [
+     -2.3099,
+     0.9064
+    ]
+   },
+   "on_time D-S": {
+    "diff": 2.3,
+    "ci": [
+     -0.2,
+     4.8
+    ],
+    "perm_p": 0.11916,
+    "welch_p": 0.10602,
+    "loo": [
+     1.7778,
+     3.0
+    ]
+   },
+   "on_time M-S": {
+    "diff": 4.4,
+    "ci": [
+     1.9,
+     6.9
+    ],
+    "perm_p": 0.00511,
+    "welch_p": 0.00514,
+    "loo": [
+     3.7778,
+     5.0
+    ]
+   },
+   "on_time M-D": {
+    "diff": 2.1,
+    "ci": [
+     -0.9,
+     5.2
+    ],
+    "perm_p": 0.23736,
+    "welch_p": 0.2152,
+    "loo": [
+     1.4,
+     2.7
+    ]
+   },
+   "conflict_pairs D-S": {
+    "diff": 1.6,
+    "ci": [
+     0.3,
+     2.9
+    ],
+    "perm_p": 0.04604,
+    "welch_p": 0.03161,
+    "loo": [
+     1.2667,
+     2.0
+    ]
+   },
+   "conflict_pairs M-S": {
+    "diff": 1.9,
+    "ci": [
+     0.5,
+     3.2
+    ],
+    "perm_p": 0.02749,
+    "welch_p": 0.01861,
+    "loo": [
+     1.6,
+     2.3
+    ]
+   },
+   "conflict_pairs M-D": {
+    "diff": 0.3,
+    "ci": [
+     -1.0,
+     1.6
+    ],
+    "perm_p": 0.78101,
+    "welch_p": 0.68014,
+    "loo": [
+     0.0,
+     0.6667
+    ]
+   },
+   "relation_mean D-S": {
+    "diff": -0.023,
+    "ci": [
+     -0.0412,
+     -0.0038
+    ],
+    "perm_p": 0.03395,
+    "welch_p": 0.03785,
+    "loo": [
+     -0.0285,
+     -0.018
+    ]
+   },
+   "relation_mean M-S": {
+    "diff": -0.0208,
+    "ci": [
+     -0.0418,
+     0.0004
+    ],
+    "perm_p": 0.08402,
+    "welch_p": 0.08437,
+    "loo": [
+     -0.0263,
+     -0.0158
+    ]
+   },
+   "relation_mean M-D": {
+    "diff": 0.0021,
+    "ci": [
+     -0.0138,
+     0.0181
+    ],
+    "perm_p": 0.80548,
+    "welch_p": 0.80879,
+    "loo": [
+     -0.0011,
+     0.0057
+    ]
+   },
+   "total_idle_ticks D-S": {
+    "diff": -21.3,
+    "ci": [
+     -34.2,
+     -11.4
+    ],
+    "perm_p": 0.00012,
+    "welch_p": 0.00462,
+    "loo": [
+     -22.7333,
+     -16.0111
+    ]
+   },
+   "total_idle_ticks M-S": {
+    "diff": -14.8,
+    "ci": [
+     -27.8,
+     -4.9
+    ],
+    "perm_p": 0.00828,
+    "welch_p": 0.0341,
+    "loo": [
+     -16.1778,
+     -9.5111
+    ]
+   },
+   "total_idle_ticks M-D": {
+    "diff": 6.5,
+    "ci": [
+     -0.9,
+     13.9
+    ],
+    "perm_p": 0.121,
+    "welch_p": 0.11514,
+    "loo": [
+     4.4889,
+     8.2333
+    ]
+   }
+  },
+  "holm4 D-S": {
+   "wait_per_submission": 0.00044,
+   "waiting_approval_ticks": 0.00405,
+   "completion_pct": 0.00544,
+   "on_time": 0.11916
+  },
+  "holm4 M-S": {
+   "wait_per_submission": 0.0002,
+   "waiting_approval_ticks": 0.00189,
+   "on_time": 0.01022,
+   "completion_pct": 0.01917
+  },
+  "pooled": {
+   "D": {
+    "rej": 76,
+    "decided": 207,
+    "rate": 0.367
+   },
+   "M": {
+    "rej": 71,
+    "decided": 200,
+    "rate": 0.355
+   },
+   "S": {
+    "rej": 21,
+    "decided": 109,
+    "rate": 0.193
+   }
+  },
+  "pooled_round": {
+   "('D', 1)": {
+    "rej": 56,
+    "decided": 157,
+    "rate": 0.357
+   },
+   "('D', 2)": {
+    "rej": 20,
+    "decided": 39,
+    "rate": 0.513
+   },
+   "('D', 3)": {
+    "rej": 0,
+    "decided": 11,
+    "rate": 0.0
+   },
+   "('M', 1)": {
+    "rej": 53,
+    "decided": 157,
+    "rate": 0.338
+   },
+   "('M', 2)": {
+    "rej": 18,
+    "decided": 36,
+    "rate": 0.5
+   },
+   "('M', 3)": {
+    "rej": 0,
+    "decided": 7,
+    "rate": 0.0
+   },
+   "('S', 1)": {
+    "rej": 19,
+    "decided": 98,
+    "rate": 0.194
+   },
+   "('S', 2)": {
+    "rej": 2,
+    "decided": 9,
+    "rate": 0.222
+   },
+   "('S', 3)": {
+    "rej": 0,
+    "decided": 2,
+    "rate": 0.0
+   }
+  },
+  "by_reviewer": {
+   "('D', 'HDS-001')": {
+    "rej": 23,
+    "decided": 70,
+    "rate": 0.329
+   },
+   "('D', 'HDS-002')": {
+    "rej": 2,
+    "decided": 12,
+    "rate": 0.167
+   },
+   "('D', 'HDS-003')": {
+    "rej": 8,
+    "decided": 25,
+    "rate": 0.32
+   },
+   "('D', 'HDS-005')": {
+    "rej": 15,
+    "decided": 30,
+    "rate": 0.5
+   },
+   "('D', 'HDS-011')": {
+    "rej": 8,
+    "decided": 30,
+    "rate": 0.267
+   },
+   "('D', 'HDS-014')": {
+    "rej": 20,
+    "decided": 40,
+    "rate": 0.5
+   },
+   "('M', 'HDS-001')": {
+    "rej": 1,
+    "decided": 3,
+    "rate": 0.333
+   },
+   "('M', 'HDS-002')": {
+    "rej": 16,
+    "decided": 64,
+    "rate": 0.25
+   },
+   "('M', 'HDS-005')": {
+    "rej": 24,
+    "decided": 56,
+    "rate": 0.429
+   },
+   "('M', 'HDS-011')": {
+    "rej": 14,
+    "decided": 40,
+    "rate": 0.35
+   },
+   "('M', 'HDS-014')": {
+    "rej": 16,
+    "decided": 37,
+    "rate": 0.432
+   },
+   "('S', 'HDS-001')": {
+    "rej": 21,
+    "decided": 107,
+    "rate": 0.196
+   },
+   "('S', 'HDS-002')": {
+    "rej": 0,
+    "decided": 1,
+    "rate": 0.0
+   },
+   "('S', 'HDS-014')": {
+    "rej": 0,
+    "decided": 1,
+    "rate": 0.0
+   }
+  },
+  "core_vs_project": {
+   "('D', 'P')": {
+    "rej": 47,
+    "decided": 114,
+    "rate": 0.412
+   },
+   "('D', 'T')": {
+    "rej": 29,
+    "decided": 93,
+    "rate": 0.312
+   },
+   "('M', 'P')": {
+    "rej": 44,
+    "decided": 112,
+    "rate": 0.393
+   },
+   "('M', 'T')": {
+    "rej": 27,
+    "decided": 88,
+    "rate": 0.307
+   },
+   "('S', 'P')": {
+    "rej": 11,
+    "decided": 47,
+    "rate": 0.234
+   },
+   "('S', 'T')": {
+    "rej": 10,
+    "decided": 62,
+    "rate": 0.161
+   }
+  },
+  "same_reviewer_same_task_first S,D": {
+   "P1-arch": [
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     10
+    ]
+   ],
+   "P12-interviews": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "P12-plan": [
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "P12-prototypes": [
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "P3-audit": [
+    [
+     2,
+     10
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "P3-tokens": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "P4-env": [
+    [
+     3,
+     6
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "P4-plan": [
+    [
+     1,
+     10
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "P4-suite": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "T03": [
+    [
+     3,
+     10
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "T04": [
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     9
+    ]
+   ],
+   "T05": [
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     10
+    ]
+   ],
+   "T06": [
+    [
+     1,
+     6
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "T07": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "T08": [
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "T09": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "T12": [
+    [
+     0,
+     8
+    ],
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  "by_task": {
+   "('P1-api', 'D')": {
+    "rej": 1,
+    "decided": 2,
+    "rate": 0.5
+   },
+   "('P1-api', 'M')": {
+    "rej": 3,
+    "decided": 4,
+    "rate": 0.75
+   },
+   "('P1-arch', 'D')": {
+    "rej": 5,
+    "decided": 11,
+    "rate": 0.455
+   },
+   "('P1-arch', 'M')": {
+    "rej": 3,
+    "decided": 9,
+    "rate": 0.333
+   },
+   "('P1-arch', 'S')": {
+    "rej": 3,
+    "decided": 6,
+    "rate": 0.5
+   },
+   "('P1-screens', 'D')": {
+    "rej": 0,
+    "decided": 1,
+    "rate": 0.0
+   },
+   "('P1-screens', 'M')": {
+    "rej": 3,
+    "decided": 7,
+    "rate": 0.429
+   },
+   "('P12-interviews', 'D')": {
+    "rej": 5,
+    "decided": 11,
+    "rate": 0.455
+   },
+   "('P12-interviews', 'M')": {
+    "rej": 6,
+    "decided": 7,
+    "rate": 0.857
+   },
+   "('P12-interviews', 'S')": {
+    "rej": 0,
+    "decided": 1,
+    "rate": 0.0
+   },
+   "('P12-plan', 'D')": {
+    "rej": 1,
+    "decided": 10,
+    "rate": 0.1
+   },
+   "('P12-plan', 'M')": {
+    "rej": 1,
+    "decided": 11,
+    "rate": 0.091
+   },
+   "('P12-plan', 'S')": {
+    "rej": 0,
+    "decided": 5,
+    "rate": 0.0
+   },
+   "('P12-prototypes', 'D')": {
+    "rej": 2,
+    "decided": 5,
+    "rate": 0.4
+   },
+   "('P12-prototypes', 'M')": {
+    "rej": 2,
+    "decided": 5,
+    "rate": 0.4
+   },
+   "('P12-prototypes', 'S')": {
+    "rej": 1,
+    "decided": 2,
+    "rate": 0.5
+   },
+   "('P3-audit', 'D')": {
+    "rej": 2,
+    "decided": 12,
+    "rate": 0.167
+   },
+   "('P3-audit', 'M')": {
+    "rej": 0,
+    "decided": 10,
+    "rate": 0.0
+   },
+   "('P3-audit', 'S')": {
+    "rej": 2,
+    "decided": 12,
+    "rate": 0.167
+   },
+   "('P3-components', 'D')": {
+    "rej": 5,
+    "decided": 8,
+    "rate": 0.625
+   },
+   "('P3-components', 'M')": {
+    "rej": 3,
+    "decided": 8,
+    "rate": 0.375
+   },
+   "('P3-implement', 'D')": {
+    "rej": 0,
+    "decided": 2,
+    "rate": 0.0
+   },
+   "('P3-implement', 'M')": {
+    "rej": 1,
+    "decided": 3,
+    "rate": 0.333
+   },
+   "('P3-tokens', 'D')": {
+    "rej": 7,
+    "decided": 13,
+    "rate": 0.538
+   },
+   "('P3-tokens', 'M')": {
+    "rej": 7,
+    "decided": 12,
+    "rate": 0.583
+   },
+   "('P3-tokens', 'S')": {
+    "rej": 0,
+    "decided": 3,
+    "rate": 0.0
+   },
+   "('P4-env', 'D')": {
+    "rej": 11,
+    "decided": 19,
+    "rate": 0.579
+   },
+   "('P4-env', 'M')": {
+    "rej": 5,
+    "decided": 14,
+    "rate": 0.357
+   },
+   "('P4-env', 'S')": {
+    "rej": 3,
+    "decided": 6,
+    "rate": 0.5
+   },
+   "('P4-plan', 'D')": {
+    "rej": 7,
+    "decided": 17,
+    "rate": 0.412
+   },
+   "('P4-plan', 'M')": {
+    "rej": 4,
+    "decided": 14,
+    "rate": 0.286
+   },
+   "('P4-plan', 'S')": {
+    "rej": 2,
+    "decided": 12,
+    "rate": 0.167
+   },
+   "('P4-suite', 'D')": {
+    "rej": 1,
+    "decided": 3,
+    "rate": 0.333
+   },
+   "('P4-suite', 'M')": {
+    "rej": 6,
+    "decided": 8,
+    "rate": 0.75
+   },
+   "('T03', 'D')": {
+    "rej": 2,
+    "decided": 12,
+    "rate": 0.167
+   },
+   "('T03', 'M')": {
+    "rej": 2,
+    "decided": 12,
+    "rate": 0.167
+   },
+   "('T03', 'S')": {
+    "rej": 4,
+    "decided": 14,
+    "rate": 0.286
+   },
+   "('T04', 'D')": {
+    "rej": 2,
+    "decided": 12,
+    "rate": 0.167
+   },
+   "('T04', 'M')": {
+    "rej": 4,
+    "decided": 13,
+    "rate": 0.308
+   },
+   "('T04', 'S')": {
+    "rej": 2,
+    "decided": 9,
+    "rate": 0.222
+   },
+   "('T05', 'D')": {
+    "rej": 2,
+    "decided": 12,
+    "rate": 0.167
+   },
+   "('T05', 'M')": {
+    "rej": 2,
+    "decided": 11,
+    "rate": 0.182
+   },
+   "('T05', 'S')": {
+    "rej": 1,
+    "decided": 11,
+    "rate": 0.091
+   },
+   "('T06', 'D')": {
+    "rej": 9,
+    "decided": 16,
+    "rate": 0.562
+   },
+   "('T06', 'M')": {
+    "rej": 9,
+    "decided": 16,
+    "rate": 0.562
+   },
+   "('T06', 'S')": {
+    "rej": 1,
+    "decided": 7,
+    "rate": 0.143
+   },
+   "('T07', 'D')": {
+    "rej": 4,
+    "decided": 7,
+    "rate": 0.571
+   },
+   "('T07', 'M')": {
+    "rej": 0,
+    "decided": 5,
+    "rate": 0.0
+   },
+   "('T07', 'S')": {
+    "rej": 0,
+    "decided": 3,
+    "rate": 0.0
+   },
+   "('T08', 'D')": {
+    "rej": 4,
+    "decided": 7,
+    "rate": 0.571
+   },
+   "('T08', 'M')": {
+    "rej": 3,
+    "decided": 6,
+    "rate": 0.5
+   },
+   "('T08', 'S')": {
+    "rej": 1,
+    "decided": 3,
+    "rate": 0.333
+   },
+   "('T09', 'D')": {
+    "rej": 3,
+    "decided": 11,
+    "rate": 0.273
+   },
+   "('T09', 'M')": {
+    "rej": 0,
+    "decided": 9,
+    "rate": 0.0
+   },
+   "('T09', 'S')": {
+    "rej": 1,
+    "decided": 7,
+    "rate": 0.143
+   },
+   "('T10', 'D')": {
+    "rej": 0,
+    "decided": 2,
+    "rate": 0.0
+   },
+   "('T10', 'M')": {
+    "rej": 3,
+    "decided": 4,
+    "rate": 0.75
+   },
+   "('T11', 'D')": {
+    "rej": 1,
+    "decided": 2,
+    "rate": 0.5
+   },
+   "('T12', 'D')": {
+    "rej": 2,
+    "decided": 12,
+    "rate": 0.167
+   },
+   "('T12', 'M')": {
+    "rej": 4,
+    "decided": 12,
+    "rate": 0.333
+   },
+   "('T12', 'S')": {
+    "rej": 0,
+    "decided": 8,
+    "rate": 0.0
+   }
+  },
+  "matched_perm_p D-S": [
+   0.018,
+   9999
+  ],
+  "matched_first_round D-S": {
+   "tasks": [
+    "P1-arch",
+    "P12-plan",
+    "P3-audit",
+    "P3-tokens",
+    "P4-env",
+    "P4-plan",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T12"
+   ],
+   "mean_diff": 0.1364,
+   "up": 10.0,
+   "down": 3.0
+  },
+  "matched_perm_p M-S": [
+   0.2298,
+   9994
+  ],
+  "matched_first_round M-S": {
+   "tasks": [
+    "P1-arch",
+    "P12-plan",
+    "P3-audit",
+    "P3-tokens",
+    "P4-env",
+    "P4-plan",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T12"
+   ],
+   "mean_diff": 0.0619,
+   "up": 7.0,
+   "down": 5.0
+  }
+ },
+ "runs": [
+  {
+   "c": "S",
+   "n": 1,
+   "submissions": 16,
+   "decided": 10,
+   "rejections": 3,
+   "approvals": 7,
+   "reject_rate": 0.3,
+   "reject_per_submission": 0.1875,
+   "first_reject_rate": 0.375,
+   "wait_per_submission": 3.375,
+   "wait_decided": 3.0,
+   "wait_total": 54,
+   "open_end": 6,
+   "core_done": 6,
+   "project_done": 3,
+   "grievance_delta": -0.44999999999999996,
+   "other_delta": -2.4924999999999997,
+   "waiting_approval_ticks": 75.0,
+   "no_workable_ticks": 39.0,
+   "idle_pct": 43.92857142857143,
+   "review_wait_mean": 3.4615384615384617,
+   "completion_pct": 23.68421052631579,
+   "on_time": 4.0,
+   "conflict_pairs": 2.0,
+   "relation_mean": -0.05395833333333333,
+   "total_idle_ticks": 123.0
+  },
+  {
+   "c": "S",
+   "n": 2,
+   "submissions": 18,
+   "decided": 11,
+   "rejections": 0,
+   "approvals": 11,
+   "reject_rate": 0.0,
+   "reject_per_submission": 0.0,
+   "first_reject_rate": 0.0,
+   "wait_per_submission": 4.5,
+   "wait_decided": 3.8181818181818183,
+   "wait_total": 81,
+   "open_end": 7,
+   "core_done": 8,
+   "project_done": 5,
+   "grievance_delta": 0,
+   "other_delta": -2.04125,
+   "waiting_approval_ticks": 89.0,
+   "no_workable_ticks": 17.0,
+   "idle_pct": 41.785714285714285,
+   "review_wait_mean": 4.5,
+   "completion_pct": 34.21052631578947,
+   "on_time": 9.0,
+   "conflict_pairs": 3.0,
+   "relation_mean": -0.026031249999999995,
+   "total_idle_ticks": 117.0
+  },
+  {
+   "c": "S",
+   "n": 3,
+   "submissions": 20,
+   "decided": 16,
+   "rejections": 3,
+   "approvals": 13,
+   "reject_rate": 0.1875,
+   "reject_per_submission": 0.15,
+   "first_reject_rate": 0.2,
+   "wait_per_submission": 3.3,
+   "wait_decided": 3.8125,
+   "wait_total": 66,
+   "open_end": 4,
+   "core_done": 9,
+   "project_done": 6,
+   "grievance_delta": -0.44999999999999996,
+   "other_delta": -1.8599999999999999,
+   "waiting_approval_ticks": 76.0,
+   "no_workable_ticks": 30.0,
+   "idle_pct": 40.0,
+   "review_wait_mean": 3.4444444444444446,
+   "completion_pct": 39.473684210526315,
+   "on_time": 9.0,
+   "conflict_pairs": 2.0,
+   "relation_mean": -0.03742857142857142,
+   "total_idle_ticks": 112.0
+  },
+  {
+   "c": "S",
+   "n": 4,
+   "submissions": 11,
+   "decided": 6,
+   "rejections": 1,
+   "approvals": 5,
+   "reject_rate": 0.16666666666666666,
+   "reject_per_submission": 0.09090909090909091,
+   "first_reject_rate": 0.16666666666666666,
+   "wait_per_submission": 9.0,
+   "wait_decided": 8.833333333333334,
+   "wait_total": 99,
+   "open_end": 5,
+   "core_done": 5,
+   "project_done": 2,
+   "grievance_delta": -0.15,
+   "other_delta": -0.565,
+   "waiting_approval_ticks": 136.0,
+   "no_workable_ticks": 7.0,
+   "idle_pct": 60.0,
+   "review_wait_mean": 9.8,
+   "completion_pct": 18.42105263157895,
+   "on_time": 4.0,
+   "conflict_pairs": 0.0,
+   "relation_mean": 0.01017857142857143,
+   "total_idle_ticks": 168.0
+  },
+  {
+   "c": "S",
+   "n": 5,
+   "submissions": 16,
+   "decided": 11,
+   "rejections": 3,
+   "approvals": 8,
+   "reject_rate": 0.2727272727272727,
+   "reject_per_submission": 0.1875,
+   "first_reject_rate": 0.3,
+   "wait_per_submission": 4.875,
+   "wait_decided": 2.8181818181818183,
+   "wait_total": 78,
+   "open_end": 5,
+   "core_done": 8,
+   "project_done": 2,
+   "grievance_delta": -0.44999999999999996,
+   "other_delta": -3.585,
+   "waiting_approval_ticks": 73.0,
+   "no_workable_ticks": 25.0,
+   "idle_pct": 38.57142857142857,
+   "review_wait_mean": 5.3076923076923075,
+   "completion_pct": 26.31578947368421,
+   "on_time": 10.0,
+   "conflict_pairs": 3.0,
+   "relation_mean": -0.08430555555555555,
+   "total_idle_ticks": 107.99999999999999
+  },
+  {
+   "c": "S",
+   "n": 6,
+   "submissions": 19,
+   "decided": 14,
+   "rejections": 4,
+   "approvals": 10,
+   "reject_rate": 0.2857142857142857,
+   "reject_per_submission": 0.21052631578947367,
+   "first_reject_rate": 0.3333333333333333,
+   "wait_per_submission": 2.8947368421052633,
+   "wait_decided": 2.2857142857142856,
+   "wait_total": 55,
+   "open_end": 5,
+   "core_done": 8,
+   "project_done": 4,
+   "grievance_delta": -0.6,
+   "other_delta": -1.5529166666666665,
+   "waiting_approval_ticks": 71.0,
+   "no_workable_ticks": 32.0,
+   "idle_pct": 40.357142857142854,
+   "review_wait_mean": 3.2666666666666666,
+   "completion_pct": 31.57894736842105,
+   "on_time": 8.0,
+   "conflict_pairs": 1.0,
+   "relation_mean": -0.033909313725490185,
+   "total_idle_ticks": 112.99999999999999
+  },
+  {
+   "c": "S",
+   "n": 7,
+   "submissions": 16,
+   "decided": 9,
+   "rejections": 2,
+   "approvals": 7,
+   "reject_rate": 0.2222222222222222,
+   "reject_per_submission": 0.125,
+   "first_reject_rate": 0.14285714285714285,
+   "wait_per_submission": 3.4375,
+   "wait_decided": 2.888888888888889,
+   "wait_total": 55,
+   "open_end": 7,
+   "core_done": 4,
+   "project_done": 5,
+   "grievance_delta": -0.3,
+   "other_delta": -1.11875,
+   "waiting_approval_ticks": 61.0,
+   "no_workable_ticks": 39.0,
+   "idle_pct": 40.0,
+   "review_wait_mean": 3.7142857142857144,
+   "completion_pct": 23.68421052631579,
+   "on_time": 7.0,
+   "conflict_pairs": 3.0,
+   "relation_mean": -0.011631944444444446,
+   "total_idle_ticks": 112.0
+  },
+  {
+   "c": "S",
+   "n": 8,
+   "submissions": 12,
+   "decided": 12,
+   "rejections": 1,
+   "approvals": 11,
+   "reject_rate": 0.08333333333333333,
+   "reject_per_submission": 0.08333333333333333,
+   "first_reject_rate": 0.08333333333333333,
+   "wait_per_submission": 5.75,
+   "wait_decided": 5.75,
+   "wait_total": 69,
+   "open_end": 0,
+   "core_done": 10,
+   "project_done": 3,
+   "grievance_delta": -0.15,
+   "other_delta": -2.0324999999999998,
+   "waiting_approval_ticks": 77.0,
+   "no_workable_ticks": 28.0,
+   "idle_pct": 41.785714285714285,
+   "review_wait_mean": 6.666666666666667,
+   "completion_pct": 34.21052631578947,
+   "on_time": 7.0,
+   "conflict_pairs": 2.0,
+   "relation_mean": -0.03378571428571428,
+   "total_idle_ticks": 117.0
+  },
+  {
+   "c": "S",
+   "n": 9,
+   "submissions": 18,
+   "decided": 14,
+   "rejections": 4,
+   "approvals": 10,
+   "reject_rate": 0.2857142857142857,
+   "reject_per_submission": 0.2222222222222222,
+   "first_reject_rate": 0.2727272727272727,
+   "wait_per_submission": 2.0555555555555554,
+   "wait_decided": 1.4285714285714286,
+   "wait_total": 37,
+   "open_end": 4,
+   "core_done": 9,
+   "project_done": 3,
+   "grievance_delta": -0.6,
+   "other_delta": -2.80025,
+   "waiting_approval_ticks": 42.0,
+   "no_workable_ticks": 52.0,
+   "idle_pct": 38.57142857142857,
+   "review_wait_mean": 2.2142857142857144,
+   "completion_pct": 31.57894736842105,
+   "on_time": 5.0,
+   "conflict_pairs": 6.0,
+   "relation_mean": -0.0666736111111111,
+   "total_idle_ticks": 107.99999999999999
+  },
+  {
+   "c": "S",
+   "n": 10,
+   "submissions": 14,
+   "decided": 6,
+   "rejections": 0,
+   "approvals": 6,
+   "reject_rate": 0.0,
+   "reject_per_submission": 0.0,
+   "first_reject_rate": 0.0,
+   "wait_per_submission": 11.357142857142858,
+   "wait_decided": 5.0,
+   "wait_total": 159,
+   "open_end": 8,
+   "core_done": 5,
+   "project_done": 3,
+   "grievance_delta": 0,
+   "other_delta": -1.43875,
+   "waiting_approval_ticks": 108.0,
+   "no_workable_ticks": 9.0,
+   "idle_pct": 45.0,
+   "review_wait_mean": 11.357142857142858,
+   "completion_pct": 21.05263157894737,
+   "on_time": 7.0,
+   "conflict_pairs": 2.0,
+   "relation_mean": -0.01253571428571428,
+   "total_idle_ticks": 126.0
+  },
+  {
+   "c": "D",
+   "n": 1,
+   "submissions": 22,
+   "decided": 20,
+   "rejections": 5,
+   "approvals": 15,
+   "reject_rate": 0.25,
+   "reject_per_submission": 0.22727272727272727,
+   "first_reject_rate": 0.2222222222222222,
+   "wait_per_submission": 1.6363636363636365,
+   "wait_decided": 1.8,
+   "wait_total": 36,
+   "open_end": 2,
+   "core_done": 8,
+   "project_done": 9,
+   "grievance_delta": -0.75,
+   "other_delta": -1.385,
+   "waiting_approval_ticks": 46.0,
+   "no_workable_ticks": 44.0,
+   "idle_pct": 35.357142857142854,
+   "review_wait_mean": 2.4444444444444446,
+   "completion_pct": 44.73684210526316,
+   "on_time": 14.0,
+   "conflict_pairs": 2.0,
+   "relation_mean": -0.03546875,
+   "total_idle_ticks": 98.99999999999999
+  },
+  {
+   "c": "D",
+   "n": 2,
+   "submissions": 26,
+   "decided": 23,
+   "rejections": 8,
+   "approvals": 15,
+   "reject_rate": 0.34782608695652173,
+   "reject_per_submission": 0.3076923076923077,
+   "first_reject_rate": 0.3157894736842105,
+   "wait_per_submission": 1.6538461538461537,
+   "wait_decided": 1.2608695652173914,
+   "wait_total": 43,
+   "open_end": 3,
+   "core_done": 8,
+   "project_done": 9,
+   "grievance_delta": -1.2,
+   "other_delta": -2.55,
+   "waiting_approval_ticks": 40.0,
+   "no_workable_ticks": 30.0,
+   "idle_pct": 28.928571428571427,
+   "review_wait_mean": 2.263157894736842,
+   "completion_pct": 44.73684210526316,
+   "on_time": 14.0,
+   "conflict_pairs": 4.0,
+   "relation_mean": -0.07051282051282051,
+   "total_idle_ticks": 80.99999999999999
+  },
+  {
+   "c": "D",
+   "n": 3,
+   "submissions": 21,
+   "decided": 20,
+   "rejections": 11,
+   "approvals": 9,
+   "reject_rate": 0.55,
+   "reject_per_submission": 0.5238095238095238,
+   "first_reject_rate": 0.5,
+   "wait_per_submission": 2.0952380952380953,
+   "wait_decided": 2.05,
+   "wait_total": 44,
+   "open_end": 1,
+   "core_done": 6,
+   "project_done": 5,
+   "grievance_delta": -1.65,
+   "other_delta": -1.8475,
+   "waiting_approval_ticks": 55.0,
+   "no_workable_ticks": 34.0,
+   "idle_pct": 38.92857142857143,
+   "review_wait_mean": 3.857142857142857,
+   "completion_pct": 28.94736842105263,
+   "on_time": 3.0,
+   "conflict_pairs": 5.0,
+   "relation_mean": -0.078046875,
+   "total_idle_ticks": 109.0
+  },
+  {
+   "c": "D",
+   "n": 4,
+   "submissions": 19,
+   "decided": 17,
+   "rejections": 5,
+   "approvals": 12,
+   "reject_rate": 0.29411764705882354,
+   "reject_per_submission": 0.2631578947368421,
+   "first_reject_rate": 0.3333333333333333,
+   "wait_per_submission": 1.6842105263157894,
+   "wait_decided": 1.8823529411764706,
+   "wait_total": 32,
+   "open_end": 2,
+   "core_done": 9,
+   "project_done": 5,
+   "grievance_delta": -0.75,
+   "other_delta": -2.14775,
+   "waiting_approval_ticks": 44.0,
+   "no_workable_ticks": 41.0,
+   "idle_pct": 34.642857142857146,
+   "review_wait_mean": 1.625,
+   "completion_pct": 36.8421052631579,
+   "on_time": 11.0,
+   "conflict_pairs": 4.0,
+   "relation_mean": -0.04744374999999999,
+   "total_idle_ticks": 97.00000000000001
+  },
+  {
+   "c": "D",
+   "n": 5,
+   "submissions": 20,
+   "decided": 19,
+   "rejections": 7,
+   "approvals": 12,
+   "reject_rate": 0.3684210526315789,
+   "reject_per_submission": 0.35,
+   "first_reject_rate": 0.3076923076923077,
+   "wait_per_submission": 1.95,
+   "wait_decided": 2.0526315789473686,
+   "wait_total": 39,
+   "open_end": 1,
+   "core_done": 7,
+   "project_done": 7,
+   "grievance_delta": -1.05,
+   "other_delta": -2.6075,
+   "waiting_approval_ticks": 46.0,
+   "no_workable_ticks": 46.0,
+   "idle_pct": 36.07142857142857,
+   "review_wait_mean": 2.142857142857143,
+   "completion_pct": 36.8421052631579,
+   "on_time": 9.0,
+   "conflict_pairs": 7.0,
+   "relation_mean": -0.07182432432432431,
+   "total_idle_ticks": 101.0
+  },
+  {
+   "c": "D",
+   "n": 6,
+   "submissions": 19,
+   "decided": 18,
+   "rejections": 7,
+   "approvals": 11,
+   "reject_rate": 0.3888888888888889,
+   "reject_per_submission": 0.3684210526315789,
+   "first_reject_rate": 0.42857142857142855,
+   "wait_per_submission": 2.473684210526316,
+   "wait_decided": 2.5555555555555554,
+   "wait_total": 47,
+   "open_end": 1,
+   "core_done": 6,
+   "project_done": 7,
+   "grievance_delta": -1.05,
+   "other_delta": -2.05125,
+   "waiting_approval_ticks": 64.0,
+   "no_workable_ticks": 24.0,
+   "idle_pct": 36.785714285714285,
+   "review_wait_mean": 2.5714285714285716,
+   "completion_pct": 34.21052631578947,
+   "on_time": 7.0,
+   "conflict_pairs": 5.0,
+   "relation_mean": -0.05529605263157894,
+   "total_idle_ticks": 102.99999999999999
+  },
+  {
+   "c": "D",
+   "n": 7,
+   "submissions": 22,
+   "decided": 20,
+   "rejections": 7,
+   "approvals": 13,
+   "reject_rate": 0.35,
+   "reject_per_submission": 0.3181818181818182,
+   "first_reject_rate": 0.35714285714285715,
+   "wait_per_submission": 2.409090909090909,
+   "wait_decided": 2.45,
+   "wait_total": 53,
+   "open_end": 2,
+   "core_done": 8,
+   "project_done": 7,
+   "grievance_delta": -1.05,
+   "other_delta": -1.66,
+   "waiting_approval_ticks": 71.0,
+   "no_workable_ticks": 31.0,
+   "idle_pct": 40.0,
+   "review_wait_mean": 2.125,
+   "completion_pct": 39.473684210526315,
+   "on_time": 5.0,
+   "conflict_pairs": 2.0,
+   "relation_mean": -0.05343749999999999,
+   "total_idle_ticks": 112.0
+  },
+  {
+   "c": "D",
+   "n": 8,
+   "submissions": 26,
+   "decided": 25,
+   "rejections": 8,
+   "approvals": 17,
+   "reject_rate": 0.32,
+   "reject_per_submission": 0.3076923076923077,
+   "first_reject_rate": 0.2631578947368421,
+   "wait_per_submission": 2.1538461538461537,
+   "wait_decided": 2.24,
+   "wait_total": 56,
+   "open_end": 1,
+   "core_done": 12,
+   "project_done": 7,
+   "grievance_delta": -1.2,
+   "other_delta": -1.93,
+   "waiting_approval_ticks": 56.0,
+   "no_workable_ticks": 33.0,
+   "idle_pct": 36.07142857142857,
+   "review_wait_mean": 2.1,
+   "completion_pct": 50.0,
+   "on_time": 10.0,
+   "conflict_pairs": 4.0,
+   "relation_mean": -0.059166666666666666,
+   "total_idle_ticks": 101.0
+  },
+  {
+   "c": "D",
+   "n": 9,
+   "submissions": 26,
+   "decided": 26,
+   "rejections": 10,
+   "approvals": 16,
+   "reject_rate": 0.38461538461538464,
+   "reject_per_submission": 0.38461538461538464,
+   "first_reject_rate": 0.42105263157894735,
+   "wait_per_submission": 1.3461538461538463,
+   "wait_decided": 1.3461538461538463,
+   "wait_total": 35,
+   "open_end": 0,
+   "core_done": 11,
+   "project_done": 7,
+   "grievance_delta": -1.5,
+   "other_delta": -0.7124999999999999,
+   "waiting_approval_ticks": 41.0,
+   "no_workable_ticks": 36.0,
+   "idle_pct": 32.5,
+   "review_wait_mean": 2.263157894736842,
+   "completion_pct": 47.36842105263158,
+   "on_time": 12.0,
+   "conflict_pairs": 4.0,
+   "relation_mean": -0.03674242424242424,
+   "total_idle_ticks": 91.0
+  },
+  {
+   "c": "D",
+   "n": 10,
+   "submissions": 21,
+   "decided": 19,
+   "rejections": 8,
+   "approvals": 11,
+   "reject_rate": 0.42105263157894735,
+   "reject_per_submission": 0.38095238095238093,
+   "first_reject_rate": 0.5,
+   "wait_per_submission": 2.1904761904761907,
+   "wait_decided": 1.8421052631578947,
+   "wait_total": 46,
+   "open_end": 2,
+   "core_done": 9,
+   "project_done": 4,
+   "grievance_delta": -1.2,
+   "other_delta": -2.38875,
+   "waiting_approval_ticks": 52.0,
+   "no_workable_ticks": 34.0,
+   "idle_pct": 34.642857142857146,
+   "review_wait_mean": 2.2857142857142856,
+   "completion_pct": 34.21052631578947,
+   "on_time": 8.0,
+   "conflict_pairs": 3.0,
+   "relation_mean": -0.07190972222222221,
+   "total_idle_ticks": 97.00000000000001
+  },
+  {
+   "c": "M",
+   "n": 1,
+   "submissions": 21,
+   "decided": 17,
+   "rejections": 9,
+   "approvals": 8,
+   "reject_rate": 0.5294117647058824,
+   "reject_per_submission": 0.42857142857142855,
+   "first_reject_rate": 0.5,
+   "wait_per_submission": 2.0476190476190474,
+   "wait_decided": 1.2941176470588236,
+   "wait_total": 43,
+   "open_end": 4,
+   "core_done": 6,
+   "project_done": 4,
+   "grievance_delta": -1.3499999999999999,
+   "other_delta": -2.98875,
+   "waiting_approval_ticks": 53.0,
+   "no_workable_ticks": 44.0,
+   "idle_pct": 38.92857142857143,
+   "review_wait_mean": 4.4,
+   "completion_pct": 26.31578947368421,
+   "on_time": 6.0,
+   "conflict_pairs": 7.0,
+   "relation_mean": -0.08786184210526315,
+   "total_idle_ticks": 109.0
+  },
+  {
+   "c": "M",
+   "n": 2,
+   "submissions": 23,
+   "decided": 19,
+   "rejections": 9,
+   "approvals": 10,
+   "reject_rate": 0.47368421052631576,
+   "reject_per_submission": 0.391304347826087,
+   "first_reject_rate": 0.4,
+   "wait_per_submission": 1.4782608695652173,
+   "wait_decided": 1.5263157894736843,
+   "wait_total": 34,
+   "open_end": 4,
+   "core_done": 8,
+   "project_done": 4,
+   "grievance_delta": -1.3499999999999999,
+   "other_delta": -0.8724999999999999,
+   "waiting_approval_ticks": 54.0,
+   "no_workable_ticks": 39.0,
+   "idle_pct": 36.785714285714285,
+   "review_wait_mean": 3.0,
+   "completion_pct": 31.57894736842105,
+   "on_time": 9.0,
+   "conflict_pairs": 5.0,
+   "relation_mean": -0.03395833333333333,
+   "total_idle_ticks": 102.99999999999999
+  },
+  {
+   "c": "M",
+   "n": 3,
+   "submissions": 26,
+   "decided": 25,
+   "rejections": 8,
+   "approvals": 17,
+   "reject_rate": 0.32,
+   "reject_per_submission": 0.3076923076923077,
+   "first_reject_rate": 0.3,
+   "wait_per_submission": 1.6923076923076923,
+   "wait_decided": 1.76,
+   "wait_total": 44,
+   "open_end": 1,
+   "core_done": 10,
+   "project_done": 9,
+   "grievance_delta": -1.2,
+   "other_delta": -2.8787499999999997,
+   "waiting_approval_ticks": 48.0,
+   "no_workable_ticks": 36.0,
+   "idle_pct": 32.142857142857146,
+   "review_wait_mean": 2.15,
+   "completion_pct": 50.0,
+   "on_time": 16.0,
+   "conflict_pairs": 4.0,
+   "relation_mean": -0.08101973684210526,
+   "total_idle_ticks": 90.0
+  },
+  {
+   "c": "M",
+   "n": 4,
+   "submissions": 23,
+   "decided": 21,
+   "rejections": 7,
+   "approvals": 14,
+   "reject_rate": 0.3333333333333333,
+   "reject_per_submission": 0.30434782608695654,
+   "first_reject_rate": 0.375,
+   "wait_per_submission": 2.130434782608696,
+   "wait_decided": 2.1904761904761907,
+   "wait_total": 49,
+   "open_end": 2,
+   "core_done": 7,
+   "project_done": 9,
+   "grievance_delta": -1.05,
+   "other_delta": -0.8287499999999999,
+   "waiting_approval_ticks": 61.0,
+   "no_workable_ticks": 45.0,
+   "idle_pct": 41.42857142857143,
+   "review_wait_mean": 2.1176470588235294,
+   "completion_pct": 42.10526315789474,
+   "on_time": 10.0,
+   "conflict_pairs": 5.0,
+   "relation_mean": -0.02929166666666666,
+   "total_idle_ticks": 116.00000000000001
+  },
+  {
+   "c": "M",
+   "n": 5,
+   "submissions": 18,
+   "decided": 17,
+   "rejections": 7,
+   "approvals": 10,
+   "reject_rate": 0.4117647058823529,
+   "reject_per_submission": 0.3888888888888889,
+   "first_reject_rate": 0.38461538461538464,
+   "wait_per_submission": 2.0555555555555554,
+   "wait_decided": 2.176470588235294,
+   "wait_total": 37,
+   "open_end": 1,
+   "core_done": 5,
+   "project_done": 7,
+   "grievance_delta": -1.05,
+   "other_delta": -2.8649999999999998,
+   "waiting_approval_ticks": 48.0,
+   "no_workable_ticks": 42.0,
+   "idle_pct": 37.142857142857146,
+   "review_wait_mean": 2.3076923076923075,
+   "completion_pct": 31.57894736842105,
+   "on_time": 10.0,
+   "conflict_pairs": 6.0,
+   "relation_mean": -0.072875,
+   "total_idle_ticks": 104.0
+  },
+  {
+   "c": "M",
+   "n": 6,
+   "submissions": 20,
+   "decided": 14,
+   "rejections": 6,
+   "approvals": 8,
+   "reject_rate": 0.42857142857142855,
+   "reject_per_submission": 0.3,
+   "first_reject_rate": 0.36363636363636365,
+   "wait_per_submission": 1.85,
+   "wait_decided": 1.5714285714285714,
+   "wait_total": 37,
+   "open_end": 6,
+   "core_done": 6,
+   "project_done": 4,
+   "grievance_delta": -0.8999999999999999,
+   "other_delta": -2.6525,
+   "waiting_approval_ticks": 55.0,
+   "no_workable_ticks": 43.0,
+   "idle_pct": 39.285714285714285,
+   "review_wait_mean": 1.7857142857142858,
+   "completion_pct": 26.31578947368421,
+   "on_time": 7.0,
+   "conflict_pairs": 5.0,
+   "relation_mean": -0.0750735294117647,
+   "total_idle_ticks": 110.0
+  },
+  {
+   "c": "M",
+   "n": 7,
+   "submissions": 22,
+   "decided": 18,
+   "rejections": 6,
+   "approvals": 12,
+   "reject_rate": 0.3333333333333333,
+   "reject_per_submission": 0.2727272727272727,
+   "first_reject_rate": 0.35714285714285715,
+   "wait_per_submission": 1.9090909090909092,
+   "wait_decided": 1.6111111111111112,
+   "wait_total": 42,
+   "open_end": 4,
+   "core_done": 9,
+   "project_done": 5,
+   "grievance_delta": -0.8999999999999999,
+   "other_delta": -2.2112499999999997,
+   "waiting_approval_ticks": 58.0,
+   "no_workable_ticks": 33.0,
+   "idle_pct": 35.714285714285715,
+   "review_wait_mean": 2.235294117647059,
+   "completion_pct": 36.8421052631579,
+   "on_time": 12.0,
+   "conflict_pairs": 4.0,
+   "relation_mean": -0.06397727272727272,
+   "total_idle_ticks": 100.0
+  },
+  {
+   "c": "M",
+   "n": 8,
+   "submissions": 23,
+   "decided": 23,
+   "rejections": 5,
+   "approvals": 18,
+   "reject_rate": 0.21739130434782608,
+   "reject_per_submission": 0.21739130434782608,
+   "first_reject_rate": 0.2631578947368421,
+   "wait_per_submission": 1.9130434782608696,
+   "wait_decided": 1.9130434782608696,
+   "wait_total": 44,
+   "open_end": 0,
+   "core_done": 11,
+   "project_done": 9,
+   "grievance_delta": -0.75,
+   "other_delta": -1.805,
+   "waiting_approval_ticks": 49.0,
+   "no_workable_ticks": 55.0,
+   "idle_pct": 41.42857142857143,
+   "review_wait_mean": 1.8421052631578947,
+   "completion_pct": 52.63157894736842,
+   "on_time": 14.0,
+   "conflict_pairs": 1.0,
+   "relation_mean": -0.045735294117647055,
+   "total_idle_ticks": 116.00000000000001
+  },
+  {
+   "c": "M",
+   "n": 9,
+   "submissions": 27,
+   "decided": 26,
+   "rejections": 7,
+   "approvals": 19,
+   "reject_rate": 0.2692307692307692,
+   "reject_per_submission": 0.25925925925925924,
+   "first_reject_rate": 0.25,
+   "wait_per_submission": 1.2962962962962963,
+   "wait_decided": 1.1923076923076923,
+   "wait_total": 35,
+   "open_end": 1,
+   "core_done": 10,
+   "project_done": 11,
+   "grievance_delta": -1.05,
+   "other_delta": -1.2374999999999998,
+   "waiting_approval_ticks": 40.0,
+   "no_workable_ticks": 43.0,
+   "idle_pct": 33.92857142857143,
+   "review_wait_mean": 1.1428571428571428,
+   "completion_pct": 55.26315789473684,
+   "on_time": 17.0,
+   "conflict_pairs": 3.0,
+   "relation_mean": -0.041532258064516124,
+   "total_idle_ticks": 95.0
+  },
+  {
+   "c": "M",
+   "n": 10,
+   "submissions": 24,
+   "decided": 20,
+   "rejections": 7,
+   "approvals": 13,
+   "reject_rate": 0.35,
+   "reject_per_submission": 0.2916666666666667,
+   "first_reject_rate": 0.29411764705882354,
+   "wait_per_submission": 1.7916666666666667,
+   "wait_decided": 1.95,
+   "wait_total": 43,
+   "open_end": 4,
+   "core_done": 9,
+   "project_done": 6,
+   "grievance_delta": -1.05,
+   "other_delta": -0.8212499999999999,
+   "waiting_approval_ticks": 57.0,
+   "no_workable_ticks": 44.0,
+   "idle_pct": 40.357142857142854,
+   "review_wait_mean": 1.7777777777777777,
+   "completion_pct": 39.473684210526315,
+   "on_time": 13.0,
+   "conflict_pairs": 3.0,
+   "relation_mean": -0.027226562499999992,
+   "total_idle_ticks": 112.99999999999999
+  }
+ ]
+}
