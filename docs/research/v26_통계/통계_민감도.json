@@ -1,0 +1,67 @@
+{
+ "note": "결과를 본 뒤 Codex 검토로 추가한 민감도 분석. 회차 안에서만 조건을 바꾸는 정확 순열검정. 6회차에서 가능한 최소 p는 .031이다",
+ "tests": {
+  "primary:T3-T2": {
+   "p": 0.03125,
+   "holm": 0.03125
+  },
+  "manager_other:T1-C0": {
+   "p": 1.0,
+   "holm": 1
+  },
+  "manager_other:T2-C0": {
+   "p": 0.75,
+   "holm": 1
+  },
+  "manager_other:T3-C0": {
+   "p": 0.03125,
+   "holm": 0.3125
+  },
+  "manager_other:T2-T1": {
+   "p": 0.75,
+   "holm": 1
+  },
+  "manager_other:T3-T1": {
+   "p": 0.03125,
+   "holm": 0.3125
+  },
+  "lead_relation:T3-T2": {
+   "p": 0.03125,
+   "holm": 0.3125
+  },
+  "burden:T3-T2": {
+   "p": 0.03125,
+   "holm": 0.3125
+  },
+  "trust:T3-T2": {
+   "p": 0.03125,
+   "holm": 0.3125
+  },
+  "frustrated:T3-T2": {
+   "p": 0.03125,
+   "holm": 0.3125
+  },
+  "started:T3-T2": {
+   "p": 0.03125,
+   "holm": 0.3125
+  }
+ },
+ "levels": {
+  "manager_start_C0": 0.08000000000000002,
+  "lead_start_C0": 0.10125,
+  "manager_end_C0": 0.08000000000000002,
+  "lead_end_C0": 0.10437500000000001,
+  "manager_start_T1": 0.08000000000000002,
+  "lead_start_T1": 0.10125,
+  "manager_end_T1": 0.08125000000000002,
+  "lead_end_T1": 0.09400000000000001,
+  "manager_start_T2": 0.08000000000000002,
+  "lead_start_T2": 0.10125,
+  "manager_end_T2": 0.07812500000000001,
+  "lead_end_T2": 0.09575,
+  "manager_start_T3": 0.08000000000000002,
+  "lead_start_T3": 0.10125,
+  "manager_end_T3": 0.044375000000000005,
+  "lead_end_T3": 0.12375000000000001
+ }
+}
